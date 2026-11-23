@@ -4,10 +4,10 @@ Current versions of all skills. Agents can compare against local versions to che
 
 | Skill | Version | Last Updated |
 |-------|---------|--------------|
-| ab-testing | 2.0.7 | 2026-11-09 |
-| ad-creative | 2.13.5 | 2026-11-19 |
+| ab-testing | 2.0.8 | 2026-12-09 |
+| ad-creative | 2.13.6 | 2026-12-09 |
 | ai-seo | 2.13.1 | 2026-12-06 |
-| analytics | 2.3.0 | 2026-12-06 |
+| analytics | 2.3.1 | 2026-12-09 |
 | aso | 2.1.0 | 2026-11-23 |
 | attribution | 1.2.0 | 2026-12-06 |
 | churn-prevention | 2.0.7 | 2026-11-19 |
@@ -19,11 +19,11 @@ Current versions of all skills. Agents can compare against local versions to che
 | content-strategy | 2.1.8 | 2026-11-09 |
 | conversion-tracking | 1.0.6 | 2026-11-09 |
 | copy-editing | 2.2.4 | 2026-11-09 |
-| copywriting | 2.4.0 | 2026-12-09 |
+| copywriting | 2.4.1 | 2026-12-09 |
 | cro | 2.0.6 | 2026-11-09 |
 | customer-research | 2.0.9 | 2026-11-23 |
 | directory-submissions | 2.2.1 | 2026-11-19 |
-| emails | 2.2.0 | 2026-12-06 |
+| emails | 2.2.1 | 2026-12-09 |
 | events | 1.0.4 | 2026-12-02 |
 | free-tools | 2.0.6 | 2026-11-09 |
 | image | 2.0.8 | 2026-11-19 |
@@ -34,7 +34,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | marketing-council | 1.0.3 | 2026-11-09 |
 | marketing-ideas | 2.0.5 | 2026-11-09 |
 | marketing-loops | 1.9.1 | 2026-11-23 |
-| marketing-plan | 1.2.6 | 2026-11-19 |
+| marketing-plan | 1.2.7 | 2026-12-09 |
 | marketing-psychology | 2.0.3 | 2026-11-09 |
 | offers | 1.0.6 | 2026-11-09 |
 | onboarding | 2.0.6 | 2026-12-06 |
@@ -54,11 +54,23 @@ Current versions of all skills. Agents can compare against local versions to che
 | seo-audit | 2.2.13 | 2026-12-06 |
 | signup | 2.0.3 | 2026-11-09 |
 | site-architecture | 2.1.3 | 2026-11-09 |
-| sms | 1.1.4 | 2026-11-19 |
+| sms | 1.1.5 | 2026-12-09 |
 | social | 2.7.0 | 2026-12-06 |
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.49 (2026-12-09)
+
+Port the general skill rules from Magister's fork (#1041):
+
+- **ab-testing** (2.0.7 → 2.0.8): factorial cells that share a level are identical on it
+- **ad-creative** (2.13.5 → 2.13.6): visual direction and audience insight are claims; an approved CTA is verbatim
+- **analytics** (2.3.0 → 2.3.1): principle 8 added — findings are observed, causes are hypotheses
+- **copywriting** (2.4.0 → 2.4.1): four routes an unsupported claim takes back into copy; on a built page the primary CTA works; deliverable form follows the request
+- **emails** (2.2.0 → 2.2.1): correcting an existing sequence keeps what is right; a subject line is a claim read on its own; output format follows the request
+- **marketing-plan** (1.2.6 → 1.2.7): a fixed allocation shape is honored exactly; a supplied positioning line is reused in its own words
+- **sms** (1.1.4 → 1.1.5): every message states its one action in words
 
 ### 2.14.48 (2026-12-09)
 
