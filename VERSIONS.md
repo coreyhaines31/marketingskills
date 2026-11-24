@@ -12,7 +12,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | attribution | 1.2.0 | 2026-12-06 |
 | churn-prevention | 2.0.7 | 2026-11-19 |
 | co-marketing | 2.0.7 | 2026-11-19 |
-| cold-email | 2.3.0 | 2026-12-09 |
+| cold-email | 2.3.1 | 2026-12-09 |
 | community-marketing | 2.0.5 | 2026-11-09 |
 | competitor-profiling | 2.1.9 | 2026-11-19 |
 | competitors | 2.3.3 | 2026-11-09 |
@@ -59,6 +59,12 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.52 (2026-12-09)
+
+Cold email experiments: design, readouts, sending ops, ask placement (#1059, #1051-#1054):
+
+- **cold-email** (2.3.0 → 2.3.1): experiment design (new experiment-design.md with one campaign per source/signal, four standard step-1 slots pooling across campaigns, naming convention, auto-optimize off, shared ledger), readouts and sample size (new readout-and-sample-size.md with expected positives by list size, detectable lift thresholds, 80-lead cohorts, keep/extend/kill/promote defaults, weekly readout template), sending ops (new sending-ops.md with inbox admission, daily caps, capacity math, gated/ungated refills, brand separation, stop-loss), and which ask to use where (interest CTA, soft done-for-you offer, call ask, numbered menu with template and free-offer caution). Positives (call-ready replies) are the goal metric, never raw reply rate. Reply handling defines a positive and notes opt-out lines inflate replies. Footer-address and sister-brand rules added to Before You Send
 
 ### 2.14.51 (2026-12-09)
 
