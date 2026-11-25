@@ -45,7 +45,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | product-marketing | 2.2.3 | 2026-11-09 |
 | programmatic-seo | 2.1.3 | 2026-11-09 |
 | prospecting | 1.9.0 | 2026-12-09 |
-| public-relations | 1.3.1 | 2026-11-19 |
+| public-relations | 1.3.2 | 2026-12-09 |
 | referrals | 2.2.7 | 2026-11-19 |
 | reverse-engineer-marketing | 1.2.0 | 2026-11-19 |
 | revops | 2.2.6 | 2026-12-06 |
@@ -59,6 +59,12 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.53 (2026-12-09)
+
+Wire editorial review for press releases (#1066):
+
+- **public-relations** (1.3.1 → 1.3.2): new "Passing Wire Editorial Review" section in press-releases.md based on 15-release EIN Presswire campaign (Nov 2026). Covers patterns that get releases held (question/how-to headlines, "you" and "we" outside quotes, advertorial bodies, imperative CTAs, numbered how-to steps), rules that pass (neutral "[Company] Launches" headline under 120 chars, "today announced" lead, availability language instead of "Try it", news context), question-shaped keywords placement, fixing held/scheduled releases (resolve and resubmit flow, reverting drafts, anchor-link breakage, distributed release immutability), and account verification (profile match to real person/company, website physical address)
 
 ### 2.14.52 (2026-12-09)
 
