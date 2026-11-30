@@ -257,7 +257,7 @@ Email marketing, transactional email, and automation platforms.
 | **mailchimp** | SMB email marketing | ✓ |
 | **customer-io** | Behavior-based messaging | ✓ |
 | **sendgrid** | Transactional email at scale | - |
-| **resend** | Developer-friendly transactional | ✓ |
+| **resend** | Developer-first transactional, broadcasts, event-triggered automations | ✓ |
 | **sequenzy** | Lifecycle email, sequences, transactional email | ✓ |
 | **kit** | Creator/newsletter focused | ✓ |
 | **beehiiv** | Newsletter platform | ✓ |
@@ -266,7 +266,7 @@ Email marketing, transactional email, and automation platforms.
 | **brevo** | Email + SMS, popular in EU | ✓ |
 | **activecampaign** | Email automation + CRM | ✓ |
 
-**Choosing**: Resend for transactional (dev-friendly). Sequenzy for lifecycle email, sequences, and agent-driven email marketing. Postmark for deliverability. Customer.io for advanced automation. Kit for creators. Beehiiv for newsletters. Klaviyo for e-commerce email/SMS. ActiveCampaign for email + CRM combo.
+**Choosing**: Resend for developer-first transactional email plus event-triggered lifecycle automations and broadcasts. Sequenzy for lifecycle email, sequences, and agent-driven email marketing. Postmark for deliverability. Customer.io for advanced automation. Kit for creators. Beehiiv for newsletters. Klaviyo for e-commerce email/SMS. ActiveCampaign for email + CRM combo.
 
 ### SMS / Messaging
 
@@ -714,7 +714,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **stripe** - Payment and subscription management
 - **mailchimp** - Email campaign management
 - **google-ads** - Ad campaign management
-- **resend** - Transactional email sending
+- **resend** - Transactional sends, broadcasts, contacts, and automations
 - **zapier** - Workflow automation + SDK for 8,000+ app integrations
 - **zoominfo** - B2B contacts and intent data
 - **clay** - Data enrichment and outbound automation
@@ -821,7 +821,7 @@ Use Glasser for occasional lookups across several paid vendors when no accounts 
 
 ### Setting up email automation
 1. Read [customer-io.md](integrations/customer-io.md) for behavior-based automation
-2. Read [resend.md](integrations/resend.md) for transactional email
+2. Read [resend.md](integrations/resend.md) for event-triggered automations and transactional email
 
 ### Running sales outbound (list → signals → enrich → verify → send → LinkedIn → CRM)
 

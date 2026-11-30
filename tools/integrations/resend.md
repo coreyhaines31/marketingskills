@@ -1,6 +1,6 @@
 # Resend
 
-Developer-friendly transactional email service with modern API.
+Developer-friendly email API for transactional and marketing email: single and batch sends, Broadcasts to contact segments, and event-triggered Automations for lifecycle sequences.
 
 ## Capabilities
 
@@ -134,6 +134,69 @@ GET https://api.resend.com/domains
 POST https://api.resend.com/domains/{domain_id}/verify
 ```
 
+### Contacts, segments, and topics
+
+Contacts are global (one per email address) and can hold custom properties for personalization. Segments group contacts for targeting; a contact can be in several. Topics label what kind of email a Broadcast is, so recipients can opt out of one topic without unsubscribing from everything.
+
+```bash
+POST https://api.resend.com/contacts
+
+{
+  "email": "user@example.com",
+  "first_name": "Ada"
+}
+```
+
+```bash
+POST https://api.resend.com/contacts/{contact_id_or_email}/segments/{segment_id}
+```
+
+### Send a broadcast
+
+Broadcasts go to a segment, minus contacts who unsubscribed globally or from the broadcast's topic. Include `{{{RESEND_UNSUBSCRIBE_URL}}}` in marketing email.
+
+```bash
+POST https://api.resend.com/broadcasts/{broadcast_id}/send
+```
+
+### Automations (lifecycle sequences)
+
+Automations run a sequence of steps when your app sends a custom event, which fits welcome, onboarding, trial-expiry, and payment-recovery flows. Each event creates a run you can inspect per step. Build them in the dashboard or through the API, SDKs, CLI, or MCP.
+
+Step types: `trigger`, `send_email` (uses a published Template and its variables), `delay` (natural-language duration, up to 30 days), `wait_for_event` (with optional timeout and filter), `condition` (branch on payload or contact data), `add_to_segment`, `contact_update`, `contact_delete`.
+
+Create a two-step welcome automation:
+
+```bash
+POST https://api.resend.com/automations
+
+{
+  "name": "Welcome series",
+  "status": "enabled",
+  "steps": [
+    { "key": "start", "type": "trigger", "config": { "event_name": "user.created" } },
+    { "key": "welcome", "type": "send_email", "config": { "template": { "id": "<template_id>" } } }
+  ],
+  "connections": [
+    { "from": "start", "to": "welcome" }
+  ]
+}
+```
+
+Send the event from your app to start a run. Use `email` or `contact_id`, not both; a contact is created for a new email. `payload` is available to template variables and conditions.
+
+```bash
+POST https://api.resend.com/events/send
+
+{
+  "event": "user.created",
+  "email": "user@example.com",
+  "payload": { "plan": "pro" }
+}
+```
+
+Tradeoffs: Automations start from events your app sends, so lifecycle flows need event calls added to your code. Use `GET /automations/{automation_id}/runs` to see where contacts are in a flow.
+
 ## Node.js SDK
 
 ### Install
@@ -193,10 +256,10 @@ await resend.emails.send({
 
 ## When to Use
 
-- Sending transactional emails
-- Welcome emails, password resets
-- Receipt and notification emails
-- Developer-friendly email integration
+- Sending transactional emails (password resets, receipts, notifications)
+- Lifecycle sequences triggered by product events (welcome, onboarding, trial expiry, payment recovery) with Automations
+- Marketing broadcasts and newsletters to contact segments, with topic-level unsubscribes
+- Keeping transactional and lifecycle email on one sending domain and API
 - React-based email templates
 - Quick CLI testing of email flows without writing code
 
