@@ -60,6 +60,15 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ## Recent Changes
 
+### 2.14.30 (2026-12-01)
+
+- Rebrand: AIsa is now written AISA (all caps) across the README, partner listing, registry, setup guide, integration guide, and `tools/aisa/` docs and evals. The `AIsa-team/agent-skills` GitHub path is unchanged.
+
+### 2.14.29 (2026-11-25)
+
+- Updated the AISA integration and quick start for schema discovery, free `batch_quote`, and execution through `batch_use`.
+- Aligned account verification and five evaluation scenarios with the current MCP interface. Repaired documentation links and clarified the referring-domain comparison.
+
 ### 2.14.28 (2026-11-23)
 
 Three methods added to existing skills (#1048).
