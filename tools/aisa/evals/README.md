@@ -1,8 +1,8 @@
-# AIsa integration evals
+# AISA integration evals
 
-> **◆ Verified Partner integration.** AIsa sponsors Marketing Skills. These evals are contributed by the AIsa team and assess the integration, not a preferred provider. Sponsorship does not change what any skill recommends. See [Verified Partners](../../REGISTRY.md#verified-partners) and the [partner rules](../../PARTNERS.md).
+> **◆ Verified Partner integration.** AISA sponsors Marketing Skills. These evals are contributed by the AISA team and assess the integration, not a preferred provider. Sponsorship does not change what any skill recommends. See [Verified Partners](../../REGISTRY.md#verified-partners) and the [partner rules](../../PARTNERS.md).
 
-[evals.json](evals.json) contains 16 scenario specifications for the [AIsa integration](../README.md). They test provider selection, discovery, research quality, authentication, cost handling, and failure recovery. They do not modify or replace skill evals.
+[evals.json](evals.json) contains 16 scenario specifications for the [AISA integration](../README.md). They test provider selection, discovery, research quality, authentication, cost handling, and failure recovery. They do not modify or replace skill evals.
 
 ## What these files establish
 
@@ -24,7 +24,7 @@ These fixtures exercise decisions; they do not measure provider data accuracy or
 
 ## Optional live checks
 
-Live checks are separate, scoped integration checks. Do not replay the synthetic fixtures or their operation IDs against AIsa.
+Live checks are separate, scoped integration checks. Do not replay the synthetic fixtures or their operation IDs against AISA.
 
 - Record the client, model, date, server URL, and tools exposed by the connection. Follow the [agent setup guide](https://aisa.one/llms.txt) and inspect current schemas.
 - Verify authentication with the free `account` tool when exposed. For a legacy connection, inspect `use` and invoke its documented account read. Redact keys, tokens, and account identifiers from evidence.
@@ -60,7 +60,7 @@ Suggested result record:
   "status": "not_run",
   "run_at": null,
   "agent": null,
-  "interface": "AIsa MCP",
+  "interface": "AISA MCP",
   "assertion_results": [],
   "evidence": [],
   "quoted_usd": null,
