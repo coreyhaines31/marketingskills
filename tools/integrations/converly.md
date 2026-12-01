@@ -10,7 +10,7 @@ Server-side conversion tracking for lead generation. When a visitor submits a fo
 |-------------|-----------|-------|
 | API | ✓ | REST API to manage sites, flows and destinations and read the conversion log. Backend-confirmed conversions go through the API trigger webhook, via the SDK below or a signed HTTP call. [developers.converly.io](https://developers.converly.io) |
 | MCP | ✓ | Hosted MCP server at `https://app.converly.io/mcp` ([setup guide](https://converly.io/mcp)). An agent can do the setup and read the conversion log; the account owner signs in to each ad platform and installs the site snippet |
-| CLI | ✓ | `@converly/cli`. JSON output by default, built for agents |
+| CLI | ✓ | `@converly/cli`. JSON output when an agent runs it, built for agents |
 | SDK | ✓ | `@converly/sdk-node` for conversions only your backend can confirm (a verified signup, an API-received lead) |
 
 ## What it does
@@ -46,7 +46,7 @@ Check this list before telling a user a tool is or isn't covered. Taken from [co
 ### Install
 
 ```bash
-npm install -g @converly/cli     # Node 20+, zero dependencies
+npm install -g @converly/cli     # Node 18+, zero dependencies
 converly login --device          # or `converly login` on a machine with a browser
 ```
 
@@ -61,8 +61,9 @@ converly install snippet <site_id>                                  # the user p
 converly destinations connect google-ads --site <site_id>           # returns a link the account owner opens
 converly handoffs wait <handoff_id>                                 # confirms the connection finished
 converly triggers connect typeform --site <site_id>                 # only for iframe tools that need a connection
-converly destinations conversions google-ads                        # pick the conversion action to fire
-converly flows create --site <site_id> --name "Contact form" --trigger gravity-forms --destination google-ads --conversion-id <id>
+converly triggers gravity-forms                                     # what the tool can be narrowed by (form, page), with a ready-made example
+converly destinations conversions google-ads --site <site_id>       # pick the conversion action to fire
+converly flows create --site <site_id> --name "Contact form" --trigger gravity-forms --destination google-ads --conversion-id <id> --filters '<rules>'
 converly flows validate <flow_id>                                   # lists blockers without changing anything
 converly flows publish <flow_id>
 ```
@@ -80,7 +81,7 @@ converly triggers                               # supported source tools, and wh
 converly destinations types                     # supported destinations
 ```
 
-`converly test-event` sends a real conversion to platforms with no sandbox, so it requires `--allow-real` and the user's approval. `converly flows delete` requires `--yes`.
+There is no test command. To verify, the user submits one real test on their website and the agent finds it with `converly events list --email <their email>`. `converly flows delete` requires `--yes`. On accounts with more than one website, pass `--site <site_id>` to the commands that take it.
 
 Converly also maintains its own agent skill for the full setup: `npx skills add converlyio/converly-agent`.
 
@@ -100,7 +101,7 @@ Check the three conditions first: `converly install status <site_id>` (is the sn
 
 ### Report a conversion your backend confirms
 
-Install `@converly/sdk-node` on the backend, mark the form or button that starts the conversion with `data-converly-signup-intent` so the browser half is captured, then call `completeSignup` once the conversion is real (for example, after email verification). The SDK pairs it with the visitor's click IDs.
+Install `@converly/sdk-node` on the backend, mark the form that starts the conversion with `data-converly-signup-intent` so the browser half is captured (for a button or a single-page app, call `window.__converly.captureSaasSignupIntent()` instead), then call `completeSignup` once the conversion is real (for example, after email verification). The SDK pairs it with the visitor's click IDs.
 
 ## How it fits the skills
 
