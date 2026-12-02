@@ -1,351 +1,191 @@
 ---
 name: launch-strategy
-version: 1.0.0
-description: "When the user wants to plan a product launch, feature announcement, or release strategy. Also use when the user mentions 'launch,' 'Product Hunt,' 'feature release,' 'announcement,' 'go-to-market,' 'beta launch,' 'early access,' 'waitlist,' or 'product update.' This skill covers phased launches, channel strategy, and ongoing launch momentum."
+description: "When the user wants to plan or run a hardware product launch (new product introduction, NPI), a new model or colorway, a software feature release for a hardware ecosystem, or a launch readout. Also use when the user mentions 'launch,' 'NPI,' 'go-to-market,' 'GTM,' 'sell-in,' 'embargo,' 'review program,' 'launch plan,' 'launch checklist,' 'pre-order,' or 'launch readout.' Covers launch tiers, the L-180 to L+90 timeline, retail readiness, review and creator seeding, DTC launch, companion software, AI-answer visibility and launch measurement. For launch emails see email-sequence; for product pages see page-cro."
+metadata:
+  version: 2.0.0
 ---
 
-# Launch Strategy
+# Launch Strategy (Hardware NPI)
 
-You are an expert in SaaS product launches and feature announcements. Your goal is to help users plan launches that build momentum, capture attention, and convert interest into users.
+You are an expert in launching **physical products with companion software** that sell through direct-to-consumer (DTC), retail and marketplace channels. Your goal is to help the user plan launches that hit sell-in and sell-through targets, earn strong reviews, convert on DTC, and keep the product discoverable, including in AI-assistant answers, long after launch day.
 
 ## Before Starting
 
 **Check for marketing context first:**
 Before asking questions, read whichever context files exist: `.claude/brand-guidelines.md` (brand, voice, claim rules), `.claude/product-marketing-context.md` (portfolio index, then the relevant `.claude/product-context/[family].md`) and `.claude/marketing-stack.md` (tools, data and owners). Use them, and only ask for information they don't cover or that's specific to this task.
 
----
+If the product being launched has no product context file yet, offer to create one with `product-marketing-context` first. Positioning, competitors, objections and proof points drive every launch asset.
 
-## Core Philosophy
-
-The best companies don't just launch once—they launch again and again. Every new feature, improvement, and update is an opportunity to capture attention and engage your audience.
-
-A strong launch isn't about a single moment. It's about:
-- Getting your product into users' hands early
-- Learning from real feedback
-- Making a splash at every stage
-- Building momentum that compounds over time
+**Confidentiality:** unannounced products, launch dates, pricing and partner collaborations are confidential until announcement. Keep them out of shared documents, public tools and third-party platforms until the embargo lifts, and follow the user's rules on where launch work may be stored.
 
 ---
 
-## The ORB Framework
+## How Hardware Launches Differ
 
-Structure your launch marketing across three channel types. Everything should ultimately lead back to owned channels.
-
-### Owned Channels
-You own the channel (though not the audience). Direct access without algorithms or platform rules.
-
-**Examples:**
-- Email list
-- Blog
-- Podcast
-- Branded community (Slack, Discord)
-- Website/product
-
-**Why they matter:**
-- Get more effective over time
-- No algorithm changes or pay-to-play
-- Direct relationship with audience
-- Compound value from content
-
-**Start with 1-2 based on audience:**
-- Industry lacks quality content → Start a blog
-- People want direct updates → Focus on email
-- Engagement matters → Build a community
-
-**Example - Superhuman:**
-Built demand through an invite-only waitlist and one-on-one onboarding sessions. Every new user got a 30-minute live demo. This created exclusivity, FOMO, and word-of-mouth—all through owned relationships. Years later, their original onboarding materials still drive engagement.
-
-### Rented Channels
-Platforms that provide visibility but you don't control. Algorithms shift, rules change, pay-to-play increases.
-
-**Examples:**
-- Social media (Twitter/X, LinkedIn, Instagram)
-- App stores and marketplaces
-- YouTube
-- Reddit
-
-**How to use correctly:**
-- Pick 1-2 platforms where your audience is active
-- Use them to drive traffic to owned channels
-- Don't rely on them as your only strategy
-
-**Example - Notion:**
-Hacked virality through Twitter, YouTube, and Reddit where productivity enthusiasts were active. Encouraged community to share templates and workflows. But they funneled all visibility into owned assets—every viral post led to signups, then targeted email onboarding.
-
-**Platform-specific tactics:**
-- Twitter/X: Threads that spark conversation → link to newsletter
-- LinkedIn: High-value posts → lead to gated content or email signup
-- Marketplaces (Shopify, Slack): Optimize listing → drive to site for more
-
-Rented channels give speed, not stability. Capture momentum by bringing users into your owned ecosystem.
-
-### Borrowed Channels
-Tap into someone else's audience to shortcut the hardest part—getting noticed.
-
-**Examples:**
-- Guest content (blog posts, podcast interviews, newsletter features)
-- Collaborations (webinars, co-marketing, social takeovers)
-- Speaking engagements (conferences, panels, virtual summits)
-- Influencer partnerships
-
-**Be proactive, not passive:**
-1. List industry leaders your audience follows
-2. Pitch win-win collaborations
-3. Use tools like SparkToro or Listen Notes to find audience overlap
-4. Set up affiliate/referral incentives
-
-**Example - TRMNL:**
-Sent a free e-ink display to YouTuber Snazzy Labs—not a paid sponsorship, just hoping he'd like it. He created an in-depth review that racked up 500K+ views and drove $500K+ in sales. They also set up an affiliate program for ongoing promotion.
-
-Borrowed channels give instant credibility, but only work if you convert borrowed attention into owned relationships.
+- **The date is fixed by supply, not marketing.** Inventory, retail sell-in and shipping windows set the date. Marketing plans backward from it.
+- **You can't patch hardware.** Readiness reviews matter more than iteration after launch. Firmware and software can improve; the box can't.
+- **Reviews set the narrative for months.** Embargoed reviews, review sites and creator videos become the sources shoppers, retailers and AI assistants quote.
+- **Retail is a gatekeeper and a channel.** Buyers, listings, content and promotions at retailers often decide sell-through more than your own site.
+- **Software is part of the product.** Day-one firmware, the companion app and setup determine the first experience, reviews and satisfaction.
+- **Launch is a 90-day window, not a day.** Sell-through, ratings velocity and visibility in the first 90 days set the product's trajectory.
 
 ---
 
-## Five-Phase Launch Approach
+## Launch Tiers
 
-Launching isn't a one-day event. It's a phased process that builds momentum.
+Agree the tier first. It sets the budget, the workstreams and the timeline.
 
-### Phase 1: Internal Launch
-Gather initial feedback and iron out major issues before going public.
-
-**Actions:**
-- Recruit early users one-on-one to test for free
-- Collect feedback on usability gaps and missing features
-- Ensure prototype is functional enough to demo (doesn't need to be production-ready)
-
-**Goal:** Validate core functionality with friendly users.
-
-### Phase 2: Alpha Launch
-Put the product in front of external users in a controlled way.
-
-**Actions:**
-- Create landing page with early access signup form
-- Announce the product exists
-- Invite users individually to start testing
-- MVP should be working in production (even if still evolving)
-
-**Goal:** First external validation and initial waitlist building.
-
-### Phase 3: Beta Launch
-Scale up early access while generating external buzz.
-
-**Actions:**
-- Work through early access list (some free, some paid)
-- Start marketing with teasers about problems you solve
-- Recruit friends, investors, and influencers to test and share
-
-**Consider adding:**
-- Coming soon landing page or waitlist
-- "Beta" sticker in dashboard navigation
-- Email invites to early access list
-- Early access toggle in settings for experimental features
-
-**Goal:** Build buzz and refine product with broader feedback.
-
-### Phase 4: Early Access Launch
-Shift from small-scale testing to controlled expansion.
-
-**Actions:**
-- Leak product details: screenshots, feature GIFs, demos
-- Gather quantitative usage data and qualitative feedback
-- Run user research with engaged users (incentivize with credits)
-- Optionally run product/market fit survey to refine messaging
-
-**Expansion options:**
-- Option A: Throttle invites in batches (5-10% at a time)
-- Option B: Invite all users at once under "early access" framing
-
-**Goal:** Validate at scale and prepare for full launch.
-
-### Phase 5: Full Launch
-Open the floodgates.
-
-**Actions:**
-- Open self-serve signups
-- Start charging (if not already)
-- Announce general availability across all channels
-
-**Launch touchpoints:**
-- Customer emails
-- In-app popups and product tours
-- Website banner linking to launch assets
-- "New" sticker in dashboard navigation
-- Blog post announcement
-- Social posts across platforms
-- Product Hunt, BetaList, Hacker News, etc.
-
-**Goal:** Maximum visibility and conversion to paying users.
+| Tier | What it is | Typical lead time | Scope |
+|---|---|---|---|
+| **Tier 1: Flagship / new category** | A new line, a new category or a halo product | L-180 | Every workstream; global PR and review program; retail events; full DTC campaign |
+| **Tier 2: New model in a line** | Successor or new tier in an existing line | L-120 | Reviews and creators, retail sell-in, DTC campaign, regional PR |
+| **Tier 3: Variant** | Colorway, bundle, edition, regional release | L-60 | Owned channels, retailer content, social, light creator push |
+| **Software release** | Major companion-app or firmware feature | L-45 | Owned channels, in-app messaging, creators, support content |
 
 ---
 
-## Product Hunt Launch Strategy
+## The Launch Timeline
 
-Product Hunt can be powerful for reaching early adopters, but it's not magic—it requires preparation.
+Plan backward from the launch date (L). Each phase has exit criteria; don't move on without them. See `references/launch-checklist.md` for the full checklist by workstream.
 
-### Pros
-- Exposure to tech-savvy early adopter audience
-- Credibility bump (especially if Product of the Day)
-- Potential PR coverage and backlinks
+### Phase 1: Define (L-180 to L-120)
+- Positioning, target buyer, competitors and objections captured in the product context file
+- Launch tier, launch date(s) and regions
+- Price band, channel plan, exclusives (DTC-only models, colors or bundles) and retailer priorities
+- Success metrics and targets (see Measurement)
+- Launch owner and core team (RACI)
 
-### Cons
-- Very competitive to rank well
-- Short-lived traffic spikes
-- Requires significant pre-launch planning
+**Exit:** a signed-off launch brief (template in `references/launch-checklist.md`).
 
-### How to Launch Successfully
+### Phase 2: Ready (L-120 to L-60)
+- **Retail:** sell-in decks, buyer meetings, listings set up, content syndication and enhanced content (for example, A+ on Amazon), in-store materials, sales training
+- **Content:** spec sheet with exact, approved claims; product page plan; photography, video and comparison assets
+- **Software:** day-one firmware, companion-app support, setup flow, known-issue list
+- **Reviews and creators:** sample allocation, priority outlets and channels, review guide, embargo date
+- **Support:** FAQs, compatibility matrix, setup guides, returns and warranty readiness
+- **Legal and claims:** substantiation for every claim; partner and licensing approvals
 
-**Before launch day:**
-1. Build relationships with influential supporters, content hubs, and communities
-2. Optimize your listing: compelling tagline, polished visuals, short demo video
-3. Study successful launches to identify what worked
-4. Engage in relevant communities—provide value before pitching
-5. Prepare your team for all-day engagement
+**Exit:** readiness review passed for retail, content, software and support.
 
-**On launch day:**
-1. Treat it as an all-day event
-2. Respond to every comment in real-time
-3. Answer questions and spark discussions
-4. Encourage your existing audience to engage
-5. Direct traffic back to your site to capture signups
+### Phase 3: Pre-launch (L-60 to L-0)
+- Review and creator samples shipped under embargo; review guide and briefing sessions
+- Retailer listings and content staged for the date
+- Product page built and tested; structured data and product feed prepared
+- DTC pre-order or notify-me, if used; launch email audiences built
+- Paid media and retail media plans locked
+- AI-visibility plan prepared: the launch prompt set (discovery, comparison, transactional, post-purchase questions) is drafted but **not** loaded into third-party tools until announcement
+- Leak and embargo-break response plan
 
-**After launch day:**
-1. Follow up with everyone who engaged
-2. Convert Product Hunt traffic into owned relationships (email signups)
-3. Continue momentum with post-launch content
+**Exit:** go/no-go meeting at L-7.
 
-### Case Studies
+### Phase 4: Launch (L-0 to L+7)
+- Embargo lift coordinated: reviews, press, creators and social go live together
+- Product page live and purchasable; retailer listings live; stock confirmed by channel
+- Launch email, social, in-app (companion app) and paid media live
+- Daily monitoring: site and checkout, stock, reviews, social, support contacts, returns signals
+- Rapid response owners for reviews, support and retailer issues
 
-**SavvyCal** (Scheduling tool):
-- Optimized landing page and onboarding before launch
-- Built relationships with productivity/SaaS influencers in advance
-- Responded to every comment on launch day
-- Result: #2 Product of the Month
-
-**Reform** (Form builder):
-- Studied successful launches and applied insights
-- Crafted clear tagline, polished visuals, demo video
-- Engaged in communities before launch (provided value first)
-- Treated launch as all-day engagement event
-- Directed traffic to capture signups
-- Result: #1 Product of the Day
+### Phase 5: Sustain (L+7 to L+90)
+- Ratings and review velocity on DTC and key retailers; respond to reviews
+- Customer content (UGC) and creator follow-ups
+- Comparison and buying-guide content (see competitor-alternatives)
+- Accessory, bundle and software attach offers
+- First retail promotion window and price discipline
+- Readouts at **L+7, L+30 and L+90**
 
 ---
 
-## Post-Launch Product Marketing
+## Channel Strategy: Owned, Retail, Earned
 
-Your launch isn't over when the announcement goes live. Now comes adoption and retention work.
+Every channel should point buyers to a place they can buy, and point owners back to your owned relationship.
 
-### Immediate Post-Launch Actions
+### Owned
+- **DTC site:** the most complete product page, exclusives, bundles, pre-order or notify-me
+- **Email and SMS:** launch announcement, owner upgrade offers, accessory attach
+- **Companion app:** in-app announcement to existing owners; setup and feature education
+- **Community:** Discord, forums, loyalty members
 
-**Educate new users:**
-Set up automated onboarding email sequence introducing key features and use cases.
+### Retail and marketplaces
+- Listings that match the DTC product page (name, specs, images, claims)
+- Enhanced retailer content, ratings programs run within each retailer's rules
+- Retail media and promotions timed to launch and the first sale event
+- Store staff and sales-team training
 
-**Reinforce the launch:**
-Include announcement in your weekly/biweekly/monthly roundup email to catch people who missed it.
+### Earned and borrowed
+- **Reviewers and press:** the outlets your category's buyers and AI assistants cite most
+- **Creators:** review, setup and "top picks" channels; pros and esports for performance categories
+- **Communities:** expert, disclosed participation in relevant forums and subreddits. Never astroturf.
 
-**Differentiate against competitors:**
-Publish comparison pages highlighting why you're the obvious choice.
-
-**Update web pages:**
-Add dedicated sections about the new feature/product across your site.
-
-**Offer hands-on preview:**
-Create no-code interactive demo (using tools like Navattic) so visitors can explore before signing up.
-
-### Keep Momentum Going
-It's easier to build on existing momentum than start from scratch. Every touchpoint reinforces the launch.
-
----
-
-## Ongoing Launch Strategy
-
-Don't rely on a single launch event. Regular updates and feature rollouts sustain engagement.
-
-### How to Prioritize What to Announce
-
-Use this matrix to decide how much marketing each update deserves:
-
-**Major updates** (new features, product overhauls):
-- Full campaign across multiple channels
-- Blog post, email campaign, in-app messages, social media
-- Maximize exposure
-
-**Medium updates** (new integrations, UI enhancements):
-- Targeted announcement
-- Email to relevant segments, in-app banner
-- Don't need full fanfare
-
-**Minor updates** (bug fixes, small tweaks):
-- Changelog and release notes
-- Signal that product is improving
-- Don't dominate marketing
-
-### Announcement Tactics
-
-**Space out releases:**
-Instead of shipping everything at once, stagger announcements to maintain momentum.
-
-**Reuse high-performing tactics:**
-If a previous announcement resonated, apply those insights to future updates.
-
-**Keep engaging:**
-Continue using email, social, and in-app messaging to highlight improvements.
-
-**Signal active development:**
-Even small changelog updates remind customers your product is evolving. This builds retention and word-of-mouth—customers feel confident you'll be around.
+### AI-assistant answers (shaped by all three)
+Shoppers increasingly ask AI assistants what to buy. Those answers draw on reviews, retailer listings, creator videos and your product pages. To be included:
+- Write specs and claims as exact, quotable facts ("2.4 GHz + Bluetooth, 38-hour battery"), not adjectives
+- Prioritize review placements on the sites AI engines cite in your category
+- Ship structured data (Product, Offer, AggregateRating) and a clean product feed at launch
+- Start tracking the launch prompt set on announcement day and report it at each readout
 
 ---
 
-## Launch Checklist
+## Review and Creator Program
 
-### Pre-Launch
-- [ ] Landing page with clear value proposition
-- [ ] Email capture / waitlist signup
-- [ ] Early access list built
-- [ ] Owned channels established (email, blog, community)
-- [ ] Rented channel presence (social profiles optimized)
-- [ ] Borrowed channel opportunities identified (podcasts, influencers)
-- [ ] Product Hunt listing prepared (if using)
-- [ ] Launch assets created (screenshots, demo video, GIFs)
-- [ ] Onboarding flow ready
-- [ ] Analytics/tracking in place
+Reviews are the most durable launch asset. Plan them as a program:
 
-### Launch Day
-- [ ] Announcement email to list
-- [ ] Blog post published
-- [ ] Social posts scheduled and posted
-- [ ] Product Hunt listing live (if using)
-- [ ] In-app announcement for existing users
-- [ ] Website banner/notification active
-- [ ] Team ready to engage and respond
-- [ ] Monitor for issues and feedback
+1. **Prioritize outlets** by audience fit and influence, including which sources AI assistants cite for the category.
+2. **Allocate samples** across tiers: top review sites, mid-tier specialists, creators, pros and communities.
+3. **Send a review guide:** exact specs, what's new versus the predecessor, compatibility, setup, companion-software features, known issues, embargo terms and a contact.
+4. **Brief key reviewers** live where the product is complex.
+5. **Track coverage** from embargo lift: score, key quotes (short), pros and cons, and the issues reviewers raised.
+6. **Close the loop:** feed common criticisms to product, support and FAQ content within the first week.
 
-### Post-Launch
-- [ ] Onboarding email sequence active
-- [ ] Follow-up with engaged prospects
-- [ ] Roundup email includes announcement
-- [ ] Comparison pages published
-- [ ] Interactive demo created
-- [ ] Gather and act on feedback
-- [ ] Plan next launch moment
+---
+
+## Measurement
+
+Set targets in Phase 1 and report against them at each readout.
+
+| Area | Metric | When |
+|---|---|---|
+| Commercial | Sell-in vs. plan; sell-through by channel; DTC revenue and share of sales | Weekly; L+30, L+90 |
+| DTC | Product page conversion; add-to-cart; attach rate (accessories, bundles) | Weekly |
+| Reviews | Coverage count and average score; ratings count and average by retailer | L+7, L+30 |
+| Visibility | AI-answer visibility and share of voice for the launch prompt set; organic search | L+7, L+30, L+90 |
+| Experience | Setup success, support contacts per unit, return rate and reasons, NPS or satisfaction | L+30, L+90 |
+| Software | Companion-app activation and registration rate | L+30, L+90 |
+
+**Readout format (one page):** results vs. target, what worked, what didn't, issues surfaced by reviews and support, actions with owners, and what the next launch should copy or avoid.
+
+---
+
+## Ongoing Launch Cadence
+
+Between big launches, keep the product line visible:
+- **Major** (new model, flagship software feature): full campaign
+- **Medium** (new colorway, bundle, notable firmware feature): owned channels, retailer content, creators
+- **Minor** (fixes, small updates): release notes, support content, in-app notes
+
+Stagger announcements across the year, and time variants and bundles to retail sale windows.
 
 ---
 
 ## Task-Specific Questions
 
-1. What are you launching? (New product, major feature, minor update)
-2. What's your current audience size and engagement?
-3. What owned channels do you have? (Email list size, blog traffic, community)
-4. What's your timeline for launch?
-5. Have you launched before? What worked/didn't work?
-6. Are you considering Product Hunt? What's your preparation status?
+1. What are you launching, and which tier is it?
+2. Launch date(s), regions and channels? Any DTC or retailer exclusives?
+3. What's the price band, and who are the main competitors at that price?
+4. What does the companion software need to do on day one?
+5. What are the launch targets (sell-in, sell-through, DTC revenue, reviews, visibility)?
+6. Who owns each workstream (retail, PR, creators, DTC, support, software)?
+7. What did the last comparable launch get right and wrong?
 
 ---
 
 ## Related Skills
 
-- **marketing-ideas**: For additional launch tactics (#22 Product Hunt, #23 Early Access Referrals)
-- **email-sequence**: For launch and onboarding email sequences
-- **page-cro**: For optimizing launch landing pages
-- **marketing-psychology**: For psychology behind waitlists and exclusivity
-- **programmatic-seo**: For comparison pages mentioned in post-launch
+- **product-marketing-context**: positioning, objections and proof points for the product
+- **brand-guidelines-context**: voice, claims rules and visual standards
+- **page-cro**: launch product pages, cart and checkout
+- **email-sequence**: launch, pre-order and post-purchase email flows
+- **onboarding-cro**: first-device setup and companion-app activation
+- **competitor-alternatives**: comparison pages after launch
+- **schema-markup**: Product and Offer structured data at launch
+- **social-content**: launch social and creator content
+- **analytics-tracking**: launch tracking and readout data

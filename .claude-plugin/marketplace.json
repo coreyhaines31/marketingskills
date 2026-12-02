@@ -6,19 +6,20 @@
   },
   "metadata": {
     "description": "Marketing skills for hard tech: physical products with companion software, sold through DTC, retail and marketplaces. Forked from Corey Haines's marketingskills.",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "repository": "https://github.com/jeremiahandrick/hardtechmarketingskills"
   },
   "plugins": [
     {
       "name": "hard-tech-marketing-skills",
-      "description": "28 marketing skills for hard tech: context layer, CRO, copywriting, SEO, launches, lifecycle and more",
+      "description": "28 marketing skills for hard tech: context layer, NPI launches, commerce CRO, lifecycle, SEO and more",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/ab-test-setup",
         "./skills/analytics-tracking",
         "./skills/brand-guidelines-context",
+        "./skills/checkout-cro",
         "./skills/clarity-ab-planner",
         "./skills/competitor-alternatives",
         "./skills/content-strategy",
@@ -42,7 +43,6 @@
         "./skills/referral-program",
         "./skills/schema-markup",
         "./skills/seo-audit",
-        "./skills/signup-flow-cro",
         "./skills/social-content"
       ]
     }

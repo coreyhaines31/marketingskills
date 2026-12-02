@@ -177,7 +177,7 @@ Or set default value in GA4 Admin when marking conversion.
 
 | Dimension | Scope | Parameter | Description |
 |-----------|-------|-----------|-------------|
-| User Type | User | user_type | Free, trial, paid |
+| Customer Type | User | customer_type | New, returning, registered_owner |
 | Content Author | Event | author | Blog post author |
 | Product Category | Item | item_category | E-commerce category |
 

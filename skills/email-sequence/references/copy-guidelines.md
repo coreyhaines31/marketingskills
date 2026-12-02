@@ -68,14 +68,14 @@
 - Active vs. inactive
 
 ### By Stage
-- Trial vs. paid
+- DTC buyer vs. registered owner (retail buyer)
 - New vs. long-term
 - Engaged vs. at-risk
 
 ### By Profile
-- Industry/role (B2B)
-- Use case / goal
-- Company size
+- Products owned and platform (PC, console, mobile)
+- Use case / goal (competitive, streaming, casual)
+- Region and language
 
 ---
 

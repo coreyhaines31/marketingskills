@@ -31,22 +31,23 @@ Skills are markdown files that give AI agents specialized knowledge and workflow
 | Skill | Description |
 |-------|-------------|
 | [ab-test-setup](skills/ab-test-setup/) | When the user wants to plan, design, or implement an A/B test or experiment. Also use when the user mentions "A/B... |
-| [analytics-tracking](skills/analytics-tracking/) | When the user wants to set up, improve, or audit analytics tracking and measurement. Also use when the user mentions... |
+| [analytics-tracking](skills/analytics-tracking/) | When the user wants to set up, improve, or audit analytics tracking for a DTC store selling physical products with... |
 | [brand-guidelines-context](skills/brand-guidelines-context/) | When the user wants to create or update the company-level brand context that every other marketing skill reads: mission, positioning, brand... |
+| [checkout-cro](skills/checkout-cro/) | When the user wants to improve cart and checkout conversion on a DTC store: mini-cart, cart page, upsells and add-ons,... |
 | [clarity-ab-planner](skills/clarity-ab-planner/) | When the user wants to analyze Microsoft Clarity behavioral data (heatmaps, session recordings, rage clicks, dead... |
-| [competitor-alternatives](skills/competitor-alternatives/) | When the user wants to create competitor comparison or alternative pages for SEO and sales enablement. Also use when... |
+| [competitor-alternatives](skills/competitor-alternatives/) | When the user wants to create product comparison, alternative or buying-guide pages for physical products (and their... |
 | [content-strategy](skills/content-strategy/) | When the user wants to plan a content strategy, decide what content to create, or figure out what topics to cover. Also... |
 | [copy-editing](skills/copy-editing/) | When the user wants to edit, review, or improve existing marketing copy. Also use when the user mentions 'edit this... |
 | [copywriting](skills/copywriting/) | When the user wants to write, rewrite, or improve marketing copy for any page — including homepage, landing pages,... |
-| [email-sequence](skills/email-sequence/) | When the user wants to create or optimize an email sequence, drip campaign, automated email flow, or lifecycle email... |
+| [email-sequence](skills/email-sequence/) | When the user wants to create or improve an automated email or SMS flow for a DTC brand selling physical products:... |
 | [form-cro](skills/form-cro/) | When the user wants to optimize any form that is NOT signup/registration — including lead capture forms, contact forms,... |
 | [free-tool-strategy](skills/free-tool-strategy/) | When the user wants to plan, evaluate, or build a free tool for marketing purposes — lead generation, SEO value, or... |
-| [launch-strategy](skills/launch-strategy/) | When the user wants to plan a product launch, feature announcement, or release strategy. Also use when the user... |
+| [launch-strategy](skills/launch-strategy/) | When the user wants to plan or run a hardware product launch (new product introduction, NPI), a new model or colorway,... |
 | [marketing-ideas](skills/marketing-ideas/) | When the user needs marketing ideas, inspiration, or strategies for their SaaS or software product. Also use when the... |
 | [marketing-psychology](skills/marketing-psychology/) | When the user wants to apply psychological principles, mental models, or behavioral science to marketing. Also use when... |
 | [marketing-stack-context](skills/marketing-stack-context/) | When the user wants to document or update the marketing, commerce and data tool stack that other skills rely on: site platform,... |
-| [onboarding-cro](skills/onboarding-cro/) | When the user wants to optimize post-signup onboarding, user activation, first-run experience, or time-to-value. Also... |
-| [page-cro](skills/page-cro/) | When the user wants to optimize, improve, or increase conversions on any marketing page — including homepage, landing... |
+| [onboarding-cro](skills/onboarding-cro/) | When the user wants to improve the post-purchase and first-use experience for a physical product: unboxing, in-box QR... |
+| [page-cro](skills/page-cro/) | When the user wants to improve conversion on an ecommerce or marketing page for physical products: homepage, category or... |
 | [paid-ads](skills/paid-ads/) | When the user wants help with paid advertising campaigns on Google Ads, Meta (Facebook/Instagram), LinkedIn, Twitter/X,... |
 | [paywall-upgrade-cro](skills/paywall-upgrade-cro/) | When the user wants to create or optimize in-app paywalls, upgrade screens, upsell modals, or feature gates. Also use... |
 | [popup-cro](skills/popup-cro/) | When the user wants to create or optimize popups, modals, overlays, slide-ins, or banners for conversion purposes. Also... |
@@ -54,9 +55,8 @@ Skills are markdown files that give AI agents specialized knowledge and workflow
 | [product-marketing-context](skills/product-marketing-context/) | When the user wants to create or update their product marketing context document. Also use when the user mentions... |
 | [programmatic-seo](skills/programmatic-seo/) | When the user wants to create SEO-driven pages at scale using templates and data. Also use when the user mentions... |
 | [referral-program](skills/referral-program/) | When the user wants to create, optimize, or analyze a referral program, affiliate program, or word-of-mouth strategy.... |
-| [schema-markup](skills/schema-markup/) | When the user wants to add, fix, or optimize schema markup and structured data on their site. Also use when the user... |
+| [schema-markup](skills/schema-markup/) | When the user wants to add, fix, or optimize schema markup and structured data, especially for ecommerce product pages... |
 | [seo-audit](skills/seo-audit/) | When the user wants to audit, review, or diagnose SEO issues on their site. Also use when the user mentions "SEO... |
-| [signup-flow-cro](skills/signup-flow-cro/) | When the user wants to optimize signup, registration, account creation, or trial activation flows. Also use when the... |
 | [social-content](skills/social-content/) | When the user wants help creating, scheduling, or optimizing social media content for LinkedIn, Twitter/X, Instagram,... |
 <!-- SKILLS:END -->
 
@@ -161,7 +161,7 @@ You can also invoke skills directly:
 
 ### Conversion Optimization
 - `page-cro` - Any marketing page
-- `signup-flow-cro` - Registration flows
+- `checkout-cro` - Cart and checkout
 - `onboarding-cro` - Post-signup activation
 - `form-cro` - Lead capture forms
 - `popup-cro` - Modals and overlays

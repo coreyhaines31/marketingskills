@@ -147,4 +147,5 @@ Include:
 - **ab-test-setup**: For designing tests rigorously once hypotheses are identified
 - **page-cro**: For broader CRO analysis when Clarity data isn't available
 - **analytics-tracking**: For verifying test measurement is in place before launching
-- **signup-flow-cro**: If the Clarity data is for a signup or registration flow
+- **checkout-cro**: If the Clarity data is for cart or checkout
+- **onboarding-cro**: If the Clarity data is for registration or QR landing pages

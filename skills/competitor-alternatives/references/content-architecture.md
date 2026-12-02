@@ -8,90 +8,84 @@ Create a single source of truth for each competitor:
 
 ```
 competitor_data/
-├── notion.md
-├── airtable.md
-├── monday.md
+├── brand-a/
+│   ├── brand.md              # brand-level facts and positioning
+│   └── models/
+│       ├── brand-a-x1-wireless.md
+│       └── brand-a-x1-wired.md
+├── brand-b/
 └── ...
 ```
 
+Keep one file per **competitor model** you cross-shop against, plus one brand-level file.
+
 ---
 
-## Competitor Data Template
+## Competitor Model Data Template
 
-Per competitor, document:
+Per competitor model, document:
 
 ```yaml
-name: Notion
-website: notion.so
-tagline: "The all-in-one workspace"
-founded: 2016
-headquarters: San Francisco
+brand: Brand A
+model: X1 Wireless
+category: wireless gaming headset
+launch_date: 2025-09
+status: in market          # in market / discontinued / replaced by [model]
+source_urls:
+  - [official product page]
+  - [spec sheet]
+last_verified: 2026-12-01
 
-# Positioning
-primary_use_case: "docs + light databases"
-target_audience: "teams wanting flexible workspace"
-market_position: "premium, feature-rich"
+# Price (record by retailer and date; prices move often)
+msrp: 199.99
+street_prices:
+  - retailer: [retailer]
+    price: 179.99
+    date: 2026-11-28
 
-# Pricing
-pricing_model: per-seat
-free_tier: true
-free_tier_limits: "limited blocks, 1 user"
-starter_price: $8/user/month
-business_price: $15/user/month
-enterprise: custom
+# Platforms and connectivity
+platforms: [PC, PlayStation, Xbox, Switch, mobile]
+connectivity: [2.4 GHz, Bluetooth, USB-C wired]
 
-# Features (rate 1-5 or describe)
-features:
-  documents: 5
-  databases: 4
-  project_management: 3
-  collaboration: 4
-  integrations: 3
-  mobile_app: 3
-  offline_mode: 2
-  api: 4
+# Key specs (exact, from official sources)
+specs:
+  battery_hours: 38
+  weight_g: 330
+  drivers_mm: 40
+  microphone: retractable, noise-cancelling
+  noise_cancellation: active
 
-# Strengths (be honest)
+# Companion software
+software:
+  name: [app name]
+  required: false
+  key_features: [EQ, mic processing, game presets]
+
+# What's in the box
+in_box: [headset, USB-C dongle, USB-C cable]
+
+# Warranty
+warranty_years: 2
+
+# Third-party proof
+reviews:
+  - source: [review site]
+    score: 8.5/10
+    date: 2025-10
+ratings:
+  - retailer: [retailer]
+    average: 4.5
+    count: 2300
+
+# Honest assessment
 strengths:
-  - Extremely flexible and customizable
-  - Beautiful, modern interface
-  - Strong template ecosystem
-  - Active community
-
-# Weaknesses (be fair)
+  - [sourced strength]
 weaknesses:
-  - Can be slow with large databases
-  - Learning curve for advanced features
-  - Limited automations compared to dedicated tools
-  - Offline mode is limited
-
-# Best for
+  - [sourced weakness]
 best_for:
-  - Teams wanting all-in-one workspace
-  - Content-heavy workflows
-  - Documentation-first teams
-  - Startups and small teams
-
-# Not ideal for
+  - [buyer type / scenario]
 not_ideal_for:
-  - Complex project management needs
-  - Large databases (1000s of rows)
-  - Teams needing robust offline
-  - Enterprise with strict compliance
-
-# Common complaints (from reviews)
-common_complaints:
-  - "Gets slow with lots of content"
-  - "Hard to find things as workspace grows"
-  - "Mobile app is clunky"
-
-# Migration notes
-migration_from:
-  difficulty: medium
-  data_export: "Markdown, CSV, HTML"
-  what_transfers: "Pages, databases"
-  what_doesnt: "Automations, integrations setup"
-  time_estimate: "1-3 days for small team"
+  - [buyer type / scenario]
 ```
 
 ---
@@ -158,11 +152,11 @@ Each page pulls from centralized data:
 ```markdown
 ## Explore [Your Product] as an Alternative
 
-Looking to switch? See how [Your Product] compares to the tools you're evaluating:
+Looking to switch? See how [Your Product] compares to the models you're considering:
 
-- **[Notion Alternative](/alternatives/notion)** — Better for teams who need [X]
-- **[Airtable Alternative](/alternatives/airtable)** — Better for teams who need [Y]
-- **[Monday Alternative](/alternatives/monday)** — Better for teams who need [Z]
+- **[Brand A X1 Alternative](/compare/brand-a-x1-alternative)** — Better for players who need [X]
+- **[Brand B Pro Alternative](/compare/brand-b-pro-alternative)** — Better for players who need [Y]
+- **[Brand C Air Alternative](/compare/brand-c-air-alternative)** — Better for players who need [Z]
 ```
 
 ---
@@ -233,10 +227,10 @@ For stronger internal linking, create dedicated footer columns for each format y
 ```
 Footer
 ├── [Product] vs               ├── Alternatives to            ├── Compare
-│   ├── vs Notion              │   ├── Notion Alternative     │   ├── Notion vs Airtable
-│   ├── vs Airtable            │   ├── Airtable Alternative   │   ├── Monday vs Asana
-│   ├── vs Monday              │   ├── Monday Alternative     │   ├── Notion vs Monday
-│   ├── vs Asana               │   ├── Asana Alternative      │   ├── ...
+│   ├── vs Brand A X1              │   ├── Brand A X1 Alternative     │   ├── Brand A X1 vs Brand B Pro
+│   ├── vs Brand B Pro            │   ├── Brand B Pro Alternative   │   ├── Brand C Air vs Brand D 7
+│   ├── vs Brand C Air              │   ├── Brand C Air Alternative     │   ├── Brand A X1 vs Brand C Air
+│   ├── vs Brand D 7               │   ├── Brand D 7 Alternative      │   ├── ...
 │   ├── vs Clickup             │   ├── Clickup Alternative    │   └── View all →
 │   ├── ...                    │   ├── ...                    │
 │   └── View all →             │   └── View all →             │
