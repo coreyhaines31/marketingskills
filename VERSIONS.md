@@ -10,7 +10,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | analytics | 2.2.7 | 2026-11-19 |
 | aso | 2.1.0 | 2026-11-23 |
 | attribution | 1.1.10 | 2026-11-19 |
-| churn-prevention | 2.0.7 | 2026-11-19 |
+| churn-prevention | 2.0.8 | 2026-12-02 |
 | co-marketing | 2.0.7 | 2026-11-19 |
 | cold-email | 2.2.7 | 2026-11-19 |
 | community-marketing | 2.0.5 | 2026-11-09 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.31 (2026-12-02)
+
+- **churn-prevention** (2.0.7 → 2.0.8): ground cancellation and failed-payment drafts in confirmed billing policy, with tests for missing offer and deadline details.
 
 ### 2.14.30 (2026-12-01)
 
