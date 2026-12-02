@@ -30,6 +30,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | ◆ AISA | SEO, search & social data | [aisa.md](integrations/aisa.md) |
 | ◆ Omnia | AI search visibility (AEO) | [omnia.md](integrations/omnia.md) |
 | ◆ Livestorm | Webinars & virtual events | [livestorm.md](integrations/livestorm.md) |
+| ◆ AXL | AI-native sales & marketing OS | [axl.md](integrations/axl.md) |
 <!-- PARTNERS:END -->
 
 <!-- The table above is generated from partners.json — run `node scripts/sync-partners.mjs`. -->
