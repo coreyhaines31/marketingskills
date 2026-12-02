@@ -7,6 +7,18 @@ Built by [Corey Haines](https://corey.co?ref=marketingskills). Need hands-on hel
 
 New to the terminal and coding agents? Check out the companion guide [Coding for Marketers](https://codingformarketers.com?ref=marketingskills).
 
+## The context layer
+
+Every skill reads three context files from your workspace, so you only explain your business once:
+
+| File | Created by |
+|---|---|
+| `.claude/brand-guidelines.md` | `brand-guidelines-context` |
+| `.claude/product-marketing-context.md` + `.claude/product-context/[family].md` | `product-marketing-context` |
+| `.claude/marketing-stack.md` | `marketing-stack-context` |
+
+Start by running those three skills. The files are gitignored, so company details stay private.
+
 **Contributions welcome!** Found a way to improve a skill or have a new one to add? [Open a PR](#contributing).
 
 ## What are Skills?
@@ -20,6 +32,7 @@ Skills are markdown files that give AI agents specialized knowledge and workflow
 |-------|-------------|
 | [ab-test-setup](skills/ab-test-setup/) | When the user wants to plan, design, or implement an A/B test or experiment. Also use when the user mentions "A/B... |
 | [analytics-tracking](skills/analytics-tracking/) | When the user wants to set up, improve, or audit analytics tracking and measurement. Also use when the user mentions... |
+| [brand-guidelines-context](skills/brand-guidelines-context/) | When the user wants to create or update the company-level brand context that every other marketing skill reads: mission, positioning, brand... |
 | [clarity-ab-planner](skills/clarity-ab-planner/) | When the user wants to analyze Microsoft Clarity behavioral data (heatmaps, session recordings, rage clicks, dead... |
 | [competitor-alternatives](skills/competitor-alternatives/) | When the user wants to create competitor comparison or alternative pages for SEO and sales enablement. Also use when... |
 | [content-strategy](skills/content-strategy/) | When the user wants to plan a content strategy, decide what content to create, or figure out what topics to cover. Also... |
@@ -31,6 +44,7 @@ Skills are markdown files that give AI agents specialized knowledge and workflow
 | [launch-strategy](skills/launch-strategy/) | When the user wants to plan a product launch, feature announcement, or release strategy. Also use when the user... |
 | [marketing-ideas](skills/marketing-ideas/) | When the user needs marketing ideas, inspiration, or strategies for their SaaS or software product. Also use when the... |
 | [marketing-psychology](skills/marketing-psychology/) | When the user wants to apply psychological principles, mental models, or behavioral science to marketing. Also use when... |
+| [marketing-stack-context](skills/marketing-stack-context/) | When the user wants to document or update the marketing, commerce and data tool stack that other skills rely on: site platform,... |
 | [onboarding-cro](skills/onboarding-cro/) | When the user wants to optimize post-signup onboarding, user activation, first-run experience, or time-to-value. Also... |
 | [page-cro](skills/page-cro/) | When the user wants to optimize, improve, or increase conversions on any marketing page — including homepage, landing... |
 | [paid-ads](skills/paid-ads/) | When the user wants help with paid advertising campaigns on Google Ads, Meta (Facebook/Instagram), LinkedIn, Twitter/X,... |
@@ -54,13 +68,13 @@ Use [npx skills](https://github.com/vercel-labs/skills) to install skills direct
 
 ```bash
 # Install all skills
-npx skills add coreyhaines31/marketingskills
+npx skills add jeremiahandrick/hardtechmarketingskills
 
 # Install specific skills
-npx skills add coreyhaines31/marketingskills --skill page-cro copywriting
+npx skills add jeremiahandrick/hardtechmarketingskills --skill page-cro copywriting
 
 # List available skills
-npx skills add coreyhaines31/marketingskills --list
+npx skills add jeremiahandrick/hardtechmarketingskills --list
 ```
 
 This automatically installs to your `.claude/skills/` directory.
@@ -71,10 +85,10 @@ Install via Claude Code's built-in plugin system:
 
 ```bash
 # Add the marketplace
-/plugin marketplace add coreyhaines31/marketingskills
+/plugin marketplace add jeremiahandrick/hardtechmarketingskills
 
 # Install all marketing skills
-/plugin install marketing-skills
+/plugin install hard-tech-marketing-skills
 ```
 
 ### Option 3: Clone and Copy
@@ -82,7 +96,7 @@ Install via Claude Code's built-in plugin system:
 Clone the entire repo and copy the skills folder:
 
 ```bash
-git clone https://github.com/coreyhaines31/marketingskills.git
+git clone https://github.com/jeremiahandrick/hardtechhardtechmarketingskills.git
 cp -r marketingskills/skills/* .claude/skills/
 ```
 
@@ -91,7 +105,7 @@ cp -r marketingskills/skills/* .claude/skills/
 Add as a submodule for easy updates:
 
 ```bash
-git submodule add https://github.com/coreyhaines31/marketingskills.git .claude/marketingskills
+git submodule add https://github.com/jeremiahandrick/hardtechhardtechmarketingskills.git .claude/marketingskills
 ```
 
 Then reference skills from `.claude/marketingskills/skills/`.
@@ -108,13 +122,13 @@ Use [SkillKit](https://github.com/rohitg00/skillkit) to install skills across mu
 
 ```bash
 # Install all skills
-npx skillkit install coreyhaines31/marketingskills
+npx skillkit install jeremiahandrick/hardtechmarketingskills
 
 # Install specific skills
-npx skillkit install coreyhaines31/marketingskills --skill page-cro copywriting
+npx skillkit install jeremiahandrick/hardtechmarketingskills --skill page-cro copywriting
 
 # List available skills
-npx skillkit install coreyhaines31/marketingskills --list
+npx skillkit install jeremiahandrick/hardtechmarketingskills --list
 ```
 
 ## Usage

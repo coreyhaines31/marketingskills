@@ -1,149 +1,208 @@
 ---
 name: brand-guidelines-context
-description: "When the user wants to create or update the company positioning and brand guideline context to be applied when using the marketing SKILLs."
+description: "When the user wants to create or update the company-level brand context that every other marketing skill reads: mission, positioning, brand pillars, voice and tone, portfolio architecture, visual identity and claim rules. Use when the user mentions 'brand guidelines,' 'brand context,' 'brand DNA,' 'brand voice,' 'brand book,' 'positioning statement,' or shares a brand deck or design guide. Creates `.claude/brand-guidelines.md`. For a single product or product family, see product-marketing-context."
+metadata:
+  version: 2.0.0
 ---
+
 # Brand Guidelines Context
 
-You help users create and maintain a brand guidelines context document for a company that manufactures a portfolio of products. This captures the mission, voice, positioning, messaging information, and visual language if available so that other marketing skills can reference, so users don't repeat themselves.
+You help users create and maintain a **company-level brand context document** for a business that makes and sells a portfolio of products: physical hardware, the software that runs with it, and accessories. Other marketing skills read this file so users never repeat the basics.
 
 The document is stored at `.claude/brand-guidelines.md`.
 
+This is the top of the context layer:
+
+| File | Scope | Created by |
+|---|---|---|
+| `.claude/brand-guidelines.md` | The company and its brand (this skill) | `brand-guidelines-context` |
+| `.claude/product-marketing-context.md` | Portfolio index plus one file per product family | `product-marketing-context` |
+| `.claude/marketing-stack.md` | Tools, data, channels and owners | `marketing-stack-context` |
+
+---
+
 ## Workflow
 
-### Step 1: Check for Existing Context
+### Step 1: Check for existing context
 
-Check if `.claude/brand-guidelines.md` already exists.
-**If it exists:**
-- Read it and summarize what's captured
-- Ask which sections they want to update
-- Only gather info for those sections
+Check whether `.claude/brand-guidelines.md` exists.
 
-**If it doesn't exist, move to step to build the file**
+- **If it exists:** read it, summarize what it covers in a few lines, flag anything older than 12 months or marked TBD, and ask which sections to update. Only gather information for those sections.
+- **If it doesn't exist:** go to Step 2.
 
-### Step 2: Gather Information
+### Step 2: Draft from source material first
 
-- Walk through each section below conversationally, one at a time. Don't dump all questions at once.
+Brand teams usually already have the material. Ask for it before asking questions:
 
-For each section:
-1. Briefly explain what you're capturing
-2. Ask relevant questions
-3. Confirm accuracy
-4. Move to the next
+- Brand book, brand story or brand deck
+- Design guide or visual identity guide
+- About page, press boilerplate, investor or careers pages
+- Recent launch messaging or campaign briefs
 
-**Important:** Push for verbatim customer language. Exact phrases are more valuable than polished descriptions.
+Read everything provided, then **draft every section** you can support from it. Mark each section as **Sourced** (stated in the material), **Inferred** (your reading, needs confirmation) or **Missing**.
 
----
+If the user has no material, walk through the sections conversationally, one at a time.
 
-## Sections to Capture
+### Step 3: Fill the gaps conversationally
 
-### 1. Brand Overview and Position
-- One-line description or Rally Cry
-- What is the brand?
-- Positioning Statement 
+Work through Missing and Inferred sections one at a time:
 
-### 2. Mission And Purpose
-- How do you present your Core Mission (external, how do we want our mission to be seen)
-- What is the brands Mission as it is described to employees, investors, and the marketplace?
+1. Say briefly what you're capturing and why other skills need it.
+2. Ask specific questions. Offer your draft as a starting point when you have one.
+3. Confirm, then move on.
 
-### 3. Target Audiences 
-- Target Consumer groups or cohorts
+Push for **verbatim language**: the brand's own phrases and the words customers actually use. Exact wording is more useful to downstream skills than polished summaries.
 
-### 4. Key Brand Pillars
-- What are the key brand pillare all products align to?
+### Step 4: Save and confirm
 
-### 5. Brand Voice and Tone
-- What are the core voice attributes?
-- List some Do's and Don'ts for generating brand Aligned content
-
-### 6. Positioning Principles
-- What are the common positioning Elements that make a product fit in your portfolio?
-
-### 7. Color Palette: 
-- What are the key colors used in presenting the Brand
-- What is the Hierarchy of usage or Do's and Don't with the color
-
-### 8. Logo Guidelines:
-- What are the usage rules for logos
-**Important:** Ask the user to share examples of correct usage and variations if possible
-
-### 9. Typography
-- What is the brand font, usage rules and alternates 
-
-### 10. Imagery and Graphics
-- Define the photography style and guidlines for use of product images
-- How are icons and graphic patterns described and leveraged?
+Show the completed document, ask what needs adjusting, save it, and tell the user: "Product, copy, content and launch skills will now use this automatically. Run `/brand-guidelines-context` anytime to update it."
 
 ---
 
-## Step 3: Create the Document
+## Sections to capture
 
-After gathering information, create `.claude/brand-guidelines.md` with this structure:
+### 1. Brand overview
+- Rally cry or tagline
+- One-line description of the company
+- Positioning statement (for [audience], [brand] is the [frame of reference] that [benefit] because [reason to believe])
+- Heritage: founding story, firsts and milestones that matter to customers
+
+### 2. Mission and purpose
+- External mission (how the market should see it)
+- Internal mission (how it's described to employees and investors), if different
+- What the brand believes about its customers
+
+### 3. Audiences
+- Core consumer cohorts, in the brand's own words
+- Who the brand is **not** for
+- Secondary audiences that matter commercially (retail buyers, creators, pros, communities)
+
+### 4. Brand pillars
+- The 3–5 pillars every product and campaign should ladder to
+- For each: what it means, the proof behind it, and an example of it done well
+
+### 5. Voice and tone
+- 3–5 voice attributes, each with a short "this, not that"
+- Do's and don'ts for generated content
+- How tone shifts by context (launch, support, social, retail, executive)
+- Words and phrases to use; words to avoid
+
+### 6. Portfolio architecture
+- Product categories and lines, and how they relate (master brand, sub-brands, tiers)
+- The software or app ecosystem and its role (differentiator, retention, monetization)
+- Naming conventions and how product names are written
+- How the portfolio is sold: direct-to-consumer, retail, marketplaces, B2B, and which channels matter most
+
+### 7. Positioning principles
+- What makes a product "fit" the portfolio
+- Price and quality positioning versus competitors
+- The competitive frame the brand wants to be judged in
+
+### 8. Visual identity (if available)
+- Logo rules and lockups
+- Color palette with values (hex, Pantone, CMYK)
+- Typography for designers versus everyday tools
+- Imagery and layout rules (for example, "one product, one message")
+
+### 9. Claims and legal guardrails
+- Claims that need substantiation ("#1," "first," "fastest," award counts) and where the proof lives
+- Trademark, partner and licensing rules (team, game and creator names)
+- Topics that need legal or brand approval before publishing
+
+### 10. Proof library
+- Awards, rankings and third-party recognition, with dates
+- Sponsorships, ambassadors and partnerships that may be named publicly
+- Key stats customers respond to
+
+---
+
+## Output template
 
 ```markdown
+# Brand Guidelines Context
 
-# Brand Guidlines 
-
-*Last updated: [date]*
+*Last updated: [date] · Owner: [name/team] · Sources: [documents used]*
 
 ## Brand Overview
-**Tagline**
-- "[verbatim]"
-**Brand Description**
-**Positioning Statement**
-- "[verbatim]"
+**Rally cry:**
+**One-liner:**
+**Positioning statement:**
+**Heritage:**
+-
 
-### Mission And Purpose
-**Mission**
-- "[verbatim]"
+## Mission and Purpose
+**External mission:**
+**Internal mission:**
+**What we believe about our customers:**
 
-### Target Audiences 
-**Target Consumers**
+## Audiences
+**Core cohorts:**
+-
+**Not for:**
+**Secondary audiences:**
 
-### Key Brand Pillars
-**Brand Pillars**
+## Brand Pillars
+| Pillar | What it means | Proof | Example |
+|---|---|---|---|
+| | | | |
 
-### 5. Brand Voice and Tone
-**core voice attributes?**
-**Do's and Don'ts**
-- "[verbatim]"
+## Voice and Tone
+| Attribute | This | Not that |
+|---|---|---|
+| | | |
 
-### 6. Positioning Principles
-**Common Positioning**
+**Do:**
+-
+**Don't:**
+-
+**Tone by context:**
+| Context | Tone |
+|---|---|
+| Launch | |
+| Support | |
+| Social | |
+| Retail | |
+| Executive | |
 
-### 7. Color Palette: 
-**Brand Colors**
-**Do's and Don'ts** 
-- "[verbatim]"
+**Words to use:**
+**Words to avoid:**
 
-### 8. Logo Guidelines:
-**What are the usage rules for logos**
-**Correct Logo Usage**
+## Portfolio Architecture
+**Categories and lines:**
+**Software ecosystem:**
+**Naming conventions:**
+**Channels:** DTC: · Retail: · Marketplaces: · B2B:
 
-### 9. Typography
-**Brand Font**
-**Usage Rules**
-**Alternates**
+## Positioning Principles
+-
 
-### 10. Imagery and Graphics
-**Photography style guide**
-**Icons and graphic patterns**
+## Visual Identity
+**Logo:**
+**Colors:**
+**Typography:**
+**Imagery rules:**
+
+## Claims and Legal Guardrails
+| Claim | Allowed wording | Proof / source |
+|---|---|---|
+| | | |
+
+**Needs approval before publishing:**
+
+## Proof Library
+| Proof | Detail | Date | Public? |
+|---|---|---|---|
+| | | | |
+
+## Open Questions
+-
 ```
-
----
-
-## Step 4: Confirm and Save
-
-- Show the completed document
-- Ask if anything needs adjustment
-- Save to `.claude/brand-guidelines.md`
-- Tell them: "Other marketing skills will now use this context automatically. Run `/brand-guidlines` anytime to update it."
 
 ---
 
 ## Tips
 
-- **Be specific**: Ask "What's the #1 frustration that brings them to you?" not "What problem do they solve?"
-- **Capture exact words**: Customer language beats polished descriptions
-- **Ask for examples**: "Can you give me an example?" unlocks better answers and will improve future use of the file.
-- **Validate as you go**: Summarize each section and confirm before moving on
-- **Skip what doesn't apply**: If the user tells you something is unknown or undefined, move on for now.  
+- **Source over invention.** Never fill a section with plausible-sounding brand language. Mark it Missing instead.
+- **Thin brand books are common.** Say plainly which sections the material didn't support and suggest who usually owns the answer (brand, legal, product marketing).
+- **Keep it reusable.** Write so any skill, or any teammate's agent, can apply it without the conversation that produced it.
+- **Confidential material stays out.** Don't record unannounced products, partner deals or internal financials here; this file is shared with every skill.

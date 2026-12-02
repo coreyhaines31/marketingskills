@@ -18,13 +18,39 @@ This repository contains **Agent Skills** for AI agents following the [Agent Ski
 hardtechmarketingskills/
 ├── .claude-plugin/
 │   └── marketplace.json   # Claude Code plugin marketplace manifest
-├── skills/                # Agent Skills
+├── skills/                # Agent Skills (company-agnostic)
 │   └── skill-name/
 │       └── SKILL.md       # Required skill file
+├── tools/                 # Tool registry and integration guides
 ├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
 ```
+
+## Context Layer (read this before editing skills)
+
+These skills are company-agnostic. Everything specific to a company lives in **context files** that each user creates in their own workspace. Skills read them at runtime.
+
+| File | Scope | Created by |
+|---|---|---|
+| `.claude/brand-guidelines.md` | Company brand: mission, pillars, voice, portfolio, visual identity, claim rules | `brand-guidelines-context` |
+| `.claude/product-marketing-context.md` | Portfolio index of product families | `product-marketing-context` |
+| `.claude/product-context/[family].md` | One file per product family | `product-marketing-context` |
+| `.claude/marketing-stack.md` | Tools, data, channels, owners and agent access | `marketing-stack-context` |
+
+Every skill starts with the same "Check for marketing context first" block. Keep it consistent when adding or editing skills.
+
+### Sharing rules
+
+This repository is public. Before committing:
+
+- **No company-specific content in skills.** Use neutral examples ("a premium wireless headset") or placeholders. Company details belong in the user's context files, which are gitignored.
+- **No licensed third-party skills.** Vendor "client edition" skills (for example, an AEO platform's client skill) stay in the user's private copy. They're gitignored here.
+- **No internal documents.** PRDs, decks, account IDs and credentials never go in this repo.
+
+### Business model assumptions
+
+Skills are written for **hard tech**: physical products, often with companion software, sold through DTC, retail and marketplaces. When adapting an upstream SaaS skill, replace signup/trial/MRR framing with purchase, attach, registration, retail and post-purchase framing.
 
 ## Build / Lint / Test Commands
 
@@ -123,8 +149,8 @@ description: When the user wants to optimize conversions on any marketing page. 
 This repo also serves as a plugin marketplace. The manifest at `.claude-plugin/marketplace.json` lists all skills for installation via:
 
 ```bash
-/plugin marketplace add coreyhaines31/marketingskills
-/plugin install marketing-skills
+/plugin marketplace add jeremiahandrick/hardtechmarketingskills
+/plugin install hard-tech-marketing-skills
 ```
 
 See [Claude Code plugins documentation](https://code.claude.com/docs/en/plugins.md) for details.
@@ -152,6 +178,7 @@ Follow the [Conventional Commits](https://www.conventionalcommits.org/) specific
 - [ ] `description` is 1-1024 chars with trigger phrases
 - [ ] `SKILL.md` is under 500 lines
 - [ ] No sensitive data or credentials
+- [ ] No company-specific content (see Sharing rules)
 
 ## Tool Integrations
 
@@ -186,7 +213,7 @@ Skills reference relevant tools for implementation. For example:
 When using any skill from this repository:
 
 1. **Once per session**, on first skill use, check for updates:
-   - Fetch `VERSIONS.md` from GitHub: https://raw.githubusercontent.com/coreyhaines31/marketingskills/main/VERSIONS.md
+   - Fetch `VERSIONS.md` from GitHub: https://raw.githubusercontent.com/jeremiahandrick/hardtechmarketingskills/main/VERSIONS.md
    - Compare versions against local skill files
 
 2. **Only prompt if meaningful**:
@@ -197,11 +224,11 @@ When using any skill from this repository:
    ```
    ---
    Skills update available: X marketing skills have updates.
-   Say "update skills" to update automatically, or run `git pull` in your marketingskills folder.
+   Say "update skills" to update automatically, or run `git pull` in your hardtechmarketingskills folder.
    ```
 
 4. **If user says "update skills"**:
-   - Run `git pull` in the marketingskills directory
+   - Run `git pull` in the hardtechmarketingskills directory
    - Confirm what was updated
 
 ## Skill Categories
