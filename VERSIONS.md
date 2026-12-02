@@ -23,8 +23,8 @@ Current versions of all skills. Agents can compare against local versions to che
 | cro | 2.0.6 | 2026-11-09 |
 | customer-research | 2.0.9 | 2026-11-23 |
 | directory-submissions | 2.2.1 | 2026-11-19 |
-| emails | 2.1.9 | 2026-11-19 |
-| events | 1.0.3 | 2026-11-09 |
+| emails | 2.1.10 | 2026-12-02 |
+| events | 1.0.4 | 2026-12-02 |
 | free-tools | 2.0.6 | 2026-11-09 |
 | image | 2.0.8 | 2026-11-19 |
 | influencer-marketing | 1.4.4 | 2026-11-19 |
@@ -48,7 +48,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | public-relations | 1.3.1 | 2026-11-19 |
 | referrals | 2.2.7 | 2026-11-19 |
 | reverse-engineer-marketing | 1.2.0 | 2026-11-19 |
-| revops | 2.2.4 | 2026-11-09 |
+| revops | 2.2.5 | 2026-12-02 |
 | sales-enablement | 2.4.4 | 2026-11-17 |
 | schema | 2.0.5 | 2026-11-09 |
 | seo-audit | 2.2.10 | 2026-11-23 |
@@ -59,6 +59,13 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.31 (2026-12-02)
+
+New Verified Partner: AXL, a paid Skill Partner. The guide is at `tools/integrations/axl.md`, and AXL is in `partners.json`, the README partner list, and the registry.
+
+- **revops** (2.2.4 → 2.2.5), **emails** (2.1.9 → 2.1.10): an AXL ◆ row in the Tool Integrations table.
+- **events** (1.0.3 → 1.0.4): a short Tool Integrations section that points to the registry's webinar platforms, with an AXL ◆ line.
 
 ### 2.14.30 (2026-12-01)
 
