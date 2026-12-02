@@ -1,6 +1,6 @@
 # Event Library Reference
 
-Comprehensive list of events to track by business type and context.
+Comprehensive list of events to track by context. For DTC hardware brands, start with E-commerce Events and Hardware Owner Events; Product/App and Monetization events apply to the companion software.
 
 ## Marketing Site Events
 
@@ -146,37 +146,30 @@ Comprehensive list of events to track by business type and context.
 
 ---
 
-## B2B / SaaS Specific Events
+## Hardware Owner Events
 
-### Team & Collaboration
+### Registration and setup
+| Event | Properties |
+|---|---|
+| qr_scanned | product_family, insert_id |
+| product_registered | product_id, purchase_channel, platform, region |
+| warranty_registered | product_id, purchase_date |
 
-| Event Name | Description | Properties |
-|------------|-------------|------------|
-| team_created | New team/org made | team_size, plan |
-| team_member_invited | Invite sent | role, invite_method |
-| team_member_joined | Member accepted | role |
-| team_member_removed | Member removed | role |
-| role_changed | Permissions updated | user_id, old_role, new_role |
+### Companion software
+| Event | Properties |
+|---|---|
+| app_installed | platform, app_version |
+| device_connected | product_id, platform |
+| firmware_updated | product_id, firmware_version |
+| key_feature_used | product_id, feature_name |
+| preset_saved | product_id, preset_type |
 
-### Integration Events
-
-| Event Name | Description | Properties |
-|------------|-------------|------------|
-| integration_viewed | Integration page seen | integration_name |
-| integration_started | Setup began | integration_name |
-| integration_connected | Successfully connected | integration_name |
-| integration_disconnected | Removed integration | integration_name, reason |
-
-### Account Events
-
-| Event Name | Description | Properties |
-|------------|-------------|------------|
-| account_created | New account | source, plan |
-| account_upgraded | Plan upgrade | from_plan, to_plan |
-| account_churned | Account closed | reason, tenure, mrr_lost |
-| account_reactivated | Returned customer | previous_tenure, new_plan |
-
----
+### Support and returns
+| Event | Properties |
+|---|---|
+| support_article_viewed | product_id, article_id |
+| support_contact_created | product_id, reason |
+| return_requested | product_id, reason, channel |
 
 ## Event Properties (Parameters)
 
@@ -185,7 +178,7 @@ Comprehensive list of events to track by business type and context.
 **User Context:**
 ```
 user_id: "12345"
-user_type: "free" | "trial" | "paid"
+customer_type: "new" | "returning" | "registered_owner"
 account_id: "acct_123"
 plan_type: "starter" | "pro" | "enterprise"
 ```
@@ -227,14 +220,14 @@ session_duration: 300
 
 ## Funnel Event Sequences
 
-### Signup Funnel
-1. signup_started
-2. signup_step_completed (email)
-3. signup_step_completed (password)
-4. signup_completed
-5. onboarding_started
+### Owner Activation Funnel (hardware + companion software)
+1. qr_scanned (or app_installed)
+2. device_connected
+3. firmware_updated
+4. key_feature_used
+5. product_registered
 
-### Purchase Funnel
+### Software Subscription Funnel (only if the companion software has paid tiers)
 1. pricing_viewed
 2. plan_selected
 3. checkout_started

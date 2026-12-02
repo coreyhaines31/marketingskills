@@ -88,7 +88,7 @@ For blog posts and news articles.
 
 ## Product
 
-For product pages (e-commerce or SaaS).
+For a single product without variants. For variants (color, platform), use ProductGroup below.
 
 ```json
 {
@@ -120,9 +120,64 @@ For product pages (e-commerce or SaaS).
 
 ---
 
+## ProductGroup with Variants
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "ProductGroup",
+  "name": "Example Wireless Gaming Headset",
+  "description": "Wireless gaming headset with 2.4 GHz and Bluetooth, 38-hour battery and a retractable microphone.",
+  "brand": { "@type": "Brand", "name": "Example Brand" },
+  "productGroupID": "EX-HS-100",
+  "variesBy": ["https://schema.org/color"],
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.6", "reviewCount": "1280" },
+  "hasVariant": [
+    {
+      "@type": "Product",
+      "sku": "EX-HS-100-BLK",
+      "gtin13": "0000000000000",
+      "name": "Example Wireless Gaming Headset, Black",
+      "color": "Black",
+      "image": "https://example.com/images/hs-100-black.jpg",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://example.com/headsets/hs-100?color=black",
+        "price": "199.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "USD" },
+          "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US" },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
+            "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY" }
+          }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "US",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+        }
+      }
+    }
+  ]
+}
+```
+
+Use placeholder values only as a pattern; every value must come from your catalog and match the visible page and product feed.
+
+---
+
 ## SoftwareApplication
 
-For SaaS product pages and app landing pages.
+For companion apps, desktop software and app landing pages.
 
 ```json
 {

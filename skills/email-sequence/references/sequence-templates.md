@@ -1,162 +1,89 @@
-# Email Sequence Templates
+# DTC Lifecycle Flow Templates
 
-Detailed templates for common email sequences.
+Starting templates. Adjust timing to the product's delivery times and complexity, and to the brand's discount policy.
 
-## Welcome Sequence (Post-Signup)
+## Welcome Series (newsletter or account signup)
 
-**Email 1: Welcome (Immediate)**
-- Subject: Welcome to [Product] — here's your first step
-- Deliver what was promised (lead magnet, access, etc.)
-- Single next action
-- Set expectations for future emails
+| # | Timing | Job | Content |
+|---|---|---|---|
+| 1 | Immediately | Welcome and set expectations | Brand promise in one line, what they'll receive, top categories |
+| 2 | Day 2 | Proof | Awards, pros, ratings; one standout product |
+| 3 | Day 4 | Help them choose | "Which one is right for you?" by use case and platform |
+| 4 | Day 7 | Ecosystem | What the companion software adds |
+| 5 | Day 10 | Nudge | Bestsellers; first-purchase offer only if policy allows |
 
-**Email 2: Quick Win (Day 1-2)**
-- Subject: Get your first [result] in 10 minutes
-- Enable small success
-- Build confidence
-- Link to helpful resource
+**Exit:** purchase. **Exclude:** existing customers (send a customer welcome instead).
 
-**Email 3: Story/Why (Day 3-4)**
-- Subject: Why we built [Product]
-- Origin story or mission
-- Connect emotionally
-- Show you understand their problem
+## Browse Abandonment
 
-**Email 4: Social Proof (Day 5-6)**
-- Subject: How [Customer] achieved [Result]
-- Case study or testimonial
-- Relatable to their situation
-- Soft CTA to explore
+| # | Timing | Content |
+|---|---|---|
+| 1 | 2–4 hours | The product viewed, key differentiator, rating |
+| 2 | Day 2 | Reviews and compare-models link |
 
-**Email 5: Overcome Objection (Day 7-8)**
-- Subject: "I don't have time for X" — sound familiar?
-- Address common hesitation
-- Reframe the obstacle
-- Show easy path forward
+**Exit:** cart, purchase or unsubscribe. **Frequency cap:** once per product per 14 days.
 
-**Email 6: Core Feature (Day 9-11)**
-- Subject: Have you tried [Feature] yet?
-- Highlight underused capability
-- Show clear benefit
-- Direct CTA to try it
+## Cart / Checkout Abandonment
 
-**Email 7: Conversion (Day 12-14)**
-- Subject: Ready to [upgrade/buy/commit]?
-- Summarize value
-- Clear offer
-- Urgency if appropriate
-- Risk reversal (guarantee, trial)
+| # | Timing | Content |
+|---|---|---|
+| 1 | 1 hour | Cart contents, delivery estimate, one-click return to cart |
+| 2 | Day 1 | Reassurance: returns window, warranty, compatibility, support |
+| 3 | Day 3 | Social proof; incentive only if margin and policy allow |
 
----
+**Exit:** order.
 
-## Lead Nurture Sequence (Pre-Sale)
+## Pre-Order and Launch
 
-**Email 1: Deliver + Introduce (Immediate)**
-- Deliver the lead magnet
-- Brief intro to who you are
-- Preview what's coming
+| # | Timing | Audience | Content |
+|---|---|---|---|
+| 1 | Announcement | Notify-me list; owners of predecessor | What's new, availability, pre-order link |
+| 2 | Launch day | Same, minus pre-orders | Reviews are in; buy now |
+| 3 | Launch + 7 days | Non-purchasers | Top review quotes (short), comparisons, delivery dates |
 
-**Email 2: Expand on Topic (Day 2-3)**
-- Related insight to lead magnet
-- Establish expertise
-- Light CTA to content
+## Post-Purchase: Order to First Week
 
-**Email 3: Problem Deep-Dive (Day 4-5)**
-- Articulate their problem deeply
-- Show you understand
-- Hint at solution
+| # | Timing | Job | Content |
+|---|---|---|---|
+| 1 | Order placed | Confirm | Order, delivery estimate, download the companion app |
+| 2 | Shipped | Prepare | Tracking, what's in the box, platform setup guide |
+| 3 | Delivered | Activate | Three-step setup, firmware update, first standout setting |
+| 4 | Day 3 | Educate | One feature with a 30-second how-to |
+| 5 | Day 6 | Prevent issues | Fix for the top support issue; how to reach support |
 
-**Email 4: Solution Framework (Day 6-8)**
-- Your approach/methodology
-- Educational, not salesy
-- Builds toward your product
+## Registered Owner Welcome (retail and DTC buyers who register)
 
-**Email 5: Case Study (Day 9-11)**
-- Real results from real customer
-- Specific and relatable
-- Soft CTA
+| # | Timing | Content |
+|---|---|---|
+| 1 | Registration | Thanks, warranty confirmation, setup help for the registered product and platform |
+| 2 | Day 3 | One feature spotlight |
+| 3 | Day 10 | Tips from pros or creators |
+| 4 | Day 21 | Review request (if not yet asked) |
 
-**Email 6: Differentiation (Day 12-14)**
-- Why your approach is different
-- Address alternatives
-- Build preference
+## Review Request
 
-**Email 7: Objection Handler (Day 15-18)**
-- Common concern addressed
-- FAQ or myth-busting
-- Reduce friction
+| # | Timing | Content |
+|---|---|---|
+| 1 | Day 7–14 after delivery (later for complex products) | "How's it going?" one-click rating; if 4–5 stars, ask for a written review; if 1–3, route to support |
+| 2 | +5 days | Single reminder |
 
-**Email 8: Direct Offer (Day 19-21)**
-- Clear pitch
-- Strong value proposition
-- Specific CTA
-- Urgency if available
+## Accessory and Attach
 
----
+| # | Timing | Content |
+|---|---|---|
+| 1 | Day 21–30 | Compatible accessories for the owned product |
+| 2 | Day 45 | Bundle or seasonal offer, if relevant |
 
-## Re-Engagement Sequence
+## Satisfaction / NPS
 
-**Email 1: Check-In (Day 30-60 of inactivity)**
-- Subject: Is everything okay, [Name]?
-- Genuine concern
-- Ask what happened
-- Easy win to re-engage
+| # | Timing | Content |
+|---|---|---|
+| 1 | Day 30–60 | One-question NPS; detractors routed to support within 24 hours |
 
-**Email 2: Value Reminder (Day 2-3 after)**
-- Subject: Remember when you [achieved X]?
-- Remind of past value
-- What's new since they left
-- Quick CTA
+## Win-Back
 
-**Email 3: Incentive (Day 5-7 after)**
-- Subject: We miss you — here's something special
-- Offer if appropriate
-- Limited time
-- Clear CTA
-
-**Email 4: Last Chance (Day 10-14 after)**
-- Subject: Should we stop emailing you?
-- Honest and direct
-- One-click to stay or go
-- Clean the list if no response
-
----
-
-## Onboarding Sequence (Product Users)
-
-Coordinate with in-app onboarding. Email supports, doesn't duplicate.
-
-**Email 1: Welcome + First Step (Immediate)**
-- Confirm signup
-- One critical action
-- Link directly to that action
-
-**Email 2: Getting Started Help (Day 1)**
-- If they haven't completed step 1
-- Quick tip or video
-- Support option
-
-**Email 3: Feature Highlight (Day 2-3)**
-- Key feature they should know
-- Specific use case
-- In-app link
-
-**Email 4: Success Story (Day 4-5)**
-- Customer who succeeded
-- Relatable journey
-- Motivational
-
-**Email 5: Check-In (Day 7)**
-- How's it going?
-- Ask for feedback
-- Offer help
-
-**Email 6: Advanced Tip (Day 10-12)**
-- Power feature
-- For engaged users
-- Level-up content
-
-**Email 7: Upgrade/Expand (Day 14+)**
-- For trial users: conversion push
-- For free users: upgrade prompt
-- For paid: expansion opportunity
+| # | Timing | Content |
+|---|---|---|
+| 1 | No purchase or engagement for 6–12 months | What's new since their last purchase |
+| 2 | +7 days | Preference update (categories, platforms, frequency) |
+| 3 | +14 days | Offer if policy allows; otherwise sunset notice |

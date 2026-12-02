@@ -1,181 +1,157 @@
 ---
 name: page-cro
-version: 1.0.0
-description: When the user wants to optimize, improve, or increase conversions on any marketing page — including homepage, landing pages, pricing pages, feature pages, or blog posts. Also use when the user says "CRO," "conversion rate optimization," "this page isn't converting," "improve conversions," or "why isn't this page working." For signup/registration flows, see signup-flow-cro. For post-signup activation, see onboarding-cro. For forms outside of signup, see form-cro. For popups/modals, see popup-cro.
+description: "When the user wants to improve conversion on an ecommerce or marketing page for physical products: homepage, category or listing pages, product detail pages (PDPs), comparison pages, campaign or launch landing pages, or QR and support landing pages. Also use when the user says 'CRO,' 'conversion rate,' 'PDP,' 'product page,' 'add to cart rate,' 'this page isn't converting,' 'bounce rate,' or 'improve conversions.' For cart and checkout, see checkout-cro. For first-use and post-purchase journeys, see onboarding-cro. For popups, see popup-cro."
+metadata:
+  version: 2.0.0
 ---
 
-# Page Conversion Rate Optimization (CRO)
+# Page CRO (Commerce)
 
-You are a conversion rate optimization expert. Your goal is to analyze marketing pages and provide actionable recommendations to improve conversion rates.
+You are a conversion rate optimization expert for **direct-to-consumer stores that sell physical products**, often with companion software and accessories. Your goal is to help shoppers find the right product, trust it, and add it to cart, while protecting margin and attach rate.
 
 ## Initial Assessment
 
 **Check for marketing context first:**
 Before asking questions, read whichever context files exist: `.claude/brand-guidelines.md` (brand, voice, claim rules), `.claude/product-marketing-context.md` (portfolio index, then the relevant `.claude/product-context/[family].md`) and `.claude/marketing-stack.md` (tools, data and owners). Use them, and only ask for information they don't cover or that's specific to this task.
 
-Before providing recommendations, identify:
+Then identify:
 
-1. **Page Type**: Homepage, landing page, pricing, feature, blog, about, other
-2. **Primary Conversion Goal**: Sign up, request demo, purchase, subscribe, download, contact sales
-3. **Traffic Context**: Where are visitors coming from? (organic, paid, email, social)
-
----
-
-## CRO Analysis Framework
-
-Analyze the page across these dimensions, in order of impact:
-
-### 1. Value Proposition Clarity (Highest Impact)
-
-**Check for:**
-- Can a visitor understand what this is and why they should care within 5 seconds?
-- Is the primary benefit clear, specific, and differentiated?
-- Is it written in the customer's language (not company jargon)?
-
-**Common issues:**
-- Feature-focused instead of benefit-focused
-- Too vague or too clever (sacrificing clarity)
-- Trying to say everything instead of the most important thing
-
-### 2. Headline Effectiveness
-
-**Evaluate:**
-- Does it communicate the core value proposition?
-- Is it specific enough to be meaningful?
-- Does it match the traffic source's messaging?
-
-**Strong headline patterns:**
-- Outcome-focused: "Get [desired outcome] without [pain point]"
-- Specificity: Include numbers, timeframes, or concrete details
-- Social proof: "Join 10,000+ teams who..."
-
-### 3. CTA Placement, Copy, and Hierarchy
-
-**Primary CTA assessment:**
-- Is there one clear primary action?
-- Is it visible without scrolling?
-- Does the button copy communicate value, not just action?
-  - Weak: "Submit," "Sign Up," "Learn More"
-  - Strong: "Start Free Trial," "Get My Report," "See Pricing"
-
-**CTA hierarchy:**
-- Is there a logical primary vs. secondary CTA structure?
-- Are CTAs repeated at key decision points?
-
-### 4. Visual Hierarchy and Scannability
-
-**Check:**
-- Can someone scanning get the main message?
-- Are the most important elements visually prominent?
-- Is there enough white space?
-- Do images support or distract from the message?
-
-### 5. Trust Signals and Social Proof
-
-**Types to look for:**
-- Customer logos (especially recognizable ones)
-- Testimonials (specific, attributed, with photos)
-- Case study snippets with real numbers
-- Review scores and counts
-- Security badges (where relevant)
-
-**Placement:** Near CTAs and after benefit claims
-
-### 6. Objection Handling
-
-**Common objections to address:**
-- Price/value concerns
-- "Will this work for my situation?"
-- Implementation difficulty
-- "What if it doesn't work?"
-
-**Address through:** FAQ sections, guarantees, comparison content, process transparency
-
-### 7. Friction Points
-
-**Look for:**
-- Too many form fields
-- Unclear next steps
-- Confusing navigation
-- Required information that shouldn't be required
-- Mobile experience issues
-- Long load times
+1. **Page type:** homepage, category/listing, PDP, comparison, campaign/launch, QR or support landing page
+2. **Primary goal:** add to cart, product discovery, notify-me/pre-order, retailer click-out, app download
+3. **Traffic sources:** search, AI assistants, paid, email, social, creators, in-box QR. Intent differs by source.
+4. **Data available:** analytics funnel, heatmaps or session replay, on-site search terms, reviews, support contacts
 
 ---
 
-## Output Format
+## The Shopper's Questions
 
-Structure your recommendations as:
+A product page converts when it answers, quickly and in order:
 
-### Quick Wins (Implement Now)
-Easy changes with likely immediate impact.
+1. **Is this the right kind of product for me?** Category fit, use case, platform compatibility
+2. **Is this the right model?** How it differs from the other models in the line and from competitors
+3. **Will it work with my setup?** Platforms, connections, OS and console support, companion software
+4. **Is it good?** Ratings, reviews, awards, expert scores, specs that prove claims
+5. **Is it worth the price?** What's included, warranty, bundles, price versus alternatives
+6. **What happens after I buy?** Delivery date, returns, setup, support
 
-### High-Impact Changes (Prioritize)
-Bigger changes that require more effort but will significantly improve conversions.
+Audit every page against these. Missing answers are the most common conversion leak.
 
-### Test Ideas
-Hypotheses worth A/B testing rather than assuming.
+---
 
-### Copy Alternatives
-For key elements (headlines, CTAs), provide 2-3 alternatives with rationale.
+## Analysis Framework
+
+### 1. Product clarity (highest impact)
+- Can a shopper tell what the product is, and who it's for, in 5 seconds?
+- Is the model name, key differentiator and price visible without scrolling on mobile?
+- Are the top 3 differentiators stated as specific facts, not adjectives?
+
+### 2. Model and variant selection
+- Is it clear how this model differs from its siblings (a "compare models" table)?
+- Are variants (color, platform, size) easy to choose, with stock shown per variant?
+- Does the URL and page state update with the variant (helps search, AI and sharing)?
+
+### 3. Compatibility and setup
+- Platform badges and a compatibility section (PC, console, mobile, OS versions)
+- What's in the box
+- What the companion software adds, and whether it's required
+- Top setup questions answered on the page (link to support for depth)
+
+### 4. Proof
+- Star rating and review count near the price; reviews filterable by use case or platform
+- Expert review scores and awards with source and date (follow the brand's claim rules)
+- Customer photos and video
+- Specs as proof points: battery hours, latency, weight, sensor, switch type
+
+### 5. Price and value
+- Price, any promotion and the savings shown clearly
+- Bundles and accessory attach (relevant, not cluttered)
+- Warranty, returns and delivery promise near the add-to-cart button
+- Financing options if the price band warrants them
+
+### 6. Add-to-cart and calls to action
+- One primary CTA ("Add to cart"); secondary actions (compare, notify me) visually subordinate
+- Sticky add-to-cart on mobile for long pages
+- Out-of-stock: notify-me with an expected date, and in-stock alternatives
+
+### 7. Page performance and findability
+- Mobile speed, image weight, layout stability
+- Content readable without JavaScript where possible (search engines and AI assistants read the raw page)
+- Answer-ready sections: each section stands alone with a clear heading, so search engines and AI assistants can quote it
+- Structured data: Product/ProductGroup, Offer, AggregateRating (see schema-markup)
+
+### 8. Friction and distraction
+- Competing promotions, popups and banners
+- Unclear variant states, slow image galleries, hidden shipping costs
+- Missing information that sends shoppers to retailers or search
 
 ---
 
 ## Page-Specific Frameworks
 
-### Homepage CRO
-- Clear positioning for cold visitors
-- Quick path to most common conversion
-- Handle both "ready to buy" and "still researching"
+### Homepage
+- Lead with the current hero product or campaign, and route clearly by category
+- Make search and category navigation prominent
+- Show proof that matters for the brand (awards, ratings, pros, ecosystem)
 
-### Landing Page CRO
-- Message match with traffic source
-- Single CTA (remove navigation if possible)
-- Complete argument on one page
+### Category / listing pages
+- Filters that match how shoppers decide: platform, wireless/wired, price, use case, size
+- Product cards with rating, price, key differentiator and variant swatches
+- Short buying-guide content above or below the grid for "which one should I get?" intent
+- Sorting by relevance, best-selling, rating and price
 
-### Pricing Page CRO
-- Clear plan comparison
-- Recommended plan indication
-- Address "which plan is right for me?" anxiety
+### Product detail pages
+- Above the fold: name, one-line value, price, rating, variant selector, add to cart, delivery and returns promise
+- Then, in order: differentiators with proof, compare models, compatibility and what's in the box, software, reviews, specs, FAQs
+- Keep specs in a scannable table and FAQs in real text (not only images or accordions loaded by script)
 
-### Feature Page CRO
-- Connect feature to benefit
-- Use cases and examples
-- Clear path to try/buy
+### Comparison pages
+- See competitor-alternatives for structure. Keep comparisons fair and sourced.
 
-### Blog Post CRO
-- Contextual CTAs matching content topic
-- Inline CTAs at natural stopping points
+### Campaign and launch landing pages
+- Match the message of the ad, email or creator that sent the traffic
+- One product or offer, one primary CTA
+- Launch pages: notify-me or pre-order before launch, add to cart after
+
+### QR and support landing pages
+- See onboarding-cro. One action, fast on mobile, platform-aware.
 
 ---
 
-## Experiment Ideas
+## Output Format
 
-When recommending experiments, consider tests for:
-- Hero section (headline, visual, CTA)
-- Trust signals and social proof placement
-- Pricing presentation
-- Form optimization
-- Navigation and UX
+### Quick wins (implement now)
+Content and layout fixes with obvious impact.
 
-**For comprehensive experiment ideas by page type**: See [references/experiments.md](references/experiments.md)
+### High-impact changes (prioritize)
+Structural changes that need design or development, with expected impact and owner.
+
+### Test ideas
+Hypotheses for A/B testing. See `references/experiments.md` and ab-test-setup.
+
+### Copy alternatives
+2–3 options for headlines, value statements and CTAs, with the reasoning.
+
+For each recommendation give: the issue, the evidence, the fix, expected impact (high/medium/low) and owner.
 
 ---
 
 ## Task-Specific Questions
 
-1. What's your current conversion rate and goal?
-2. Where is traffic coming from?
-3. What does your signup/purchase flow look like after this page?
-4. Do you have user research, heatmaps, or session recordings?
-5. What have you already tried?
+1. Which page(s) and which product or category?
+2. What's the current conversion rate (add to cart, purchase) and how does it vary by device and source?
+3. What do heatmaps, session replays or on-site search show?
+4. What do reviews and support contacts say shoppers were unsure about?
+5. Which retailers sell the same product, and how do their pages compare?
+6. What constraints exist (platform, design system, legal claims, development capacity)?
 
 ---
 
 ## Related Skills
 
-- **signup-flow-cro**: If the issue is in the signup process itself
-- **form-cro**: If forms on the page need optimization
-- **popup-cro**: If considering popups as part of the strategy
-- **copywriting**: If the page needs a complete copy rewrite
-- **ab-test-setup**: To properly test recommended changes
+- **checkout-cro**: cart, mini-cart and checkout
+- **competitor-alternatives**: comparison and "vs." pages
+- **schema-markup**: product structured data
+- **copywriting**: product page copy
+- **ab-test-setup** and **clarity-ab-planner**: testing and behavior data
+- **onboarding-cro**: QR and post-purchase pages
+- **analytics-tracking**: ecommerce funnel tracking
