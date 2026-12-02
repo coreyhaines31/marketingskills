@@ -140,6 +140,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | calven | Competitive Intelligence | - | ✓ | - | - | [calven.md](integrations/calven.md) |
 | sparktoro | Audience Research | - | - | - | - | [sparktoro.md](integrations/sparktoro.md) |
 | adlicio | Audience Research | ✓ | ✓ | ✓ | - | [adlicio.md](integrations/adlicio.md) |
+| hicreator | Audience Research | ✓ | ✓ | - | - | [hicreator.md](integrations/hicreator.md) |
 | rb2b | Visitor Identification | ✓ | - | - | - | [rb2b.md](integrations/rb2b.md) |
 | theirstack | Hiring & Tech Signals | ✓ | ✓ | - | - | [theirstack.md](integrations/theirstack.md) |
 | gong | Revenue Intelligence | ✓ | - | - | - | [gong.md](integrations/gong.md) |
@@ -558,6 +559,7 @@ Audience intelligence and behavioral research tools.
 |------|----------|-------|
 | **sparktoro** | Audience affinities, behavioral data | Clickstream + social data |
 | **adlicio** | Customer language from public comments and reviews | Reddit, Amazon, YouTube, TikTok, review sites; MCP + CLI |
+| **hicreator** | Finding and vetting creators on Instagram, TikTok, YouTube and X: search from a brief, lookalikes, public business emails, audience and fake-follower reports | API + MCP; credit-based; emails only when publicly listed |
 
 **Choosing**: SparkToro fits discovering where your ICP spends time: what they read, watch, listen to, follow, and search for. That feeds customer research, content strategy, and media buying.
 
