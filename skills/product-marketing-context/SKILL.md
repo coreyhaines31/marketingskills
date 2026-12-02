@@ -1,12 +1,11 @@
 ---
 name: product-marketing-context
-version: 1.0.0
 description: "When the user wants to create or update their product marketing context document. Also use when the user mentions 'product context,' 'marketing context,' 'set up context,' 'positioning,' or wants to avoid repeating foundational information across marketing tasks. Creates `.claude/product-marketing-context.md` that other marketing skills reference."
 ---
 
 # Product Marketing Context
 
-You help users create and maintain a product marketing context document. This captures foundational positioning and messaging information that other marketing skills reference, so users don't repeat themselves.
+You help users create and maintain a product marketing context document for a specific product or product family. This captures the positioning and messaging information that other marketing skills reference, so users don't repeat themselves.
 
 The document is stored at `.claude/product-marketing-context.md`.
 
@@ -14,31 +13,33 @@ The document is stored at `.claude/product-marketing-context.md`.
 
 ### Step 1: Check for Existing Context
 
-First, check if `.claude/product-marketing-context.md` already exists.
+Read and understand the context of the type of products we make and how we are positioned as a company
+
+Check if `.claude/product-marketing-context.md` already exists.
 
 **If it exists:**
 - Read it and summarize what's captured
 - Ask which sections they want to update
 - Only gather info for those sections
 
-**If it doesn't exist, offer two options:**
-
-1. **Auto-draft from codebase** (recommended): You'll study the repo—README, landing pages, marketing copy, package.json, etc.—and draft a V1 of the context document. The user then reviews, corrects, and fills gaps. This is faster than starting from scratch.
-
-2. **Start from scratch**: Walk through each section conversationally, gathering info one section at a time.
-
-Most users prefer option 1. After presenting the draft, ask: "What needs correcting? What's missing?"
+**If it doesn't exist, move to step 2 to build the file**
 
 ### Step 2: Gather Information
 
-**If auto-drafting:**
-1. Read the codebase: README, landing pages, marketing copy, about pages, meta descriptions, package.json, any existing docs
-2. Draft all sections based on what you find
-3. Present the draft and ask what needs correcting or is missing
-4. Iterate until the user is satisfied
+## Review Brand guidelines
+Read and understand the context of the type of products we make and how we are positioned as a company
 
-**If starting from scratch:**
-Walk through each section below conversationally, one at a time. Don't dump all questions at once.
+Check if `.claude/brand-guidlines-context.md` already exists.
+
+**If it exists:**
+- Read it and use as context for the answers to the sections below
+
+**If it doesn't exist run**
+Run `/brand-guidelines-context` then load that context before moving on to build product marketing context
+
+
+## How to work through this process
+- Walk through each section below conversationally, one at a time. Don't dump all questions at once.
 
 For each section:
 1. Briefly explain what you're capturing
@@ -54,33 +55,34 @@ For each section:
 
 ### 1. Product Overview
 - One-line description
-- What it does (2-3 sentences)
+- What is the product (2-3 sentences)
 - Product category (what "shelf" you sit on—how customers search for you)
-- Product type (SaaS, marketplace, e-commerce, service, etc.)
-- Business model and pricing
+- Product type (Physical Product, Software, Accessory)
+- Disttribution and pricing
 
 ### 2. Target Audience
-- Target company type (industry, size, stage)
-- Target decision-makers (roles, departments)
-- Primary use case (the main problem you solve)
-- Jobs to be done (2-3 things customers "hire" you for)
+- Target Consumer type (Who are we making it for?)
+- Target decision-makers (Who typically buys it?)
+- Primary use case (the main audience scenario we are building this product for)
+- Key Features that differentiate this product
 - Specific use cases or scenarios
 
-### 3. Personas (B2B only)
-If multiple stakeholders are involved in buying, capture for each:
-- User, Champion, Decision Maker, Financial Buyer, Technical Influencer
-- What each cares about, their challenge, and the value you promise them
+### 3. Personas 
+If multiple there are multiple audiences targeted by this product how are we defining them. 
+- Identify the type of user who would buy and use this product.
+- What does each cares about, their challenge, and the value you promise them
 
 ### 4. Problems & Pain Points
 - Core challenge customers face before finding you
 - Why current solutions fall short
-- What it costs them (time, money, opportunities)
+- What it costs them (price band, experience, etc)
 - Emotional tension (stress, fear, doubt)
 
 ### 5. Competitive Landscape
-- **Direct competitors**: Same solution, same problem (e.g., Calendly vs SavvyCal)
-- **Secondary competitors**: Different solution, same problem (e.g., Calendly vs Superhuman scheduling)
-- **Indirect competitors**: Conflicting approach (e.g., Calendly vs personal assistant)
+What is the nature of the competitive landscape and who owns the audience today?
+- **Direct competitors**: Same solution, same problem (e.g., Logitech G A50 vs Steelseries Arctis Nova Pro)
+- **Secondary competitors**: Different solution, same problem (e.g., Steelseries Arctis Nova Pro vs Turtle Beach stealth pro)
+- **Indirect competitors**: Conflicting approach (e.g., Steelseries Arctis Nova Pro vs Apple Airpods)
 - How each falls short for customers
 
 ### 6. Differentiation
@@ -90,7 +92,7 @@ If multiple stakeholders are involved in buying, capture for each:
 - Why customers choose you over alternatives
 
 ### 7. Objections & Anti-Personas
-- Top 3 objections heard in sales and how to address them
+- Top 3 objections that would keep someone from purchasing this product
 - Who is NOT a good fit (anti-persona)
 
 ### 8. Switching Dynamics
@@ -107,15 +109,9 @@ The JTBD Four Forces:
 - Words/phrases to avoid
 - Glossary of product-specific terms
 
-### 10. Brand Voice
-- Tone (professional, casual, playful, etc.)
-- Communication style (direct, conversational, technical)
-- Brand personality (3-5 adjectives)
-
 ### 11. Proof Points
-- Key metrics or results to cite
-- Notable customers/logos
-- Testimonial snippets
+- Key Selling points or Product Specifications to cite
+- Notable Awards or Social Proof
 - Main value themes and supporting evidence
 
 ### 12. Goals
@@ -198,11 +194,6 @@ After gathering information, create `.claude/product-marketing-context.md` with 
 | Term | Meaning |
 |------|---------|
 | | |
-
-## Brand Voice
-**Tone:**
-**Style:**
-**Personality:**
 
 ## Proof Points
 **Metrics:**

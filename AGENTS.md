@@ -6,15 +6,16 @@ Guidelines for AI agents working in this repository.
 
 This repository contains **Agent Skills** for AI agents following the [Agent Skills specification](https://agentskills.io/specification.md). It also serves as a **Claude Code plugin marketplace** via `.claude-plugin/marketplace.json`.
 
-- **Name**: Marketing Skills
-- **GitHub**: [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
-- **Creator**: Corey Haines
+- **Name**: Hard Tech Marketing Skills
+- **GitHub**: [jeremiahandrick/hardtechmarketingskills](https://github.com/jeremiahandrick/hardtechmarketingskills)
+- **Creator**: Jeremiah Andrick
 - **License**: MIT
+- **FORK**: This is a Fork of Corey Haines's MarketingSkills library at (Https://github.com/coreyhaines/marketingskills)
 
 ## Repository Structure
 
 ```
-marketingskills/
+hardtechmarketingskills/
 ├── .claude-plugin/
 │   └── marketplace.json   # Claude Code plugin marketplace manifest
 ├── skills/                # Agent Skills
