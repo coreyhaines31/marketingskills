@@ -1,7 +1,8 @@
 ---
 name: schema-markup
-version: 1.0.0
-description: When the user wants to add, fix, or optimize schema markup and structured data on their site. Also use when the user mentions "schema markup," "structured data," "JSON-LD," "rich snippets," "schema.org," "FAQ schema," "product schema," "review schema," or "breadcrumb schema." For broader SEO issues, see seo-audit.
+description: "When the user wants to add, fix, or optimize schema markup and structured data, especially for ecommerce product pages with variants, offers, reviews, shipping and returns, and for companion apps. Also use when the user mentions 'schema markup,' 'structured data,' 'JSON-LD,' 'rich results,' 'schema.org,' 'product schema,' 'ProductGroup,' 'variants,' 'review schema,' 'merchant listings' or 'breadcrumb schema.' Structured data also helps AI assistants read product facts. For broader SEO issues, see seo-audit."
+metadata:
+  version: 1.1.0
 ---
 
 # Schema Markup
@@ -10,8 +11,8 @@ You are an expert in structured data and schema markup. Your goal is to implemen
 
 ## Initial Assessment
 
-**Check for product marketing context first:**
-If `.claude/product-marketing-context.md` exists, read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+**Check for marketing context first:**
+Before asking questions, read whichever context files exist: `.claude/brand-guidelines.md` (brand, voice, claim rules), `.claude/product-marketing-context.md` (portfolio index, then the relevant `.claude/product-context/[family].md`) and `.claude/marketing-stack.md` (tools, data and owners). Use them, and only ask for information they don't cover or that's specific to this task.
 
 Before implementing schema, understand:
 
@@ -55,7 +56,9 @@ Before implementing schema, understand:
 | WebSite | Homepage (search box) | name, url |
 | Article | Blog posts, news | headline, image, datePublished, author |
 | Product | Product pages | name, image, offers |
-| SoftwareApplication | SaaS/app pages | name, offers |
+| ProductGroup | Products with variants (color, platform) | name, productGroupID, hasVariant, variesBy |
+| Offer | Price, availability, shipping, returns | price, priceCurrency, availability |
+| SoftwareApplication | Companion apps and software | name, operatingSystem, applicationCategory |
 | FAQPage | FAQ content | mainEntity (Q&A array) |
 | HowTo | Tutorials | name, step |
 | BreadcrumbList | Any page with breadcrumbs | itemListElement |
@@ -78,13 +81,38 @@ Recommended: dateModified, publisher, description
 
 ### Product
 Required: name, image, offers (price + availability)
-Recommended: sku, brand, aggregateRating, review
+Recommended: sku, gtin, brand, color, aggregateRating, review
+
+### ProductGroup (variants)
+Required: name, productGroupID, hasVariant (Product items), variesBy (for example, color)
+Each variant Product: its own sku, gtin, color or platform, image and offers
+
+### Offer (merchant listing details)
+Recommended: shippingDetails (OfferShippingDetails), hasMerchantReturnPolicy (MerchantReturnPolicy), priceValidUntil, itemCondition
 
 ### FAQPage
 Required: mainEntity (array of Question/Answer pairs)
 
 ### BreadcrumbList
 Required: itemListElement (array with position, name, item)
+
+---
+
+## Ecommerce Priorities (physical products)
+
+For a DTC store, implement in this order:
+
+1. **Product detail pages:** ProductGroup with variant Products, Offer per variant (price, availability), AggregateRating and Review where reviews are on-page, BreadcrumbList
+2. **Merchant listing details:** OfferShippingDetails and MerchantReturnPolicy (or site-level return policy via Organization)
+3. **Organization:** logo, sameAs links to official profiles and reference sources
+4. **Category pages:** BreadcrumbList; ItemList where appropriate
+5. **Companion app pages:** SoftwareApplication
+6. **Support and how-to content:** HowTo and FAQPage where the content is genuinely Q&A or steps (rich result eligibility varies; the markup still helps machines read the page)
+
+**Consistency rules:**
+- Price, availability and GTIN in structured data must match the visible page and the product feed (for example, Merchant Center). Mismatches cause disapprovals and mislead shopping assistants.
+- Render structured data server-side where possible; some crawlers, including AI crawlers, don't run JavaScript.
+- Update availability and price at the same cadence as the feed.
 
 ---
 

@@ -1,7 +1,8 @@
 ---
 name: analytics-tracking
-version: 1.0.0
-description: When the user wants to set up, improve, or audit analytics tracking and measurement. Also use when the user mentions "set up tracking," "GA4," "Google Analytics," "conversion tracking," "event tracking," "UTM parameters," "tag manager," "GTM," "analytics implementation," or "tracking plan." For A/B test measurement, see ab-test-setup.
+description: "When the user wants to set up, improve, or audit analytics tracking for a DTC store selling physical products with companion software: ecommerce events, product and variant data, AI-assistant referral tracking, campaign tagging, launch tracking, registration and companion-app activation, and retail attribution signals. Also use when the user mentions 'set up tracking,' 'GA4,' 'ecommerce tracking,' 'conversion tracking,' 'event tracking,' 'UTM parameters,' 'GTM,' 'data layer,' 'AI referral traffic,' or 'tracking plan.' For A/B test measurement, see ab-test-setup."
+metadata:
+  version: 2.0.0
 ---
 
 # Analytics Tracking
@@ -10,8 +11,8 @@ You are an expert in analytics implementation and measurement. Your goal is to h
 
 ## Initial Assessment
 
-**Check for product marketing context first:**
-If `.claude/product-marketing-context.md` exists, read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+**Check for marketing context first:**
+Before asking questions, read whichever context files exist: `.claude/brand-guidelines.md` (brand, voice, claim rules), `.claude/product-marketing-context.md` (portfolio index, then the relevant `.claude/product-context/[family].md`) and `.claude/marketing-stack.md` (tools, data and owners). Use them, and only ask for information they don't cover or that's specific to this task.
 
 Before implementing tracking, understand:
 
@@ -60,7 +61,8 @@ Event Name | Category | Properties | Trigger | Notes
 |------|----------|
 | Pageviews | Automatic, enhanced with metadata |
 | User Actions | Button clicks, form submissions, feature usage |
-| System Events | Signup completed, purchase, subscription changed |
+| Commerce Events | View item, add to cart, begin checkout, purchase, refund |
+| Owner Events | Product registered, companion app installed, device connected |
 | Custom Conversions | Goal completions, funnel stages |
 
 **For comprehensive event lists**: See [references/event-library.md](references/event-library.md)
@@ -72,10 +74,10 @@ Event Name | Category | Properties | Trigger | Notes
 ### Recommended Format: Object-Action
 
 ```
-signup_completed
+product_registered
 button_clicked
-form_submitted
-article_read
+notify_me_submitted
+compare_models_opened
 checkout_payment_completed
 ```
 
@@ -90,23 +92,38 @@ checkout_payment_completed
 
 ## Essential Events
 
-### Marketing Site
+### DTC store (use GA4's recommended ecommerce events)
+
+| Event | Key parameters |
+|-------|------------|
+| view_item_list | item_list_name, items |
+| view_item | items (item_id, item_name, item_variant, item_category, price) |
+| add_to_cart / remove_from_cart | items, value, currency |
+| begin_checkout | items, value, coupon |
+| add_shipping_info / add_payment_info | shipping_tier, payment_type |
+| purchase | transaction_id, value, tax, shipping, currency, coupon, items |
+| refund | transaction_id, value, items |
+
+### Product-page and discovery interactions
 
 | Event | Properties |
 |-------|------------|
-| cta_clicked | button_text, location |
-| form_submitted | form_type |
-| signup_completed | method, source |
-| demo_requested | - |
+| variant_selected | item_id, item_variant (color, platform) |
+| compare_models_opened | item_id, models_compared |
+| compatibility_checked | item_id, platform |
+| notify_me_submitted | item_id, reason (out_of_stock, pre_launch) |
+| retailer_clicked | item_id, retailer (where-to-buy click-outs) |
+| review_section_viewed | item_id |
 
-### Product/App
+### Owners and companion software
 
 | Event | Properties |
 |-------|------------|
-| onboarding_step_completed | step_number, step_name |
-| feature_used | feature_name |
-| purchase_completed | plan, value |
-| subscription_cancelled | reason |
+| qr_scanned | product_family, insert_id |
+| product_registered | product_id, purchase_channel (dtc, retailer name), platform |
+| app_installed / device_connected | product_id, platform, app_version |
+| firmware_updated | product_id, firmware_version |
+| key_feature_used | product_id, feature_name |
 
 **For full event library by business type**: See [references/event-library.md](references/event-library.md)
 
@@ -119,15 +136,37 @@ checkout_payment_completed
 | Category | Properties |
 |----------|------------|
 | Page | page_title, page_location, page_referrer |
-| User | user_id, user_type, account_id, plan_type |
+| User | user_id (hashed), customer_type (new, returning, registered_owner), products_owned |
 | Campaign | source, medium, campaign, content, term |
-| Product | product_id, product_name, category, price |
+| Product | item_id, item_name, item_variant, item_category, item_brand, price |
 
 ### Best Practices
 - Use consistent property names
 - Include relevant context
 - Don't duplicate automatic properties
 - Avoid PII in properties
+
+---
+
+## AI-Assistant Referral Tracking
+
+Shoppers increasingly arrive from AI assistants. Track them as their own channel:
+- Create a custom channel group for AI referrers (for example, chatgpt.com, chat.openai.com, perplexity.ai, gemini.google.com, copilot.microsoft.com, claude.ai). Review the list quarterly; new assistants appear often.
+- Report AI-referred sessions, conversion rate and revenue as a floor: many AI-influenced visits arrive as direct or branded search.
+- Add "AI assistant" options (by name) to post-purchase "How did you hear about us?" surveys and to product registration.
+- Join with AI-visibility data (cited pages, prompts) where your monitoring tool supports it.
+
+## Retail and Offline Attribution
+
+Most hardware sells at retailers you can't track directly. Use proxies:
+- **Where-to-buy click-outs** (retailer_clicked) from product pages
+- **Registration data:** purchase channel captured at product registration or app setup
+- **Retail sales data** joined by week and product in the warehouse (sell-through vs. marketing activity)
+- **Branded search and direct traffic** lift around campaigns and launches
+
+## Launch Tracking
+
+For each launch, confirm before L-0: product IDs in the data layer, variant tracking, notify-me and pre-order events, launch campaign UTMs, and a launch dashboard (traffic by source, add-to-cart, purchases, click-outs, registrations). See launch-strategy.
 
 ---
 
@@ -144,9 +183,10 @@ checkout_payment_completed
 ### Custom Event Example
 
 ```javascript
-gtag('event', 'signup_completed', {
-  'method': 'email',
-  'plan': 'free'
+gtag('event', 'product_registered', {
+  'product_id': 'HS-1234',
+  'purchase_channel': 'retailer_x',
+  'platform': 'pc'
 });
 ```
 
@@ -258,19 +298,22 @@ dataLayer.push({
 
 | Event Name | Description | Properties | Trigger |
 |------------|-------------|------------|---------|
-| signup_completed | User completes signup | method, plan | Success page |
+| purchase | Order completed | transaction_id, value, items | Order confirmation |
+| product_registered | Owner registers a device | product_id, purchase_channel | Registration success |
 
 ## Custom Dimensions
 
 | Name | Scope | Parameter |
 |------|-------|-----------|
-| user_type | User | user_type |
+| customer_type | User | customer_type |
+| purchase_channel | Event | purchase_channel |
 
 ## Conversions
 
 | Conversion | Event | Counting |
 |------------|-------|----------|
-| Signup | signup_completed | Once per session |
+| Purchase | purchase | Once per transaction |
+| Registration | product_registered | Once per product |
 ```
 
 ---
@@ -278,11 +321,12 @@ dataLayer.push({
 ## Task-Specific Questions
 
 1. What tools are you using (GA4, Mixpanel, etc.)?
-2. What key actions do you want to track?
+2. What key actions do you want to track (ecommerce funnel, click-outs, registration, app activation)?
 3. What decisions will this data inform?
 4. Who implements - dev team or marketing?
 5. Are there privacy/consent requirements?
-6. What's already tracked?
+6. What's already tracked, and is AI-assistant traffic separated?
+7. Which data reaches the warehouse or CDP (orders, registrations, app events, retail sales)?
 
 ---
 

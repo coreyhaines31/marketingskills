@@ -1,2 +1,17 @@
 # Remotion video project
 video/
+
+# Company context files (private, per user/company)
+.claude/brand-guidelines.md
+.claude/product-marketing-context.md
+.claude/product-context/
+.claude/marketing-stack.md
+company-context/
+
+# Licensed or internal material (never publish)
+skills/goodie-aeo/
+*.docx
+*.pptx
+
+# OS
+.DS_Store

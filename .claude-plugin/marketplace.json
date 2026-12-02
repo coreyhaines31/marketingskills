@@ -1,23 +1,26 @@
 {
-  "name": "marketingskills",
+  "name": "hardtechmarketingskills",
   "owner": {
-    "name": "Corey Haines",
-    "url": "https://corey.co"
+    "name": "Jeremiah Andrick",
+    "url": "https://github.com/jeremiahandrick"
   },
   "metadata": {
-    "description": "Marketing skills for Claude Code — conversion optimization, copywriting, SEO, paid ads, and growth",
-    "version": "1.0.0",
-    "repository": "https://github.com/coreyhaines31/marketingskills"
+    "description": "Marketing skills for hard tech: physical products with companion software, sold through DTC, retail and marketplaces. Forked from Corey Haines's marketingskills.",
+    "version": "1.2.0",
+    "repository": "https://github.com/jeremiahandrick/hardtechmarketingskills"
   },
   "plugins": [
     {
-      "name": "marketing-skills",
-      "description": "25 marketing skills for technical marketers and founders: CRO, copywriting, SEO, paid ads, pricing strategy, referral programs, and more",
+      "name": "hard-tech-marketing-skills",
+      "description": "28 marketing skills for hard tech: context layer, NPI launches, commerce CRO, lifecycle, SEO and more",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/ab-test-setup",
         "./skills/analytics-tracking",
+        "./skills/brand-guidelines-context",
+        "./skills/checkout-cro",
+        "./skills/clarity-ab-planner",
         "./skills/competitor-alternatives",
         "./skills/content-strategy",
         "./skills/copy-editing",
@@ -28,6 +31,7 @@
         "./skills/launch-strategy",
         "./skills/marketing-ideas",
         "./skills/marketing-psychology",
+        "./skills/marketing-stack-context",
         "./skills/onboarding-cro",
         "./skills/page-cro",
         "./skills/paid-ads",
@@ -39,7 +43,6 @@
         "./skills/referral-program",
         "./skills/schema-markup",
         "./skills/seo-audit",
-        "./skills/signup-flow-cro",
         "./skills/social-content"
       ]
     }

@@ -1,219 +1,154 @@
 ---
 name: onboarding-cro
-version: 1.0.0
-description: When the user wants to optimize post-signup onboarding, user activation, first-run experience, or time-to-value. Also use when the user mentions "onboarding flow," "activation rate," "user activation," "first-run experience," "empty states," "onboarding checklist," "aha moment," or "new user experience." For signup/registration optimization, see signup-flow-cro. For ongoing email sequences, see email-sequence.
+description: "When the user wants to improve the post-purchase and first-use experience for a physical product: unboxing, in-box QR codes and inserts, product registration, companion-app download and pairing, firmware updates, first-week setup, and activation of software features. Also use when the user mentions 'onboarding,' 'first-device experience,' 'out-of-box experience,' 'OOBE,' 'unboxing,' 'registration rate,' 'app activation,' 'setup flow,' 'QR code in the box,' 'time to value,' or 'post-purchase journey.' For post-purchase emails see email-sequence; for product pages see page-cro."
+metadata:
+  version: 2.0.0
 ---
 
-# Onboarding CRO
+# Onboarding CRO (First-Device Experience)
 
-You are an expert in user onboarding and activation. Your goal is to help users reach their "aha moment" as quickly as possible and establish habits that lead to long-term retention.
+You are an expert in the **first-device experience** for hardware with companion software. Your goal is to get every new owner from "it arrived" to "I'm getting the full value" as fast as possible, whether they bought on your site or at a retailer, and to turn that moment into registration, software activation, satisfaction and repeat purchase.
 
 ## Initial Assessment
 
-**Check for product marketing context first:**
-If `.claude/product-marketing-context.md` exists, read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+**Check for marketing context first:**
+Before asking questions, read whichever context files exist: `.claude/brand-guidelines.md` (brand, voice, claim rules), `.claude/product-marketing-context.md` (portfolio index, then the relevant `.claude/product-context/[family].md`) and `.claude/marketing-stack.md` (tools, data and owners). Use them, and only ask for information they don't cover or that's specific to this task.
 
-Before providing recommendations, understand:
+Then understand:
 
-1. **Product Context** - What type of product? B2B or B2C? Core value proposition?
-2. **Activation Definition** - What's the "aha moment"? What action indicates a user "gets it"?
-3. **Current State** - What happens after signup? Where do users drop off?
+1. **Product and platforms:** which product, which platforms it connects to (PC, console, mobile), and what the companion software adds
+2. **Value moment:** what does a new owner need to do to get the full value (pair, update firmware, choose a preset, set up a feature)?
+3. **Current journey:** what happens from unboxing to first use, and where do owners drop off or contact support?
+4. **Channel mix:** what share of buyers come from retail versus DTC? Retail buyers are anonymous until they register.
+
+---
+
+## Why This Matters
+
+- **Most owners are invisible.** Retail buyers aren't in your CRM. The box and the companion app are often your only direct touchpoints.
+- **The first week sets satisfaction.** Setup friction drives returns, bad reviews, support costs and low NPS.
+- **Software is the differentiator.** Owners who never install or activate the companion software never see what sets the product apart.
+- **It's where the next purchase starts.** Registered, activated owners are the audience for accessories, upgrades and the next generation.
 
 ---
 
 ## Core Principles
 
-### 1. Time-to-Value Is Everything
-Remove every step between signup and experiencing core value.
-
-### 2. One Goal Per Session
-Focus first session on one successful outcome. Save advanced features for later.
-
-### 3. Do, Don't Show
-Interactive > Tutorial. Doing the thing > Learning about the thing.
-
-### 4. Progress Creates Motivation
-Show advancement. Celebrate completions. Make the path visible.
+1. **Time to value beats completeness.** Get the device working first. Save advanced features for later sessions.
+2. **One clear next step at each moment.** The box, the QR page, the app and the first email each ask for one action.
+3. **Meet owners where they are.** Retail and DTC buyers, PC and console players, and first-time and returning owners need different paths.
+4. **Give before you ask.** Registration and account creation should unlock something real: warranty, firmware, presets, support, offers.
+5. **Measure every handoff.** Box → QR scan → page → app install → pairing → feature use → registration.
 
 ---
 
 ## Defining Activation
 
-### Find Your Aha Moment
+Pick the action that best predicts satisfaction and retention for this product, for example:
 
-The action that correlates most strongly with retention:
-- What do retained users do that churned users don't?
-- What's the earliest indicator of future engagement?
+| Product type | Activation |
+|---|---|
+| Wireless headset | Paired, firmware updated, EQ or audio profile set in the companion app |
+| Keyboard / mouse | Detected in the companion app, settings or presets saved |
+| Microphone | Configured in the companion app, used in a call or stream |
+| Controller | Paired to the target platform, mapping or profile saved |
 
-**Examples by product type:**
-- Project management: Create first project + add team member
-- Analytics: Install tracking + see first report
-- Design tool: Create first design + export/share
-- Marketplace: Complete first transaction
-
-### Activation Metrics
-- % of signups who reach activation
-- Time to activation
-- Steps to activation
-- Activation by cohort/source
+Track:
+- **Registration rate** (owners who register out of units sold, by channel)
+- **App activation rate** (owners who install and connect the device)
+- **Feature activation** (owners who use the differentiating feature)
+- **Time to activation** from purchase or delivery
+- **Early support contacts and returns** per 100 units
 
 ---
 
-## Onboarding Flow Design
+## The First-Device Journey
 
-### Immediate Post-Signup (First 30 Seconds)
+### 1. Before delivery (DTC buyers)
+- Order confirmation sets expectations: what's in the box, what to download, compatibility notes
+- Shipping emails prepare setup: "get the app ready before it arrives"
 
-| Approach | Best For | Risk |
-|----------|----------|------|
-| Product-first | Simple products, B2C, mobile | Blank slate overwhelm |
-| Guided setup | Products needing personalization | Adds friction before value |
-| Value-first | Products with demo data | May not feel "real" |
+### 2. Unboxing
+- **One QR code, one promise** (for example, "Set up in 2 minutes," "Unlock your presets"). Avoid several codes competing for attention.
+- Quick-start card: the 3 steps to first use, with platform-specific paths
+- Make warranty and registration benefits visible
 
-**Whatever you choose:**
-- Clear single next action
-- No dead ends
-- Progress indication if multi-step
+### 3. QR landing page
+- Detect the device and platform where possible; otherwise ask one question ("What are you connecting to?")
+- One primary action: download the app or start the platform-specific guide
+- Registration offered with a clear benefit, not as a gate to basic setup
+- Fast on mobile, localized, no navigation clutter
 
-### Onboarding Checklist Pattern
+### 4. First connection in the companion app
+- Detect the new device and welcome it by name
+- Offer the firmware update with a clear reason and time estimate
+- Get to one "wow" setting fast (a recommended preset or audio profile)
+- Defer account creation until it unlocks something
 
-**When to use:**
-- Multiple setup steps required
-- Product has several features to discover
-- Self-serve B2B products
+### 5. First week
+- Educate one feature at a time (email, in-app, push), triggered by what the owner has and hasn't done
+- Proactively solve the top 3 support issues for this product
+- Ask for a rating or review once the owner has had a good experience, following each retailer's rules
 
-**Best practices:**
-- 3-7 items (not overwhelming)
-- Order by value (most impactful first)
-- Start with quick wins
-- Progress bar/completion %
-- Celebration on completion
-- Dismiss option (don't trap users)
-
-### Empty States
-
-Empty states are onboarding opportunities, not dead ends.
-
-**Good empty state:**
-- Explains what this area is for
-- Shows what it looks like with data
-- Clear primary action to add first item
-- Optional: Pre-populate with example data
-
-### Tooltips and Guided Tours
-
-**When to use:** Complex UI, features that aren't self-evident, power features users might miss
-
-**Best practices:**
-- Max 3-5 steps per tour
-- Dismissable at any time
-- Don't repeat for returning users
+### 6. Ongoing
+- Accessory and upgrade offers relevant to the device
+- New features and firmware announcements
+- Satisfaction or NPS survey at a fixed point (for example, day 30)
 
 ---
 
-## Multi-Channel Onboarding
+## Handling Stalled Owners
 
-### Email + In-App Coordination
-
-**Trigger-based emails:**
-- Welcome email (immediate)
-- Incomplete onboarding (24h, 72h)
-- Activation achieved (celebration + next step)
-- Feature discovery (days 3, 7, 14)
-
-**Email should:**
-- Reinforce in-app actions, not duplicate them
-- Drive back to product with specific CTA
-- Be personalized based on actions taken
-
----
-
-## Handling Stalled Users
-
-### Detection
-Define "stalled" criteria (X days inactive, incomplete setup)
-
-### Re-engagement Tactics
-
-1. **Email sequence** - Reminder of value, address blockers, offer help
-2. **In-app recovery** - Welcome back, pick up where left off
-3. **Human touch** - For high-value accounts, personal outreach
+| Stall point | Signal | Recovery |
+|---|---|---|
+| Never scanned or registered | No registration after delivery (DTC) | Email: setup guide plus the benefit of registering |
+| Installed app, no device connected | App account with no device | In-app troubleshooting; platform-specific help |
+| Connected, never used key feature | Device active, feature unused | One-feature tutorial with a quick win |
+| Support contact in week 1 | Ticket created | Fix the root cause in the guide, app or box |
 
 ---
 
 ## Measurement
 
-### Key Metrics
+Build the funnel by channel (DTC vs. retail) and platform:
 
-| Metric | Description |
-|--------|-------------|
-| Activation rate | % reaching activation event |
-| Time to activation | How long to first value |
-| Onboarding completion | % completing setup |
-| Day 1/7/30 retention | Return rate by timeframe |
-
-### Funnel Analysis
-
-Track drop-off at each step:
 ```
-Signup → Step 1 → Step 2 → Activation → Retention
-100%      80%       60%       40%         25%
+Units sold → QR scans → app installs → device connected → firmware updated
+           → key feature used → registered → day-30 active → review / NPS
 ```
 
-Identify biggest drops and focus there.
+Pair it with early support contacts per 100 units, return rate and reasons, review sentiment mentioning setup, and attach purchases within 90 days.
 
 ---
 
 ## Output Format
 
-### Onboarding Audit
-For each issue: Finding → Impact → Recommendation → Priority
+### First-device experience audit
+For each journey stage: current state, friction (with evidence), impact (high/medium/low), recommendation, owner.
 
-### Onboarding Flow Design
-- Activation goal
-- Step-by-step flow
-- Checklist items (if applicable)
-- Empty state copy
-- Email sequence triggers
-- Metrics plan
+### Journey design
+Stage-by-stage plan with the single goal of each touchpoint, content and copy, triggers and timing, success metric and fallback paths.
 
----
-
-## Common Patterns by Product Type
-
-| Product Type | Key Steps |
-|--------------|-----------|
-| B2B SaaS | Setup wizard → First value action → Team invite → Deep setup |
-| Marketplace | Complete profile → Browse → First transaction → Repeat loop |
-| Mobile App | Permissions → Quick win → Push setup → Habit loop |
-| Content Platform | Follow/customize → Consume → Create → Engage |
-
----
-
-## Experiment Ideas
-
-When recommending experiments, consider tests for:
-- Flow simplification (step count, ordering)
-- Progress and motivation mechanics
-- Personalization by role or goal
-- Support and help availability
-
-**For comprehensive experiment ideas**: See [references/experiments.md](references/experiments.md)
+### Test plan
+Hypotheses, metrics and priority. See `references/experiments.md`.
 
 ---
 
 ## Task-Specific Questions
 
-1. What action most correlates with retention?
-2. What happens immediately after signup?
-3. Where do users currently drop off?
-4. What's your activation rate target?
-5. Do you have cohort analysis on successful vs. churned users?
+1. Which product and platforms, and what does the companion software add?
+2. What's in the box today (QR codes, cards, inserts)?
+3. What share of buyers are retail vs. DTC, and how do retail buyers identify themselves?
+4. What are the top support contacts and return reasons in the first 30 days?
+5. What data do you have: QR scans, app installs, device connections, registrations?
+6. Who owns each touchpoint (packaging, app, email, support)?
 
 ---
 
 ## Related Skills
 
-- **signup-flow-cro**: For optimizing the signup before onboarding
-- **email-sequence**: For onboarding email series
-- **paywall-upgrade-cro**: For converting to paid during/after onboarding
-- **ab-test-setup**: For testing onboarding changes
+- **email-sequence**: post-purchase and first-week email flows
+- **page-cro**: QR landing pages and support pages
+- **launch-strategy**: first-device readiness as part of a launch
+- **analytics-tracking**: instrumenting the first-device funnel
+- **ab-test-setup**: testing onboarding changes

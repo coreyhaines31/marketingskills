@@ -54,27 +54,25 @@ Go beyond checkmarks:
 
 ---
 
-## Pricing Comparison Section
+## Spec and Price Comparison Section
 
 ```markdown
-## Pricing
+## Specs and price
 
-| | [Competitor] | [Your Product] |
+| | [Competitor model] | [Your model] |
 |---|---|---|
-| Free tier | [Details] | [Details] |
-| Starting price | $X/user/mo | $X/user/mo |
-| Business tier | $X/user/mo | $X/user/mo |
-| Enterprise | Custom | Custom |
+| Price (retailer, date) | $X ([retailer], [date]) | $X ([retailer], [date]) |
+| Platforms | [list] | [list] |
+| Connectivity | [list] | [list] |
+| Battery | [hours, source] | [hours, source] |
+| Weight | [g] | [g] |
+| Companion software | [name, key features] | [name, key features] |
+| In the box | [items] | [items] |
+| Warranty | [years] | [years] |
 
-**What's included**: [Competitor]'s $X plan includes [features], while
-[Your product]'s $X plan includes [features].
+**What the numbers mean**: [Explain which differences a buyer will actually notice, and when.]
 
-**Total cost consideration**: Beyond per-seat pricing, consider [hidden costs,
-add-ons, implementation]. [Competitor] charges extra for [X], while
-[Your product] includes [Y] in base pricing.
-
-**Value comparison**: For a 10-person team, [Competitor] costs approximately
-$X/year while [Your product] costs $Y/year, with [key differences in what you get].
+**Total cost**: [Accessories needed to match features, e.g., a separate mic or dock.]
 ```
 
 ---

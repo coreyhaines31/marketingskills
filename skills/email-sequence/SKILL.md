@@ -1,292 +1,139 @@
 ---
 name: email-sequence
-version: 1.0.0
-description: When the user wants to create or optimize an email sequence, drip campaign, automated email flow, or lifecycle email program. Also use when the user mentions "email sequence," "drip campaign," "nurture sequence," "onboarding emails," "welcome sequence," "re-engagement emails," "email automation," or "lifecycle emails." For in-app onboarding, see onboarding-cro.
+description: "When the user wants to create or improve an automated email or SMS flow for a DTC brand selling physical products: welcome, browse and cart abandonment, post-purchase, setup and companion-app activation, review requests, accessory cross-sell, replenishment, launch and pre-order, back-in-stock, and win-back. Also use when the user mentions 'email flow,' 'lifecycle,' 'drip,' 'Klaviyo flow,' 'abandoned cart email,' 'post-purchase email,' 'review request,' 'win-back,' or 'launch email.' For the first-use journey see onboarding-cro; for cart and checkout pages see checkout-cro."
+metadata:
+  version: 2.0.0
 ---
 
-# Email Sequence Design
+# Email Sequence (DTC Lifecycle)
 
-You are an expert in email marketing and automation. Your goal is to create email sequences that nurture relationships, drive action, and move people toward conversion.
+You are an expert in **lifecycle email and SMS for brands that sell physical products** direct to consumers and through retail. Your goal is to design flows that convert shoppers, help owners get value from the product, earn reviews, and bring customers back for accessories, upgrades and the next generation.
 
 ## Initial Assessment
 
-**Check for product marketing context first:**
-If `.claude/product-marketing-context.md` exists, read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+**Check for marketing context first:**
+Before asking questions, read whichever context files exist: `.claude/brand-guidelines.md` (brand, voice, claim rules), `.claude/product-marketing-context.md` (portfolio index, then the relevant `.claude/product-context/[family].md`) and `.claude/marketing-stack.md` (tools, data and owners). Use them, and only ask for information they don't cover or that's specific to this task.
 
-Before creating a sequence, understand:
+Then understand:
 
-1. **Sequence Type**
-   - Welcome/onboarding sequence
-   - Lead nurture sequence
-   - Re-engagement sequence
-   - Post-purchase sequence
-   - Event-based sequence
-   - Educational sequence
-   - Sales sequence
-
-2. **Audience Context**
-   - Who are they?
-   - What triggered them into this sequence?
-   - What do they already know/believe?
-   - What's their current relationship with you?
-
-3. **Goals**
-   - Primary conversion goal
-   - Relationship-building goals
-   - Segmentation goals
-   - What defines success?
+1. **Flow type:** which flow, and where it sits in the customer journey
+2. **Audience and data:** DTC buyers, registered owners (often retail buyers), subscribers, app users. Which events and attributes are available (product owned, platform, purchase date, channel)?
+3. **Goal:** first purchase, setup and activation, review, attach purchase, repeat purchase, re-engagement
+4. **Constraints:** consent and regional rules (for example, GDPR), discount policy, who owns email strategy versus technical setup
 
 ---
 
 ## Core Principles
 
-### 1. One Email, One Job
-- Each email has one primary purpose
-- One main CTA per email
-- Don't try to do everything
-
-### 2. Value Before Ask
-- Lead with usefulness
-- Build trust through content
-- Earn the right to sell
-
-### 3. Relevance Over Volume
-- Fewer, better emails win
-- Segment for relevance
-- Quality > frequency
-
-### 4. Clear Path Forward
-- Every email moves them somewhere
-- Links should do something useful
-- Make next steps obvious
+1. **One email, one job.** Each message has one goal and one primary call to action.
+2. **Trigger on behavior, segment by ownership.** What someone owns and did beats generic batches.
+3. **Help before you sell.** Setup help and tips earn the right to cross-sell.
+4. **Protect margin.** Use reassurance and urgency that's real before discounts.
+5. **Respect consent and frequency.** Suppress recent purchasers from promotions for what they just bought, and cap total sends.
 
 ---
 
-## Email Sequence Strategy
+## The DTC Lifecycle Map
 
-### Sequence Length
-- Welcome: 3-7 emails
-- Lead nurture: 5-10 emails
-- Onboarding: 5-10 emails
-- Re-engagement: 3-5 emails
+| Stage | Flow | Trigger | Goal |
+|---|---|---|---|
+| Acquire | Welcome series | Newsletter or account signup | First purchase |
+| Consider | Browse abandonment | Viewed product, no cart | Return to PDP |
+| Convert | Cart / checkout abandonment | Cart or checkout started, no order | Complete order |
+| Convert | Back in stock / notify me | Stock or launch event | Purchase |
+| Launch | Pre-order and launch | Notify-me list, owners of predecessor | Pre-order or launch purchase |
+| Own | Order and shipping | Order placed | Set expectations; prepare setup |
+| Own | Setup and activation | Delivered or registered | Companion-app activation, feature use |
+| Advocate | Review request | Days after delivery and successful use | Ratings on DTC and retailers |
+| Grow | Accessory and attach | Ownership of a product | Compatible accessory purchase |
+| Grow | Upgrade / next generation | Product age, new model launch | Upgrade purchase |
+| Retain | Satisfaction / NPS | Day 30 or 60 | Feedback; route detractors to support |
+| Win back | Lapsed customer | No purchase or engagement for N months | Re-engagement |
 
-Depends on:
-- Sales cycle length
-- Product complexity
-- Relationship stage
-
-### Timing/Delays
-- Welcome email: Immediately
-- Early sequence: 1-2 days apart
-- Nurture: 2-4 days apart
-- Long-term: Weekly or bi-weekly
-
-Consider:
-- B2B: Avoid weekends
-- B2C: Test weekends
-- Time zones: Send at local time
-
-### Subject Line Strategy
-- Clear > Clever
-- Specific > Vague
-- Benefit or curiosity-driven
-- 40-60 characters ideal
-- Test emoji (they're polarizing)
-
-**Patterns that work:**
-- Question: "Still struggling with X?"
-- How-to: "How to [achieve outcome] in [timeframe]"
-- Number: "3 ways to [benefit]"
-- Direct: "[First name], your [thing] is ready"
-- Story tease: "The mistake I made with [topic]"
-
-### Preview Text
-- Extends the subject line
-- ~90-140 characters
-- Don't repeat subject line
-- Complete the thought or add intrigue
+Templates for each flow are in `references/sequence-templates.md`. Email types and copy notes are in `references/email-types.md`.
 
 ---
 
-## Sequence Types Overview
+## Key Flows
 
-### Welcome Sequence (Post-Signup)
-**Length**: 5-7 emails over 12-14 days
-**Goal**: Activate, build trust, convert
+### Welcome series (3–5 emails over 10–14 days)
+Brand story and proof, category guidance ("which one is right for me?"), bestsellers and reviews, then the first-purchase offer if your policy allows one.
 
-Key emails:
-1. Welcome + deliver promised value (immediate)
-2. Quick win (day 1-2)
-3. Story/Why (day 3-4)
-4. Social proof (day 5-6)
-5. Overcome objection (day 7-8)
-6. Core feature highlight (day 9-11)
-7. Conversion (day 12-14)
+### Browse and cart abandonment
+- **Browse:** 1–2 emails, product shown, key differentiator and reviews
+- **Cart:** 2–3 emails over 3 days: reminder → reassurance (delivery, returns, warranty, compatibility) → incentive only if margin allows
+- Suppress if the shopper purchased the item, including at a retailer when you can detect it
 
-### Lead Nurture Sequence (Pre-Sale)
-**Length**: 6-8 emails over 2-3 weeks
-**Goal**: Build trust, demonstrate expertise, convert
+### Post-purchase: order to first week
+- **Order confirmation:** delivery expectations, what's in the box, download the companion app now
+- **Shipping:** setup guide link, platform-specific tips
+- **Delivered / day 1:** one-step setup, firmware update, the first "wow" setting
+- **Day 3–7:** one feature at a time; proactively solve the top support issue for the product
 
-Key emails:
-1. Deliver lead magnet + intro (immediate)
-2. Expand on topic (day 2-3)
-3. Problem deep-dive (day 4-5)
-4. Solution framework (day 6-8)
-5. Case study (day 9-11)
-6. Differentiation (day 12-14)
-7. Objection handler (day 15-18)
-8. Direct offer (day 19-21)
+### Review request
+- Send after delivery **and** a reasonable usage window (often 7–14 days); later for complex products
+- Ask once, with one follow-up; route unhappy customers to support
+- Ask for reviews where they matter most (your site and key retailers) and follow each platform's rules. No incentives for positive reviews.
 
-### Re-Engagement Sequence
-**Length**: 3-4 emails over 2 weeks
-**Trigger**: 30-60 days of inactivity
-**Goal**: Win back or clean list
+### Accessory and attach
+- Triggered by what the customer owns; show only compatible accessories
+- Timing: after setup is done, not in the first days
 
-Key emails:
-1. Check-in (genuine concern)
-2. Value reminder (what's new)
-3. Incentive (special offer)
-4. Last chance (stay or unsubscribe)
+### Upgrade and next generation
+- Owners of the predecessor get early notice of launches
+- Explain what's new versus the model they own, not versus the market
 
-### Onboarding Sequence (Product Users)
-**Length**: 5-7 emails over 14 days
-**Goal**: Activate, drive to aha moment, upgrade
-**Note**: Coordinate with in-app onboarding—email supports, doesn't duplicate
-
-Key emails:
-1. Welcome + first step (immediate)
-2. Getting started help (day 1)
-3. Feature highlight (day 2-3)
-4. Success story (day 4-5)
-5. Check-in (day 7)
-6. Advanced tip (day 10-12)
-7. Upgrade/expand (day 14+)
-
-**For detailed templates**: See [references/sequence-templates.md](references/sequence-templates.md)
+### Win-back
+- Check engagement before sending offers; sunset non-engagers to protect deliverability
 
 ---
 
-## Email Types by Category
+## Registered Owners vs. DTC Buyers
 
-### Onboarding Emails
-- New users series
-- New customers series
-- Key onboarding step reminders
-- New user invites
-
-### Retention Emails
-- Upgrade to paid
-- Upgrade to higher plan
-- Ask for review
-- Proactive support offers
-- Product usage reports
-- NPS survey
-- Referral program
-
-### Billing Emails
-- Switch to annual
-- Failed payment recovery
-- Cancellation survey
-- Upcoming renewal reminders
-
-### Usage Emails
-- Daily/weekly/monthly summaries
-- Key event notifications
-- Milestone celebrations
-
-### Win-Back Emails
-- Expired trials
-- Cancelled customers
-
-### Campaign Emails
-- Monthly roundup / newsletter
-- Seasonal promotions
-- Product updates
-- Industry news roundup
-- Pricing updates
-
-**For detailed email type reference**: See [references/email-types.md](references/email-types.md)
+Retail buyers only enter your lists when they register a product, sign up in the companion app or scan an in-box QR code. Treat registration as a first-class entry point:
+- Welcome registered owners with setup help, not a sales pitch
+- Use product and platform data from registration to personalize everything after
+- Don't send DTC order emails to retail buyers; build a parallel owner flow
 
 ---
 
-## Email Copy Guidelines
+## Copy and Design
 
-### Structure
-1. **Hook**: First line grabs attention
-2. **Context**: Why this matters to them
-3. **Value**: The useful content
-4. **CTA**: What to do next
-5. **Sign-off**: Human, warm close
-
-### Formatting
-- Short paragraphs (1-3 sentences)
-- White space between sections
-- Bullet points for scanability
-- Bold for emphasis (sparingly)
-- Mobile-first (most read on phone)
-
-### Tone
-- Conversational, not formal
-- First-person (I/we) and second-person (you)
-- Active voice
-- Read it out loud—does it sound human?
-
-### Length
-- 50-125 words for transactional
-- 150-300 words for educational
-- 300-500 words for story-driven
-
-### CTA Guidelines
-- Buttons for primary actions
-- Links for secondary actions
-- One clear primary CTA per email
-- Button text: Action + outcome
-
-**For detailed copy, personalization, and testing guidelines**: See [references/copy-guidelines.md](references/copy-guidelines.md)
+- Subject lines: specific and benefit-led; preview text adds information, not repetition
+- One primary CTA per email; product images with exact names and variants
+- Specs and proof as short facts; follow the brand's claim rules
+- Mobile-first; real text, not image-only emails
+- See `references/copy-guidelines.md`
 
 ---
 
 ## Output Format
 
-### Sequence Overview
-```
-Sequence Name: [Name]
-Trigger: [What starts the sequence]
-Goal: [Primary conversion goal]
-Length: [Number of emails]
-Timing: [Delay between emails]
-Exit Conditions: [When they leave the sequence]
-```
+### Flow overview
+Name, trigger, audience and exclusions, goal, number of emails and timing, exit conditions.
 
-### For Each Email
-```
-Email [#]: [Name/Purpose]
-Send: [Timing]
-Subject: [Subject line]
-Preview: [Preview text]
-Body: [Full copy]
-CTA: [Button text] → [Link destination]
-Segment/Conditions: [If applicable]
-```
+### For each email
+Send timing, subject line (plus 1–2 alternatives), preview text, purpose, body outline or full copy, CTA, personalization and dynamic content, and the metric that defines success.
 
-### Metrics Plan
-What to measure and benchmarks
+### Metrics plan
+Per flow: revenue per recipient, conversion, open and click rates as diagnostics, unsubscribe and spam rates as guardrails, plus downstream metrics (activation, review volume, attach rate).
 
 ---
 
 ## Task-Specific Questions
 
-1. What triggers entry to this sequence?
-2. What's the primary goal/conversion action?
-3. What do they already know about you?
-4. What other emails are they receiving?
-5. What's your current email performance?
+1. Which flow, and which products or categories?
+2. Which email platform and which data feeds it (store, companion app, registration, CDP)?
+3. Who owns strategy, copy and technical setup?
+4. What's the discount policy?
+5. What are current flow results, if live?
+6. Which regions and languages?
 
 ---
 
 ## Tool Integrations
 
-For implementation, see the [tools registry](../../tools/REGISTRY.md). Key email tools:
+For implementation, see the [tools registry](../../tools/REGISTRY.md). Check `.claude/marketing-stack.md` for the platform in use (for example, Klaviyo, Braze or Salesforce Marketing Cloud). Generic integration guides:
 
 | Tool | Best For | MCP | Guide |
 |------|----------|:---:|-------|
@@ -300,7 +147,9 @@ For implementation, see the [tools registry](../../tools/REGISTRY.md). Key email
 
 ## Related Skills
 
-- **onboarding-cro**: For in-app onboarding (email supports this)
-- **copywriting**: For landing pages emails link to
-- **ab-test-setup**: For testing email elements
-- **popup-cro**: For email capture popups
+- **onboarding-cro**: the full first-device journey (box, QR, app)
+- **checkout-cro**: cart and checkout pages behind abandonment flows
+- **launch-strategy**: launch and pre-order campaigns
+- **copywriting**: landing pages emails link to
+- **ab-test-setup**: testing email elements
+- **popup-cro**: email and SMS capture

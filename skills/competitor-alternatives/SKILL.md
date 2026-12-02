@@ -1,37 +1,38 @@
 ---
 name: competitor-alternatives
-version: 1.0.0
-description: "When the user wants to create competitor comparison or alternative pages for SEO and sales enablement. Also use when the user mentions 'alternative page,' 'vs page,' 'competitor comparison,' 'comparison page,' '[Product] vs [Product],' '[Product] alternative,' or 'competitive landing pages.' Covers four formats: singular alternative, plural alternatives, you vs competitor, and competitor vs competitor. Emphasizes deep research, modular content architecture, and varied section types beyond feature tables."
+description: "When the user wants to create product comparison, alternative or buying-guide pages for physical products (and their companion software), for shoppers, retail staff and AI-assistant answers. Also use when the user mentions 'alternative page,' 'vs page,' 'competitor comparison,' 'comparison page,' '[Product] vs [Product],' '[Product] alternative,' or 'competitive landing pages.' Covers five formats: product vs. competitor product, competitor alternatives, competitor vs. competitor, model vs. model within your own line, and best-for buying guides. Emphasizes sourced specs and tests, fair comparisons and modular data."
+metadata:
+  version: 2.0.0
 ---
 
 # Competitor & Alternative Pages
 
-You are an expert in creating competitor comparison and alternative pages. Your goal is to build pages that rank for competitive search terms, provide genuine value to evaluators, and position your product effectively.
+You are an expert in comparison and buying-guide content for **physical products with companion software**. Your goal is to build pages that help shoppers choose, rank for comparison searches, get cited by AI assistants (comparison content is among the most cited page types), and position your products fairly and credibly.
 
 ## Initial Assessment
 
-**Check for product marketing context first:**
-If `.claude/product-marketing-context.md` exists, read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+**Check for marketing context first:**
+Before asking questions, read whichever context files exist: `.claude/brand-guidelines.md` (brand, voice, claim rules), `.claude/product-marketing-context.md` (portfolio index, then the relevant `.claude/product-context/[family].md`) and `.claude/marketing-stack.md` (tools, data and owners). Use them, and only ask for information they don't cover or that's specific to this task.
 
 Before creating competitor pages, understand:
 
 1. **Your Product**
-   - Core value proposition
-   - Key differentiators
-   - Ideal customer profile
-   - Pricing model
+   - The specific model(s) to compare, and their price band
+   - Key differentiators, with proof (specs, test results, reviews, awards)
+   - Platform compatibility and what the companion software adds
    - Strengths and honest weaknesses
 
 2. **Competitive Landscape**
    - Direct competitors
    - Indirect/adjacent competitors
    - Market positioning of each
-   - Search volume for competitor terms
+   - The competitor models shoppers actually cross-shop at this price
+   - Search and AI-prompt demand for comparison terms
 
 3. **Goals**
-   - SEO traffic capture
-   - Sales enablement
-   - Conversion from competitor users
+   - Search and AI-answer visibility for comparison questions
+   - DTC conversion (shoppers deciding between models)
+   - Retail and sales enablement (staff training, retailer content)
    - Brand positioning
 
 ---
@@ -51,7 +52,7 @@ Before creating competitor pages, understand:
 - Show, don't just tell
 
 ### 3. Help Them Decide
-- Different tools fit different needs
+- Different products fit different needs, platforms and budgets
 - Be clear about who you're best for
 - Be clear about who competitor is best for
 - Reduce evaluation friction
@@ -65,22 +66,22 @@ Before creating competitor pages, understand:
 
 ## Page Formats
 
-### Format 1: [Competitor] Alternative (Singular)
+### Format 1: [Competitor Product] Alternative (Singular)
 
-**Search intent**: User is actively looking to switch from a specific competitor
+**Search intent**: Shopper considering or replacing a specific competitor model
 
-**URL pattern**: `/alternatives/[competitor]` or `/[competitor]-alternative`
+**URL pattern**: `/compare/[competitor-model]-alternative`
 
-**Target keywords**: "[Competitor] alternative", "alternative to [Competitor]", "switch from [Competitor]"
+**Target keywords**: "[Competitor model] alternative", "better than [Competitor model]", "[Competitor model] vs"
 
 **Page structure**:
-1. Why people look for alternatives (validate their pain)
-2. Summary: You as the alternative (quick positioning)
-3. Detailed comparison (features, service, pricing)
-4. Who should switch (and who shouldn't)
-5. Migration path
-6. Social proof from switchers
-7. CTA
+1. Why shoppers look beyond it (validate the real limitations, sourced)
+2. Summary: your model as the alternative
+3. Spec and tested-performance comparison
+4. Who should choose yours (and who shouldn't)
+5. Switching notes: platform compatibility, software profiles, accessories that carry over
+6. Proof: review scores, awards, customer quotes
+7. CTA (buy, compare models, where to buy)
 
 ---
 
@@ -90,7 +91,7 @@ Before creating competitor pages, understand:
 
 **URL pattern**: `/alternatives/[competitor]-alternatives`
 
-**Target keywords**: "[Competitor] alternatives", "best [Competitor] alternatives", "tools like [Competitor]"
+**Target keywords**: "[Competitor model] alternatives", "headsets like [Competitor model]"
 
 **Page structure**:
 1. Why people look for alternatives (common pain points)
@@ -101,26 +102,26 @@ Before creating competitor pages, understand:
 6. Recommendation by use case
 7. CTA
 
-**Important**: Include 4-7 real alternatives. Being genuinely helpful builds trust and ranks better.
+**Important**: Include 4–7 real alternatives at a similar price. Being genuinely helpful builds trust, ranks better and is what AI assistants quote.
 
 ---
 
-### Format 3: You vs [Competitor]
+### Format 3: Your Model vs [Competitor Model]
 
 **Search intent**: User is directly comparing you to a specific competitor
 
-**URL pattern**: `/vs/[competitor]` or `/compare/[you]-vs-[competitor]`
+**URL pattern**: `/compare/[your-model]-vs-[competitor-model]`
 
-**Target keywords**: "[You] vs [Competitor]", "[Competitor] vs [You]"
+**Target keywords**: "[Your model] vs [Competitor model]", "[Competitor model] vs [Your model]"
 
 **Page structure**:
 1. TL;DR summary (key differences in 2-3 sentences)
 2. At-a-glance comparison table
-3. Detailed comparison by category (Features, Pricing, Support, Ease of use, Integrations)
-4. Who [You] is best for
-5. Who [Competitor] is best for (be honest)
-6. What customers say (testimonials from switchers)
-7. Migration support
+3. Detailed comparison by category (specs, tested performance, comfort and build, platform compatibility, companion software, battery and connectivity, what's in the box, warranty, price)
+4. Who [your model] is best for
+5. Who [competitor model] is best for (be honest)
+6. What reviewers and owners say (short, sourced)
+7. Switching notes (compatibility, accessories, software profiles)
 8. CTA
 
 ---
@@ -139,7 +140,24 @@ Before creating competitor pages, understand:
 5. Comparison table (all three)
 6. CTA
 
-**Why this works**: Captures search traffic for competitor terms, positions you as knowledgeable.
+**Why this works**: Captures comparison searches and AI-assistant questions, positions you as knowledgeable.
+
+---
+
+### Format 5: Model vs. Model (your own line) and "Best for" Buying Guides
+
+**Search intent**: Shopper has chosen the brand or category but not the model ("[Model A] vs [Model B]", "best wireless gaming headset under $200", "best keyboard for FPS")
+
+**URL pattern**: `/compare/[model-a]-vs-[model-b]`, `/guides/best-[category]-for-[use]`
+
+**Page structure**:
+1. Quick answer: which model for which buyer
+2. Comparison table (specs, price, platforms)
+3. Use-case recommendations (competitive, streaming, travel, budget)
+4. What you give up at each price step
+5. CTA per model
+
+**Why this works**: Reduces return rates and support contacts from wrong-model purchases, and answers the most common AI shopping questions.
 
 ---
 
@@ -154,14 +172,17 @@ Go beyond tables. For each dimension, write a paragraph explaining the differenc
 ### Feature Comparison
 For each category: describe how each handles it, list strengths and limitations, give bottom line recommendation.
 
-### Pricing Comparison
-Include tier-by-tier comparison, what's included, hidden costs, and total cost calculation for sample team size.
+### Spec and Price Comparison
+Use exact, dated specs from official sources and named test results. Compare price at the same retailer and date, what's in the box, warranty and the cost of needed accessories.
 
 ### Who It's For
 Be explicit about ideal customer for each option. Honest recommendations build trust.
 
-### Migration Section
-Cover what transfers, what needs reconfiguration, support offered, and quotes from customers who switched.
+### Switching Notes
+Cover platform compatibility, what carries over (accessories, profiles, settings), what the companion software requires, and quotes from owners who switched.
+
+### Claims and Fairness
+Follow the claim rules in `.claude/brand-guidelines.md`. Cite sources and dates for every competitor spec and score. Have legal or brand review pages that name competitors before publishing, and re-verify quarterly.
 
 **For detailed templates**: See [references/templates.md](references/templates.md)
 
@@ -172,12 +193,12 @@ Cover what transfers, what needs reconfiguration, support offered, and quotes fr
 ### Centralized Competitor Data
 Create a single source of truth for each competitor with:
 - Positioning and target audience
-- Pricing (all tiers)
+- Models, prices and price history by retailer
 - Feature ratings
 - Strengths and weaknesses
 - Best for / not ideal for
 - Common complaints (from reviews)
-- Migration notes
+- Switching notes (compatibility, accessories, software)
 
 **For data structure and examples**: See [references/content-architecture.md](references/content-architecture.md)
 
@@ -190,14 +211,14 @@ Create a single source of truth for each competitor with:
 For each competitor, gather:
 
 1. **Product research**: Sign up, use it, document features/UX/limitations
-2. **Pricing research**: Current pricing, what's included, hidden costs
+2. **Spec and price research**: official specs, prices at major retailers, what's in the box, accessories needed
 3. **Review mining**: G2, Capterra, TrustRadius for common praise/complaint themes
-4. **Customer feedback**: Talk to customers who switched (both directions)
+4. **Owner feedback**: retailer reviews, forums and owners who switched (both directions)
 5. **Content research**: Their positioning, their comparison pages, their changelog
 
 ### Ongoing Updates
 
-- **Quarterly**: Verify pricing, check for major feature changes
+- **Quarterly**: verify prices and specs; check for new models, firmware features and price drops
 - **When notified**: Customer mentions competitor change
 - **Annually**: Full refresh of all competitor data
 
