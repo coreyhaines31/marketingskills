@@ -6,14 +6,14 @@
 
 AI marketing platform built around a hosted website builder. An in-app agent builds and edits pages, writes copy, runs research and analysis, and publishes; Ploybooks (markdown runbooks the agent executes) automate recurring work on a schedule or from a webhook. Built by a team led by Webflow's former CTO; generally available since June 2026.
 
-Facts below were checked against [docs.ploy.ai](https://docs.ploy.ai) and [ploy.ai/pricing](https://ploy.ai/pricing) on 2026-10-02. Ploy ships fast, so re-check anything an answer depends on.
+Facts below were checked against [docs.ploy.ai](https://docs.ploy.ai) and [ploy.ai/pricing](https://ploy.ai/pricing) on 2026-10-02. The MCP server was re-checked on 2026-12-02 against [docs.ploy.ai/mcp](https://docs.ploy.ai/mcp) and Ploy's Nov 24 corrections. Ploy ships fast, so re-check anything an answer depends on.
 
 ## Capabilities
 
 | Integration | Available | Notes |
 |-------------|-----------|-------|
 | API | Partial | No general public API for sites, pages, or publishing (the CLI is the management surface). Two public APIs exist: the [PloyDB external API](https://docs.ploy.ai/database/external-apps) for reading and writing database rows, and a migration-estimate endpoint (`GET https://ploy.ai/agent-tools/migration-estimate?url=`, spec at `/.well-known/api-catalog`). Inbound [webhooks](https://docs.ploy.ai/webhooks) only |
-| MCP | – | No Ploy MCP server. Ploy can *add* WebMCP to your site through a Ploybook (see below), which is a different thing |
+| MCP | ✓ | Remote MCP server (Streamable HTTP) at `https://ploy.ai/api/mcp`, signed in with OAuth: [docs.ploy.ai/mcp](https://docs.ploy.ai/mcp). Separately, Ploy can *add* WebMCP to your site through a Ploybook (see below), which is a different thing |
 | CLI | ✓ | Standalone binary (macOS/Linux): sites, publishing, domains, routing, PloyDB, Ploybooks, forms, variables and secrets, Code Sync — [docs.ploy.ai/cli](https://docs.ploy.ai/cli) |
 | Agent skill | ✓ | [`Ploy-AI/ploy-tools`](https://github.com/Ploy-AI/ploy-tools) (MIT): a `ploy-site` skill for building or migrating into Ploy's Astro starter. `npx skills add Ploy-AI/ploy-tools`, or as a Claude Code plugin |
 
@@ -48,6 +48,7 @@ Credits don't roll over. AI credits, visitor enrichment, and contact lookups are
 - **Interactive:** `ploy login` (browser) or `ploy login --with-device` (device flow for SSH or remote machines).
 - **Headless and CI:** a workspace API token (Settings → Developer → API tokens) exported as `PLOY_API_TOKEN`. Tokens are pinned to one workspace, expire after 30, 90, or 365 days, are rate-limited to 60 requests a minute, and are never written to disk. Keep them in a secret manager, never in the repo.
 - **PloyDB API:** a per-table access key sent as `Authorization: Bearer <key>`.
+- **MCP:** no API key or token. Add the server URL, sign in to Ploy, and approve access. The MCP server rejects workspace API tokens.
 
 ## Common agent workflows
 
@@ -60,6 +61,8 @@ ploy whoami
 ploy workspace use --id <workspace-id>
 ploy site use --id <site-id>
 ```
+
+**Connect over MCP.** Add `https://ploy.ai/api/mcp` as a remote MCP server in your agent, sign in to Ploy, and approve access. Permissions include Chat with agents, Read workspace data, Write workspace data, and Publish sites to production. From the connected tool you can start or continue chats with Ploy's Agent, read sites, forms, documents, and company visitors, manage databases, and publish the site. The publish permission covers production, so review changes before an agent publishes.
 
 **Publish and verify.** The CLI has no staging target: `ploy site publish` always goes to production (preview-only publishing exists in the app). Roll back from the Deploys screen in the UI (no CLI command).
 
@@ -127,6 +130,7 @@ Then have the agent (or a Ploybook) build one dynamic template route over the ta
 - Site: https://ploy.ai
 - Docs: https://docs.ploy.ai (index at https://docs.ploy.ai/llms.txt)
 - CLI reference: https://docs.ploy.ai/cli/reference
+- MCP server: https://docs.ploy.ai/mcp
 - Agent skill: https://github.com/Ploy-AI/ploy-tools
 - Pricing: https://ploy.ai/pricing
 - Support: support@ploy.ai
