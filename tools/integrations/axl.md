@@ -10,10 +10,10 @@ Facts below were checked against [docs.axl.tech/mcp](https://docs.axl.tech/mcp) 
 
 | Integration | Available | Notes |
 |-------------|-----------|-------|
-| API | ✓ | Admin REST API and webhooks. API keys can be scoped; store them in an environment variable or secret manager |
+| API | ✓ | [Admin REST API](https://app.axl.tech/api/public). Automations can call your endpoint, and an inbound POST can start an automation. API keys can be scoped; store them in an environment variable or secret manager |
 | MCP | ✓ | Official hosted server at `https://app.axl.tech/mcp` (remote Streamable HTTP, browser authorization). The connected agent acts within the user's AXL permissions |
 | CLI | - | No standalone AXL CLI. CLI-based agents such as Claude Code and Codex connect directly to the remote MCP server |
-| SDK | - | No general official SDK. Use the REST API, webhooks or MCP |
+| SDK | - | No general official SDK. Use the REST API or MCP |
 
 ## What it does
 
@@ -25,7 +25,7 @@ Facts below were checked against [docs.axl.tech/mcp](https://docs.axl.tech/mcp) 
 - **Webinars and video.** Live rooms, automated evergreen webinars, registration, timed events, attendance data, webinar automations, hosted video and viewing-progress data.
 - **AI chat and voice.** Configured chat agents can answer questions, qualify leads and hand off to a person. Configured voice agents can answer or place calls and record outcomes. Calls and phone services are usage-billed separately.
 - **Automation and analytics.** Event-based workflows, contact filters, UTM data, dashboards and analytics across the connected records.
-- **Social, subscriptions and attribution.** AXL can publish and schedule posts to connected Instagram, Facebook and Threads accounts, track Meta ad campaigns and run Instagram comment-to-DM automations. Checkout supports order bumps and subscriptions with payment retries, grace periods and self-service pause. Analytics connects revenue and customer activity to campaigns, UTM tags, pages, products, webinars, upsells and partners.
+- **Social, subscriptions and attribution.** AXL can publish and schedule posts to connected Instagram, Facebook and Threads accounts and run Instagram comment-to-DM automations. Checkout supports order bumps and subscriptions with payment retries, grace periods and self-service pause. Analytics connects revenue and customer activity to campaigns, UTM tags, pages, products, webinars, upsells and partners.
 
 ## Authentication
 
@@ -83,14 +83,16 @@ Confirm that the response comes from the intended account before asking the agen
 
 ## How an agent should work with AXL MCP
 
+The documented tools include `list_recipes`, `search_docs`, `search_operations`, `get_operation_schema` and `invoke_operation`. `invoke_operation` is the only one that writes. See [axl.tech/developers](https://axl.tech/developers).
+
 1. Call `capability_map` once at the start of a session. It explains the platform areas, conventions and unsupported categories.
-2. Use a documented recipe for the intended result when one exists. Otherwise search the live operation catalog.
-3. Read the operation schema before invoking an operation. Do not guess request bodies or field names.
+2. Call `list_recipes` for a documented recipe when one exists. Otherwise call `search_operations` for the live operation catalog. Use `search_docs` when you need the documentation.
+3. Call `get_operation_schema` before invoking an operation with `invoke_operation`. Do not guess request bodies or field names.
 4. Resolve names to existing IDs and reuse existing records before creating duplicates.
 5. Review consequential actions with the user. Publishing, sending, calling, deleting and paid operations require clear approval.
 6. Read back the result and return the real admin or public links from AXL. Do not invent URLs.
 
-Creating an email broadcast schedules it to send. To review copy before anything goes out, create an email template instead and turn it into a broadcast only after approval ([docs.axl.tech/mcp](https://docs.axl.tech/mcp)).
+Creating an email broadcast schedules it to send. A scheduled broadcast can be edited or deleted until its send time. To review copy before anything goes out, create an email template instead and turn it into a broadcast only after approval ([docs.axl.tech/mcp](https://docs.axl.tech/mcp)).
 
 ## Common agent workflows
 
@@ -126,7 +128,7 @@ Current plans, included usage and overage: [axl.tech/pricing](https://axl.tech/p
 
 - AXL is a hosted platform. It is not the right tool when the user wants to build a custom product entirely in their own codebase.
 - It does not provide physical-goods inventory, warehouse management, marketplace stock sync, native mobile-app generation or a general ERP replacement.
-- **Data portability and migration.** AXL supports imports and exports and is committed to making customer data portable. Exact migration options depend on the source, format and data type; course content may need rebuilding, and existing subscriptions on another processor remain there. Contact the AXL team for an assessment. Depending on the scope and source system, the team may be able to help with the migration for free.
+- **Data portability and migration.** AXL supports imports and exports and is committed to making customer data portable. Exact migration options depend on the source, format and data type; course content may need rebuilding, and existing subscriptions on another processor remain there. Contact the AXL team for an assessment. Depending on the scope and source system, the team may be able to help with the migration.
 - The account owner still handles credentials and some setup steps, including payment-provider connections, domains, phone-number purchases and certain messaging channels.
 - AI and automation act on live business data. Review audiences, draft content, pricing, schedules and permissions before activation.
 
@@ -142,5 +144,6 @@ Current plans, included usage and overage: [axl.tech/pricing](https://axl.tech/p
 - Pricing: https://axl.tech/pricing
 - MCP documentation: https://docs.axl.tech/mcp
 - AI capabilities: https://docs.axl.tech/overview-of-the-platform-s-ai-capabilities
-- Developer overview: https://axl.tech/developers/mcp
+- Developer overview: https://axl.tech/developers
 - Public MCP endpoint: https://app.axl.tech/mcp
+- Public API reference: https://app.axl.tech/api/public

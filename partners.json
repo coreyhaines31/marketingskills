@@ -79,7 +79,7 @@
       "categoryShort": "AI-native sales & marketing OS",
       "tier": "skill-partner",
       "tagline": "AI-native sales & marketing OS",
-      "blurb": "An AI-native sales and marketing operating system with a hosted MCP server. Agents can build and operate connected websites, CRM, booking, payments, email campaigns, AI chatbots, messaging, courses, live and automated webinars, video hosting and automations from one customer history.",
+      "blurb": "Comes with a hosted MCP server. Agents can build and operate connected websites, CRM, booking, payments, email campaigns, AI chatbots, messaging, courses, live and automated webinars, video hosting and automations from one customer history.",
       "logoUrl": "https://raw.githubusercontent.com/axlhq/business-stack/main/assets/axl-icon.png",
       "integration": "tools/integrations/axl.md",
       "active": true,
