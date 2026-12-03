@@ -4,7 +4,7 @@
 
 Free marketing data connector for AI agents. One MCP server sign-in gives Claude, ChatGPT, Cursor, or any MCP client live data from Google search, AI answers, your own Search Console and Google Analytics, Bing Webmaster Tools, Google Maps, Reddit, TikTok, Instagram, YouTube, Facebook, LinkedIn, the ad libraries, the app stores, Amazon, Google Shopping, and company and people enrichment — without an account with each platform.
 
-Facts below were checked against [manifoldmcp.com/llms.txt](https://manifoldmcp.com/llms.txt) and [manifoldmcp.com/docs](https://manifoldmcp.com/docs) on 2026-11-26. Manifold is a young product, so confirm coverage, pricing, and limits before relying on it.
+Facts below were checked against [manifoldmcp.com/llms.txt](https://manifoldmcp.com/llms.txt) and [manifoldmcp.com/docs](https://manifoldmcp.com/docs) on 2026-11-26, with pricing and billing updated from [manifoldmcp.com/pricing](https://www.manifoldmcp.com/pricing) on 2026-12-03. Manifold is a young product, so confirm coverage, pricing, and limits before relying on it.
 
 ## Capabilities
 
@@ -105,10 +105,10 @@ These vendors **already have API or MCP guides** in this repo. Manifold provides
 
 | Tool | Native Integration | Direct access | Via Manifold |
 |------|-------------------|---------------|-------------|
-| [Ahrefs](ahrefs.md) | API ✓, MCP ✓, CLI ✓ | API from a paid plan | Per call, no plan |
-| [Semrush](semrush.md) | API ✓, MCP ✓, CLI ✓ | API from a paid plan plus API units | Per call, no plan |
-| [Exa](exa.md) | API ✓, MCP ✓, CLI ✓, SDK ✓ | Pay per use, free starter tier | Per call — prefer native (MCP, SDKs) |
-| [Apollo](apollo.md) | API ✓, MCP ✓, CLI ✓ | Free tier includes API credits | Per call, no account |
+| [Ahrefs](ahrefs.md) | API ✓, MCP ✓, CLI ✓ | API from a paid plan | Credits from a Manifold plan |
+| [Semrush](semrush.md) | API ✓, MCP ✓, CLI ✓ | API from a paid plan plus API units | Credits from a Manifold plan |
+| [Exa](exa.md) | API ✓, MCP ✓, CLI ✓, SDK ✓ | Pay per use, free starter tier | Credits from a Manifold plan — prefer native (MCP, SDKs) |
+| [Apollo](apollo.md) | API ✓, MCP ✓, CLI ✓ | Free tier includes API credits | Credits from a Manifold plan |
 | [Google Search Console](google-search-console.md) | API ✓, CLI ✓ | Free, requires Google Cloud project setup | Free via Manifold, hosted OAuth |
 | Google Analytics 4 | API ✓, MCP ✓, CLI ✓ | Free, requires Google Cloud project setup | Free via Manifold, hosted OAuth |
 
@@ -176,13 +176,15 @@ Agent uses Manifold's people & company tools (per-reveal charges apply).
 
 ## Pricing
 
-Pay per call in credits, no subscription required. Each tool shows its credit cost before running (call with `dry_run: true` to preview cost without execution).
+Plans are monthly subscriptions. Each tool shows its credit cost before running (call with `dry_run: true` to preview cost without execution). Credit top-ups (2.5¢ per credit) are only available on paid plans.
 
 | Plan | Price | Credits | Notes |
 |------|-------|---------|-------|
-| Free | $0 | 250/month | No rollover, no card required |
-| Starter | $29/mo | TBD | (TODO: verify credit amount) |
-| Pro | TBD | TBD | (TODO: verify tiers and pricing) |
+| Free | $0 | 250/month | No rollover, no card required, 1 seat |
+| Pro | $29/mo or $49/mo | 1,500 or 3,000/month | 1 seat |
+| Growth | $79/mo | 5,000/month | 3 seats |
+| Agency | $249/mo | 20,000/month | 10 seats |
+| Scale | From $1,000/mo, billed annually | Custom | Talk to Manifold |
 
 **Free tools** (cost nothing on every plan):
 - All Search Console tools
@@ -190,9 +192,9 @@ Pay per call in credits, no subscription required. Each tool shows its credit co
 - All Monitoring tools (credit spent on each scheduled check, not setup)
 - `seo_get_page` and `aeo_get_site_readiness`
 
-**Provider errors** and timeouts are never charged. Failed calls that return no useful data may be credited back (verify current refund policy).
+A call only charges for the results it actually returns, and costs nothing if the call fails.
 
-Current pricing for every tool: [manifoldmcp.com/pricing](https://manifoldmcp.com/pricing.md)
+Current pricing: [manifoldmcp.com/pricing](https://www.manifoldmcp.com/pricing)
 
 ## Limitations
 
@@ -223,7 +225,7 @@ The skills remain neutral and tool-agnostic. Manifold is listed alongside the na
 - Docs: https://manifoldmcp.com/docs
 - Setup guide: https://manifoldmcp.com/setup.md
 - LLM context: https://manifoldmcp.com/llms.txt
-- Pricing: https://manifoldmcp.com/pricing.md
+- Pricing: https://www.manifoldmcp.com/pricing
 - X/Twitter: [@manifoldmcp](https://x.com/manifoldmcp)
 
 ## Relevant Skills
@@ -236,19 +238,3 @@ The skills remain neutral and tool-agnostic. Manifold is listed alongside the na
 - social (Reddit, TikTok, Instagram, YouTube, Facebook, LinkedIn data via Manifold)
 - ads (ad library research via Manifold)
 - customer-research (social listening, review mining via Manifold)
-
-## TODO: Items Requiring Live Testing
-
-The following items need verification once Corey's Manifold account is active:
-
-1. **Paid plan pricing** — Starter and Pro tier prices and credit amounts (marked TBD above)
-2. **Exact tool names** — MCP tool catalog with exact function names and parameters
-3. **Credit costs** — Specific credit cost per tool category (marked TBD above)
-4. **Rate limits** — Per-workspace and per-tool request limits
-5. **Search Console / GA4 connection** — OAuth flow and data refresh rates
-6. **Monitoring setup** — How scheduled checks are configured and charged
-7. **Email finding charges** — Per-reveal costs for people & company tools
-8. **Error handling** — Exact refund policy for failed or empty-result calls
-9. **API key creation** — Dashboard location and scoping for headless access
-
-Once live testing is complete, update this guide with verified details and remove this TODO section.
