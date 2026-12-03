@@ -175,8 +175,6 @@ async function main() {
       if (args['exclude-text']) body.excludeText = args['exclude-text'].split(',').map(s => s.trim())
       if (args['start-published']) body.startPublishedDate = args['start-published']
       if (args['end-published']) body.endPublishedDate = args['end-published']
-      if (args['start-crawl']) body.startCrawlDate = args['start-crawl']
-      if (args['end-crawl']) body.endCrawlDate = args['end-crawl']
       if (args['user-location']) body.userLocation = args['user-location']
       const contents = buildContents(args)
       if (contents) body.contents = contents
