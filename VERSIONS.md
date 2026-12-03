@@ -12,7 +12,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | attribution | 1.1.10 | 2026-11-19 |
 | churn-prevention | 2.0.7 | 2026-11-19 |
 | co-marketing | 2.0.7 | 2026-11-19 |
-| cold-email | 2.2.7 | 2026-11-19 |
+| cold-email | 2.2.8 | 2026-12-04 |
 | community-marketing | 2.0.5 | 2026-11-09 |
 | competitor-profiling | 2.1.9 | 2026-11-19 |
 | competitors | 2.3.3 | 2026-11-09 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.31 (2026-12-04)
+
+- Updated `cold-email` (`2.2.8`) so reply drafts only propose meeting times and booking links from an actual calendar or configured availability rather than inventing slots.
 
 ### 2.14.30 (2026-12-01)
 
