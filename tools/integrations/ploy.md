@@ -6,7 +6,7 @@
 
 AI marketing platform built around a hosted website builder. An in-app agent builds and edits pages, writes copy, runs research and analysis, and publishes; Ploybooks (markdown runbooks the agent executes) automate recurring work on a schedule or from a webhook. Built by a team led by Webflow's former CTO; generally available since June 2026.
 
-Facts below were checked against [docs.ploy.ai](https://docs.ploy.ai) and [ploy.ai/pricing](https://ploy.ai/pricing) on 2026-10-02. The MCP server was re-checked on 2026-12-02 against [docs.ploy.ai/mcp](https://docs.ploy.ai/mcp) and Ploy's Nov 24 corrections. Ploy ships fast, so re-check anything an answer depends on.
+Facts below were checked against [docs.ploy.ai](https://docs.ploy.ai) and [ploy.ai/pricing](https://ploy.ai/pricing) on 2026-10-02. The MCP server and publishing to Preview were re-checked on 2026-12-02 against [docs.ploy.ai/mcp](https://docs.ploy.ai/mcp), the [CLI reference](https://docs.ploy.ai/cli/reference), and Ploy's Nov 24 corrections. Ploy ships fast, so re-check anything an answer depends on.
 
 ## Capabilities
 
@@ -64,15 +64,17 @@ ploy site use --id <site-id>
 
 **Connect over MCP.** Add `https://ploy.ai/api/mcp` as a remote MCP server in your agent, sign in to Ploy, and approve access. Permissions include Chat with agents, Read workspace data, Write workspace data, and Publish sites to production. From the connected tool you can start or continue chats with Ploy's Agent, read sites, forms, documents, and company visitors, manage databases, and publish the site. The publish permission covers production, so review changes before an agent publishes.
 
-**Publish and verify.** The CLI has no staging target: `ploy site publish` always goes to production (preview-only publishing exists in the app). Roll back from the Deploys screen in the UI (no CLI command).
+**Publish and verify.** In CLI 0.21.0 and later, `ploy site publish --target staging` deploys to Preview first, and `--target production` deploys to the live site. Production is the default, so pass `--target` explicitly and review on Preview before you publish to production. Preview uses its own Variables and Secrets. Roll back from the Deploys screen in the UI (no CLI command).
 
 ```bash
-ploy --dry-run site publish
-ploy site publish --wait --json          # returns an operationId
-ploy site publish-status <operationId> --json
+ploy --dry-run site publish --target production
+ploy site publish --target staging --json          # returns an operationId
+ploy site publish --status --op <operationId> --target staging --json
+ploy site publish --target production --json
+ploy site publish --status --target production --json
 ```
 
-If `--wait` gives up on a rate limit, the publish keeps running; check `publish-status`.
+A start that exits `0` means the publish was accepted, not that it finished. Rerun `--status` until it reports `succeeded` or `failed`; without `--op` it checks the latest publish for that target.
 
 **Connect a custom domain** (needs Admin or Owner)
 
