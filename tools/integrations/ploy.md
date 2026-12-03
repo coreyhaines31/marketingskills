@@ -6,7 +6,7 @@
 
 AI marketing platform built around a hosted website builder. An in-app agent builds and edits pages, writes copy, runs research and analysis, and publishes; Ploybooks (markdown runbooks the agent executes) automate recurring work on a schedule or from a webhook. Built by a team led by Webflow's former CTO; generally available since June 2026.
 
-Facts below were checked against [docs.ploy.ai](https://docs.ploy.ai) and [ploy.ai/pricing](https://ploy.ai/pricing) on 2026-10-02. The MCP server and publishing to Preview were re-checked on 2026-12-02 against [docs.ploy.ai/mcp](https://docs.ploy.ai/mcp), the [CLI reference](https://docs.ploy.ai/cli/reference), and Ploy's Nov 24 corrections. Ploy ships fast, so re-check anything an answer depends on.
+Facts below were checked against [docs.ploy.ai](https://docs.ploy.ai) and [ploy.ai/pricing](https://ploy.ai/pricing) on 2026-10-02. The MCP server, publishing to Preview, and Code Sync plan access were re-checked on 2026-12-02 against [docs.ploy.ai/mcp](https://docs.ploy.ai/mcp), the [CLI reference](https://docs.ploy.ai/cli/reference), [Code Sync docs](https://docs.ploy.ai/integrations/code-sync-github), and Ploy's Nov 24 corrections. Ploy ships fast, so re-check anything an answer depends on.
 
 ## Capabilities
 
@@ -37,11 +37,11 @@ Facts below were checked against [docs.ploy.ai](https://docs.ploy.ai) and [ploy.
 | Price | $0 | $50/mo | $300/mo | Custom |
 | Credits | 500/day, capped at 2,000 | 4,000/mo | 24,000/mo | Custom |
 | Custom domains | None | 1 domain family | 5 | Custom |
-| Code Sync (source via GitHub) | No | Yes | Yes | Yes |
+| Code Sync (source via GitHub) | Yes, via CLI | Yes | Yes | Yes |
 | Visitor enrichment | None | 50/mo | 1,000/mo | Custom |
 | Ad, HubSpot, Attio integrations | No | No | Yes | Yes |
 
-Credits don't roll over. AI credits, visitor enrichment, and contact lookups are metered separately. Scheduled Ploybooks and project check-ins use credits even when nobody's in the workspace.
+Code Sync is free on every plan when you set it up with `ploy site code-sync init`; connecting it from Workspace Settings in the app needs a paid plan. Credits don't roll over. AI credits, visitor enrichment, and contact lookups are metered separately. Scheduled Ploybooks and project check-ins use credits even when nobody's in the workspace.
 
 ## Authentication
 
@@ -109,11 +109,24 @@ Then have the agent (or a Ploybook) build one dynamic template route over the ta
 
 **Add WebMCP to the site.** Run the "Make your website agent-ready with WebMCP" Ploybook. It checks spec support, inspects the site, defines tool contracts, implements them against your existing form logic, and validates. No dedicated commands.
 
-**Coding-agent loop (paid plans).** `ploy site code-sync init`, clone, edit, push to `main`, `ploy site code-sync sync`, then `ploy site publish --wait`. Bringing your own repo requires Ploy's Astro shape (Astro 6, `@astrojs/cloudflare`, a `package.json` named `ploy-web`); other frameworks have to be ported.
+**Coding-agent loop.** Free on every plan when set up through the CLI. Connect GitHub through the OAuth step in the dashboard first.
+
+```bash
+ploy site code-sync init
+git clone https://github.com/<owner>/<repo>.git
+cd <repo>
+# make changes on main
+git pull --rebase origin main
+git push origin main
+ploy site code-sync sync
+ploy site publish --target staging --json
+```
+
+Without GitHub, `ploy site git clone <directory>` and `ploy site git sync` give source access on every plan (Member role or higher); syncing doesn't publish. Bringing your own repo requires Ploy's Astro shape (Astro 6, `@astrojs/cloudflare`, a `package.json` named `ploy-web`); other frameworks have to be ported.
 
 ## Tradeoffs
 
-- **Hosting is Ploy-only**, and routing means Ploy's edge sits in front of your whole domain. Source access is via Code Sync on paid plans only, in Ploy's Astro shape; there's no documented self-hosting path.
+- **Hosting is Ploy-only**, and routing means Ploy's edge sits in front of your whole domain. Source access is via Code Sync or `ploy site git` (both work on every plan when set up through the CLI), in Ploy's Astro shape; there's no documented self-hosting path.
 - **Export is limited.** PloyDB CSV export caps at 10,000 rows, and Ploy itself calls it not a lossless backup.
 - **Marketing sites, not apps or stores.** Carts, checkout, and authenticated apps stay elsewhere and get proxied.
 - **Young product.** GA in June 2026, CLI at 0.16.x; some marketed features (localization, AEO citation tracking, A/B testing) aren't in the docs yet. Ploy's own comparison page suggests Webflow when heavy programmatic SEO or ecommerce is the core motion.
