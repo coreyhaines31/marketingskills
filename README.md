@@ -38,35 +38,23 @@ Skills are markdown files that give AI agents specialized knowledge and workflow
 
 Skills reference each other and build on shared context. The `product-marketing` skill is the foundation — every other skill checks it first to understand your product, audience, and positioning before doing anything.
 
-```
-                            ┌──────────────────────────────────────┐
-                            │          product-marketing           │
-                            │    (read by all other skills first)  │
-                            └──────────────────┬───────────────────┘
-                                               │
-    ┌──────────────┬─────────────┬─────────────┼─────────────┬──────────────┬──────────────┐
-    ▼              ▼             ▼             ▼             ▼              ▼              ▼
-┌──────────┐ ┌──────────┐ ┌──────────┐ ┌────────────┐ ┌──────────┐ ┌─────────────┐ ┌───────────┐
-│  SEO &   │ │   CRO    │ │Content & │ │  Paid &    │ │ Growth & │ │  Sales &    │ │ Strategy  │
-│ Content  │ │          │ │   Copy   │ │Measurement │ │Retention │ │    GTM      │ │           │
-├──────────┤ ├──────────┤ ├──────────┤ ├────────────┤ ├──────────┤ ├─────────────┤ ├───────────┤
-│seo-audit │ │cro       │ │copywritin│ │ads         │ │referrals │ │revops       │ │mktg-ideas │
-│ai-seo    │ │signup    │ │copy-edit │ │ad-creative │ │free-tools│ │sales-enable │ │mktg-psych │
-│site-arch │ │onboarding│ │cold-email│ │ab-testing  │ │churn-    │ │launch       │ │customer-  │
-│programm  │ │popups    │ │emails    │ │analytics   │ │ prevent  │ │pricing      │ │ research  │
-│schema    │ │paywalls  │ │social    │ │            │ │community │ │competitors  │ │reverse-   │
-│content   │ │          │ │video     │ │            │ │lead-magnt│ │comp-profile │ │ eng-mktg  │
-│aso       │ │          │ │image     │ │            │ │co-mktg   │ │directory    │ │           │
-│link-build│ │          │ │sms       │ │            │ │          │ │prospecting  │ │           │
-└────┬─────┘ └────┬─────┘ └────┬─────┘ └─────┬──────┘ └────┬─────┘ └──────┬──────┘ └─────┬─────┘
-     │            │            │              │             │              │              │
-     └────────────┴─────┬──────┴──────────────┴─────────────┴──────────────┴──────────────┘
-                        │
-         Skills cross-reference each other:
-           copywriting ↔ cro ↔ ab-testing
-           revops ↔ sales-enablement ↔ cold-email
-           seo-audit ↔ schema ↔ ai-seo
-           customer-research → copywriting, cro, competitors
+```mermaid
+flowchart TD
+    PM["<b>product-marketing</b><br/><i>(read by all other skills first)</i>"]
+
+    PM --> SEO & CRO & CC & PAID & GR & GTM & STRAT
+
+    SEO["<b>SEO &amp; Content</b><br/><br/>seo-audit<br/>ai-seo<br/>site-arch<br/>programm<br/>schema<br/>content<br/>aso<br/>link-build"]
+    CRO["<b>CRO</b><br/><br/>cro<br/>signup<br/>onboarding<br/>popups<br/>paywalls"]
+    CC["<b>Content &amp; Copy</b><br/><br/>copywriting<br/>copy-edit<br/>cold-email<br/>emails<br/>social<br/>video<br/>image<br/>sms"]
+    PAID["<b>Paid &amp; Measurement</b><br/><br/>ads<br/>ad-creative<br/>ab-testing<br/>analytics"]
+    GR["<b>Growth &amp; Retention</b><br/><br/>referrals<br/>free-tools<br/>churn-prevent<br/>community<br/>lead-magnet<br/>co-mktg"]
+    GTM["<b>Sales &amp; GTM</b><br/><br/>revops<br/>sales-enable<br/>launch<br/>pricing<br/>competitors<br/>comp-profile<br/>directory<br/>prospecting"]
+    STRAT["<b>Strategy</b><br/><br/>mktg-ideas<br/>mktg-psych<br/>customer-research<br/>reverse-eng-mktg"]
+
+    SEO & CRO & CC & PAID & GR & GTM & STRAT --> XREF
+
+    XREF["<b>Skills cross-reference each other</b><br/><br/>copywriting ↔ cro ↔ ab-testing<br/>revops ↔ sales-enablement ↔ cold-email<br/>seo-audit ↔ schema ↔ ai-seo<br/>customer-research → copywriting, cro, competitors"]
 ```
 
 See each skill's **Related Skills** section for the full dependency map.
