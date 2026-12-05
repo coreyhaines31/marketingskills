@@ -6,14 +6,14 @@
 
 AI marketing platform built around a hosted website builder. An in-app agent builds and edits pages, writes copy, runs research and analysis, and publishes; Ploybooks (markdown runbooks the agent executes) automate recurring work on a schedule or from a webhook. Built by a team led by Webflow's former CTO; generally available since June 2026.
 
-Facts below were checked against [docs.ploy.ai](https://docs.ploy.ai) and [ploy.ai/pricing](https://ploy.ai/pricing) on 2026-10-02. Ploy ships fast, so re-check anything an answer depends on.
+Facts below were checked against [docs.ploy.ai](https://docs.ploy.ai) and [ploy.ai/pricing](https://ploy.ai/pricing) on 2026-10-02. The MCP server, publishing to Preview, and Code Sync plan access were re-checked on 2026-12-02 against [docs.ploy.ai/mcp](https://docs.ploy.ai/mcp), the [CLI reference](https://docs.ploy.ai/cli/reference), [Code Sync docs](https://docs.ploy.ai/integrations/code-sync-github), and Ploy's Nov 24 corrections. Ploy ships fast, so re-check anything an answer depends on.
 
 ## Capabilities
 
 | Integration | Available | Notes |
 |-------------|-----------|-------|
 | API | Partial | No general public API for sites, pages, or publishing (the CLI is the management surface). Two public APIs exist: the [PloyDB external API](https://docs.ploy.ai/database/external-apps) for reading and writing database rows, and a migration-estimate endpoint (`GET https://ploy.ai/agent-tools/migration-estimate?url=`, spec at `/.well-known/api-catalog`). Inbound [webhooks](https://docs.ploy.ai/webhooks) only |
-| MCP | – | No Ploy MCP server. Ploy can *add* WebMCP to your site through a Ploybook (see below), which is a different thing |
+| MCP | ✓ | Remote MCP server (Streamable HTTP) at `https://ploy.ai/api/mcp`, signed in with OAuth: [docs.ploy.ai/mcp](https://docs.ploy.ai/mcp). Separately, Ploy can *add* WebMCP to your site through a Ploybook (see below), which is a different thing |
 | CLI | ✓ | Standalone binary (macOS/Linux): sites, publishing, domains, routing, PloyDB, Ploybooks, forms, variables and secrets, Code Sync — [docs.ploy.ai/cli](https://docs.ploy.ai/cli) |
 | Agent skill | ✓ | [`Ploy-AI/ploy-tools`](https://github.com/Ploy-AI/ploy-tools) (MIT): a `ploy-site` skill for building or migrating into Ploy's Astro starter. `npx skills add Ploy-AI/ploy-tools`, or as a Claude Code plugin |
 
@@ -37,17 +37,18 @@ Facts below were checked against [docs.ploy.ai](https://docs.ploy.ai) and [ploy.
 | Price | $0 | $50/mo | $300/mo | Custom |
 | Credits | 500/day, capped at 2,000 | 4,000/mo | 24,000/mo | Custom |
 | Custom domains | None | 1 domain family | 5 | Custom |
-| Code Sync (source via GitHub) | No | Yes | Yes | Yes |
+| Code Sync (source via GitHub) | Yes, via CLI | Yes | Yes | Yes |
 | Visitor enrichment | None | 50/mo | 1,000/mo | Custom |
 | Ad, HubSpot, Attio integrations | No | No | Yes | Yes |
 
-Credits don't roll over. AI credits, visitor enrichment, and contact lookups are metered separately. Scheduled Ploybooks and project check-ins use credits even when nobody's in the workspace.
+Code Sync is free on every plan when you set it up with `ploy site code-sync init`; connecting it from Workspace Settings in the app needs a paid plan. Credits don't roll over. AI credits, visitor enrichment, and contact lookups are metered separately. Scheduled Ploybooks and project check-ins use credits even when nobody's in the workspace.
 
 ## Authentication
 
 - **Interactive:** `ploy login` (browser) or `ploy login --with-device` (device flow for SSH or remote machines).
 - **Headless and CI:** a workspace API token (Settings → Developer → API tokens) exported as `PLOY_API_TOKEN`. Tokens are pinned to one workspace, expire after 30, 90, or 365 days, are rate-limited to 60 requests a minute, and are never written to disk. Keep them in a secret manager, never in the repo.
 - **PloyDB API:** a per-table access key sent as `Authorization: Bearer <key>`.
+- **MCP:** no API key or token. Add the server URL, sign in to Ploy, and approve access. The MCP server rejects workspace API tokens.
 
 ## Common agent workflows
 
@@ -61,15 +62,19 @@ ploy workspace use --id <workspace-id>
 ploy site use --id <site-id>
 ```
 
-**Publish and verify.** The CLI has no staging target: `ploy site publish` always goes to production (preview-only publishing exists in the app). Roll back from the Deploys screen in the UI (no CLI command).
+**Connect over MCP.** Add `https://ploy.ai/api/mcp` as a remote MCP server in your agent, sign in to Ploy, and approve access. Permissions include Chat with agents, Read workspace data, Write workspace data, and Publish sites to production. From the connected tool you can start or continue chats with Ploy's Agent, read sites, forms, documents, and company visitors, manage databases, and publish the site. The publish permission covers production, so review changes before an agent publishes.
+
+**Publish and verify.** In CLI 0.21.0 and later, `ploy site publish --target staging` deploys to Preview first, and `--target production` deploys to the live site. Production is the default, so pass `--target` explicitly and review on Preview before you publish to production. Preview uses its own Variables and Secrets. Roll back from the Deploys screen in the UI (no CLI command).
 
 ```bash
-ploy --dry-run site publish
-ploy site publish --wait --json          # returns an operationId
-ploy site publish-status <operationId> --json
+ploy --dry-run site publish --target production
+ploy site publish --target staging --json          # returns an operationId
+ploy site publish --status --op <operationId> --target staging --json
+ploy site publish --target production --json
+ploy site publish --status --target production --json
 ```
 
-If `--wait` gives up on a rate limit, the publish keeps running; check `publish-status`.
+A start that exits `0` means the publish was accepted, not that it finished. Rerun `--status` until it reports `succeeded` or `failed`; without `--op` it checks the latest publish for that target.
 
 **Connect a custom domain** (needs Admin or Owner)
 
@@ -104,11 +109,24 @@ Then have the agent (or a Ploybook) build one dynamic template route over the ta
 
 **Add WebMCP to the site.** Run the "Make your website agent-ready with WebMCP" Ploybook. It checks spec support, inspects the site, defines tool contracts, implements them against your existing form logic, and validates. No dedicated commands.
 
-**Coding-agent loop (paid plans).** `ploy site code-sync init`, clone, edit, push to `main`, `ploy site code-sync sync`, then `ploy site publish --wait`. Bringing your own repo requires Ploy's Astro shape (Astro 6, `@astrojs/cloudflare`, a `package.json` named `ploy-web`); other frameworks have to be ported.
+**Coding-agent loop.** Free on every plan when set up through the CLI. Connect GitHub through the OAuth step in the dashboard first.
+
+```bash
+ploy site code-sync init
+git clone https://github.com/<owner>/<repo>.git
+cd <repo>
+# make changes on main
+git pull --rebase origin main
+git push origin main
+ploy site code-sync sync
+ploy site publish --target staging --json
+```
+
+Without GitHub, `ploy site git clone <directory>` and `ploy site git sync` give source access on every plan (Member role or higher); syncing doesn't publish. Bringing your own repo requires Ploy's Astro shape (Astro 6, `@astrojs/cloudflare`, a `package.json` named `ploy-web`); other frameworks have to be ported.
 
 ## Tradeoffs
 
-- **Hosting is Ploy-only**, and routing means Ploy's edge sits in front of your whole domain. Source access is via Code Sync on paid plans only, in Ploy's Astro shape; there's no documented self-hosting path.
+- **Hosting is Ploy-only**, and routing means Ploy's edge sits in front of your whole domain. Source access is via Code Sync or `ploy site git` (both work on every plan when set up through the CLI), in Ploy's Astro shape; there's no documented self-hosting path.
 - **Export is limited.** PloyDB CSV export caps at 10,000 rows, and Ploy itself calls it not a lossless backup.
 - **Marketing sites, not apps or stores.** Carts, checkout, and authenticated apps stay elsewhere and get proxied.
 - **Young product.** GA in June 2026, CLI at 0.16.x; some marketed features (localization, AEO citation tracking, A/B testing) aren't in the docs yet. Ploy's own comparison page suggests Webflow when heavy programmatic SEO or ecommerce is the core motion.
@@ -127,6 +145,7 @@ Then have the agent (or a Ploybook) build one dynamic template route over the ta
 - Site: https://ploy.ai
 - Docs: https://docs.ploy.ai (index at https://docs.ploy.ai/llms.txt)
 - CLI reference: https://docs.ploy.ai/cli/reference
+- MCP server: https://docs.ploy.ai/mcp
 - Agent skill: https://github.com/Ploy-AI/ploy-tools
 - Pricing: https://ploy.ai/pricing
 - Support: support@ploy.ai
