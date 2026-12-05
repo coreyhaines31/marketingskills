@@ -30,6 +30,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | ◆ AISA | SEO, search & social data | [aisa.md](integrations/aisa.md) |
 | ◆ Omnia | AI search visibility (AEO) | [omnia.md](integrations/omnia.md) |
 | ◆ Livestorm | Webinars & virtual events | [livestorm.md](integrations/livestorm.md) |
+| ◆ AXL | AI-native sales & marketing OS | [axl.md](integrations/axl.md) |
 <!-- PARTNERS:END -->
 
 <!-- The table above is generated from partners.json — run `node scripts/sync-partners.mjs`. -->
@@ -43,6 +44,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | ◆ converly | Conversion Tracking | ✓ | ✓ | ✓ | ✓ | [converly.md](integrations/converly.md) |
 | ◆ ploy | Website | ✓ | - | ✓ | - | [ploy.md](integrations/ploy.md) |
 | ◆ aisa | SEO / Data APIs | ✓ | ✓ | ✓ | - | [aisa.md](integrations/aisa.md) |
+| ◆ axl | CRM / Automation | ✓ | ✓ | - | - | [axl.md](integrations/axl.md) |
 | ga4 | Analytics | ✓ | ✓ | [✓](clis/ga4.js) | ✓ | [ga4.md](integrations/ga4.md) |
 | mixpanel | Analytics | ✓ | ✓ | [✓](clis/mixpanel.js) | ✓ | [mixpanel.md](integrations/mixpanel.md) |
 | amplitude | Analytics | ✓ | ✓ | [✓](clis/amplitude.js) | ✓ | [amplitude.md](integrations/amplitude.md) |
@@ -756,6 +758,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **hermoso** - Image and video ads, ad library lookups, and posting to connected social accounts
 - **seomator** - Local SEO audit engine over stdio (open source)
 - **magister** - Connected marketing accounts, AI visibility checks, site audits, keyword research (house tool)
+- **◆ axl** - Hosted CRM, pages, email, booking, webinars and automations on one customer record (OAuth)
 - **agent-press-wire** - Press release publishing and newswire distribution (paid per call)
 - **socialtoai** - Public posts, comments, profiles, and trending lists on 18 social platforms (OAuth or API key)
 
