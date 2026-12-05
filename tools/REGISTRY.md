@@ -137,6 +137,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | signalshelf | Competitive Intelligence | ✓ | ✓ | - | - | [signalshelf.md](integrations/signalshelf.md) |
 | parallel | AI Search | ✓ | ✓ | [✓](clis/parallel.js) | ✓ | [parallel.md](integrations/parallel.md) |
 | exa | AI Search | ✓ | ✓ | [✓](clis/exa.js) | ✓ | [exa.md](integrations/exa.md) |
+| keenable | AI Search | ✓ | ✓ | [✓](clis/keenable.js) | ✓ | [keenable.md](integrations/keenable.md) |
 | specstream | AI Search | ✓ | ✓ | ✓ | ✓ | [specstream.md](integrations/specstream.md) |
 | firehose | Competitive Intelligence | ✓ | - | - | - | [firehose.md](integrations/firehose.md) |
 | calven | Competitive Intelligence | - | ✓ | - | - | [calven.md](integrations/calven.md) |
@@ -627,6 +628,7 @@ AI-powered web search APIs built for LLMs and agents. Return structured results 
 |------|----------|-------|
 | **parallel** | Web search with source passages and URL extraction | Anonymous Unified MCP access; optional account key; native CLI |
 | **exa** | Neural/semantic web search, content research, competitor discovery | Search + findSimilar + Contents; MCP and SDKs available |
+| **keenable** | Web search with page text in results; any URL as clean markdown | Search + Fetch; keyed CLI, opt-in keyless tier; MCP and SDKs available |
 | **specstream** | Lists of companies, people or places with a source URL on every value; live web search; page text extraction | Search + Extract + Deep Search; MCP, CLI and SDKs available |
 
 **Choosing**: Exa for neural search over the open web — content research, competitor/similar-page discovery, link prospecting, news monitoring, and audience research. Pairs well with seo-audit, content-strategy, and competitor-profiling skills.

@@ -60,6 +60,10 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ## Recent Changes
 
+### 2.14.32 (2026-12-05)
+
+Add an optional standalone Keenable CLI for web search and URL fetch, with an integration guide, registry entries and CLI contract tests. Keyless use is opt-in per call. Existing skills and providers are unchanged.
+
 ### 2.14.31 (2026-12-02)
 
 New Verified Partner: AXL, a paid Skill Partner. The guide is at `tools/integrations/axl.md`, and AXL is in `partners.json`, the README partner list, and the registry.
