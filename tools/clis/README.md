@@ -80,6 +80,7 @@ Every CLI reads credentials from environment variables:
 | `onesignal` | `ONESIGNAL_REST_API_KEY`, `ONESIGNAL_APP_ID` |
 | `optimizely` | `OPTIMIZELY_API_KEY` |
 | `outreach` | `OUTREACH_ACCESS_TOKEN` |
+| `keenable` | `KEENABLE_API_KEY` (or pass `--keyless` for the public tier) |
 | `parallel` | `PARALLEL_API_KEY` (optional); `PARALLEL_DISABLED=1` blocks network |
 | `paddle` | `PADDLE_API_KEY`, `PADDLE_SANDBOX` (optional) |
 | `partnerstack` | `PARTNERSTACK_PUBLIC_KEY`, `PARTNERSTACK_SECRET_KEY` |
@@ -198,6 +199,7 @@ DOMAINS=$(rewardful affiliates list | jq -r '.data[].email')
 | `onesignal.js` | Push | [OneSignal](https://onesignal.com) |
 | `optimizely.js` | A/B Testing | [Optimizely](https://optimizely.com) |
 | `outreach.js` | Sales Engagement | [Outreach](https://outreach.io) |
+| `keenable.js` | AI Search | [Keenable](../integrations/keenable.md) |
 | `parallel.js` | AI Search | [Parallel](../integrations/parallel.md) |
 | `paddle.js` | Payments | [Paddle](https://paddle.com) |
 | `partnerstack.js` | Affiliate | [PartnerStack](https://partnerstack.com) |
