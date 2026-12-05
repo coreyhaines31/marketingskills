@@ -59,6 +59,7 @@ Domains verified live on 2026-10-02. Re-check before submitting (see the safety 
 | **Launch Streak** | launchstreak.dev | ~51 | — | Free account, dofollow claimed. **Never `launchstreak.com` (for sale)** |
 | **ConfettiSaaS** | confettisaas.com | ~47 | — | Appears free; email approval |
 | **IndieTool** | indietool.io | ~46 | — | Submit flow unverified |
+| **RoboDebut** | robodebut.com | — | — | Free listing with a dofollow link, after manual review. Needs its badge as a followed link in the homepage's raw HTML (JavaScript isn't run), on your own domain. Agents submit through its remote MCP server (`robodebut.com/api/mcp`) or a JSON API, with no account or web form |
 | **DiscoverLaunches** | discoverlaunches.com | ~27 | — | Free weekly launch after upvoting 3 launches and one comment; dofollow while their badge stays up, or $9 one-time |
 | **Launchator** | launchator.com | — | — | Free listing with a dofollow link, kept as long as your homepage links back to launchator.com (a site-wide footer link works). Agents can submit through its remote MCP server (`launchator.com/api/mcp`) instead of a web form. Launched 2026-10 |
 
