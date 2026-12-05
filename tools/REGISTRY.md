@@ -27,9 +27,10 @@ Anyone — including tool makers and partners — may contribute content that na
 |---------|----------|-------|
 | ◆ Converly | Conversion tracking / attribution | [converly.md](integrations/converly.md) |
 | ◆ Ploy | AI website & growth platform | [ploy.md](integrations/ploy.md) |
-| ◆ AIsa | SEO, search & social data | [aisa.md](integrations/aisa.md) |
+| ◆ AISA | SEO, search & social data | [aisa.md](integrations/aisa.md) |
 | ◆ Omnia | AI search visibility (AEO) | [omnia.md](integrations/omnia.md) |
 | ◆ Livestorm | Webinars & virtual events | [livestorm.md](integrations/livestorm.md) |
+| ◆ AXL | AI-native sales & marketing OS | [axl.md](integrations/axl.md) |
 <!-- PARTNERS:END -->
 
 <!-- The table above is generated from partners.json — run `node scripts/sync-partners.mjs`. -->
@@ -43,6 +44,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | ◆ converly | Conversion Tracking | ✓ | ✓ | ✓ | ✓ | [converly.md](integrations/converly.md) |
 | ◆ ploy | Website | ✓ | - | ✓ | - | [ploy.md](integrations/ploy.md) |
 | ◆ aisa | SEO / Data APIs | ✓ | ✓ | ✓ | - | [aisa.md](integrations/aisa.md) |
+| ◆ axl | CRM / Automation | ✓ | ✓ | - | - | [axl.md](integrations/axl.md) |
 | ga4 | Analytics | ✓ | ✓ | [✓](clis/ga4.js) | ✓ | [ga4.md](integrations/ga4.md) |
 | mixpanel | Analytics | ✓ | ✓ | [✓](clis/mixpanel.js) | ✓ | [mixpanel.md](integrations/mixpanel.md) |
 | amplitude | Analytics | ✓ | ✓ | [✓](clis/amplitude.js) | ✓ | [amplitude.md](integrations/amplitude.md) |
@@ -54,6 +56,8 @@ Anyone — including tool makers and partners — may contribute content that na
 | semrush | SEO | ✓ | ✓ | [✓](clis/semrush.js) | - | [semrush.md](integrations/semrush.md) |
 | ahrefs | SEO | ✓ | ✓ | [✓](clis/ahrefs.js) | - | [ahrefs.md](integrations/ahrefs.md) |
 | dataforseo | SEO | ✓ | - | [✓](clis/dataforseo.js) | ✓ | [dataforseo.md](integrations/dataforseo.md) |
+| seomator | SEO | - | ✓ | ✓ | ✓ | [seomator.md](integrations/seomator.md) |
+| app-store-connect-cli | App Store | - | - | ✓ | - | [app-store-connect-cli.md](integrations/app-store-connect-cli.md) |
 | goanyapi | SEO / Data APIs | ✓ | ✓ | [✓](clis/goanyapi.js) | - | [goanyapi.md](integrations/goanyapi.md) |
 | keywords-everywhere | SEO | ✓ | - | [✓](clis/keywords-everywhere.js) | - | [keywords-everywhere.md](integrations/keywords-everywhere.md) |
 | rankparse | SEO | ✓ | ✓ | [✓](clis/rankparse.js) | - | [rankparse.md](integrations/rankparse.md) |
@@ -133,6 +137,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | signalshelf | Competitive Intelligence | ✓ | ✓ | - | - | [signalshelf.md](integrations/signalshelf.md) |
 | parallel | AI Search | ✓ | ✓ | [✓](clis/parallel.js) | ✓ | [parallel.md](integrations/parallel.md) |
 | exa | AI Search | ✓ | ✓ | [✓](clis/exa.js) | ✓ | [exa.md](integrations/exa.md) |
+| specstream | AI Search | ✓ | ✓ | ✓ | ✓ | [specstream.md](integrations/specstream.md) |
 | firehose | Competitive Intelligence | ✓ | - | - | - | [firehose.md](integrations/firehose.md) |
 | calven | Competitive Intelligence | - | ✓ | - | - | [calven.md](integrations/calven.md) |
 | sparktoro | Audience Research | - | - | - | - | [sparktoro.md](integrations/sparktoro.md) |
@@ -202,6 +207,7 @@ Search engine optimization tools for keyword research, rank tracking, and site a
 | **goanyapi** | SERP + keyword + backlink + Google Ads transparency from one key | Credit-based, MCP available |
 | **keywords-everywhere** | Quick keyword research, traffic estimates | Credit-based |
 | **rankparse** | Cheap, agent-friendly backlinks + domain data | Credit-based, MCP available |
+| **[seomator](integrations/seomator.md)** | A local, repeatable technical audit an agent or CI job can run | Open source, free, CLI + local MCP; no search-traffic data |
 
 **Choosing**: Google Search Console is free and is the only source of Google's own data for your site. Semrush and Ahrefs fit competitive research. DataForSEO fits programmatic SERP data. Keywords Everywhere fits quick keyword lookups. RankParse fits agent workflows where per-call cost matters (backlinks, domain authority, tech stack).
 
@@ -456,6 +462,16 @@ Programmatic page extraction for **individual public business sites** — not fo
 
 **Choosing**: Firecrawl fits static-ish pages and structured extraction. Browserbase fits sites that require JS rendering, form interaction, cookie consent, or auth, and jobs where session recordings help with debugging. **For both: discovery happens on platforms (manual browser); extraction happens on the prospect's own website URL.** Don't point either tool at LinkedIn, Google Maps, Yelp, or similar.
 
+### App Store
+
+Reading and managing an app's own App Store presence.
+
+| Tool | Fits | Notes |
+|------|------|-------|
+| **[app-store-connect-cli](integrations/app-store-connect-cli.md)** | The user's own iOS or macOS app: reviews by rating and country, ratings, review summaries, weekly numbers, listing metadata | Open source CLI over Apple's API; `--read-only` mode; Apple only, no competitor data |
+
+**Choosing**: For the user's own Apple app, read App Store Connect through the CLI or the web console. For public reviews of any app, including competitors and Google Play, see signalshelf under Competitive Intelligence. Google Play's own data comes from Google Play Console.
+
 ### Reviews
 
 Review management and social proof platforms. For honest invitation programs, response triage, and permissioned testimonial reuse, use the referrals skill's [review programs reference](https://github.com/coreyhaines31/marketingskills/blob/main/skills/referrals/references/review-programs.md). Platform incentive and collection rules differ; consult its conditional policy reference before a campaign.
@@ -611,6 +627,7 @@ AI-powered web search APIs built for LLMs and agents. Return structured results 
 |------|----------|-------|
 | **parallel** | Web search with source passages and URL extraction | Anonymous Unified MCP access; optional account key; native CLI |
 | **exa** | Neural/semantic web search, content research, competitor discovery | Search + findSimilar + Contents; MCP and SDKs available |
+| **specstream** | Lists of companies, people or places with a source URL on every value; live web search; page text extraction | Search + Extract + Deep Search; MCP, CLI and SDKs available |
 
 **Choosing**: Exa for neural search over the open web — content research, competitor/similar-page discovery, link prospecting, news monitoring, and audience research. Pairs well with seo-audit, content-strategy, and competitor-profiling skills.
 
@@ -739,7 +756,9 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **calendly** - Availability and booking links
 - **admakeai** - Ad images, UGC video ads and Meta Ad Library lookups
 - **hermoso** - Image and video ads, ad library lookups, and posting to connected social accounts
+- **seomator** - Local SEO audit engine over stdio (open source)
 - **magister** - Connected marketing accounts, AI visibility checks, site audits, keyword research (house tool)
+- **◆ axl** - Hosted CRM, pages, email, booking, webinars and automations on one customer record (OAuth)
 - **agent-press-wire** - Press release publishing and newswire distribution (paid per call)
 - **socialtoai** - Public posts, comments, profiles, and trending lists on 18 social platforms (OAuth or API key)
 
@@ -755,9 +774,9 @@ To use MCP tools, ensure the appropriate MCP server is configured in your enviro
 
 Use Composio when you need MCP access to OAuth-heavy tools. Prefer native MCP servers (GA4, Stripe, Mailchimp, etc.) when available — they have deeper coverage.
 
-### AIsa Data Access
+### AISA Data Access
 
-[◆ AIsa](integrations/aisa.md) offers access to supported SEO, search, social, and company-data providers through one account. Check operation coverage, account access, and pricing before choosing it alongside direct provider connections or manual exports. Its data access serves a different need from connecting existing SaaS accounts through Composio.
+[◆ AISA](integrations/aisa.md) offers access to supported SEO, search, social, and company-data providers through one account. Check operation coverage, account access, and pricing before choosing it alongside direct provider connections or manual exports. Its data access serves a different need from connecting existing SaaS accounts through Composio.
 
 - **Quick start**: [tools/aisa/README.md](aisa/README.md)
 - **Coverage and alternatives**: [tools/aisa/coverage-map.md](aisa/coverage-map.md)

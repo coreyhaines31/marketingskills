@@ -31,13 +31,13 @@
     },
     {
       "id": "aisa",
-      "name": "AIsa",
+      "name": "AISA",
       "url": "https://aisa.one",
       "category": "SEO, search & social data",
       "categoryShort": "SEO, search & social data",
       "tier": "skill-partner",
       "tagline": "One API key for SEO and marketing data",
-      "blurb": "One AIsa key, pay as you go, instead of a subscription to every data platform. Agents get SEO, search, social, and market data from Similarweb, Semrush, Ahrefs, DataForSEO, Tavily, Reddit, X, and more through REST or MCP, and pay only for the calls they make.",
+      "blurb": "One AISA key, pay as you go, instead of a subscription to every data platform. Agents get SEO, search, social, and market data from Similarweb, Semrush, Ahrefs, DataForSEO, Tavily, Reddit, X, and more through REST or MCP, and pay only for the calls they make.",
       "logoUrl": "https://aisa.one/favicon.svg",
       "integration": "tools/integrations/aisa.md",
       "active": true,
@@ -68,6 +68,20 @@
       "blurb": "Browser-based platform for webinars, virtual events, and online meetings, with registration pages, live engagement, recordings, and analytics. A REST API, webhooks, and an official MCP server let agents create events, manage registrants, and pull attendance data.",
       "logoUrl": "https://www.datocms-assets.com/1127/1633449106-logo-livestorm.png",
       "integration": "tools/integrations/livestorm.md",
+      "active": true,
+      "noRef": true
+    },
+    {
+      "id": "axl",
+      "name": "AXL",
+      "url": "https://axl.tech",
+      "category": "CRM, automation & customer operations",
+      "categoryShort": "AI-native sales & marketing OS",
+      "tier": "skill-partner",
+      "tagline": "AI-native sales & marketing OS",
+      "blurb": "Comes with a hosted MCP server. Agents can build and operate connected websites, CRM, booking, payments, email campaigns, AI chatbots, messaging, courses, live and automated webinars, video hosting and automations from one customer history.",
+      "logoUrl": "https://raw.githubusercontent.com/axlhq/business-stack/main/assets/axl-icon.png",
+      "integration": "tools/integrations/axl.md",
       "active": true,
       "noRef": true
     }
