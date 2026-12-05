@@ -1,6 +1,6 @@
 # SortViral
 
-Finds the outlier posts and recurring formats of any TikTok, Instagram, YouTube, Facebook (Reels) or Pinterest creator: it loads the creator's posts and scores each one against that creator's usual views. Useful when a content or competitor task needs what is working for a competitor, a creator in the category, or a search term right now. Free, no API key.
+TikTok, Instagram and YouTube MCP server: sorts any creator's posts by views and finds the viral outliers. It loads a creator's TikTok, Instagram, YouTube, Facebook (Reels) or Pinterest posts, sorts them by views, scores each one against the creator's usual (an outlier score), and returns them so an agent can find the formats that keep beating it. Useful when a content or competitor task needs what is working for a competitor, a creator in the category, or a search term right now. Free, no API key.
 
 It runs in the user's own Chrome through the free SortViral Chrome extension, signed in as them, and is read-only: it never posts, likes, follows or messages.
 

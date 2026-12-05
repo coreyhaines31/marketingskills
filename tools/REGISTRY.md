@@ -548,7 +548,7 @@ Traffic analytics, competitor benchmarking, and market research.
 | **getyoutubetranscript** | YouTube transcripts, video and channel search, a channel's or playlist's full video list | API + MCP + CLI; credit-based; YouTube only, captions not speech-to-text |
 | **scrapewhale** | Traffic estimates, SEO metrics, Meta and Google ad libraries, social profiles, Google results and AI Overviews for a brand from one key | API + MCP; credit-based; not for LinkedIn, Maps or people data |
 | **signalshelf** | Public reviews and news about a product or competitor (App Store, Google Play, Trustpilot, Amazon ratings, Google News) | API + MCP; credit-based; Trustpilot review text only for companies with review widgets; not for LinkedIn, Google Maps, or people data |
-| **sortviral** | A creator's or competitor's outlier posts and recurring formats, each post scored against that creator's usual views (TikTok, Instagram, YouTube, Facebook Reels, Pinterest) | MCP only (local, `npx -y sortviral-mcp`); free, no API key; needs the SortViral Chrome extension and runs in the user's own Chrome; read-only |
+| **sortviral** | Any creator's or competitor's posts sorted by views, with viral outliers and recurring formats, each post scored against that creator's usual views (TikTok, Instagram, YouTube, Facebook Reels, Pinterest) | MCP only (local, `npx -y sortviral-mcp`); free, no API key; needs the SortViral Chrome extension and runs in the user's own Chrome; read-only |
 
 **Choosing**: Similarweb for competitor traffic analysis and market benchmarking.
 
