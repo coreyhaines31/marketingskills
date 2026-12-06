@@ -6,7 +6,7 @@ Current versions of all skills. Agents can compare against local versions to che
 |-------|---------|--------------|
 | ab-testing | 2.0.7 | 2026-11-09 |
 | ad-creative | 2.13.5 | 2026-11-19 |
-| ai-seo | 2.13.0 | 2026-12-06 |
+| ai-seo | 2.13.1 | 2026-12-06 |
 | analytics | 2.3.0 | 2026-12-06 |
 | aso | 2.1.0 | 2026-11-23 |
 | attribution | 1.2.0 | 2026-12-06 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.41 (2026-12-06)
+
+- **ai-seo** (2.13.0 → 2.13.1): explain EEA aggregator/supplier AI eligibility and the visibility trade-off of the separate worldwide Search generative AI control (#1130).
 
 ### 2.14.40 (2026-12-06)
 
