@@ -2,7 +2,7 @@
 name: seo-audit
 description: "When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflang, or redirects is right: technical SEO, indexing, Google updates, on-page and titles, Core Web Vitals, local SEO. Start here when someone just says their SEO is bad. For pages at scale, see programmatic-seo. For structured data, see schema. For AI search, see ai-seo."
 metadata:
-  version: 2.2.11
+  version: 2.2.12
 ---
 
 # SEO Audit
@@ -147,6 +147,7 @@ Once the foundations are sound, the fastest wins are usually pages already ranki
 - Valid SSL certificate
 - No mixed content
 - HTTP → HTTPS redirects
+- **Back-button hijacking:** from a controlled referring page, open key landing pages and ad-destination URLs with representative campaign parameters; press Back immediately and after normal interaction. Confirm it returns to the prior page without forced history entries, redirects, or an unexpected interstitial. Test desktop and mobile with third-party tags active; inspect history/navigation handlers if it fails. Do not generate paid ad clicks for this check. Distinguish normal in-app route history from trapping the visitor. Google's [malicious-practices policy](https://developers.google.com/search/docs/essentials/spam-policies#malicious-practices) covers this behavior, including when a third-party advertising script causes it.
 - HSTS header (bonus)
 
 ### URL Structure
