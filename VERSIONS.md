@@ -6,7 +6,7 @@ Current versions of all skills. Agents can compare against local versions to che
 |-------|---------|--------------|
 | ab-testing | 2.0.7 | 2026-11-09 |
 | ad-creative | 2.13.5 | 2026-11-19 |
-| ai-seo | 2.12.7 | 2026-11-19 |
+| ai-seo | 2.12.8 | 2026-12-06 |
 | analytics | 2.2.7 | 2026-11-19 |
 | aso | 2.1.0 | 2026-11-23 |
 | attribution | 1.1.10 | 2026-11-19 |
@@ -51,7 +51,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | revops | 2.2.6 | 2026-12-06 |
 | sales-enablement | 2.4.4 | 2026-11-17 |
 | schema | 2.0.5 | 2026-11-09 |
-| seo-audit | 2.2.10 | 2026-11-23 |
+| seo-audit | 2.2.11 | 2026-12-06 |
 | signup | 2.0.3 | 2026-11-09 |
 | site-architecture | 2.1.3 | 2026-11-09 |
 | sms | 1.1.4 | 2026-11-19 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.33 (2026-12-06)
+
+- **ai-seo** (2.12.7 → 2.12.8), **seo-audit** (2.2.10 → 2.2.11): require substantive content changes before updating visible dates or `dateModified`, preserve publication dates, and align visible and structured dates. Remove advice that implies a newer date alone improves AI citations (#1120).
 
 ### 2.14.32 (2026-12-06)
 
