@@ -61,6 +61,7 @@ Domains verified live on 2026-10-02. Re-check before submitting (see the safety 
 | **IndieTool** | indietool.io | ~46 | — | Submit flow unverified |
 | **DiscoverLaunches** | discoverlaunches.com | ~27 | — | Free weekly launch after upvoting 3 launches and one comment; dofollow while their badge stays up, or $9 one-time |
 | **Launchator** | launchator.com | — | — | Free listing with a dofollow link, kept as long as your homepage links back to launchator.com (a site-wide footer link works). Agents can submit through its remote MCP server (`launchator.com/api/mcp`) instead of a web form. Launched 2026-10 |
+| **Daily Shipped** | dailyshipped.com | n/a | n/a | Free, no badge or link back required. Link is nofollow by default and becomes dofollow once the maker claims the listing (a tag on their homepage or a DNS record); never sold. Daily editions, a weekly winner by reader votes, the week's launches by email every Friday. Launched 2026-09 |
 
 ---
 
