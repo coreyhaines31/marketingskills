@@ -51,7 +51,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | revops | 2.2.6 | 2026-12-06 |
 | sales-enablement | 2.4.4 | 2026-11-17 |
 | schema | 2.0.5 | 2026-11-09 |
-| seo-audit | 2.2.11 | 2026-12-06 |
+| seo-audit | 2.2.12 | 2026-12-06 |
 | signup | 2.0.3 | 2026-11-09 |
 | site-architecture | 2.1.3 | 2026-11-09 |
 | sms | 1.1.4 | 2026-11-19 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.40 (2026-12-06)
+
+- **seo-audit** (2.2.11 → 2.2.12): test landing and ad-destination pages for back-button hijacking, including third-party tag behavior, with the official spam-policy link (#1129).
 
 ### 2.14.39 (2026-12-06)
 
