@@ -154,6 +154,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | wistia | Video | ✓ | - | [✓](clis/wistia.js) | - | [wistia.md](integrations/wistia.md) |
 | heygen | Video | ✓ | ✓ | - | ✓ | [heygen.md](integrations/heygen.md) |
 | hyperframes | Video | - | - | ✓ | ✓ | [hyperframes.md](integrations/hyperframes.md) |
+| muapi | Video / AI Generation | ✓ | ✓ | [✓](clis/muapi.js) | - | [muapi.md](integrations/muapi.md) |
 | trustpilot | Reviews | ✓ | - | [✓](clis/trustpilot.js) | - | [trustpilot.md](integrations/trustpilot.md) |
 | g2 | Reviews | ✓ | - | [✓](clis/g2.js) | - | [g2.md](integrations/g2.md) |
 | onesignal | Push | ✓ | - | [✓](clis/onesignal.js) | ✓ | [onesignal.md](integrations/onesignal.md) |
@@ -388,8 +389,9 @@ Video hosting, creation, and AI generation.
 | **wistia** | Video hosting, marketing analytics | Best for marketing video hosting |
 | **heygen** | AI avatars, talking-head videos | MCP server available |
 | **hyperframes** | Programmatic video from HTML/CSS | Open source, agent-native |
+| **[muapi](integrations/muapi.md)** | Image, video, audio and lip-sync generation across many hosted models (Kling, Veo, Sora, Seedance, Flux, Midjourney and others) behind one key | API + hosted MCP + CLI; prepaid credits; async jobs; Open Generative AI is its open-source studio UI |
 
-**Choosing**: HeyGen for AI avatar videos (MCP-enabled). Hyperframes for templated, data-driven video from code. Wistia for hosting and analytics.
+**Choosing**: HeyGen for AI avatar videos (MCP-enabled). Hyperframes for templated, data-driven video from code. MuAPI for generating image and video clips from prompts or reference images, with a choice of model per job. Wistia for hosting and analytics.
 
 ### Data Enrichment
 
@@ -752,6 +754,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **calendly** - Availability and booking links
 - **admakeai** - Ad images, UGC video ads and Meta Ad Library lookups
 - **hermoso** - Image and video ads, ad library lookups, and posting to connected social accounts
+- **muapi** - Image, video, audio and lip-sync generation across many hosted models
 - **seomator** - Local SEO audit engine over stdio (open source)
 - **magister** - Connected marketing accounts, AI visibility checks, site audits, keyword research (house tool)
 - **agent-press-wire** - Press release publishing and newswire distribution (paid per call)

@@ -76,6 +76,7 @@ Every CLI reads credentials from environment variables:
 | `mailchimp` | `MAILCHIMP_API_KEY` |
 | `mention-me` | `MENTIONME_API_KEY` |
 | `meta-ads` | `META_ACCESS_TOKEN`, `META_AD_ACCOUNT_ID` |
+| `muapi` | `MUAPI_API_KEY` |
 | `mixpanel` | `MIXPANEL_TOKEN` (ingestion), `MIXPANEL_API_KEY` + `MIXPANEL_SECRET` (query) |
 | `onesignal` | `ONESIGNAL_REST_API_KEY`, `ONESIGNAL_APP_ID` |
 | `optimizely` | `OPTIMIZELY_API_KEY` |
@@ -194,6 +195,7 @@ DOMAINS=$(rewardful affiliates list | jq -r '.data[].email')
 | `mailchimp.js` | Email | [Mailchimp](https://mailchimp.com) |
 | `mention-me.js` | Referral | [Mention Me](https://www.mention-me.com) |
 | `meta-ads.js` | Ads | [Meta Ads](https://www.facebook.com/business/ads) |
+| `muapi.js` | Video / AI Generation | [MuAPI](https://muapi.ai) |
 | `mixpanel.js` | Analytics | [Mixpanel](https://mixpanel.com) |
 | `onesignal.js` | Push | [OneSignal](https://onesignal.com) |
 | `optimizely.js` | A/B Testing | [Optimizely](https://optimizely.com) |
@@ -225,7 +227,7 @@ DOMAINS=$(rewardful affiliates list | jq -r '.data[].email')
 
 ## HTTP request deadlines
 
-HTTP calls in 66 of the CLIs use a 120-second per-request deadline, long enough for slow endpoints such as Firecrawl scrapes (60-second default on Firecrawl's side) and large analytics exports. The Truelist CLI is not covered. Lower or raise it with `--timeout-ms <1-600000>`, for example:
+HTTP calls in 67 of the CLIs use a 120-second per-request deadline, long enough for slow endpoints such as Firecrawl scrapes (60-second default on Firecrawl's side) and large analytics exports. The Truelist CLI is not covered. Lower or raise it with `--timeout-ms <1-600000>`, for example:
 
 ```bash
 node tools/clis/exa.js search --query 'Recent market research' --timeout-ms 30000
