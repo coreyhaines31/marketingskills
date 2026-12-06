@@ -24,7 +24,7 @@ Answer positive replies within minutes during business hours. The research behin
 
 ## Booking
 
-- **Propose two specific times** in their time zone, and include a booking link as a fallback ("or grab any time here"). Two concrete options get a faster yes than a bare link, which can feel like homework.
+- **Propose two specific times** in their time zone using only the sender's actual calendar or explicitly provided availability, and include their real booking link as a fallback ("or grab any time here"). Two concrete options get a faster yes than a bare link, which can feel like homework. If no calendar access or availability was given, do not invent meeting slots or links — insert explicit placeholders or ask the sender before sending.
 - **Send the calendar invite immediately** once they pick, with a one-line agenda.
 - **Confirm the day before** with something useful: the agenda, a relevant case study, or (for an agency) the teardown you'll discuss. Pre-reads raise show rates.
 - **Reminder an hour before**, by email, or by SMS only if they've agreed to texts.
