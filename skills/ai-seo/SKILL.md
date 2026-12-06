@@ -2,7 +2,7 @@
 name: ai-seo
 description: "When the user wants to get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks why AI cites a competitor, which content gets cited, or whether llms.txt or a page format is worth it: AEO, GEO, AI visibility, agent-readable sites. For technical and on-page SEO, see seo-audit. For structured data, see schema."
 metadata:
-  version: 2.12.7
+  version: 2.13.1
 ---
 
 # AI SEO
@@ -100,7 +100,7 @@ Google explicitly says:
 - **Don't chunk content for AI** — write for people, organize with normal headings and paragraphs
 - **Don't write separate content for AI** — that risks "scaled content abuse" spam policy
 - **Helpful, reliable, people-first content** wins — same E-E-A-T standards as regular Search
-- **Measure in Search Console's Generative AI performance report** — impressions in AI Overviews and AI Mode
+- **Measure in Search Console's Generative AI performance reports** — clicks, impressions, and average CTR for Search (AI Overviews and AI Mode) and Discover
 
 **Other AI engines (ChatGPT, Claude, Perplexity, Copilot) behave differently:**
 - They actively reward extractable structure — passages, FAQs, comparison tables, definition blocks
@@ -185,7 +185,7 @@ Audit AI user agents by purpose. Search-discovery, user-triggered retrieval, mod
 - **Search discovery:** `OAI-SearchBot` (ChatGPT), `PerplexityBot`, `Claude-SearchBot`, `meta-webindexer` (Meta AI), and the conventional search crawlers that feed an answer product
 - **User-triggered retrieval:** `ChatGPT-User`, `Claude-User`, `Perplexity-User`, and `meta-externalfetcher`; vendor handling can differ from automatic crawlers, so verify the current documentation
 - **Potential model training:** `GPTBot`, `ClaudeBot`, and `meta-externalagent`
-- **Google product control:** `Google-Extended` controls certain Gemini training and grounding uses of content Google already crawls; it does not affect Google Search inclusion or ranking
+- **Google product controls:** `Google-Extended` covers certain training and grounding uses; Search Console separately controls Search generative AI inclusion. Check the [EEA aggregator/supplier eligibility and control scope](references/platform-ranking-factors.md#eea-aggregator-and-supplier-features) before recommending an opt-out.
 
 Default to one wildcard (`User-agent: *`) rule that allows agents, and add named groups only for deliberate exceptions such as a training opt-out; an allowlist of named crawlers silently excludes agent search APIs that run their own crawlers, and a named group replaces the `*` rules for that bot. Check each relevant user-agent group and any WAF or CDN rules separately. A publisher can allow search discovery while disallowing model-development crawlers; do not infer that blocking a training crawler necessarily blocks citations. See [references/platform-ranking-factors.md](references/platform-ranking-factors.md) for the full robots.txt configuration.
 
@@ -256,10 +256,9 @@ AI systems prefer sources they can trust. Build citation-worthiness.
 - Author bios with relevant expertise
 
 **Freshness signals**
-- "Last updated: [date]" prominently displayed
-- Regular content refreshes (quarterly minimum for competitive topics)
-- Current year references and recent statistics
-- Remove or update outdated information
+- Review time-sensitive facts, examples, pricing, and sources when they change, and record what materially changed. A review schedule alone does not make a page newly updated.
+- Change the visible "Last updated" date and `dateModified` only after substantive content edits. A date/year swap, typo fix, template rebuild, or redeploy alone does not qualify. See Google's [people-first content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content#avoid-creating-search-engine-first-content).
+- Preserve the original `datePublished`. Keep equivalent visible and structured publication/update dates consistent, including timezone when supplied; see [Google's byline-date guidance](https://developers.google.com/search/docs/appearance/publication-dates).
 
 **E-E-A-T alignment**
 - First-hand experience demonstrated
@@ -298,7 +297,7 @@ AI systems cite your own site and the places that talk about you, in proportions
 
 AI agents aren't just answering questions — they're becoming buyers. When an AI agent evaluates tools on behalf of a user, it needs structured, parseable information. If your pricing is locked in a JavaScript-rendered page or a "contact sales" wall, agents will skip you and recommend competitors whose information they can actually read.
 
-**Audit this layer first**: [references/agent-readiness.md](references/agent-readiness.md) — the access/discovery/parseability checklist, free scoring tools (`npx is-agentic`, Frase's checker), Markdown content negotiation + `Link` headers, `llms-full.txt`, and the emerging agent-*actionable* layer (WebMCP, and a skill file for your product with a prefilled checkout link).
+**Audit this layer first**: [references/agent-readiness.md](references/agent-readiness.md) — compare key-page fetches across relevant agents, verify plain HTML navigation links, and check optional Cloudflare Search for Agents discovery alongside the access/discovery/parseability checklist and emerging action interfaces.
 
 Add these machine-readable files to your site root:
 
@@ -436,7 +435,7 @@ AI answers are **non-deterministic** — one run is an anecdote, not a measureme
 
 ### Search Console expectations
 
-Google's guide now points to the **Generative AI performance report** in Search Console (rolled out to all sites by August 31, 2026). It shows **impressions only** for AI Overviews and AI Mode, by page, country, device, and date. Google's launch post lists no clicks, CTR, or position, and Discover has a separate report. A site must be included in Search generative AI features (a Search Console setting) to be eligible. These features still run on core Search ranking, so the standard reports remain the base. The third-party tools above are the only way to see cross-platform AI citation behavior.
+Google's [December 1, 2026 update](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights) added **clicks and average CTR** alongside impressions in the Generative AI performance reports for Search (AI Overviews and AI Mode) and Discover. Use the [page, country, device, and date breakdowns](https://support.google.com/webmasters/answer/16984139) to compare visibility and visits; connect on-site conversions or revenue separately. A missing report can mean too few AI impressions or a property opt-out for Search generative AI features. The Search report excludes Search Labs experiments and the Gemini app; it also does not measure ChatGPT, Claude, or other external assistants. Keep standard Search reporting as a baseline, and use repeatable manual prompt checks or visibility tools for cross-platform citation behavior.
 
 ---
 
@@ -465,7 +464,7 @@ For tactical guidance on SaaS product pages, blog content, comparison/alternativ
 - **Ignoring AI search entirely** — AI Overviews appear on roughly half of tracked queries in many industries (BrightEdge, Feb 2026), and assistant usage keeps growing
 - **Treating AI SEO as separate from SEO** — Good traditional SEO is the foundation; AI SEO adds structure and authority on top
 - **Writing for AI, not humans** — If content reads like it was written to game an algorithm, it won't get cited or convert
-- **No freshness signals** — Undated content loses to dated content because AI systems weight recency heavily. Show when content was last updated
+- **Cosmetic freshness** — Changing a date without substantive content changes misrepresents an update. Refresh the facts first, then align the visible date and `dateModified`; do not promise a citation lift from a newer date alone
 - **Gating all content** — AI can't access gated content. Keep your most authoritative content open
 - **Ignoring third-party presence** — Shortlist recommendations lean on what reviews, forums, and press say about you, even where your own site earns most citations
 - **No structured data** — Schema markup gives AI systems structured context about your content

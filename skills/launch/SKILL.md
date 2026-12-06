@@ -2,7 +2,7 @@
 name: launch
 description: "When the user wants to plan a product or feature launch, or asks whether it's ready, when to announce, or how to get noticed: Product Hunt, beta and early access, waitlists, release go-to-market, launch checklists, release notes. For marketing after launch, see marketing-ideas. For the offer, see offers."
 metadata:
-  version: 2.2.4
+  version: 2.3.0
 ---
 
 # Launch Strategy
@@ -127,6 +127,8 @@ The middle path is **SLC — Simple, Lovable, Complete** (Jason Cohen), the anti
 - [ ] Are you still adding new things to the scope? → Stop. You're in "Just One More Feature." Cut back to SLC.
 
 Pass the gate, then run the phases below.
+
+For a multi-day announcement, load the [launch-week format](references/launch-week.md#launch-week-format). Before each public drop, run the [launch-day checklist](references/launch-week.md#launch-day-checklist), including status, support, recovery, and the approved social-proof queue.
 
 ---
 
