@@ -23,7 +23,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | cro | 2.0.6 | 2026-11-09 |
 | customer-research | 2.0.9 | 2026-11-23 |
 | directory-submissions | 2.2.1 | 2026-11-19 |
-| emails | 2.1.11 | 2026-12-06 |
+| emails | 2.2.0 | 2026-12-06 |
 | events | 1.0.4 | 2026-12-02 |
 | free-tools | 2.0.6 | 2026-11-09 |
 | image | 2.0.8 | 2026-11-19 |
@@ -41,7 +41,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | ads | 2.7.9 | 2026-11-19 |
 | paywalls | 2.1.5 | 2026-11-19 |
 | popups | 2.0.4 | 2026-11-09 |
-| pricing | 2.1.7 | 2026-11-09 |
+| pricing | 2.1.8 | 2026-12-06 |
 | product-marketing | 2.2.3 | 2026-11-09 |
 | programmatic-seo | 2.1.3 | 2026-11-09 |
 | prospecting | 1.8.0 | 2026-11-23 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.44 (2026-12-06)
+
+- **emails** (2.1.11 → 2.2.0), **pricing** (2.1.7 → 2.1.8): add linked heads-up, reminder, and effective-date price-change templates with account-specific billing and grandfathering branches (#1125).
 
 ### 2.14.43 (2026-12-06)
 
