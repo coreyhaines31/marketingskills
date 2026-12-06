@@ -35,6 +35,14 @@ Per the skill's evidence order, treat these as observational data from a party w
 
 ## The three questions
 
+### Repeatable checks across agents
+
+1. **Fetch the same key pages through each relevant agent.** Start with the homepage, pricing, a core product page, and setup docs. Use fresh ChatGPT, Claude, Perplexity, and Gemini sessions where available, asking each to open the exact URLs and extract the same facts. Record the date, assistant/model, tool access, final URL, missing facts, and failure message. An answer from search snippets or memory does not prove the page was fetched; mark unobservable retrieval as unverified.
+2. **Compare HTTP responses and navigation.** Request those URLs with a normal browser user agent and the providers' currently documented search or user-fetch agents. Record status, redirects, content type, challenge pages, and whether the same essential facts appear. A changed user-agent string is a simulation, not a verified provider request: real traffic may use different IPs, signatures, caching, or tools. Confirm actual failures with CDN logs or a real assistant fetch before changing access rules. Keep training opt-outs separate.
+3. **Check plain HTML links and optional search discovery.** Inspect the initial HTML with JavaScript disabled. Important routes must have real `<a href="/pricing">`-style links with useful text, not only click handlers, buttons, or links inserted after hydration. Follow them to confirm their destinations return useful content.
+
+For Cloudflare-hosted domains, [Search for Agents](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/) is an optional beta surface available on all plans. It indexes the site, advertises an `agent:endpoint` in page metadata, and serves retrieved Markdown at `/.well-known/search?q=...`. Check metadata, a known-answer query, source URLs, and index freshness if enabled. Review pricing/limits and public-content scope before enabling it; existing WAF and AI Crawl Control rules still apply. This is a retrieval aid, not a guaranteed citation or ranking boost.
+
 ### 1. Access — can an agent get to the page and see real content?
 
 - **Core content in the initial HTML response.** Most agents never execute JavaScript. If the content only exists after client-side rendering, it doesn't exist. This is the #1 essential check in both tools.
