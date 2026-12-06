@@ -38,7 +38,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | marketing-psychology | 2.0.3 | 2026-11-09 |
 | offers | 1.0.6 | 2026-11-09 |
 | onboarding | 2.0.6 | 2026-12-06 |
-| ads | 2.7.9 | 2026-11-19 |
+| ads | 2.8.0 | 2026-12-06 |
 | paywalls | 2.1.5 | 2026-11-19 |
 | popups | 2.0.4 | 2026-11-09 |
 | pricing | 2.1.8 | 2026-12-06 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.46 (2026-12-06)
+
+- **ads** (2.7.9 → 2.8.0): add dated ChatGPT Ads guidance for fit, real targeting controls, formats, Sponsored Business Agents, bounded testing, and UI/plugin reporting limits (#1117).
 
 ### 2.14.45 (2026-12-06)
 
