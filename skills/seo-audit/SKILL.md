@@ -2,7 +2,7 @@
 name: seo-audit
 description: "When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflang, or redirects is right: technical SEO, indexing, Google updates, on-page and titles, Core Web Vitals, local SEO. Start here when someone just says their SEO is bad. For pages at scale, see programmatic-seo. For structured data, see schema. For AI search, see ai-seo."
 metadata:
-  version: 2.2.10
+  version: 2.2.11
 ---
 
 # SEO Audit
@@ -359,7 +359,7 @@ Three equivalent placement methods: HTML `<link>` in `<head>`, HTTP `Link` heade
 - Comprehensive coverage of topic
 - Answers follow-up questions
 - Better than top-ranking competitors
-- Updated and current
+- Facts and examples current; flag date-only freshness bumps. Change the visible update date and `dateModified` only for substantive content edits, preserve the original `datePublished`, and keep equivalent visible and structured dates consistent. A year swap, typo fix, rebuild, or redeploy alone does not qualify. See [Google's people-first](https://developers.google.com/search/docs/fundamentals/creating-helpful-content#avoid-creating-search-engine-first-content) and [byline-date guidance](https://developers.google.com/search/docs/appearance/publication-dates).
 
 ### User Engagement Signals
 

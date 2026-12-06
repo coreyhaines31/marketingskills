@@ -2,7 +2,7 @@
 name: ai-seo
 description: "When the user wants to get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks why AI cites a competitor, which content gets cited, or whether llms.txt or a page format is worth it: AEO, GEO, AI visibility, agent-readable sites. For technical and on-page SEO, see seo-audit. For structured data, see schema."
 metadata:
-  version: 2.12.7
+  version: 2.12.8
 ---
 
 # AI SEO
@@ -256,10 +256,9 @@ AI systems prefer sources they can trust. Build citation-worthiness.
 - Author bios with relevant expertise
 
 **Freshness signals**
-- "Last updated: [date]" prominently displayed
-- Regular content refreshes (quarterly minimum for competitive topics)
-- Current year references and recent statistics
-- Remove or update outdated information
+- Review time-sensitive facts, examples, pricing, and sources when they change, and record what materially changed. A review schedule alone does not make a page newly updated.
+- Change the visible "Last updated" date and `dateModified` only after substantive content edits. A date/year swap, typo fix, template rebuild, or redeploy alone does not qualify. See Google's [people-first content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content#avoid-creating-search-engine-first-content).
+- Preserve the original `datePublished`. Keep equivalent visible and structured publication/update dates consistent, including timezone when supplied; see [Google's byline-date guidance](https://developers.google.com/search/docs/appearance/publication-dates).
 
 **E-E-A-T alignment**
 - First-hand experience demonstrated
@@ -465,7 +464,7 @@ For tactical guidance on SaaS product pages, blog content, comparison/alternativ
 - **Ignoring AI search entirely** — AI Overviews appear on roughly half of tracked queries in many industries (BrightEdge, Feb 2026), and assistant usage keeps growing
 - **Treating AI SEO as separate from SEO** — Good traditional SEO is the foundation; AI SEO adds structure and authority on top
 - **Writing for AI, not humans** — If content reads like it was written to game an algorithm, it won't get cited or convert
-- **No freshness signals** — Undated content loses to dated content because AI systems weight recency heavily. Show when content was last updated
+- **Cosmetic freshness** — Changing a date without substantive content changes misrepresents an update. Refresh the facts first, then align the visible date and `dateModified`; do not promise a citation lift from a newer date alone
 - **Gating all content** — AI can't access gated content. Keep your most authoritative content open
 - **Ignoring third-party presence** — Shortlist recommendations lean on what reviews, forums, and press say about you, even where your own site earns most citations
 - **No structured data** — Schema markup gives AI systems structured context about your content
