@@ -28,7 +28,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | free-tools | 2.0.6 | 2026-11-09 |
 | image | 2.0.8 | 2026-11-19 |
 | influencer-marketing | 1.4.4 | 2026-11-19 |
-| launch | 2.2.4 | 2026-11-19 |
+| launch | 2.3.0 | 2026-12-06 |
 | lead-magnets | 2.1.5 | 2026-11-11 |
 | link-building | 1.1.0 | 2026-11-18 |
 | marketing-council | 1.0.3 | 2026-11-09 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.45 (2026-12-06)
+
+- **launch** (2.2.4 → 2.3.0): add a themed launch-week hub format and a launch-day checklist for status, support, recovery, approved social proof, and daily handoffs (#1131).
 
 ### 2.14.44 (2026-12-06)
 
