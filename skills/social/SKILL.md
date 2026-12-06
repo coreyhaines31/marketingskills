@@ -2,7 +2,7 @@
 name: social
 description: "When the user wants organic social content for LinkedIn, X, Instagram, TikTok, or Facebook, or asks what to post, which format to favor, or from which account: posts, threads, carousels, short-form video scripts, calendars, build-in-public posts from commits, listening. No AI tells like 'it's not X, it's Y' or broetry. For content strategy, see content-strategy. For paid ads, see ad-creative. For press, see public-relations."
 metadata:
-  version: 2.6.1
+  version: 2.7.0
 ---
 
 # Social Content
@@ -268,7 +268,7 @@ Extract "content atoms" — self-contained moments from any long-form content th
 
 **Awareness:** Impressions, Reach, Follower growth rate
 
-**Engagement:** Engagement rate, Comments (higher value than likes), Shares/reposts, Saves
+**Engagement:** Engagement rate, Relevant replies, Shares/reposts, Saves per 1,000 impressions
 
 **Conversion:** Link clicks, Profile visits, DMs received, Leads attributed
 
@@ -278,7 +278,17 @@ Extract "content atoms" — self-contained moments from any long-form content th
 - Bottom 3 posts (what can you learn?)
 - Follower growth trend
 - Engagement rate trend
+- Reply quality and saves per 1,000 impressions, using the checks below
 - Best posting times (from data)
+
+### Check Engagement Quality
+
+Keep the platform's raw metrics and show your review separately. Reply volume can be inflated by spam, automation, self-replies, or coordinated low-relevance exchanges; it is not automatically evidence of buyer interest.
+
+- **Reviewed replies** = raw replies − documented exclusions. Inspect relevance and repeated patterns; record exclusion counts and reasons. Exclude clear spam, your own replies, and evidenced coordinated filler from this quality view. Do not label an account a bot from a generic compliment, account age, or disagreement alone. Mark uncertain replies separately and state the sample size if you inspected only a sample; do not present an estimate as a full count.
+- **Reviewed replies per 1,000 impressions** = reviewed replies ÷ impressions × 1,000. If 80 replies include 40 documented exclusions on 10,000 impressions, the reviewed rate is 4 per 1,000; the raw count remains 80. This is your analysis, not the platform's official engagement rate or a verified human count.
+- **Saves per 1,000 impressions** = saves ÷ impressions × 1,000. For 25 saves on 10,000 impressions, that is 2.5. Use saves only where the platform exposes them to you; missing access is **unavailable**, not zero. With zero impressions, the rate is undefined.
+- Compare the same platform, format, paid/organic status, post age, and measurement window. Impressions include repeat views; these are not rates per unique person. For a group of posts, divide summed counts by summed impressions rather than averaging post rates. Treat saves as a signal of useful content, then check qualified visits or leads before changing the content plan; no universal save-rate target proves sales impact.
 
 ### Optimization Actions
 
