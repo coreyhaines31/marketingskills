@@ -9,7 +9,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | ai-seo | 2.12.9 | 2026-12-06 |
 | analytics | 2.2.7 | 2026-11-19 |
 | aso | 2.1.0 | 2026-11-23 |
-| attribution | 1.1.10 | 2026-11-19 |
+| attribution | 1.2.0 | 2026-12-06 |
 | churn-prevention | 2.0.7 | 2026-11-19 |
 | co-marketing | 2.0.7 | 2026-11-19 |
 | cold-email | 2.2.7 | 2026-11-19 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.35 (2026-12-06)
+
+- **attribution** (1.1.10 → 1.2.0): add a B2B demo-form playbook for open-text discovery, field friction, first-call buying triggers, and comparison with tracked sources without confusing denominators (#1119).
 
 ### 2.14.34 (2026-12-06)
 
