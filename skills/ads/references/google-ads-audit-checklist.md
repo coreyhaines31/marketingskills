@@ -1,6 +1,6 @@
 # Google Ads Audit Checklist (Ecommerce)
 
-An itemized, ecommerce-oriented audit of a live Google Ads + Merchant Center account: 32 checks across 11 categories, built to find wasted spend, uncover prospecting opportunities, and surface incremental revenue before scaling.
+An itemized, ecommerce-oriented audit of a live Google Ads + Merchant Center account: 34 checks, built to find wasted spend, uncover prospecting opportunities, and surface incremental revenue before scaling.
 
 **Load [audit-guardrails.md](audit-guardrails.md) first — it governs how every item below is scored.** Each check resolves to exactly one of **pass / fail / unknown / not applicable**. An *unknown* (evidence unavailable) reduces coverage, never health. *Not applicable* (e.g. Shopping checks on a lead-gen account) affects neither. Do not grade what you couldn't see, don't invent negative keywords, and draft every change before touching a live account.
 
@@ -69,6 +69,15 @@ Work top to bottom. For each item, record the result, the evidence you saw (or t
 30. **Quiz funnel for cold traffic** *(Landing Page)* — A quiz funnel warms and segments cold Google/Demand-Gen traffic through a personalized path. Its absence is a prospecting-funnel gap to flag.
 31. **Demand Gen demographics** — Analyze performance by age, gender, parental status, and household-income bands to catch mis-serving and inform exclusions/bid adjustments.
 32. **Top-of-funnel campaign** *(Search)* — Confirm something is reaching cold audiences who don't yet know the product — with a conversion goal, not a bare awareness objective. All-bottom-funnel accounts cap out at existing demand.
+
+---
+
+## December 2026 Change Checks
+
+**Checked December 6, 2026.** Recheck the official notices before acting; record the account's actual settings and affected markets.
+
+33. **PMax landing-page image extraction** — From **December 4, 2026**, newly created PMax campaigns default to image extraction on across the UI, Editor, and API, even with account-level Dynamic images off. Existing campaigns retain their configuration. Audit new-campaign templates, actual campaign settings, landing-page image rights, and outdated offers. Record the owner's intended choice; enabled automation is not inherently a failure. For an opt-out, use campaign Settings → Asset optimization → Images → Landing page images, or explicitly set `GENERATE_IMAGE_EXTRACTION` to `OPTED_OUT` in `asset_automation_settings`. API updates replace that entire settings array: retrieve and preserve the other intended entries. Do not infer opt-out from the account toggle or an unread campaign setting. Sources: [dated developer notice](https://developers.google.com/ads/blog/posts/2026/10/upcoming-changes-to-image-extraction-in), [UI instructions](https://support.google.com/google-ads/answer/16189810?hl=en).
+34. **Italy Shopping disruption** — Google's [official notice](https://support.google.com/google-ads/answer/2454022?hl=en) says Merchant, CSS Shopping, and Local Inventory ads on Search, Image Search, and Lens in **Italy** are temporarily removed by the morning of **December 16, 2026, Italy local time**. Identify Italy-targeted feeds, Shopping/PMax exposure, country budgets and forecasts; draft any channel/budget response for approval. Free listings and Shopping delivery in other markets are unaffected by this notice. Keep feeds maintained for eligible uses; do not delete Italy products or stop global Shopping by default. Recheck current availability rather than promise a reopening date.
 
 ---
 
