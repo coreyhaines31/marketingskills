@@ -7,7 +7,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | ab-testing | 2.0.7 | 2026-11-09 |
 | ad-creative | 2.13.5 | 2026-11-19 |
 | ai-seo | 2.13.0 | 2026-12-06 |
-| analytics | 2.2.7 | 2026-11-19 |
+| analytics | 2.3.0 | 2026-12-06 |
 | aso | 2.1.0 | 2026-11-23 |
 | attribution | 1.2.0 | 2026-12-06 |
 | churn-prevention | 2.0.7 | 2026-11-19 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.39 (2026-12-06)
+
+- **analytics** (2.2.7 → 2.3.0): compare source-level revenue per visitor with conversion rate using matched visitor cohorts, revenue windows, and cost/margin checks (#1128).
 
 ### 2.14.38 (2026-12-06)
 
