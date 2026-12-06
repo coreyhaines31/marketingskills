@@ -62,7 +62,16 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ### 2.14.47 (2026-12-06)
 
-- **ads** (2.8.0 → 2.8.1): audit the December 4 new-PMax image-extraction default and the December 16 Italy Shopping disruption, with campaign controls and official notices (#1121).
+Version 2.14.47 ships the approved December batch: 16 issues across 12 existing skills. Intermediate development versions 2.14.32–2.14.46 ship together in this release.
+
+- **ads**: add ChatGPT Ads platform guidance, including real targeting controls, formats, Sponsored Business Agents, and UI/plugin reporting limits (#1117). Audit the December 4 new-PMax image-extraction default and December 16 temporary Italy Shopping removal using official notices (#1121).
+- **ai-seo**, **seo-audit**: correct Search Console AI clicks/CTR coverage (#1118), require substantive edits before changing freshness dates (#1120), compare real assistant fetches and HTML navigation (#1124), audit back-button hijacking (#1129), distinguish EEA AI-unit eligibility from worldwide inclusion controls (#1130), and suggest the current Google favorites button where eligible (#1133).
+- **attribution**, **analytics**: add B2B demo discovery and first-call buying-trigger guidance (#1119), plus source-level revenue per visitor with matched cohorts, refunds, and cost/margin checks (#1128).
+- **cold-email**, **emails**, **pricing**: document the January 2027 Gmail third-party Send as migration (#1122) and provide an account-specific price-change email sequence with grandfathering variants (#1125).
+- **onboarding**, **social**, **launch**: default to contextual onboarding before tours (#1126), review reply quality and saves per 1,000 impressions (#1127), and plan themed launch weeks with a status/support/recovery checklist (#1131).
+- **revops**: exclude flagged test accounts and explicitly configured internal domains from pipeline metrics (#1123).
+
+No llms.txt additions are included. Per-skill versions and the individual change entries below document the update path.
 
 ### 2.14.46 (2026-12-06)
 
