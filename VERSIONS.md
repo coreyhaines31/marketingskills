@@ -48,7 +48,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | public-relations | 1.3.1 | 2026-11-19 |
 | referrals | 2.2.7 | 2026-11-19 |
 | reverse-engineer-marketing | 1.2.0 | 2026-11-19 |
-| revops | 2.2.5 | 2026-12-02 |
+| revops | 2.2.6 | 2026-12-06 |
 | sales-enablement | 2.4.4 | 2026-11-17 |
 | schema | 2.0.5 | 2026-11-09 |
 | seo-audit | 2.2.10 | 2026-11-23 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.32 (2026-12-06)
+
+- **revops** (2.2.5 → 2.2.6): Exclude internal and test accounts from pipeline metrics using an account flag and exact domain matches.
 
 ### 2.14.31 (2026-12-02)
 
