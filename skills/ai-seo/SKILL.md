@@ -2,7 +2,7 @@
 name: ai-seo
 description: "When the user wants to get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks why AI cites a competitor, which content gets cited, or whether llms.txt or a page format is worth it: AEO, GEO, AI visibility, agent-readable sites. For technical and on-page SEO, see seo-audit. For structured data, see schema."
 metadata:
-  version: 2.12.8
+  version: 2.12.9
 ---
 
 # AI SEO
@@ -100,7 +100,7 @@ Google explicitly says:
 - **Don't chunk content for AI** — write for people, organize with normal headings and paragraphs
 - **Don't write separate content for AI** — that risks "scaled content abuse" spam policy
 - **Helpful, reliable, people-first content** wins — same E-E-A-T standards as regular Search
-- **Measure in Search Console's Generative AI performance report** — impressions in AI Overviews and AI Mode
+- **Measure in Search Console's Generative AI performance reports** — clicks, impressions, and average CTR for Search (AI Overviews and AI Mode) and Discover
 
 **Other AI engines (ChatGPT, Claude, Perplexity, Copilot) behave differently:**
 - They actively reward extractable structure — passages, FAQs, comparison tables, definition blocks
@@ -435,7 +435,7 @@ AI answers are **non-deterministic** — one run is an anecdote, not a measureme
 
 ### Search Console expectations
 
-Google's guide now points to the **Generative AI performance report** in Search Console (rolled out to all sites by August 31, 2026). It shows **impressions only** for AI Overviews and AI Mode, by page, country, device, and date. Google's launch post lists no clicks, CTR, or position, and Discover has a separate report. A site must be included in Search generative AI features (a Search Console setting) to be eligible. These features still run on core Search ranking, so the standard reports remain the base. The third-party tools above are the only way to see cross-platform AI citation behavior.
+Google's [December 1, 2026 update](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights) added **clicks and average CTR** alongside impressions in the Generative AI performance reports for Search (AI Overviews and AI Mode) and Discover. Use the [page, country, device, and date breakdowns](https://support.google.com/webmasters/answer/16984139) to compare visibility and visits; connect on-site conversions or revenue separately. A missing report can mean too few AI impressions or a property opt-out for Search generative AI features. The Search report excludes Search Labs experiments and the Gemini app; it also does not measure ChatGPT, Claude, or other external assistants. Keep standard Search reporting as a baseline, and use repeatable manual prompt checks or visibility tools for cross-platform citation behavior.
 
 ---
 
