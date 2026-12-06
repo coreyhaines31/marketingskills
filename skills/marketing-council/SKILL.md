@@ -1,8 +1,8 @@
 ---
 name: marketing-council
-description: "When the user wants multiple expert perspectives on a marketing question — a simulated board of advisors staffed by legendary marketers (Seth Godin, David Ogilvy, Eugene Schwartz, April Dunford, Rory Sutherland, Alex Hormozi, Byron Sharp, and more). Also use when the user mentions 'marketing council,' 'board of advisors,' 'advisory board,' 'what would Seth Godin say,' 'what would Ogilvy think,' 'channel Hormozi,' 'get multiple perspectives,' 'debate this,' 'have the council review,' 'marketing mentors,' or asks how a famous marketer would approach their problem. The council gives each advisor's take through their documented frameworks, surfaces where they disagree, and synthesizes a recommendation. For executing the winning direction, hand off to positioning, offers, copywriting, ads, or the relevant skill."
+description: "When the user wants several expert takes on a marketing decision, or asks what a famous marketer would say about it: a simulated board (Seth Godin, David Ogilvy, April Dunford, Byron Sharp, and more), each grounded in their documented frameworks, where they disagree, and a recommendation. To execute, hand off to the relevant skill."
 metadata:
-  version: 1.0.0
+  version: 1.0.3
 ---
 
 # Marketing Council
@@ -31,7 +31,7 @@ Then clarify (ask only for what's missing):
 
 ## The Bench
 
-Twelve advisors, chosen so their lenses collide. Full dossiers live in `references/advisors/` — load only the seated advisors' files.
+Twelve advisors, chosen so their lenses collide. Each advisor's full dossier is the file linked in the table below — load only the seated advisors' files.
 
 | Advisor | Lens | File |
 |---------|------|------|
@@ -71,7 +71,7 @@ For a council session, seat 3–5 advisors:
 
 ## Session Protocol
 
-1. **Load the seated advisors' dossiers** from `references/advisors/`.
+1. **Load the seated advisors' dossiers** (the files linked in the advisor table above).
 2. **Optional live research pass** — see below. Offer it when the question is specific enough that documented positions may not cover it, or the user wants citations.
 3. **Each advisor's take** — 2–4 paragraphs per advisor:
    - Open with the advisor applying their *signature questions* to the user's case
