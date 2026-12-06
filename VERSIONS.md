@@ -6,7 +6,7 @@ Current versions of all skills. Agents can compare against local versions to che
 |-------|---------|--------------|
 | ab-testing | 2.0.7 | 2026-11-09 |
 | ad-creative | 2.13.5 | 2026-11-19 |
-| ai-seo | 2.12.9 | 2026-12-06 |
+| ai-seo | 2.13.0 | 2026-12-06 |
 | analytics | 2.2.7 | 2026-11-19 |
 | aso | 2.1.0 | 2026-11-23 |
 | attribution | 1.2.0 | 2026-12-06 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.36 (2026-12-06)
+
+- **ai-seo** (2.12.9 → 2.13.0): add repeatable per-assistant fetch comparisons, plain HTML navigation checks, and optional Cloudflare Search for Agents discovery checks (#1124).
 
 ### 2.14.35 (2026-12-06)
 
