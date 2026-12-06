@@ -2,7 +2,7 @@
 name: seo-audit
 description: "When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflang, or redirects is right: technical SEO, indexing, Google updates, on-page and titles, Core Web Vitals, local SEO. Start here when someone just says their SEO is bad. For pages at scale, see programmatic-seo. For structured data, see schema. For AI search, see ai-seo."
 metadata:
-  version: 2.2.12
+  version: 2.2.13
 ---
 
 # SEO Audit
@@ -390,9 +390,9 @@ Three equivalent placement methods: HTML `<link>` in `<head>`, HTTP `Link` heade
 ### Content/Blog Sites
 - Outdated content not refreshed
 - Keyword cannibalization
-- No topical clustering
-- Poor internal linking
+- No topical clustering or poor internal linking
 - Missing author pages
+- **Optional reader distribution:** for eligible news/blog domains or subdomains, check Google's [favorites tool and button guidance](https://developers.google.com/search/docs/appearance/favorites), then offer an "Add to favorites" button or supported deeplink. Favorites replaced Preferred Sources branding in December 2026; use the current label and verify the site appears in the tool first. Existing standard buttons update automatically. This personalizes Top Stories and supporting AI Mode/AI Overviews links for readers who select the site; AI eligibility requires inclusion in Search generative AI features. It is not a general ranking boost. A missing button is an opportunity, not an SEO defect.
 
 ### Multilingual / Multi-Regional Sites
 - Hreflang errors (missing return tags, invalid codes, no self-reference)
