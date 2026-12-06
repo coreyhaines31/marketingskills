@@ -2,7 +2,7 @@
 name: onboarding
 description: "When the user wants better onboarding and activation, or asks why new users don't stick or what the first session should do: first-run experience, aha moments, checklists, empty states, time to value. For the signup flow itself, see signup. For onboarding emails, see emails."
 metadata:
-  version: 2.0.5
+  version: 2.0.6
 ---
 
 # Onboarding CRO
@@ -32,6 +32,8 @@ Focus first session on one successful outcome. Save advanced features for later.
 
 ### 3. Do, Don't Show
 Interactive > Tutorial. Doing the thing > Learning about the thing.
+
+**Default to no product tour.** Use an actionable empty state, one dismissible in-context prompt for the next useful action, and a short checklist tied to the activation event. Add a tour only when user evidence shows a specific obstacle and a test shows the tour helps people reach value.
 
 ### 4. Progress Creates Motivation
 Show advancement. Celebrate completions. Make the path visible. (See onboarding psychology below for the mechanisms.)
@@ -118,12 +120,13 @@ Find early value actions associated with later retention, using a defined cohort
 
 **When to use:**
 - Multiple setup steps required
-- Product has several features to discover
+- Several actions are needed to reach the activation event
 - Self-serve B2B products
 
 **Best practices:**
 - 3-7 items (not overwhelming)
 - Order by value (most impactful first)
+- Mark progress from completed product actions; do not count reading tour slides as activation
 - Start with quick wins
 - Progress bar/completion %
 - Celebration on completion
@@ -141,11 +144,14 @@ Empty states are onboarding opportunities, not dead ends.
 
 ### Tooltips and Guided Tours
 
-**When to use:** Complex UI, features that aren't self-evident, power features users might miss
+**Default:** skip an automatic modal tour. Complexity alone is not evidence that a tour is needed. Start with the empty state and one in-context prompt at the point of action; reveal the next prompt after that action, rather than stacking overlays.
+
+**When to break the default:** usability sessions, support patterns, or funnel data identify a concrete step that users cannot complete with contextual help. Test a short, optional tour against the simpler flow. Keep it only if it improves activation or time to value without harming later retention; tour completion alone is not a win. With small samples, label the evidence uncertain and continue observing.
 
 **Best practices:**
 - Max 3-5 steps per tour
 - Dismissable at any time
+- User-invoked or shown at the relevant obstacle; do not block the first useful action
 - Don't repeat for returning users
 
 ---
