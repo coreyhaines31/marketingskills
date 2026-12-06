@@ -37,7 +37,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | marketing-plan | 1.2.6 | 2026-11-19 |
 | marketing-psychology | 2.0.3 | 2026-11-09 |
 | offers | 1.0.6 | 2026-11-09 |
-| onboarding | 2.0.5 | 2026-11-09 |
+| onboarding | 2.0.6 | 2026-12-06 |
 | ads | 2.7.9 | 2026-11-19 |
 | paywalls | 2.1.5 | 2026-11-19 |
 | popups | 2.0.4 | 2026-11-09 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.37 (2026-12-06)
+
+- **onboarding** (2.0.5 → 2.0.6): default to actionable empty states, one contextual prompt, and an activation checklist; require evidence before adding a product tour (#1126).
 
 ### 2.14.36 (2026-12-06)
 
