@@ -55,10 +55,14 @@ Current versions of all skills. Agents can compare against local versions to che
 | signup | 2.0.3 | 2026-11-09 |
 | site-architecture | 2.1.3 | 2026-11-09 |
 | sms | 1.1.4 | 2026-11-19 |
-| social | 2.6.1 | 2026-11-23 |
+| social | 2.7.0 | 2026-12-06 |
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.38 (2026-12-06)
+
+- **social** (2.6.1 → 2.7.0): add documented reply-quality exclusions and saves per 1,000 impressions, preserving raw metrics and matching comparison windows (#1127).
 
 ### 2.14.37 (2026-12-06)
 
