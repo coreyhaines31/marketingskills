@@ -153,6 +153,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | post-bridge | Social | ✓ | ✓ | ✓ | - | [post-bridge.md](integrations/post-bridge.md) |
 | postonce | Social | ✓ | ✓ | - | - | [postonce.md](integrations/postonce.md) |
 | adeli | Social | ✓ | ✓ | - | ✓ | [adeli.md](integrations/adeli.md) |
+| tublish | Social | ✓ | ✓ | - | - | [tublish.md](integrations/tublish.md) |
 | socialtoai | Social Data | ✓ | ✓ | - | - | [socialtoai.md](integrations/socialtoai.md) |
 | wistia | Video | ✓ | - | [✓](clis/wistia.js) | - | [wistia.md](integrations/wistia.md) |
 | heygen | Video | ✓ | ✓ | - | ✓ | [heygen.md](integrations/heygen.md) |
@@ -365,6 +366,7 @@ Social media scheduling, management, and analytics for accounts you own.
 | **hermoso** | Publishing and scheduling posts, including carousels, to a brand's connected accounts | API + MCP + CLI; channel limits checked when the post is created |
 | **[magister](integrations/magister.md)** (house tool, built by this repository's maintainer) | Drafting and scheduling posts to connected social accounts over MCP | Posts are drafted or scheduled, not published on create |
 | **adeli** | Publishing, comments, DMs, and ads for many brands from one key | Per-client profiles; also Meta, TikTok, and LinkedIn Ads |
+| **tublish** | Posting and scheduling one post, carousel, Story or video to a brand's connected accounts on 11 platforms | API + MCP; the same account holds a link-in-bio page, website, newsletter and calendar |
 
 **Choosing**: Use the scheduler the user already has. Each one schedules across platforms through an API or an MCP server.
 | **postonce** | Posting one video or post to many platforms, automatic crossposting from one account to others, per-post analytics | Workflows repost each new post from a source account |
