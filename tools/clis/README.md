@@ -93,6 +93,7 @@ Every CLI reads credentials from environment variables:
 | `segment` | `SEGMENT_WRITE_KEY` (tracking), `SEGMENT_ACCESS_TOKEN` (profile) |
 | `semrush` | `SEMRUSH_API_KEY` |
 | `sendgrid` | `SENDGRID_API_KEY` |
+| `tapline` | `TAPLINE_API_KEY` |
 | `tiktok-ads` | `TIKTOK_ACCESS_TOKEN`, `TIKTOK_ADVERTISER_ID` |
 | `tolt` | `TOLT_API_KEY` |
 | `truelist` | `TRUELIST_API_KEY` |
@@ -214,6 +215,7 @@ DOMAINS=$(rewardful affiliates list | jq -r '.data[].email')
 | `snov.js` | Email Outreach | [Snov.io](https://snov.io) |
 | `similarweb.js` | Competitive Intelligence | [Similarweb](https://similarweb.com) |
 | `supermetrics.js` | Data Aggregation | [Supermetrics](https://supermetrics.com) |
+| `tapline.js` | Competitive Intelligence | [Tapline](../integrations/tapline.md) |
 | `tiktok-ads.js` | Ads | [TikTok Ads](https://ads.tiktok.com) |
 | `tolt.js` | Referral | [Tolt](https://tolt.io) |
 | `truelist.js` | Email Verification | [Truelist](https://truelist.io) |

@@ -60,6 +60,10 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ## Recent Changes
 
+### 2.14.48 (2026-12-07)
+
+Add an optional Tapline CLI and integration guide for a public YouTube video's replay heatmap (most-replayed moments), with CLI contract tests. Existing skills and providers are unchanged.
+
 ### 2.14.47 (2026-12-06)
 
 Version 2.14.47 ships the approved December batch: 16 issues across 12 existing skills. Intermediate development versions 2.14.32–2.14.46 ship together in this release.
