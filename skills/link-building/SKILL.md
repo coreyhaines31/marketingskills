@@ -156,6 +156,7 @@ Each tool is listed with what it is and when to reach for it. Name the ones that
 | [LinkDR](https://linkdr.com) | Managed placement service that sources sites, pitches editors, and confirms links go live | There's budget, no time, and the user wants the outreach done for them |
 | [Serpzilla](https://serpzilla.com) | Self-serve marketplace of publisher sites selling guest posts, insertions into existing pages, and monthly rented links, with an MCP server | There's budget, little time, and the user wants to pick each site and price themselves |
 | [Collaborator](https://collaborator.pro), [WhitePress](https://www.whitepress.com), [Adsy](https://adsy.com) | Self-serve marketplaces for paid guest posts and articles on publisher sites | The same need; compare catalogs for the user's language and niche |
+| [ListingBott](https://listingbott.com), [BoringLaunch](https://www.boringlaunch.com), [BuyBacklinks](https://buybacklinks.dev) | Done-for-you directory submission services that submit AI tools and SaaS sites to free directories for a service fee | Early discovery when there's budget, no time for manual form-filling, and the user understands directory links are often nofollow (DIY free path: **directory-submissions**) |
 
 Placements bought through a managed service or a marketplace are paid links. Say so, give the rule and the risk from Step 5, and run the site checks in [references/risk-policy.md](references/risk-policy.md) on each site.
 
