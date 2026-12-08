@@ -23,7 +23,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | cro | 2.0.6 | 2026-11-09 |
 | customer-research | 2.0.9 | 2026-11-23 |
 | directory-submissions | 2.2.1 | 2026-11-19 |
-| emails | 2.2.0 | 2026-12-06 |
+| emails | 2.2.1 | 2026-12-08 |
 | events | 1.0.4 | 2026-12-02 |
 | free-tools | 2.0.6 | 2026-11-09 |
 | image | 2.0.8 | 2026-11-19 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.48 (2026-12-08)
+
+- **emails** (2.2.0 → 2.2.1): social proof in the welcome sequence comes from the user's input or product marketing context, otherwise a marked placeholder; sample quotes the user asks for are marked inside the email copy.
 
 ### 2.14.47 (2026-12-06)
 

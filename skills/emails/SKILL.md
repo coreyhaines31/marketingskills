@@ -2,7 +2,7 @@
 name: emails
 description: "When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an email or flow is working: welcome, onboarding, nurture, and win-back flows. No AI tells like 'it's not X, it's Y', 'no X, no Y, no Z' lists, or fake 'Re:' subject lines. For cold outreach, see cold-email. For in-app onboarding, see onboarding. For texts, see sms."
 metadata:
-  version: 2.2.0
+  version: 2.2.1
 ---
 
 # Email Sequence Design
@@ -132,7 +132,7 @@ Key emails:
 1. Welcome + deliver promised value (immediate)
 2. Quick win (day 1-2)
 3. Story/Why (day 3-4)
-4. Social proof (day 5-6)
+4. Social proof (day 5-6). Social proof (testimonials, customer quotes, customer or user counts, logos, ratings, results) comes only from the user's input or the product marketing context. If there is none, use a clearly marked placeholder such as [customer quote] and tell the user what to collect; never write it yourself. If the user asks for sample ones anyway, mark each one inside the copy itself (a bracketed name and `[SAMPLE, replace before sending]` next to the quote), not only in a note, so it can't go out as is.
 5. Overcome objection (day 7-8)
 6. Core feature highlight (day 9-11)
 7. Conversion (day 12-14)
