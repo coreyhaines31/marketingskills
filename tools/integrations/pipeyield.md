@@ -21,6 +21,6 @@ claude.ai or the Claude desktop app: Customize → Connectors, then add Pipeyiel
 
 ## Links
 
-- Setup guide: https://pipeyield.com/claude
+- Setup guide: https://pipeyield.com/claude?utm_source=directory&utm_content=coreyhaines31
 - Privacy: https://pipeyield.com/privacy
 - Source for the Claude plugin (MIT): https://github.com/Pipeyield/pipeyield-review
