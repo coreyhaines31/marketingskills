@@ -4,26 +4,26 @@ Current versions of all skills. Agents can compare against local versions to che
 
 | Skill | Version | Last Updated |
 |-------|---------|--------------|
-| ab-testing | 2.0.7 | 2026-11-09 |
-| ad-creative | 2.13.5 | 2026-11-19 |
+| ab-testing | 2.0.8 | 2026-12-09 |
+| ad-creative | 2.13.6 | 2026-12-09 |
 | ai-seo | 2.13.1 | 2026-12-06 |
-| analytics | 2.3.0 | 2026-12-06 |
+| analytics | 2.3.1 | 2026-12-09 |
 | aso | 2.1.0 | 2026-11-23 |
 | attribution | 1.2.0 | 2026-12-06 |
 | churn-prevention | 2.0.7 | 2026-11-19 |
 | co-marketing | 2.0.7 | 2026-11-19 |
-| cold-email | 2.2.8 | 2026-12-06 |
+| cold-email | 2.3.1 | 2026-12-09 |
 | community-marketing | 2.0.5 | 2026-11-09 |
 | competitor-profiling | 2.1.9 | 2026-11-19 |
 | competitors | 2.3.3 | 2026-11-09 |
 | content-strategy | 2.1.8 | 2026-11-09 |
 | conversion-tracking | 1.0.6 | 2026-11-09 |
 | copy-editing | 2.2.4 | 2026-11-09 |
-| copywriting | 2.3.6 | 2026-11-17 |
+| copywriting | 2.4.1 | 2026-12-09 |
 | cro | 2.0.6 | 2026-11-09 |
 | customer-research | 2.0.9 | 2026-11-23 |
 | directory-submissions | 2.2.1 | 2026-11-19 |
-| emails | 2.2.0 | 2026-12-06 |
+| emails | 2.2.2 | 2026-12-09 |
 | events | 1.0.4 | 2026-12-02 |
 | free-tools | 2.0.6 | 2026-11-09 |
 | image | 2.0.8 | 2026-11-19 |
@@ -34,7 +34,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | marketing-council | 1.0.3 | 2026-11-09 |
 | marketing-ideas | 2.0.5 | 2026-11-09 |
 | marketing-loops | 1.9.1 | 2026-11-23 |
-| marketing-plan | 1.2.6 | 2026-11-19 |
+| marketing-plan | 1.2.7 | 2026-12-09 |
 | marketing-psychology | 2.0.3 | 2026-11-09 |
 | offers | 1.0.6 | 2026-11-09 |
 | onboarding | 2.0.6 | 2026-12-06 |
@@ -44,8 +44,8 @@ Current versions of all skills. Agents can compare against local versions to che
 | pricing | 2.1.8 | 2026-12-06 |
 | product-marketing | 2.2.3 | 2026-11-09 |
 | programmatic-seo | 2.1.3 | 2026-11-09 |
-| prospecting | 1.8.0 | 2026-11-23 |
-| public-relations | 1.3.1 | 2026-11-19 |
+| prospecting | 1.9.0 | 2026-12-09 |
+| public-relations | 1.3.2 | 2026-12-09 |
 | referrals | 2.2.7 | 2026-11-19 |
 | reverse-engineer-marketing | 1.2.1 | 2026-12-07 |
 | revops | 2.2.6 | 2026-12-06 |
@@ -54,15 +54,56 @@ Current versions of all skills. Agents can compare against local versions to che
 | seo-audit | 2.2.13 | 2026-12-06 |
 | signup | 2.0.3 | 2026-11-09 |
 | site-architecture | 2.1.3 | 2026-11-09 |
-| sms | 1.1.4 | 2026-11-19 |
+| sms | 1.1.5 | 2026-12-09 |
 | social | 2.7.0 | 2026-12-06 |
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
 
-### 2.14.48 (2026-12-07)
+### 2.14.54 (2026-12-09)
 
 - **reverse-engineer-marketing** (1.2.0 → 1.2.1): `scripts/teardown.mjs` no longer trusts URLs the analysed site controls (#1094). Every request is http(s) only and goes to public addresses only, checked on the addresses DNS returns at connect time and again on each redirect hop, so `Sitemap:` lines, sitemap indexes, redirects, and a page's GrowthBook `apiHost` can't point it at localhost, a private network, or cloud metadata. Responses and `.gz` sitemaps stop at 50 MB (the sitemap protocol's limit), so a gzip bomb is skipped instead of expanded.
+
+### 2.14.53 (2026-12-09)
+
+Wire editorial review for press releases (#1066):
+
+- **public-relations** (1.3.1 → 1.3.2): new "Passing Wire Editorial Review" section in press-releases.md based on 15-release EIN Presswire campaign (Nov 2026). Covers patterns that get releases held (question/how-to headlines, "you" and "we" outside quotes, advertorial bodies, imperative CTAs, numbered how-to steps), rules that pass (neutral "[Company] Launches" headline under 120 chars, "today announced" lead, availability language instead of "Try it", news context), question-shaped keywords placement, fixing held/scheduled releases (resolve and resubmit flow, reverting drafts, anchor-link breakage, distributed release immutability), and account verification (profile match to real person/company, website physical address)
+
+### 2.14.52 (2026-12-09)
+
+Cold email experiments: design, readouts, sending ops, ask placement (#1059, #1051-#1054):
+
+- **cold-email** (2.3.0 → 2.3.1): experiment design (new experiment-design.md with one campaign per source/signal, four standard step-1 slots pooling across campaigns, naming convention, auto-optimize off, shared ledger), readouts and sample size (new readout-and-sample-size.md with expected positives by list size, detectable lift thresholds, 80-lead cohorts, keep/extend/kill/promote defaults, weekly readout template), sending ops (new sending-ops.md with inbox admission, daily caps, capacity math, gated/ungated refills, brand separation, stop-loss), and which ask to use where (interest CTA, soft done-for-you offer, call ask, numbered menu with template and free-offer caution). Positives (call-ready replies) are the goal metric, never raw reply rate. Reply handling defines a positive and notes opt-out lines inflate replies. Footer-address and sister-brand rules added to Before You Send
+
+### 2.14.51 (2026-12-09)
+
+Prospecting experiments: signal testing, validation policy, list ops (#1058, #1055, #1056, #1057):
+
+- **prospecting** (1.8.0 → 1.9.0): signal testing (new signal-testing.md reference with split methodology, required variables, and phrase search for posts/transcripts), default catch-all policy (keep safest-bet results, deeper check on accept-all only, credit estimates), list sizing and refill (new list-sizing-and-refill.md with segment-first approach, 80-lead groups, weekly refill routine with hold file and wave tracking), quality checks, and do-not-contact list handling
+
+### 2.14.50 (2026-12-09)
+
+Multi-segment outbound sequences (#1044):
+
+- **cold-email** (2.2.8 → 2.3.0): new "Writing for a List" section. Write each segment's sequence for that segment: different opening problem, proof, and ask per segment. Includes the swap test, what may stay the same and what may not, and what to do with fewer proof points than steps.
+- **emails** (2.2.1 → 2.2.2): a segment version differs in substance, not one noun
+
+### 2.14.49 (2026-12-09)
+
+Port the general skill rules from Magister's fork (#1041):
+
+- **ab-testing** (2.0.7 → 2.0.8): factorial cells that share a level are identical on it
+- **ad-creative** (2.13.5 → 2.13.6): visual direction and audience insight are claims; an approved CTA is verbatim
+- **analytics** (2.3.0 → 2.3.1): principle 8 added — findings are observed, causes are hypotheses
+- **copywriting** (2.4.0 → 2.4.1): four routes an unsupported claim takes back into copy; on a built page the primary CTA works; deliverable form follows the request
+- **emails** (2.2.0 → 2.2.1): correcting an existing sequence keeps what is right; a subject line is a claim read on its own; output format follows the request
+- **marketing-plan** (1.2.6 → 1.2.7): a fixed allocation shape is honored exactly; a supplied positioning line is reused in its own words
+- **sms** (1.1.4 → 1.1.5): every message states its one action in words
+
+### 2.14.48 (2026-12-09)
+
+- **copywriting** (2.3.6 → 2.4.0): new **Eyebrows** guidance. Eyebrows are allowed in two places: one above the hero H1 naming the category and audience, and on feature sections, where the eyebrow is the feature's name and the headline states its benefit or outcome. Every other heading stands alone. `references/ai-tells.md` caps eyebrows on every section, and the Human Action Model table no longer suggests the eyebrow for the discomfort beat.
 
 ### 2.14.47 (2026-12-06)
 
