@@ -6,29 +6,29 @@ Current versions of all skills. Agents can compare against local versions to che
 |-------|---------|--------------|
 | ab-testing | 2.0.7 | 2026-11-09 |
 | ad-creative | 2.13.5 | 2026-11-19 |
-| ai-seo | 2.12.7 | 2026-11-19 |
-| analytics | 2.2.7 | 2026-11-19 |
+| ai-seo | 2.13.1 | 2026-12-06 |
+| analytics | 2.3.0 | 2026-12-06 |
 | aso | 2.1.0 | 2026-11-23 |
-| attribution | 1.1.10 | 2026-11-19 |
+| attribution | 1.2.0 | 2026-12-06 |
 | churn-prevention | 2.0.7 | 2026-11-19 |
 | co-marketing | 2.0.7 | 2026-11-19 |
-| cold-email | 2.2.7 | 2026-11-19 |
+| cold-email | 2.2.8 | 2026-12-06 |
 | community-marketing | 2.0.5 | 2026-11-09 |
 | competitor-profiling | 2.1.9 | 2026-11-19 |
 | competitors | 2.3.3 | 2026-11-09 |
 | content-strategy | 2.1.8 | 2026-11-09 |
 | conversion-tracking | 1.0.6 | 2026-11-09 |
 | copy-editing | 2.2.4 | 2026-11-09 |
-| copywriting | 2.3.6 | 2026-11-17 |
+| copywriting | 2.4.0 | 2026-12-09 |
 | cro | 2.0.6 | 2026-11-09 |
 | customer-research | 2.0.9 | 2026-11-23 |
 | directory-submissions | 2.2.1 | 2026-11-19 |
-| emails | 2.1.9 | 2026-11-19 |
-| events | 1.0.3 | 2026-11-09 |
+| emails | 2.2.0 | 2026-12-06 |
+| events | 1.0.4 | 2026-12-02 |
 | free-tools | 2.0.6 | 2026-11-09 |
 | image | 2.0.8 | 2026-11-19 |
 | influencer-marketing | 1.4.4 | 2026-11-19 |
-| launch | 2.2.4 | 2026-11-19 |
+| launch | 2.3.0 | 2026-12-06 |
 | lead-magnets | 2.1.5 | 2026-11-11 |
 | link-building | 1.1.0 | 2026-11-18 |
 | marketing-council | 1.0.3 | 2026-11-09 |
@@ -37,28 +37,121 @@ Current versions of all skills. Agents can compare against local versions to che
 | marketing-plan | 1.2.6 | 2026-11-19 |
 | marketing-psychology | 2.0.3 | 2026-11-09 |
 | offers | 1.0.6 | 2026-11-09 |
-| onboarding | 2.0.5 | 2026-11-09 |
-| ads | 2.7.9 | 2026-11-19 |
+| onboarding | 2.0.6 | 2026-12-06 |
+| ads | 2.8.1 | 2026-12-06 |
 | paywalls | 2.1.5 | 2026-11-19 |
 | popups | 2.0.4 | 2026-11-09 |
-| pricing | 2.1.7 | 2026-11-09 |
+| pricing | 2.1.8 | 2026-12-06 |
 | product-marketing | 2.2.3 | 2026-11-09 |
 | programmatic-seo | 2.1.3 | 2026-11-09 |
 | prospecting | 1.8.0 | 2026-11-23 |
 | public-relations | 1.3.1 | 2026-11-19 |
 | referrals | 2.2.7 | 2026-11-19 |
 | reverse-engineer-marketing | 1.2.0 | 2026-11-19 |
-| revops | 2.2.4 | 2026-11-09 |
+| revops | 2.2.6 | 2026-12-06 |
 | sales-enablement | 2.4.4 | 2026-11-17 |
 | schema | 2.0.5 | 2026-11-09 |
-| seo-audit | 2.2.10 | 2026-11-23 |
+| seo-audit | 2.2.13 | 2026-12-06 |
 | signup | 2.0.3 | 2026-11-09 |
 | site-architecture | 2.1.3 | 2026-11-09 |
 | sms | 1.1.4 | 2026-11-19 |
-| social | 2.6.1 | 2026-11-23 |
+| social | 2.7.0 | 2026-12-06 |
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.48 (2026-12-09)
+
+- **copywriting** (2.3.6 → 2.4.0): new **Eyebrows** guidance. Eyebrows are allowed in two places: one above the hero H1 naming the category and audience, and on feature sections, where the eyebrow is the feature's name and the headline states its benefit or outcome. Every other heading stands alone. `references/ai-tells.md` caps eyebrows on every section, and the Human Action Model table no longer suggests the eyebrow for the discomfort beat.
+
+### 2.14.47 (2026-12-06)
+
+Version 2.14.47 ships the approved December batch: 16 issues across 12 existing skills. Intermediate development versions 2.14.32–2.14.46 ship together in this release.
+
+- **ads**: add ChatGPT Ads platform guidance, including real targeting controls, formats, Sponsored Business Agents, and UI/plugin reporting limits (#1117). Audit the December 4 new-PMax image-extraction default and December 16 temporary Italy Shopping removal using official notices (#1121).
+- **ai-seo**, **seo-audit**: correct Search Console AI clicks/CTR coverage (#1118), require substantive edits before changing freshness dates (#1120), compare real assistant fetches and HTML navigation (#1124), audit back-button hijacking (#1129), distinguish EEA AI-unit eligibility from worldwide inclusion controls (#1130), and suggest the current Google favorites button where eligible (#1133).
+- **attribution**, **analytics**: add B2B demo discovery and first-call buying-trigger guidance (#1119), plus source-level revenue per visitor with matched cohorts, refunds, and cost/margin checks (#1128).
+- **cold-email**, **emails**, **pricing**: document the January 2027 Gmail third-party Send as migration (#1122) and provide an account-specific price-change email sequence with grandfathering variants (#1125).
+- **onboarding**, **social**, **launch**: default to contextual onboarding before tours (#1126), review reply quality and saves per 1,000 impressions (#1127), and plan themed launch weeks with a status/support/recovery checklist (#1131).
+- **revops**: exclude flagged test accounts and explicitly configured internal domains from pipeline metrics (#1123).
+
+No llms.txt additions are included. Per-skill versions and the individual change entries below document the update path.
+
+### 2.14.46 (2026-12-06)
+
+- **ads** (2.7.9 → 2.8.0): add dated ChatGPT Ads guidance for fit, real targeting controls, formats, Sponsored Business Agents, bounded testing, and UI/plugin reporting limits (#1117).
+
+### 2.14.45 (2026-12-06)
+
+- **launch** (2.2.4 → 2.3.0): add a themed launch-week hub format and a launch-day checklist for status, support, recovery, approved social proof, and daily handoffs (#1131).
+
+### 2.14.44 (2026-12-06)
+
+- **emails** (2.1.11 → 2.2.0), **pricing** (2.1.7 → 2.1.8): add linked heads-up, reminder, and effective-date price-change templates with account-specific billing and grandfathering branches (#1125).
+
+### 2.14.43 (2026-12-06)
+
+- **cold-email** (2.2.7 → 2.2.8), **emails** (2.1.10 → 2.1.11): document the January 2027 Gmail third-party Send as retirement, supported migration paths, and sender/sequence verification (#1122).
+
+### 2.14.42 (2026-12-06)
+
+- **seo-audit** (2.2.12 → 2.2.13): add an optional Google favorites distribution check for eligible content sites, using the December branding and official button guidance (#1133).
+
+### 2.14.41 (2026-12-06)
+
+- **ai-seo** (2.13.0 → 2.13.1): explain EEA aggregator/supplier AI eligibility and the visibility trade-off of the separate worldwide Search generative AI control (#1130).
+
+### 2.14.40 (2026-12-06)
+
+- **seo-audit** (2.2.11 → 2.2.12): test landing and ad-destination pages for back-button hijacking, including third-party tag behavior, with the official spam-policy link (#1129).
+
+### 2.14.39 (2026-12-06)
+
+- **analytics** (2.2.7 → 2.3.0): compare source-level revenue per visitor with conversion rate using matched visitor cohorts, revenue windows, and cost/margin checks (#1128).
+
+### 2.14.38 (2026-12-06)
+
+- **social** (2.6.1 → 2.7.0): add documented reply-quality exclusions and saves per 1,000 impressions, preserving raw metrics and matching comparison windows (#1127).
+
+### 2.14.37 (2026-12-06)
+
+- **onboarding** (2.0.5 → 2.0.6): default to actionable empty states, one contextual prompt, and an activation checklist; require evidence before adding a product tour (#1126).
+
+### 2.14.36 (2026-12-06)
+
+- **ai-seo** (2.12.9 → 2.13.0): add repeatable per-assistant fetch comparisons, plain HTML navigation checks, and optional Cloudflare Search for Agents discovery checks (#1124).
+
+### 2.14.35 (2026-12-06)
+
+- **attribution** (1.1.10 → 1.2.0): add a B2B demo-form playbook for open-text discovery, field friction, first-call buying triggers, and comparison with tracked sources without confusing denominators (#1119).
+
+### 2.14.34 (2026-12-06)
+
+- **ai-seo** (2.12.8 → 2.12.9): correct Search Console measurement to include clicks, impressions, and average CTR in the Search and Discover generative AI reports, with the Google Search report's coverage limits (#1118).
+
+### 2.14.33 (2026-12-06)
+
+- **ai-seo** (2.12.7 → 2.12.8), **seo-audit** (2.2.10 → 2.2.11): require substantive content changes before updating visible dates or `dateModified`, preserve publication dates, and align visible and structured dates. Remove advice that implies a newer date alone improves AI citations (#1120).
+
+### 2.14.32 (2026-12-06)
+
+- **revops** (2.2.5 → 2.2.6): Exclude internal and test accounts from pipeline metrics using an account flag and exact domain matches.
+
+### 2.14.31 (2026-12-02)
+
+New Verified Partner: AXL, a paid Skill Partner. The guide is at `tools/integrations/axl.md`, and AXL is in `partners.json`, the README partner list, and the registry.
+
+- **revops** (2.2.4 → 2.2.5), **emails** (2.1.9 → 2.1.10): an AXL ◆ row in the Tool Integrations table.
+- **events** (1.0.3 → 1.0.4): a short Tool Integrations section that points to the registry's webinar platforms, with an AXL ◆ line.
+
+### 2.14.30 (2026-12-01)
+
+- Rebrand: AIsa is now written AISA (all caps) across the README, partner listing, registry, setup guide, integration guide, and `tools/aisa/` docs and evals. The `AIsa-team/agent-skills` GitHub path is unchanged.
+
+### 2.14.29 (2026-11-25)
+
+- Updated the AISA integration and quick start for schema discovery, free `batch_quote`, and execution through `batch_use`.
+- Aligned account verification and five evaluation scenarios with the current MCP interface. Repaired documentation links and clarified the referring-domain comparison.
 
 ### 2.14.28 (2026-11-23)
 
@@ -340,10 +433,10 @@ Not incorporated: duplicating Shopping products to test images and landing pages
 
 ### 2.12.4 (2026-10-19)
 
-AIsa integration layer by first-time contributor @lhymmEU: tools/aisa/ coverage map + evals, SETUP.md/REGISTRY.md/tools/integrations/aisa.md updates.
+AISA integration layer by first-party contributor @lhymmEU: tools/aisa/ coverage map + evals, SETUP.md/REGISTRY.md/tools/integrations/aisa.md updates.
 
-- Added an AIsa integration quick start, task-level data coverage map, and evaluation scenarios under `tools/aisa/`. Listed AIsa as an optional connection in guided tool setup, with links from its existing guide and the registry.
-- Documented AIsa's MCP setup, free connection verification, and estimate-based price admission checks. Core skill files and per-skill versions are unchanged.
+- Added an AISA integration quick start, task-level data coverage map, and evaluation scenarios under `tools/aisa/`. Listed AISA as an optional connection in guided tool setup, with links from its existing guide and the registry.
+- Documented AISA's MCP setup, free connection verification, and estimate-based price admission checks. Core skill files and per-skill versions are unchanged.
 
 ### 2.12.3 (2026-10-19)
 
@@ -484,7 +577,7 @@ Skill fixes from @rudycelekli. A reviewer recomputed every calculation, and the 
 - **influencer-marketing** (1.1.2 → 1.2.0) and **social** (2.3.3 → 2.3.4): Telegram channel ads (#785 by @Courier-Britva). The new `references/telegram-channels.md` covers how placements are bought, a seven-check vetting routine based on views per subscriber, and pricing by CPM and deletion window. Contributed by the team behind TGScope, which is disclosed; its benchmarks come from TGScope's own studies and are labeled as directional.
 - **Tools:**
   - **rowbound** guide (#500, closes #498): an open-source, self-hosted alternative to Clay that runs enrichment waterfalls from a Google Sheet, with a CLI and MCP.
-  - **AIsa** joins as a ◆ Skill Partner in SEO tools (#783).
+  - **AISA** joins as a ◆ Skill Partner in SEO tools (#783).
   - Across the CLIs, rejected HTTP requests now exit 1 (#713), and invalid flags fail with structured errors before any request is sent (#732), both by @rudycelekli.
 
 ### 2.11.26 (2026-10-08)

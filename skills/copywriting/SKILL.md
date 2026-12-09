@@ -2,7 +2,7 @@
 name: copywriting
 description: "When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headline, promise, or message to lead with. Diagnoses the input first (blank brief, real voice, or point edit) and changes only what it calls for. Claims must be supportable; a declined claim names the evidence that would unlock it. No AI tells like 'it's not X, it's Y' or 'no X, no Y, no Z'. For editing, see copy-editing. For emails, see emails. For the offer, see offers."
 metadata:
-  version: 2.3.6
+  version: 2.4.0
 ---
 
 # Copywriting
@@ -190,6 +190,11 @@ Puns and wit make copy memorable when they fit the brand and don't cost clarity.
 
 ### Above the Fold
 
+**Eyebrow (optional)**
+- One short line above the H1 that names the category and audience: "Affiliate and referral software for SaaS"
+- It answers "what is this?" so the headline is free to carry the promise
+- 3–7 words, no slogan, no second headline
+
 **Headline**
 - Your single most important message
 - Communicate core value proposition
@@ -226,6 +231,15 @@ Puns and wit make copy memorable when they fit the brand and don't cost clarity.
 | How It Works | Reduce perceived complexity (3-4 steps) |
 | Objection Handling | FAQ, comparisons, guarantees |
 | Final CTA | Recap value, repeat CTA, risk reversal |
+
+### Eyebrows
+
+A page gets eyebrows in two places only:
+
+1. **Above the hero H1**, naming the category and audience (see Above the Fold).
+2. **On feature sections**, where the eyebrow is the feature's name ("Automatic payouts") and the headline under it is the benefit, outcome, or value of that feature ("Partners get paid without you approving each run").
+
+Everywhere else, the heading stands alone. Eyebrows stacked over every section ("HOW IT WORKS," "PRICING," "WHY US") are a template habit and read as AI. Write the eyebrow in sentence case; whether it displays in uppercase is the brand's design choice.
 
 **For detailed section types and page templates**: See [references/copy-frameworks.md](references/copy-frameworks.md)
 

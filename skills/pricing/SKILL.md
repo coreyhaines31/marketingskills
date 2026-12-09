@@ -2,7 +2,7 @@
 name: pricing
 description: "When the user wants to set pricing and packaging, or asks what to charge, whether to raise prices, or how to move existing customers: tiers, value metrics, per-seat vs usage, freemium and trials, willingness to pay, pricing pages. For in-app upgrade screens, see paywalls. For offers on services, courses, and high-ticket B2B, see offers."
 metadata:
-  version: 2.1.7
+  version: 2.1.8
 ---
 
 # Pricing Strategy
@@ -211,6 +211,8 @@ A price change is a rollout, not a switch you flip. Sequence it to de-risk:
 4. **Communicate the *why*, months ahead, with a generous offer.** Tell customers why the price is changing (usually: more value shipped) well in advance. Soften it: lock-in-the-old-price-if-you-upgrade-to-annual-now, an extended grace window, or a one-time credit. Advance notice + a generous option converts a resentment moment into a loyalty one.
 
 Expect — and accept — some churn. The customers most likely to leave over a justified increase are usually your least-profitable, highest-support, most price-sensitive accounts.
+
+For existing-customer communication, use the **emails** skill's [price-change sequence](../emails/references/price-change-sequence.md): heads-up, reminder, and effective-date templates with permanent or temporary grandfathering variants. Honor the actual contract and account-level billing dates when choosing the branch.
 
 ---
 

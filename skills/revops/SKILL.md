@@ -2,7 +2,7 @@
 name: revops
 description: "When the user wants to design revenue operations, or asks when a lead is ready for sales or why sales and marketing disagree on lead quality: lifecycle stages, MQL and SQL, scoring, routing, handoff, pipeline stages, CRM automation. For outbound copy, see cold-email. For email flows, see emails."
 metadata:
-  version: 2.2.4
+  version: 2.2.6
 ---
 
 # RevOps
@@ -177,6 +177,15 @@ For form-submit enrichment, booking branches, missing-data fallbacks, and late r
 
 ### Pipeline Metrics
 
+Exclude internal and test accounts before calculating pipeline metrics. Use a CRM
+test-account flag and exact matches against your known internal and sandbox domains.
+A substring filter such as `LIKE '%test%'` also hides customers like `latest.example`.
+
+```sql
+WHERE COALESCE(is_test_account, FALSE) = FALSE
+  AND LOWER(TRIM(COALESCE(account_domain, ''))) NOT IN ('acme.example', 'sandbox.acme.example')
+```
+
 | Metric | What It Tells You |
 |--------|-------------------|
 | Stage conversion rates | Where deals die |
@@ -336,6 +345,7 @@ For implementation, see the [tools registry](https://github.com/coreyhaines31/ma
 | **Zapier** | Cross-tool automation and workflow glue | [zapier.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/zapier.md) |
 | **Introw** | Partner-sourced pipeline, commissions, deal registration, QBRs | [introw.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/introw.md) |
 | **Crossbeam** | Partner account overlaps and co-sell identification | [crossbeam.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/crossbeam.md) |
+| **AXL** ◆ | CRM, booking, payments and automations on one customer record, via hosted MCP | [axl.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/axl.md) |
 
 ---
 
