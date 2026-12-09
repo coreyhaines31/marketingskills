@@ -19,7 +19,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | content-strategy | 2.1.8 | 2026-11-09 |
 | conversion-tracking | 1.0.6 | 2026-11-09 |
 | copy-editing | 2.2.4 | 2026-11-09 |
-| copywriting | 2.3.6 | 2026-11-17 |
+| copywriting | 2.4.0 | 2026-12-09 |
 | cro | 2.0.6 | 2026-11-09 |
 | customer-research | 2.0.9 | 2026-11-23 |
 | directory-submissions | 2.2.1 | 2026-11-19 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.48 (2026-12-09)
+
+- **copywriting** (2.3.6 → 2.4.0): new **Eyebrows** guidance. Eyebrows are allowed in two places: one above the hero H1 naming the category and audience, and on feature sections, where the eyebrow is the feature's name and the headline states its benefit or outcome. Every other heading stands alone. `references/ai-tells.md` caps eyebrows on every section, and the Human Action Model table no longer suggests the eyebrow for the discomfort beat.
 
 ### 2.14.47 (2026-12-06)
 
