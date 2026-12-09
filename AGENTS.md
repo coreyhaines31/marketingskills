@@ -62,6 +62,8 @@ Do not bump y for content added to an existing skill, no matter how substantial 
 
 Bump the repo release version in the same PR that ships the change (2.7.0 and 2.8.0 shipped without touching plugin.json/marketplace.json and needed a catch-up later).
 
+Bumps are manual edits; no script writes the version. Change the existing `"version"` value in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (`metadata.version`), and `.codex-plugin/plugin.json`. Never add a second `"version"` line, including when a rebase conflicts on it: keep one line with the new number. A repeated key passes `JSON.parse` but breaks `codex plugin add` (#1171), and the Check JSON workflow (`node scripts/check-json-duplicates.mjs`) fails on it.
+
 CI enforces both layers on PRs. Fetch first so `origin/main` is current, then run it locally before pushing:
 
 ```bash
