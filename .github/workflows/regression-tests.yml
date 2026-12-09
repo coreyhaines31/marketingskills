@@ -9,6 +9,7 @@ on:
       - "tests/**"
       - "tools/clis/**"
       - "scripts/check-hidden-content.mjs"
+      - "scripts/check-json-duplicates.mjs"
       - "skills/ad-creative/assets/creative-review-template.html"
       - ".github/workflows/regression-tests.yml"
   pull_request:
@@ -19,6 +20,7 @@ on:
       - "tests/**"
       - "tools/clis/**"
       - "scripts/check-hidden-content.mjs"
+      - "scripts/check-json-duplicates.mjs"
       - "skills/ad-creative/assets/creative-review-template.html"
       - ".github/workflows/regression-tests.yml"
 
