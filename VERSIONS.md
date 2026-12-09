@@ -44,7 +44,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | pricing | 2.1.8 | 2026-12-06 |
 | product-marketing | 2.2.3 | 2026-11-09 |
 | programmatic-seo | 2.1.3 | 2026-11-09 |
-| prospecting | 1.8.0 | 2026-11-23 |
+| prospecting | 1.9.0 | 2026-12-09 |
 | public-relations | 1.3.1 | 2026-11-19 |
 | referrals | 2.2.7 | 2026-11-19 |
 | reverse-engineer-marketing | 1.2.0 | 2026-11-19 |
@@ -59,6 +59,12 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.51 (2026-12-09)
+
+Prospecting experiments: signal testing, validation policy, list ops (#1058, #1055, #1056, #1057):
+
+- **prospecting** (1.8.0 → 1.9.0): signal testing (new signal-testing.md reference with split methodology, required variables, and phrase search for posts/transcripts), default catch-all policy (keep safest-bet results, deeper check on accept-all only, credit estimates), list sizing and refill (new list-sizing-and-refill.md with segment-first approach, 80-lead groups, weekly refill routine with hold file and wave tracking), quality checks, and do-not-contact list handling
 
 ### 2.14.50 (2026-12-09)
 

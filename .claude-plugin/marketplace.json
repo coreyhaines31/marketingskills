@@ -6,7 +6,11 @@
   },
   "metadata": {
     "description": "Marketing skills for AI agents — conversion optimization, copywriting, SEO, paid ads, and growth",
+
     "version": "2.14.50",
+
+    "version": "2.14.51",
+
     "repository": "https://github.com/coreyhaines31/marketingskills"
   },
   "plugins": [
