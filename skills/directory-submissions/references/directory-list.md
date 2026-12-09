@@ -45,7 +45,7 @@ Domains verified live on 2026-10-02. Re-check before submitting (see the safety 
 |---|---|---|---|---|
 | **Twelve Tools** | twelve.tools | ~83 | ~1.8k/mo | Free (≈72h review), 1 dofollow link; $36 Pro |
 | **Turbo0** | turbo0.com | ~81 | ~0 | Free with a backlink to them (3 dofollow links); paid from $29.90 |
-| **Findly** | findly.tools | ~81 | ~0 | Login required; terms unverified |
+| **Findly** | findly.tools | ~81 | ~0 | Login required. Free listing while their badge stays up; $29 one-time Premium without the badge |
 | **Tinyshelf** | tinyshelf.co | ~73 | ~0 | Google login, reviewed listings. Not `tinyshelf.com` |
 | **Launch Llama** | tools.launchllama.co | ~73 | — | Free listing in the directory of a newsletter (claims ~55k readers) |
 | **ScrollLaunch** | scrolllaunch.com | ~71 | — | Free, dofollow only while their badge stays up; $19/$39 premium |
