@@ -12,7 +12,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | attribution | 1.2.0 | 2026-12-06 |
 | churn-prevention | 2.0.7 | 2026-11-19 |
 | co-marketing | 2.0.7 | 2026-11-19 |
-| cold-email | 2.2.8 | 2026-12-06 |
+| cold-email | 2.3.0 | 2026-12-09 |
 | community-marketing | 2.0.5 | 2026-11-09 |
 | competitor-profiling | 2.1.9 | 2026-11-19 |
 | competitors | 2.3.3 | 2026-11-09 |
@@ -23,7 +23,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | cro | 2.0.6 | 2026-11-09 |
 | customer-research | 2.0.9 | 2026-11-23 |
 | directory-submissions | 2.2.1 | 2026-11-19 |
-| emails | 2.2.1 | 2026-12-09 |
+| emails | 2.2.2 | 2026-12-09 |
 | events | 1.0.4 | 2026-12-02 |
 | free-tools | 2.0.6 | 2026-11-09 |
 | image | 2.0.8 | 2026-11-19 |
@@ -59,6 +59,13 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.50 (2026-12-09)
+
+Multi-segment outbound sequences (#1044):
+
+- **cold-email** (2.2.8 → 2.3.0): new "Writing for a List" section. Write each segment's sequence for that segment: different opening problem, proof, and ask per segment. Includes the swap test, what may stay the same and what may not, and what to do with fewer proof points than steps.
+- **emails** (2.2.1 → 2.2.2): a segment version differs in substance, not one noun
 
 ### 2.14.49 (2026-12-09)
 
