@@ -71,12 +71,11 @@ Once the foundations are sound, the fastest wins are usually pages already ranki
 - Check sitemap reference
 
 **XML Sitemap**
-- Exists and accessible
+- Confirm the sitemap is accessible. Sample its submitted URLs and report how many you checked. Record each HTTP status, the final destination for redirects, and the failing URL for 4xx or 5xx responses.
 - Submitted to Search Console
 - Contains only canonical, indexable URLs
 - Updated regularly
 - Proper formatting
-- Sample URLs in the sitemap from the site being audited. Fetch each sample URL and record its HTTP status. For redirects, report the submitted URL and final destination; for 4xx or 5xx responses, report the failing URL and status. Say how many URLs you checked.
 
 **Site Architecture**
 - Important pages within 3 clicks of homepage
@@ -130,10 +129,8 @@ Once the foundations are sound, the fastest wins are usually pages already ranki
 **Tools**
 - PageSpeed Insights
 - WebPageTest
-- Chrome DevTools
+- Chrome DevTools: If PageSpeed Insights is unavailable, run a local Lighthouse navigation audit here or use `npx lighthouse <url> --output=json --output-path=./lighthouse.json`. Use the default mobile settings and add `--preset=desktop` for a desktop comparison. Label the results as lab data and report unavailable field metrics as unmeasured.
 - Search Console Core Web Vitals report
-
-If PageSpeed Insights is unavailable or its quota is exhausted, run a local Lighthouse navigation audit in Chrome DevTools or with `npx lighthouse <url> --output=json --output-path=./lighthouse.json`. Use the default mobile preset and run again with `--preset=desktop` if you need a desktop comparison. Label these results as lab data. They cannot replace field Core Web Vitals; report unavailable field metrics as not measured.
 
 ### Mobile-Friendliness
 
@@ -150,6 +147,7 @@ If PageSpeed Insights is unavailable or its quota is exhausted, run a local Ligh
 - Valid SSL certificate
 - No mixed content
 - HTTP → HTTPS redirects
+- **Back-button hijacking:** from a controlled referring page, open key landing pages and ad-destination URLs with representative campaign parameters; press Back immediately and after normal interaction. Confirm it returns to the prior page without forced history entries, redirects, or an unexpected interstitial. Test desktop and mobile with third-party tags active; inspect history/navigation handlers if it fails. Do not generate paid ad clicks for this check. Distinguish normal in-app route history from trapping the visitor. Google's [malicious-practices policy](https://developers.google.com/search/docs/essentials/spam-policies#malicious-practices) covers this behavior, including when a third-party advertising script causes it.
 - HSTS header (bonus)
 
 ### URL Structure
@@ -362,7 +360,7 @@ Three equivalent placement methods: HTML `<link>` in `<head>`, HTTP `Link` heade
 - Comprehensive coverage of topic
 - Answers follow-up questions
 - Better than top-ranking competitors
-- Updated and current
+- Facts and examples current; flag date-only freshness bumps. Change the visible update date and `dateModified` only for substantive content edits, preserve the original `datePublished`, and keep equivalent visible and structured dates consistent. A year swap, typo fix, rebuild, or redeploy alone does not qualify. See [Google's people-first](https://developers.google.com/search/docs/fundamentals/creating-helpful-content#avoid-creating-search-engine-first-content) and [byline-date guidance](https://developers.google.com/search/docs/appearance/publication-dates).
 
 ### User Engagement Signals
 
@@ -392,9 +390,9 @@ Three equivalent placement methods: HTML `<link>` in `<head>`, HTTP `Link` heade
 ### Content/Blog Sites
 - Outdated content not refreshed
 - Keyword cannibalization
-- No topical clustering
-- Poor internal linking
+- No topical clustering or poor internal linking
 - Missing author pages
+- **Optional reader distribution:** for eligible news/blog domains or subdomains, check Google's [favorites tool and button guidance](https://developers.google.com/search/docs/appearance/favorites), then offer an "Add to favorites" button or supported deeplink. Favorites replaced Preferred Sources branding in December 2026; use the current label and verify the site appears in the tool first. Existing standard buttons update automatically. This personalizes Top Stories and supporting AI Mode/AI Overviews links for readers who select the site; AI eligibility requires inclusion in Search generative AI features. It is not a general ranking boost. A missing button is an opportunity, not an SEO defect.
 
 ### Multilingual / Multi-Regional Sites
 - Hreflang errors (missing return tags, invalid codes, no self-reference)

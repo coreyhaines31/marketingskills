@@ -40,6 +40,16 @@ Google AI Overviews pull from Google's own index and lean heavily on E-E-A-T sig
 
 ---
 
+## EEA Aggregator and Supplier Features
+
+**Checked December 6, 2026.** Google's December 4 [aggregator](https://developers.google.com/search/docs/appearance/aggregator-feature) and [supplier](https://developers.google.com/search/docs/appearance/supplier-feature) guidance extends those units into AI Mode and AI Overviews **for users in the EEA**, where those AI features are available. Approved aggregators still need the relevant eligibility/data requirements; suppliers must meet their participation requirements. This does not guarantee placement. Standard aggregator/supplier units also exist in South Africa, but the documented AI extension is EEA-only.
+
+**Control versus visibility:** eligibility in these AI units requires inclusion in Search generative AI features. The [Search Console control](https://support.google.com/webmasters/answer/16908024) has been available worldwide since August 31, 2026; the December change did not introduce a separate EEA-only opt-out. Under Settings → Search generative AI, excluding the property removes its links and content from the covered AI features, including AI Overviews, AI Mode, and generative AI in Discover, and prevents the content from grounding those responses. This gives control over that use while giving up its impressions and traffic. Other Search inclusion/ranking is unaffected, and the control does not govern training.
+
+Before recommending a change, check parent/child property inheritance and the affected URL scope. Record the current setting and baseline AI impressions, clicks, and downstream conversions. Explain the visibility trade-off to the owner and agree on the intended scope before changing it. Keep training choices under `Google-Extended` separate.
+
+---
+
 ## ChatGPT
 
 ChatGPT's web search draws from a Bing-based index, and OpenAI runs its own search crawler (`OAI-SearchBot`). It combines this with its training knowledge to generate answers, then cites the web sources it relied on.
