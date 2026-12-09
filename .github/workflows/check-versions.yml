@@ -8,6 +8,7 @@ on:
       - "skills/**"
       - "VERSIONS.md"
       - ".claude-plugin/**"
+      - ".codex-plugin/**"
       - "scripts/check-versions.mjs"
 
 permissions:
