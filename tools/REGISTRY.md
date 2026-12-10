@@ -138,6 +138,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | getyoutubetranscript | Competitive Intelligence | ✓ | ✓ | ✓ | - | [getyoutubetranscript.md](integrations/getyoutubetranscript.md) |
 | scrapewhale | Competitive Intelligence | ✓ | ✓ | - | - | [scrapewhale.md](integrations/scrapewhale.md) |
 | signalshelf | Competitive Intelligence | ✓ | ✓ | - | - | [signalshelf.md](integrations/signalshelf.md) |
+| abwatcher | Competitive Intelligence | ✓ | ✓ | - | - | [abwatcher.md](integrations/abwatcher.md) |
 | parallel | AI Search | ✓ | ✓ | [✓](clis/parallel.js) | ✓ | [parallel.md](integrations/parallel.md) |
 | exa | AI Search | ✓ | ✓ | [✓](clis/exa.js) | ✓ | [exa.md](integrations/exa.md) |
 | specstream | AI Search | ✓ | ✓ | ✓ | ✓ | [specstream.md](integrations/specstream.md) |
@@ -551,6 +552,7 @@ Traffic analytics, competitor benchmarking, and market research.
 | **getyoutubetranscript** | YouTube transcripts, video and channel search, a channel's or playlist's full video list | API + MCP + CLI; credit-based; YouTube only, captions not speech-to-text |
 | **scrapewhale** | Traffic estimates, SEO metrics, Meta and Google ad libraries, social profiles, Google results and AI Overviews for a brand from one key | API + MCP; credit-based; not for LinkedIn, Maps or people data |
 | **signalshelf** | Public reviews and news about a product or competitor (App Store, Google Play, Trustpilot, Amazon ratings, Google News) | API + MCP; credit-based; Trustpilot review text only for companies with review widgets; not for LinkedIn, Google Maps, or people data |
+| **abwatcher** | A/B tests caught on other brands' public pages (what changed, both screenshots, likely hypothesis) and the testing tools found on each brand's pages | API + MCP; read-only; Free plan sees tests 30 days after detection; does not run your own tests |
 
 **Choosing**: Similarweb for competitor traffic analysis and market benchmarking.
 
