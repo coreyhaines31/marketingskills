@@ -5,7 +5,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | Skill | Version | Last Updated |
 |-------|---------|--------------|
 | ab-testing | 2.0.8 | 2026-12-09 |
-| ad-creative | 2.13.6 | 2026-12-09 |
+| ad-creative | 2.13.7 | 2026-12-10 |
 | ai-seo | 2.13.1 | 2026-12-06 |
 | analytics | 2.3.1 | 2026-12-09 |
 | aso | 2.1.0 | 2026-11-23 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.54 (2026-12-10)
+
+- **ad-creative** (2.13.6 → 2.13.7): the Performance Max table in `references/platform-specs.md` had wrong asset counts. Google requires at least 3 headlines (up to 15), 1 long headline (up to 5), and 2 descriptions (up to 5), not "5 required", "5 required", and "1 required". The table now gives the minimum and maximum for each, Google's recommended counts, and a link to the spec page.
 
 ### 2.14.53 (2026-12-09)
 
