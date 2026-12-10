@@ -48,7 +48,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | public-relations | 1.3.2 | 2026-12-09 |
 | referrals | 2.2.7 | 2026-11-19 |
 | reverse-engineer-marketing | 1.2.0 | 2026-11-19 |
-| revops | 2.2.6 | 2026-12-06 |
+| revops | 2.3.0 | 2026-12-10 |
 | sales-enablement | 2.4.4 | 2026-11-17 |
 | schema | 2.0.5 | 2026-11-09 |
 | seo-audit | 2.2.13 | 2026-12-06 |
@@ -59,6 +59,12 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.55 (2026-12-10)
+
+Pipeline and funnel math for RevOps:
+
+- **revops** (2.2.6 → 2.3.0): new pipeline-math.md reference. Plan backward from a bookings target to wins, opportunities, SQLs, MQLs, and leads (carry unrounded values, shift by cycle length, split by source and segment); measure stage conversion on matured cohorts instead of period ratios; pipeline velocity as a lever diagnostic, not a forecast; coverage weighted by each stage's in-quarter win rate instead of a flat 3-4x; sourced vs. influenced pipeline definitions; and the HubSpot and Salesforce fields to pull. Worked examples throughout. The coverage row in the pipeline metrics table now points to 1 ÷ win rate
 
 ### 2.14.53 (2026-12-09)
 
