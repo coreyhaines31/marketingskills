@@ -2,7 +2,7 @@
 
 API that sends a prompt to ChatGPT, Google AI Mode, Bing AI Mode, Gemini or Meta AI, or a query to Google Search or Bing Search, from a chosen country, and returns the parsed answer: the text, the sources it cites, and for Google and Bing the organic results with the AI Overview. Billed in credits per request.
 
-Facts below were checked against the [API reference](https://cloro.dev/docs/api-reference/introduction) and live responses on 2026-11-05. Bing AI Mode facts come from the [API reference](https://cloro.dev/docs/api-reference/endpoint/monitor-bing-aimode). Bing Search facts come from the [API reference](https://cloro.dev/docs/api-reference/endpoint/monitor-bing). Meta AI facts come from the [API reference](https://cloro.dev/docs/api-reference/endpoint/monitor-meta-ai).
+Facts below were checked against the [API reference](https://cloro.com/docs/api-reference/introduction) and live responses on 2026-11-05. Bing AI Mode facts come from the [API reference](https://cloro.com/docs/api-reference/endpoint/monitor-bing-aimode). Bing Search facts come from the [API reference](https://cloro.com/docs/api-reference/endpoint/monitor-bing). Meta AI facts come from the [API reference](https://cloro.com/docs/api-reference/endpoint/monitor-meta-ai).
 
 ## Capabilities
 
@@ -18,7 +18,7 @@ Facts below were checked against the [API reference](https://cloro.dev/docs/api-
 - **Type**: Bearer token
 - **Header**: `Authorization: Bearer {CLORO_API_KEY}`
 - **Env var** (convention): `CLORO_API_KEY`
-- **Get key**: [dashboard.cloro.dev/api-keys](https://dashboard.cloro.dev/api-keys). The free plan has up to 3,000 free credits a month.
+- **Get key**: [dashboard.cloro.com/api-keys](https://dashboard.cloro.com/api-keys). The free plan has up to 3,000 free credits a month.
 
 ## Common Agent Operations
 
