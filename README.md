@@ -1,5 +1,7 @@
 # Marketing Skills for AI Agents
 
+[![Marketing Skills](https://marketing-skills.com/badge/badge.svg)](https://marketing-skills.com/?utm_source=github&utm_medium=readme&utm_campaign=readme-badges&utm_content=marketingskills_badge) [![Subscribe to Swipe Files](https://marketing-skills.com/badge/subscribe.svg)](https://swipefiles.com/?utm_source=github&utm_medium=readme&utm_campaign=readme-badges&utm_content=marketingskills_subscribe)
+
 A collection of AI agent skills focused on marketing tasks. Built for technical marketers and founders who want AI coding agents to help with conversion optimization, copywriting, SEO, analytics, and growth engineering. Works with Claude Code, OpenAI Codex, Cursor, Windsurf, and any agent that supports the [Agent Skills spec](https://agentskills.io).
 
 Built by [Corey Haines](https://corey.co?ref=marketingskills). Need hands-on help? Check out [Conversion Factory](https://conversionfactory.co?ref=marketingskills) — Corey's agency for conversion optimization, landing pages, and growth strategy. Want to learn more about marketing? Subscribe to [Swipe Files](https://swipefiles.com?ref=marketingskills). Want to get dangerously good at using AI for marketing? Check out [AI Marketing Training](https://conversionfactory.co/offers/ai-marketing-training?ref=marketingskills). Want an autonomous AI agent that uses these skills to be your CMO? Try [Magister](https://magistermarketing.com?ref=marketingskills).
@@ -26,6 +28,8 @@ The library is free and MIT-licensed. [Verified Partners](tools/REGISTRY.md#veri
 > ◆ **[Omnia](https://www.useomnia.com)** — *AI search visibility (AEO).* Omnia tracks how AI engines answer your customers' questions every day: visibility, citations, Share of Voice and sentiment for your brand and competitors. Connect the Omnia MCP to Claude and these skills run on real AI answers data instead of guesses. Or let your Omnia Agent turn it into prioritized work that you review and approve. → [Integration guide](tools/integrations/omnia.md)
 
 > ◆ **[Livestorm](https://livestorm.co)** — *Webinars & virtual events.* Browser-based platform for webinars, virtual events, and online meetings, with registration pages, live engagement, recordings, and analytics. A REST API, webhooks, and an official MCP server let agents create events, manage registrants, and pull attendance data. → [Integration guide](tools/integrations/livestorm.md)
+
+> ◆ **[Manifold MCP](https://manifoldmcp.com)** — *SEO tools.* One MCP server sign-in gives Claude, ChatGPT, or Cursor live data from Google search, AI answers, Search Console, Analytics, Google Maps, Reddit, TikTok, Instagram, YouTube, Facebook, LinkedIn, ad libraries, app stores, Amazon, Google Shopping, and company/people enrichment — without an account at each platform. Free plan includes 250 credits/month. → [Integration guide](tools/integrations/manifold-mcp.md)
 
 > ◆ **[AXL](https://axl.tech)** — *AI-native sales & marketing OS.* Comes with a hosted MCP server. Agents can build and operate connected websites, CRM, booking, payments, email campaigns, AI chatbots, messaging, courses, live and automated webinars, video hosting and automations from one customer history. → [Integration guide](tools/integrations/axl.md)
 <!-- PARTNERS:END -->
@@ -391,6 +395,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on adding or improving ski
 ## License
 
 [MIT](LICENSE) - Use these however you want.
+
+[![Marketing Skills. Built by Corey Haines.](https://marketing-skills.com/badge/footer.svg)](https://marketing-skills.com/?utm_source=github&utm_medium=readme&utm_campaign=readme-badges&utm_content=marketingskills_footer)
 
 <br />
 <br />

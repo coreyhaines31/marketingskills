@@ -2,7 +2,7 @@
 name: emails
 description: "When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an email or flow is working: welcome, onboarding, nurture, and win-back flows. No AI tells like 'it's not X, it's Y', 'no X, no Y, no Z' lists, or fake 'Re:' subject lines. For cold outreach, see cold-email. For in-app onboarding, see onboarding. For texts, see sms."
 metadata:
-  version: 2.1.10
+  version: 2.2.2
 ---
 
 # Email Sequence Design
@@ -16,6 +16,7 @@ Load the matching reference before drafting or auditing the relevant part of a s
 | User intent | Load | Covers |
 |---|---|---|
 | Build a welcome, lead nurture, re-engagement, or product onboarding flow | [sequence-templates.md](references/sequence-templates.md) | Sequence goals, timing, email order, and conversion actions |
+| Announce a price change to existing customers | [price-change-sequence.md](references/price-change-sequence.md) | Heads-up, reminder, effective-date templates, grandfathering branches, and billing checks |
 | Identify missing lifecycle emails or audit onboarding, retention, billing, usage, win-back, or campaigns | [email-types.md](references/email-types.md) | Email purposes, triggers, audiences, and the lifecycle audit checklist |
 | Write or edit individual emails within a sequence; improve CTA, personalization, or segmentation | [copy-guidelines.md](references/copy-guidelines.md) | Structure, tone, length, merge fields, dynamic content, and copy testing |
 
@@ -68,6 +69,10 @@ Before creating a sequence, understand:
 - Segment for relevance
 - Quality > frequency
 
+When one flow runs for several segments, each segment's version differs in substance: the situation it opens on, the example or proof it uses, and the next step it asks for. A version that changes only the greeting or one noun is the same email sent twice. Test it by reading one segment's email under another segment's name. If it still fits, rewrite it.
+
+Within a sequence, each email brings something the one before didn't. A proof point or example that already appeared comes back only when the later email adds to it.
+
 ### 4. Clear Path Forward
 - Every email moves them somewhere
 - Links should do something useful
@@ -105,6 +110,7 @@ Consider:
 - Benefit or curiosity-driven
 - 40-60 characters ideal
 - Test emoji (they're polarizing)
+- A subject line is a claim read on its own. Keep a fact's condition in it ("Up to 40% off annual plans," not "Up to 40% off" with the condition in the body), and put nothing in it the source material doesn't support
 
 **Patterns that work:**
 - Question: "Still struggling with X?"
@@ -278,7 +284,21 @@ For the full blacklist, use the **copywriting** skill's AI-tells reference.
 
 ---
 
+## Correcting an Existing Sequence
+
+When the job is to repair or correct a draft, change what is wrong and keep what is right.
+
+- Rewrite or remove only the lines the facts contradict or can't support, plus what the request names (a typo, the tone, the length)
+- Keep everything the facts support: what the product does and for whom, its specifics, the terms of the offer, the structure and timing
+- Add no claim, section, or email the request didn't ask for
+
+A corrected sequence that is accurate but has lost the draft's accurate specifics is a rewrite. The reader lost content nobody asked to remove.
+
+---
+
 ## Output Format
+
+When the request fixes the output ("only the corrected sequence," "return the four emails"), deliver those emails and nothing else: no change log, no list of what you removed, no notes after the last email. Anything else goes in a separate message.
 
 ### Sequence Overview
 ```
@@ -317,6 +337,14 @@ What to measure and benchmarks
 ---
 
 ## Tool Integrations
+
+### Gmail Third-Party Send As Migration
+
+**Checked December 6, 2026:** [Google ends third-party "Send as" in January 2027](https://support.google.com/mail/answer/22370). Check whether any sequence depends on personal Gmail sending as a non-Google address. Google-hosted Gmail-to-Gmail identities and Workspace Send as remain supported. A sequence sent directly by an ESP through its own authenticated domain is outside this Gmail feature change.
+
+For affected senders, use the provider's native interface or a mail client/automation tool connected directly through the provider's supported SMTP/API, using its approved OAuth or SMTP credentials. Alternatively, intentionally migrate the domain to a Google-hosted Workspace mailbox/alias. Do not present adding external SMTP inside the retiring personal Gmail feature as the migration. [Google's transition guide](https://support.google.com/mail/answer/17101213) describes the supported options.
+
+Test From, Reply-To, replies, authentication alignment, bounces, and a small end-to-end sequence before switching all sends. Carry over suppression/unsubscribe lists and automation state so a reconnect neither re-enrolls customers nor duplicates queued messages. Classify bounces from provider evidence; do not infer a provider-wide incident from a single 550.
 
 For implementation, see the [tools registry](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md). Key email tools:
 

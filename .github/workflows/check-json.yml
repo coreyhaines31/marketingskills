@@ -1,0 +1,41 @@
+name: Check JSON
+
+# Fails when a tracked .json file is invalid or repeats a key in one object.
+# JSON.parse keeps the last duplicate silently, but Codex rejects the plugin
+# manifests when they have one (#1171).
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+    paths:
+      - "**.json"
+      - "scripts/check-json-duplicates.mjs"
+      - ".github/workflows/check-json.yml"
+  push:
+    branches: [main]
+    paths:
+      - "**.json"
+      - "scripts/check-json-duplicates.mjs"
+      - ".github/workflows/check-json.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-json-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    if: github.event.pull_request.draft != true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Check JSON files for duplicate keys
+        run: node scripts/check-json-duplicates.mjs

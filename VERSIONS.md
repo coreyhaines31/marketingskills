@@ -4,65 +4,179 @@ Current versions of all skills. Agents can compare against local versions to che
 
 | Skill | Version | Last Updated |
 |-------|---------|--------------|
-| ab-testing | 2.0.7 | 2026-11-09 |
-| ad-creative | 2.13.5 | 2026-11-19 |
-| ai-seo | 2.12.7 | 2026-11-19 |
-| analytics | 2.2.7 | 2026-11-19 |
+| ab-testing | 2.0.8 | 2026-12-09 |
+| ad-creative | 2.13.6 | 2026-12-09 |
+| ai-seo | 2.13.1 | 2026-12-06 |
+| analytics | 2.3.1 | 2026-12-09 |
 | aso | 2.1.0 | 2026-11-23 |
-| attribution | 1.1.10 | 2026-11-19 |
+| attribution | 1.2.0 | 2026-12-06 |
 | churn-prevention | 2.0.7 | 2026-11-19 |
 | co-marketing | 2.0.7 | 2026-11-19 |
-| cold-email | 2.2.7 | 2026-11-19 |
+| cold-email | 2.3.1 | 2026-12-09 |
 | community-marketing | 2.0.5 | 2026-11-09 |
 | competitor-profiling | 2.1.9 | 2026-11-19 |
 | competitors | 2.3.3 | 2026-11-09 |
 | content-strategy | 2.1.8 | 2026-11-09 |
 | conversion-tracking | 1.1.0 | 2026-12-05 |
 | copy-editing | 2.2.4 | 2026-11-09 |
-| copywriting | 2.3.6 | 2026-11-17 |
+| copywriting | 2.4.1 | 2026-12-09 |
 | cro | 2.0.6 | 2026-11-09 |
 | customer-research | 2.0.9 | 2026-11-23 |
 | directory-submissions | 2.2.1 | 2026-11-19 |
-| emails | 2.1.10 | 2026-12-02 |
+| emails | 2.2.2 | 2026-12-09 |
 | events | 1.0.4 | 2026-12-02 |
 | free-tools | 2.0.6 | 2026-11-09 |
 | image | 2.0.8 | 2026-11-19 |
 | influencer-marketing | 1.4.4 | 2026-11-19 |
-| launch | 2.2.4 | 2026-11-19 |
+| launch | 2.3.0 | 2026-12-06 |
 | lead-magnets | 2.1.5 | 2026-11-11 |
 | link-building | 1.1.0 | 2026-11-18 |
 | marketing-council | 1.0.3 | 2026-11-09 |
 | marketing-ideas | 2.0.5 | 2026-11-09 |
 | marketing-loops | 1.9.1 | 2026-11-23 |
-| marketing-plan | 1.2.6 | 2026-11-19 |
+| marketing-plan | 1.2.7 | 2026-12-09 |
 | marketing-psychology | 2.0.3 | 2026-11-09 |
 | offers | 1.0.6 | 2026-11-09 |
-| onboarding | 2.0.5 | 2026-11-09 |
-| ads | 2.7.9 | 2026-11-19 |
+| onboarding | 2.0.6 | 2026-12-06 |
+| ads | 2.8.1 | 2026-12-06 |
 | paywalls | 2.1.5 | 2026-11-19 |
 | popups | 2.0.4 | 2026-11-09 |
-| pricing | 2.1.7 | 2026-11-09 |
+| pricing | 2.1.8 | 2026-12-06 |
 | product-marketing | 2.2.3 | 2026-11-09 |
 | programmatic-seo | 2.1.3 | 2026-11-09 |
-| prospecting | 1.8.0 | 2026-11-23 |
-| public-relations | 1.3.1 | 2026-11-19 |
+| prospecting | 1.9.0 | 2026-12-09 |
+| public-relations | 1.3.2 | 2026-12-09 |
 | referrals | 2.2.7 | 2026-11-19 |
 | reverse-engineer-marketing | 1.2.0 | 2026-11-19 |
-| revops | 2.2.5 | 2026-12-02 |
+| revops | 2.2.6 | 2026-12-06 |
 | sales-enablement | 2.4.4 | 2026-11-17 |
 | schema | 2.0.5 | 2026-11-09 |
-| seo-audit | 2.2.10 | 2026-11-23 |
+| seo-audit | 2.2.13 | 2026-12-06 |
 | signup | 2.0.3 | 2026-11-09 |
 | site-architecture | 2.1.3 | 2026-11-09 |
-| sms | 1.1.4 | 2026-11-19 |
-| social | 2.6.1 | 2026-11-23 |
+| sms | 1.1.5 | 2026-12-09 |
+| social | 2.7.0 | 2026-12-06 |
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
 
-### 2.14.32 (2026-12-05)
+### 2.14.54 (2026-12-09)
 
 - **conversion-tracking** (1.0.6 -> 1.1.0): added a setup-from-zero path for Google Ads call conversions in `references/google-ads.md` (covering Calls from ads, Website call conversions number swap via GTM and gtag, choosing among `tel:` clicks, Google forwarding numbers, third-party call trackers, and offline CRM/call-log imports, plus `#google-wcc-debug` verification and the `phone-click.js` intent-vs-answered rule), expanded Part B Category H into a full phone-call diagnostic section, linked the path in `SKILL.md`, and added an eval case (#985).
+
+### 2.14.53 (2026-12-09)
+
+Wire editorial review for press releases (#1066):
+
+- **public-relations** (1.3.1 → 1.3.2): new "Passing Wire Editorial Review" section in press-releases.md based on 15-release EIN Presswire campaign (Nov 2026). Covers patterns that get releases held (question/how-to headlines, "you" and "we" outside quotes, advertorial bodies, imperative CTAs, numbered how-to steps), rules that pass (neutral "[Company] Launches" headline under 120 chars, "today announced" lead, availability language instead of "Try it", news context), question-shaped keywords placement, fixing held/scheduled releases (resolve and resubmit flow, reverting drafts, anchor-link breakage, distributed release immutability), and account verification (profile match to real person/company, website physical address)
+
+### 2.14.52 (2026-12-09)
+
+Cold email experiments: design, readouts, sending ops, ask placement (#1059, #1051-#1054):
+
+- **cold-email** (2.3.0 → 2.3.1): experiment design (new experiment-design.md with one campaign per source/signal, four standard step-1 slots pooling across campaigns, naming convention, auto-optimize off, shared ledger), readouts and sample size (new readout-and-sample-size.md with expected positives by list size, detectable lift thresholds, 80-lead cohorts, keep/extend/kill/promote defaults, weekly readout template), sending ops (new sending-ops.md with inbox admission, daily caps, capacity math, gated/ungated refills, brand separation, stop-loss), and which ask to use where (interest CTA, soft done-for-you offer, call ask, numbered menu with template and free-offer caution). Positives (call-ready replies) are the goal metric, never raw reply rate. Reply handling defines a positive and notes opt-out lines inflate replies. Footer-address and sister-brand rules added to Before You Send
+
+### 2.14.51 (2026-12-09)
+
+Prospecting experiments: signal testing, validation policy, list ops (#1058, #1055, #1056, #1057):
+
+- **prospecting** (1.8.0 → 1.9.0): signal testing (new signal-testing.md reference with split methodology, required variables, and phrase search for posts/transcripts), default catch-all policy (keep safest-bet results, deeper check on accept-all only, credit estimates), list sizing and refill (new list-sizing-and-refill.md with segment-first approach, 80-lead groups, weekly refill routine with hold file and wave tracking), quality checks, and do-not-contact list handling
+
+### 2.14.50 (2026-12-09)
+
+Multi-segment outbound sequences (#1044):
+
+- **cold-email** (2.2.8 → 2.3.0): new "Writing for a List" section. Write each segment's sequence for that segment: different opening problem, proof, and ask per segment. Includes the swap test, what may stay the same and what may not, and what to do with fewer proof points than steps.
+- **emails** (2.2.1 → 2.2.2): a segment version differs in substance, not one noun
+
+### 2.14.49 (2026-12-09)
+
+Port the general skill rules from Magister's fork (#1041):
+
+- **ab-testing** (2.0.7 → 2.0.8): factorial cells that share a level are identical on it
+- **ad-creative** (2.13.5 → 2.13.6): visual direction and audience insight are claims; an approved CTA is verbatim
+- **analytics** (2.3.0 → 2.3.1): principle 8 added — findings are observed, causes are hypotheses
+- **copywriting** (2.4.0 → 2.4.1): four routes an unsupported claim takes back into copy; on a built page the primary CTA works; deliverable form follows the request
+- **emails** (2.2.0 → 2.2.1): correcting an existing sequence keeps what is right; a subject line is a claim read on its own; output format follows the request
+- **marketing-plan** (1.2.6 → 1.2.7): a fixed allocation shape is honored exactly; a supplied positioning line is reused in its own words
+- **sms** (1.1.4 → 1.1.5): every message states its one action in words
+
+### 2.14.48 (2026-12-09)
+
+- **copywriting** (2.3.6 → 2.4.0): new **Eyebrows** guidance. Eyebrows are allowed in two places: one above the hero H1 naming the category and audience, and on feature sections, where the eyebrow is the feature's name and the headline states its benefit or outcome. Every other heading stands alone. `references/ai-tells.md` caps eyebrows on every section, and the Human Action Model table no longer suggests the eyebrow for the discomfort beat.
+
+### 2.14.47 (2026-12-06)
+
+Version 2.14.47 ships the approved December batch: 16 issues across 12 existing skills. Intermediate development versions 2.14.32–2.14.46 ship together in this release.
+
+- **ads**: add ChatGPT Ads platform guidance, including real targeting controls, formats, Sponsored Business Agents, and UI/plugin reporting limits (#1117). Audit the December 4 new-PMax image-extraction default and December 16 temporary Italy Shopping removal using official notices (#1121).
+- **ai-seo**, **seo-audit**: correct Search Console AI clicks/CTR coverage (#1118), require substantive edits before changing freshness dates (#1120), compare real assistant fetches and HTML navigation (#1124), audit back-button hijacking (#1129), distinguish EEA AI-unit eligibility from worldwide inclusion controls (#1130), and suggest the current Google favorites button where eligible (#1133).
+- **attribution**, **analytics**: add B2B demo discovery and first-call buying-trigger guidance (#1119), plus source-level revenue per visitor with matched cohorts, refunds, and cost/margin checks (#1128).
+- **cold-email**, **emails**, **pricing**: document the January 2027 Gmail third-party Send as migration (#1122) and provide an account-specific price-change email sequence with grandfathering variants (#1125).
+- **onboarding**, **social**, **launch**: default to contextual onboarding before tours (#1126), review reply quality and saves per 1,000 impressions (#1127), and plan themed launch weeks with a status/support/recovery checklist (#1131).
+- **revops**: exclude flagged test accounts and explicitly configured internal domains from pipeline metrics (#1123).
+
+No llms.txt additions are included. Per-skill versions and the individual change entries below document the update path.
+
+### 2.14.46 (2026-12-06)
+
+- **ads** (2.7.9 → 2.8.0): add dated ChatGPT Ads guidance for fit, real targeting controls, formats, Sponsored Business Agents, bounded testing, and UI/plugin reporting limits (#1117).
+
+### 2.14.45 (2026-12-06)
+
+- **launch** (2.2.4 → 2.3.0): add a themed launch-week hub format and a launch-day checklist for status, support, recovery, approved social proof, and daily handoffs (#1131).
+
+### 2.14.44 (2026-12-06)
+
+- **emails** (2.1.11 → 2.2.0), **pricing** (2.1.7 → 2.1.8): add linked heads-up, reminder, and effective-date price-change templates with account-specific billing and grandfathering branches (#1125).
+
+### 2.14.43 (2026-12-06)
+
+- **cold-email** (2.2.7 → 2.2.8), **emails** (2.1.10 → 2.1.11): document the January 2027 Gmail third-party Send as retirement, supported migration paths, and sender/sequence verification (#1122).
+
+### 2.14.42 (2026-12-06)
+
+- **seo-audit** (2.2.12 → 2.2.13): add an optional Google favorites distribution check for eligible content sites, using the December branding and official button guidance (#1133).
+
+### 2.14.41 (2026-12-06)
+
+- **ai-seo** (2.13.0 → 2.13.1): explain EEA aggregator/supplier AI eligibility and the visibility trade-off of the separate worldwide Search generative AI control (#1130).
+
+### 2.14.40 (2026-12-06)
+
+- **seo-audit** (2.2.11 → 2.2.12): test landing and ad-destination pages for back-button hijacking, including third-party tag behavior, with the official spam-policy link (#1129).
+
+### 2.14.39 (2026-12-06)
+
+- **analytics** (2.2.7 → 2.3.0): compare source-level revenue per visitor with conversion rate using matched visitor cohorts, revenue windows, and cost/margin checks (#1128).
+
+### 2.14.38 (2026-12-06)
+
+- **social** (2.6.1 → 2.7.0): add documented reply-quality exclusions and saves per 1,000 impressions, preserving raw metrics and matching comparison windows (#1127).
+
+### 2.14.37 (2026-12-06)
+
+- **onboarding** (2.0.5 → 2.0.6): default to actionable empty states, one contextual prompt, and an activation checklist; require evidence before adding a product tour (#1126).
+
+### 2.14.36 (2026-12-06)
+
+- **ai-seo** (2.12.9 → 2.13.0): add repeatable per-assistant fetch comparisons, plain HTML navigation checks, and optional Cloudflare Search for Agents discovery checks (#1124).
+
+### 2.14.35 (2026-12-06)
+
+- **attribution** (1.1.10 → 1.2.0): add a B2B demo-form playbook for open-text discovery, field friction, first-call buying triggers, and comparison with tracked sources without confusing denominators (#1119).
+
+### 2.14.34 (2026-12-06)
+
+- **ai-seo** (2.12.8 → 2.12.9): correct Search Console measurement to include clicks, impressions, and average CTR in the Search and Discover generative AI reports, with the Google Search report's coverage limits (#1118).
+
+### 2.14.33 (2026-12-06)
+
+- **ai-seo** (2.12.7 → 2.12.8), **seo-audit** (2.2.10 → 2.2.11): require substantive content changes before updating visible dates or `dateModified`, preserve publication dates, and align visible and structured dates. Remove advice that implies a newer date alone improves AI citations (#1120).
+
+### 2.14.32 (2026-12-06)
+
+- **revops** (2.2.5 → 2.2.6): Exclude internal and test accounts from pipeline metrics using an account flag and exact domain matches.
 
 ### 2.14.31 (2026-12-02)
 
