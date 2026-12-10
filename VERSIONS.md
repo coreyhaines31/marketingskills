@@ -47,7 +47,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | prospecting | 1.9.0 | 2026-12-09 |
 | public-relations | 1.3.2 | 2026-12-09 |
 | referrals | 2.2.7 | 2026-11-19 |
-| reverse-engineer-marketing | 1.2.0 | 2026-11-19 |
+| reverse-engineer-marketing | 1.2.1 | 2026-12-07 |
 | revops | 2.2.6 | 2026-12-06 |
 | sales-enablement | 2.4.4 | 2026-11-17 |
 | schema | 2.0.5 | 2026-11-09 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.54 (2026-12-09)
+
+- **reverse-engineer-marketing** (1.2.0 → 1.2.1): `scripts/teardown.mjs` no longer trusts URLs the analysed site controls (#1094). Every request is http(s) only and goes to public addresses only, checked on the addresses DNS returns at connect time and again on each redirect hop, so `Sitemap:` lines, sitemap indexes, redirects, and a page's GrowthBook `apiHost` can't point it at localhost, a private network, or cloud metadata. Responses and `.gz` sitemaps stop at 50 MB (the sitemap protocol's limit), so a gzip bomb is skipped instead of expanded.
 
 ### 2.14.53 (2026-12-09)
 
