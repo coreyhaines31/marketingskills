@@ -18,7 +18,7 @@ Facts below were checked against the [API reference](https://cloro.com/docs/api-
 - **Type**: Bearer token
 - **Header**: `Authorization: Bearer {CLORO_API_KEY}`
 - **Env var** (convention): `CLORO_API_KEY`
-- **Get key**: [dashboard.cloro.com/api-keys](https://dashboard.cloro.com/api-keys). The free plan has up to 3,000 free credits a month.
+- **Get key**: [dashboard.cloro.com/api-keys](https://dashboard.cloro.com/api-keys). The free plan includes 500 credits a month (cloro's FAQ says up to 3,000).
 
 ## Common Agent Operations
 
@@ -57,7 +57,7 @@ Use the same body for `/v1/monitor/aimode` (Google AI Mode), `/v1/monitor/bing/a
 - `sources` is every source the answer used. Count each one as a citation. The `footnote` flag on ChatGPT sources is not a reliable marker of an inline citation.
 - `citationPills` are the inline source chips. The list can be empty.
 - `model` can be `null` on ChatGPT. Bing AI Mode and Meta AI have no `model` field.
-- Meta AI is asked logged out. It accepts all countries except CN and RU. For some "best X" product prompts, Meta AI gives no answer when logged out. Those requests fail, and a retry gives the same result.
+- Meta AI is asked logged out. It accepts all countries except `AF`, `CN`, `HT`, `KH`, `NC`, `PF`, `RU`, `UA` and `VE`; elsewhere the request fails. For some "best X" product prompts, Meta AI gives no answer when logged out. Those requests fail with `422 PROMPT_REFUSED` (no credits charged), and a retry gives the same result.
 - `include.markdown` adds no cost.
 
 ### Google results with the AI Overview

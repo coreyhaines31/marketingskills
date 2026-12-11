@@ -119,21 +119,15 @@ export function parseArgs(argv) {
 
 export function parseRobotsTxt(text) {
   const cleaned = String(text || '').replace(/^\uFEFF/, '');
-  const lines = cleaned.split(/\r?\n/);
+  const lines = cleaned.split(/\r\n|\r|\n/); // RFC 9309 allows CR-only line endings
   const groups = [];
   let current = null;
   let seenRuleInGroup = false;
 
   for (const rawLine of lines) {
     const noComment = rawLine.split('#')[0].trim();
-    if (!noComment) {
-      if (current && seenRuleInGroup) {
-        groups.push(current);
-        current = null;
-        seenRuleInGroup = false;
-      }
-      continue;
-    }
+    // Blank lines don't end a group (Google ignores them); a User-agent line after rules does.
+    if (!noComment) continue;
 
     const colonIdx = noComment.indexOf(':');
     if (colonIdx === -1) continue;
@@ -161,18 +155,23 @@ export function parseRobotsTxt(text) {
   return groups;
 }
 
-function robotsPatternToRegex(pattern) {
-  let anchoredEnd = false;
-  let pat = pattern;
-  if (pat.endsWith('$')) {
-    anchoredEnd = true;
-    pat = pat.slice(0, -1);
+// Matches a robots.txt path pattern (`*` wildcards, optional trailing `$`) without a regex, so a
+// hostile robots.txt can't make matching backtrack exponentially. Placing each literal piece at
+// its earliest position is enough for `*`-only patterns.
+export function robotsPatternMatches(pattern, path) {
+  const anchoredEnd = pattern.endsWith('$');
+  const parts = (anchoredEnd ? pattern.slice(0, -1) : pattern).split('*');
+  if (!path.startsWith(parts[0])) return false;
+  if (parts.length === 1) return anchoredEnd ? path.length === parts[0].length : true;
+  let pos = parts[0].length;
+  for (const part of parts.slice(1, -1)) {
+    const at = path.indexOf(part, pos);
+    if (at === -1) return false;
+    pos = at + part.length;
   }
-  const escaped = pat
-    .split('*')
-    .map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&'))
-    .join('.*');
-  return new RegExp(`^${escaped}${anchoredEnd ? '$' : ''}`);
+  const last = parts[parts.length - 1];
+  if (anchoredEnd) return path.length - last.length >= pos && path.endsWith(last);
+  return path.indexOf(last, pos) !== -1;
 }
 
 export function evaluateBotAccess(groups, botToken, targetPath = '/') {
@@ -199,8 +198,7 @@ export function evaluateBotAccess(groups, botToken, targetPath = '/') {
   for (const rule of rules) {
     // An empty Disallow directive means allow everything; it matches nothing to block.
     if (rule.pattern === '') continue;
-    const regex = robotsPatternToRegex(rule.pattern);
-    if (!regex.test(normalizedPath)) continue;
+    if (!robotsPatternMatches(rule.pattern, normalizedPath)) continue;
 
     const specificity = rule.pattern.length;
     if (

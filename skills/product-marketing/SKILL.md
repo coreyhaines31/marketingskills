@@ -2,7 +2,7 @@
 name: product-marketing
 description: "When the user wants to create or update the product marketing context doc (.agents/product-marketing.md), or asks what belongs in it or whether positioning or ICP is clear enough: product, ICP, positioning, competitors, customer language, brand voice. Use it before other marketing skills on a new project, when the audience or positioning changes, and to log learnings."
 metadata:
-  version: 2.3.0
+  version: 2.4.0
 ---
 
 # Product Marketing Context

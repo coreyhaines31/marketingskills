@@ -2,7 +2,7 @@
 name: cro
 description: "When the user wants more conversions from a page or form, or asks why a page isn't converting, what to change first, or whether to add or remove a field or element: landing and pricing pages, lead forms, or a URL shared for feedback. For signup flows, see signup. For activation, see onboarding. For popups, see popups. For running the test, see ab-testing."
 metadata:
-  version: 2.1.0
+  version: 2.2.0
 ---
 
 # Conversion Rate Optimization (CRO)

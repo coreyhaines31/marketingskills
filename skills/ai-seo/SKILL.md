@@ -2,7 +2,7 @@
 name: ai-seo
 description: "When the user wants to get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks why AI cites a competitor, which content gets cited, or whether llms.txt or a page format is worth it: AEO, GEO, AI visibility, agent-readable sites. For technical and on-page SEO, see seo-audit. For structured data, see schema."
 metadata:
-  version: 2.13.2
+  version: 2.14.0
 ---
 
 # AI SEO
@@ -189,7 +189,7 @@ Audit AI user agents by purpose. Search-discovery, user-triggered retrieval, mod
 
 Default to one wildcard (`User-agent: *`) rule that allows agents, and add named groups only for deliberate exceptions such as a training opt-out; an allowlist of named crawlers silently excludes agent search APIs that run their own crawlers, and a named group replaces the `*` rules for that bot. Check each relevant user-agent group and any WAF or CDN rules separately. A publisher can allow search discovery while disallowing model-development crawlers; do not infer that blocking a training crawler necessarily blocks citations. See [references/platform-ranking-factors.md](references/platform-ranking-factors.md) for the full robots.txt configuration.
 
-Run `node <skill-dir>/scripts/check-ai-crawlers.mjs https://example.com --probe` to inspect `robots.txt` rules per Step 4 user agent and catch CDN or WAF blocks on a sample URL (treat any failed fetch or block as a finding, never bypass it).
+Run `node <skill-dir>/scripts/check-ai-crawlers.mjs https://example.com --probe` to inspect `robots.txt` rules per Step 4 user agent and catch CDN or WAF blocks on a sample URL (treat any failed fetch or block as a finding, never bypass it). A probe sends each crawler's user agent from your own IP, so a CDN that verifies bots by IP can treat it differently from the real crawler: confirm in the CDN's bot settings. A robots.txt 4xx means allow-all and a 5xx means disallow-all (RFC 9309).
 
 ---
 

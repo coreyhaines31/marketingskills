@@ -159,7 +159,7 @@ USD. Unlimited stored contacts on every plan; plans differ by monthly email volu
 | Pro | $50 | 60,000 | $1.20 |
 | Growth | $150 | 200,000 | $0.90 |
 | Scale | $300 | 500,000 | $0.70 |
-| Enterprise | Custom | 500,000+ | Agreed with you |
+| Enterprise | Custom | 1,000,000+ | Agreed with you |
 
 Current prices, add-ons and daily sending limits: [nitrosend.com/pricing.md](https://nitrosend.com/pricing.md).
 

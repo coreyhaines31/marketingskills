@@ -154,8 +154,10 @@ The CLI detects which agents you have installed and asks where to install. For C
 Or install them with the [GitHub CLI](https://cli.github.com/manual/gh_skill):
 
 ```bash
-gh skill install coreyhaines31/marketingskills
+gh skill install coreyhaines31/marketingskills --all
 ```
+
+Without `--all` it asks which skills to install, so add it when an agent runs the command, plus `--agent claude-code` to install into `.claude/skills/`. The command is in preview.
 
 ### Option 2: Claude Code Plugin
 

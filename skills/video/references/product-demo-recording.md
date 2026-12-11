@@ -84,7 +84,7 @@ await page.getByRole('button', { name: 'Save changes' }).click();
 await page.getByRole('status').filter({ hasText: /^Saved schedule: Weekly$/ }).waitFor({ state: 'visible' });
 ```
 
-For a persistent setting, reload and check the saved value again. In the final MP4, play the passage after the click and confirm that the result is readable at the delivery size. The [localhost example from Valmera's public documentation](https://github.com/ABO3SKRALMASAOODI/valmera-mcp/blob/63becfd40dbab2f03feb9b8be8fb59ef1bc69ca3/docs/RECORD-A-LOCALHOST-PRODUCT-DEMO.md) includes the same dropdown selection with and without the save.
+For a persistent setting, reload and check the saved value again. In the final MP4, play the passage after the click and confirm that the result is readable at the delivery size.
 
 ### 5. Make the cursor visible
 
@@ -179,7 +179,7 @@ Narration reuses the subtitle captions as the script.
 - [ ] Session persists across navigations (cookie check)
 - [ ] Each step uses the right mode
 - [ ] Cursor visible on every click and fill
-- [ ] Each consequential action’s result is readable in the delivered MP4
+- [ ] Each consequential action's result is readable in the delivered MP4
 - [ ] Subtitles readable and never covering the active element
 - [ ] Fake URL bar shows the public domain
 - [ ] Title card works as a thumbnail

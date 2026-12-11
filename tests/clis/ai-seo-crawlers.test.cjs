@@ -67,6 +67,24 @@ Allow: /blog/public-post$
   assert.equal(evaluateBotAccess(groups, 'PerplexityBot', '/private/doc').status, 'disallowed');
 });
 
+test('robots.txt parsing keeps rules after blank lines, reads CR-only files, and resists hostile wildcards', async () => {
+  const { parseRobotsTxt, evaluateBotAccess, robotsPatternMatches } = await load();
+  // A blank line inside a group doesn't end it (Google ignores blank lines).
+  const gap = parseRobotsTxt('User-agent: *\nDisallow: /a\n\nDisallow: /b\n');
+  assert.equal(evaluateBotAccess(gap, 'GPTBot', '/b/page').status, 'disallowed');
+  assert.equal(evaluateBotAccess(parseRobotsTxt('User-agent: GPTBot\rDisallow: /\r'), 'GPTBot', '/x').status, 'disallowed');
+
+  for (const [pattern, p, want] of [
+    ['/*.pdf$', '/docs/a.pdf', true], ['/*.pdf$', '/docs/a.pdf?x=1', false], ['/a*b*c', '/axxbyyc/z', true],
+    ['/a*b*c', '/acb', false], ['/x$', '/x', true], ['/x$', '/xy', false], ['/a*a$', '/a', false], ['/*', '/', true],
+  ]) assert.equal(robotsPatternMatches(pattern, p), want, `${pattern} vs ${p}`);
+
+  // 25 wildcards against a long near-miss path froze the old regex matcher; this must stay instant.
+  const start = Date.now();
+  assert.equal(robotsPatternMatches('/' + '*a'.repeat(25) + 'b', '/' + 'a'.repeat(60)), false);
+  assert.ok(Date.now() - start < 200);
+});
+
 test('classifyHttpResponse detects WAF blocks, challenges, and rate limits', async () => {
   const { classifyHttpResponse } = await load();
   assert.equal(classifyHttpResponse({ status: 200, headers: {}, bodySnippet: '<html>ok</html>' }).outcome, 'ok');
