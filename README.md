@@ -383,6 +383,7 @@ You can also invoke skills directly:
 ## Related Libraries
 
 - [design-skills](https://github.com/zstvns/design-skills) by Zach Stevens: brand, logo, web, collateral, and motion design skills. It reads `.agents/product-marketing.md` for audience, voice, and competitors, and writes `.agents/brand.md` and `.agents/design.md`, which `image`, `ad-creative`, `video`, `social`, and `sales-enablement` read for colors, type, and logo files.
+- [marketingskills-tr](https://github.com/berkantshn/marketingskills-tr) by FALCREB: a Turkish localization of these skills (55 skills, MIT). US-specific law, payment providers, platforms and examples are replaced with Turkish ones (KVKK, İYS, Consumer Law No. 6502, Advertising Board rules, iyzico, Trendyol). It installs as a separate plugin and checks this repo monthly, opening an issue when an upstream skill changes.
 
 ## Contributing
 
