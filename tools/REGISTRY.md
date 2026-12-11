@@ -137,6 +137,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | scrapecreators | Competitive Intelligence | ✓ | ✓ | ✓ | - | [scrapecreators.md](integrations/scrapecreators.md) |
 | adspy | Competitive Intelligence | ✓ | ✓ | - | - | [adspy.md](integrations/adspy.md) |
 | getyoutubetranscript | Competitive Intelligence | ✓ | ✓ | ✓ | - | [getyoutubetranscript.md](integrations/getyoutubetranscript.md) |
+| tapline | Competitive Intelligence | ✓ | ✓ | [✓](clis/tapline.js) | - | [tapline.md](integrations/tapline.md) |
 | scrapewhale | Competitive Intelligence | ✓ | ✓ | - | - | [scrapewhale.md](integrations/scrapewhale.md) |
 | signalshelf | Competitive Intelligence | ✓ | ✓ | - | - | [signalshelf.md](integrations/signalshelf.md) |
 | abwatcher | Competitive Intelligence | ✓ | ✓ | - | - | [abwatcher.md](integrations/abwatcher.md) |
@@ -571,6 +572,7 @@ Traffic analytics, competitor benchmarking, and market research.
 | **calven** | A company's approved positioning, messaging, ICP, personas, battlecards and win/loss | MCP only (OAuth); reads the workspace, no web search |
 | **adspy** | Public Meta and Google ads with stored creative analysis; brands' organic TikTok, YouTube and Instagram posts | MCP (REST API on Enterprise); credit-based reports; no spend or ROAS data |
 | **getyoutubetranscript** | YouTube transcripts, video and channel search, a channel's or playlist's full video list | API + MCP + CLI; credit-based; YouTube only, captions not speech-to-text |
+| **tapline** | A public YouTube video's replay heatmap (most-replayed moments) | API + MCP + CLI; credit-based; for videos you don't own (YouTube Studio covers your own) |
 | **scrapewhale** | Traffic estimates, SEO metrics, Meta and Google ad libraries, social profiles, Google results and AI Overviews for a brand from one key | API + MCP; credit-based; not for LinkedIn, Maps or people data |
 | **signalshelf** | Public reviews and news about a product or competitor (App Store, Google Play, Trustpilot, Amazon ratings, Google News) | API + MCP; credit-based; Trustpilot review text only for companies with review widgets; not for LinkedIn, Google Maps, or people data |
 | **abwatcher** | A/B tests caught on other brands' public pages (what changed, both screenshots, likely hypothesis) and the testing tools found on each brand's pages | API + MCP; read-only; Free plan sees tests 30 days after detection; does not run your own tests |
@@ -781,6 +783,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **adspy** - Meta and Google ad research and organic social posts
 - **adkit** - Ad campaign management and reporting across ad platforms, changes saved as drafts, and ad library search
 - **getyoutubetranscript** - YouTube transcripts, search and channel video lists
+- **tapline** - YouTube replay heatmaps
 - **signalshelf** - Public app store, Trustpilot, and news data
 - **firecrawl** - Page scraping and crawling
 - **browserbase** - Cloud browser automation
