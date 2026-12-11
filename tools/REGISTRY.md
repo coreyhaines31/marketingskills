@@ -218,6 +218,7 @@ Search engine optimization tools for keyword research, rank tracking, and site a
 | **keywords-everywhere** | Quick keyword research, traffic estimates | Credit-based |
 | **rankparse** | Cheap, agent-friendly backlinks + domain data | Credit-based, MCP available |
 | **[seomator](integrations/seomator.md)** | A local, repeatable technical audit an agent or CI job can run | Open source, free, CLI + local MCP; no search-traffic data |
+| **[the-seo-agent](integrations/the-seo-agent.md)** | End-to-end audits, live Search Console quick wins, keyword volumes, and CMS or GitHub PR publishing | Official Claude Directory MCP (OAuth 2.1), REST API, GitHub Action; MIT standalone skills |
 
 **Choosing**: Google Search Console is free and is the only source of Google's own data for your site. Manifold MCP fits when you need SEO, AEO, social, and local data through one hosted MCP server without individual platform accounts. Semrush and Ahrefs fit competitive research. DataForSEO fits programmatic SERP data. Keywords Everywhere fits quick keyword lookups. RankParse fits agent workflows where per-call cost matters (backlinks, domain authority, tech stack).
 
