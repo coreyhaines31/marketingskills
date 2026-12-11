@@ -18,7 +18,7 @@ Facts below were checked against the [API reference](https://cloro.com/docs/api-
 - **Type**: Bearer token
 - **Header**: `Authorization: Bearer {CLORO_API_KEY}`
 - **Env var** (convention): `CLORO_API_KEY`
-- **Get key**: [dashboard.cloro.com/api-keys](https://dashboard.cloro.com/api-keys). The free plan includes 500 credits a month (cloro's FAQ says up to 3,000).
+- **Get key**: [dashboard.cloro.com/api-keys](https://dashboard.cloro.com/api-keys). The free plan has up to 3,000 free credits a month.
 
 ## Common Agent Operations
 
