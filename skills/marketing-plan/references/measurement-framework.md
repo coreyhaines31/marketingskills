@@ -6,6 +6,20 @@ Every plan needs a measurement section that tells the team how to know if the pl
 - `growth-patterns.md` — the 3-3-2-2-2 VC growth path (3× in years 1–2, 2× in years 3–7 from $1M ARR) and which phase of SaaS growth the company is in ($0–10K / $10K–100K / $100K–1M+)
 - `budget-planning.md` — CAC calculation (blended, not paid-only) and the forecasting reality check (forecasts under $100M ARR are educated guesses, not precise predictions)
 
+## Contents
+- [The north-star principle](#the-north-star-principle)
+- [North-star patterns by business model](#north-star-patterns-by-business-model)
+- [Leading indicators by AARRR stage](#leading-indicators-by-aarrr-stage)
+- [Review cadence](#review-cadence)
+- [KPI target setting](#kpi-target-setting)
+- [Anchoring against the VC growth path](#anchoring-against-the-vc-growth-path)
+- [Forecasting reality check](#forecasting-reality-check)
+- [Kill criteria](#kill-criteria)
+- [Guardrail metrics](#guardrail-metrics)
+- [Data sources mapping](#data-sources-mapping)
+- [When data isn't wired](#when-data-isnt-wired)
+- [Reporting cadence + automation](#reporting-cadence--automation)
+
 ## The north-star principle
 
 A north star is one metric that captures the business-model thesis at the highest level. It should:

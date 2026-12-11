@@ -4,6 +4,14 @@ Being cited by an AI engine and being recommended by it are **two different outc
 
 Source note: the analysis and data in this reference draw on Lily Ray's (Amsive) 2026 study of B2B "best [category] software" queries, behavioral studies by Scrunch and SimilarWeb, and commentary by John-Henry Scherck (Growth Plays). The citation-mix taxonomy and decision rules are adapted (re-expressed and restructured) from Profound's MIT-licensed ai-citation-mix-strategist skill, credited.
 
+## Contents
+- [The Visibility Ladder](#the-visibility-ladder)
+- [The Self-Promotional Listicle Risk](#the-self-promotional-listicle-risk)
+- [What Earns Recommendations](#what-earns-recommendations)
+- [Reading the Citation Mix Before Picking Channels](#reading-the-citation-mix-before-picking-channels)
+- [What a Recommendation Is Worth](#what-a-recommendation-is-worth)
+- [Applying This](#applying-this)
+
 ---
 
 ## The Visibility Ladder
