@@ -84,6 +84,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | salesforce | CRM | ✓ | ✓ | ✓ | ✓ | [salesforce.md](integrations/salesforce.md) |
 | close | CRM | ✓ | ✓ | [✓](clis/close.js) | - | [close.md](integrations/close.md) |
 | attio | CRM | ✓ | ✓ | - | ✓ | [attio.md](integrations/attio.md) |
+| lead-scorer | CRM | - | ✓ | - | - | [lead-scorer.md](integrations/lead-scorer.md) |
 | stripe | Payments | ✓ | ✓ | ✓ | ✓ | [stripe.md](integrations/stripe.md) |
 | paddle | Payments | ✓ | - | [✓](clis/paddle.js) | ✓ | [paddle.md](integrations/paddle.md) |
 | agentaos | Payments | ✓ | ✓ | ✓ | ✓ | [agentaos.md](integrations/agentaos.md) |
@@ -247,6 +248,7 @@ Customer relationship management and sales tools.
 | **salesforce** | Enterprise, complex sales processes | ✓ |
 | **close** | SMB, high-velocity sales | [✓](clis/close.js) |
 | **attio** | Startups and agencies, flexible objects and lists | API + hosted MCP |
+| **[lead-scorer](integrations/lead-scorer.md)** | Score contacts and companies against a product-specific rubric | Hosted MCP |
 
 **Choosing**: HubSpot for startups/SMBs. Attio for startups and agencies that want a flexible CRM an agent can read and write. Close for high-velocity inside sales. Salesforce for enterprise.
 
@@ -804,6 +806,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **salesforce** - CRM records and queries via hosted servers
 - **close** - CRM and inside sales
 - **attio** - CRM read and write (writes need confirmation)
+- **[lead-scorer](integrations/lead-scorer.md)** - CRM lists and product-specific company and contact scores
 - **stripe** - Payment and subscription management
 - **agentaos** - Merchant-of-record payments, subscriptions, tax, and payouts (OAuth or local)
 - **tolt** - Affiliate program data for SaaS
