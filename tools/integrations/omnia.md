@@ -36,7 +36,7 @@ One MCP connection gives the assistant:
 | Setup and monitoring | Sets up a new brand with its competitors and prompts, each step confirmed by the user; adds, pauses, and edits prompts; saves Monitor views |
 | Discovery | Searches the live API reference and returns endpoint schemas for writing API code |
 
-The [MCP overview](https://docs.useomnia.com/mcp) describes these in full. Engine filters include ChatGPT (`openai`), Perplexity, Google AI Overviews, Google AI Mode, Gemini, Grok, Copilot, and Claude; check the account's monitored engines before comparing results.
+The [MCP overview](https://docs.useomnia.com/mcp) covers the data and discovery tools; the [November release notes](https://www.useomnia.com/blog/november-product-update) cover the interactive views, skills, and brand setup. Engine filters include ChatGPT (`openai`), Perplexity, Google AI Overviews, Google AI Mode, Gemini, Grok, Copilot, and Claude; check the account's monitored engines before comparing results.
 
 The built-in [Omnia Agent](https://www.useomnia.com/omnia-agent) researches citation sources, [suggests Projects](https://www.useomnia.com/project-suggestions) from the brand's data, drafts and updates content, and supports publishing and third-party outreach through connected apps with user approval. Those execution features run inside Omnia. Through MCP, an assistant changes a defined set of things in Omnia (Projects, prompts, views, brand setup) and publishes nothing to the user's site on Omnia's behalf; the work a Project describes is done with the assistant's own tools, such as a repository or CMS it can edit.
 
@@ -109,7 +109,7 @@ A Project is one concrete piece of AEO work for a brand, scoped so it can be fin
 - **Create with a baseline:** write the brief as why now, the work, the target prompts and engines, today's numbers, and the expected result. The user decides what goes on the board.
 - **Work it:** move the Project to In progress when work starts, and rewrite the brief when the scope changes.
 - **Close with an outcome:** when the work is in place, move the Project to Done with a summary of what shipped and where to find it. Record what shipped, not an impact claim.
-- **Let Omnia judge impact:** after a Project is Done, Omnia checks its own findings from the following 30 days and reports whether the Project moved anything. Answer "how did it do?" from that verdict rather than from an ad hoc before-and-after.
+- **Check impact:** after a Project is Done, Omnia runs its own check on later monitoring data and reports whether the Project moved anything. Treat that as one signal: remeasure the same prompts with the same filters, and remember that citation changes do not prove the Project caused them.
 - **Hand off from Omnia:** a Project's menu in Omnia can open it in Claude or ChatGPT with the prompt already written.
 
 ## API Setup and Common Operations
@@ -180,7 +180,7 @@ Paths are relative to the API base URL. AI-answer and performance queries requir
 | Move, rewrite, close, discard, or restore | `PATCH /projects/{project}` | [Update Project](https://docs.useomnia.com/api/project/update-project) |
 | Read delivered and uploaded files | `GET /projects/{project}/files` | [List Project files](https://docs.useomnia.com/api/project/list-project-files) |
 
-A Project can be addressed by id or by its reference (`PRJ-n`). Moving a Project to `done` takes an `outcomeSummary` of what shipped and where. File listings return signed download URLs that expire; list again for fresh ones. Use these endpoints to record progress made outside Omnia or to mirror the board in another tracker.
+A Project can be addressed by its id, or by its reference (`PRJ-n`) together with the `brand` query parameter, since each brand numbers its Projects from PRJ-1. Moving a Project to `done` takes an `outcomeSummary` of what shipped and where. File listings return signed download URLs that expire; list again for fresh ones. Use these endpoints to record progress made outside Omnia or to mirror the board in another tracker.
 
 ## Practical Workflows
 
@@ -191,7 +191,7 @@ A Project can be addressed by id or by its reference (`PRJ-n`). Moving a Project
 5. **Do the work and close it:** Pick up a Project, draft the page update, content brief, technical fix, or outreach it calls for, and close it with what shipped. Remeasure the same prompts afterward and read Omnia's impact verdict. Observed patterns inform priorities; they do not prove a cause or guarantee a remedy.
 6. **Recurring report:** Schedule a weekly summary for one brand, a few, or an agency portfolio, covering what moved and which Projects are waiting on the user.
 
-Use Omnia's own skills for how to read its data and run its board, and the `ai-seo` and `content-strategy` skills for decisions and execution beyond that.
+Use the `ai-seo` and `content-strategy` skills for interpretation, decisions, and execution. Omnia's own skills explain how its tools, metrics, and board work.
 
 ## Limitations and Prerequisites
 
