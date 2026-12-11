@@ -66,6 +66,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | goanyapi | SEO / Data APIs | ✓ | ✓ | [✓](clis/goanyapi.js) | - | [goanyapi.md](integrations/goanyapi.md) |
 | keywords-everywhere | SEO | ✓ | - | [✓](clis/keywords-everywhere.js) | - | [keywords-everywhere.md](integrations/keywords-everywhere.md) |
 | rankparse | SEO | ✓ | ✓ | [✓](clis/rankparse.js) | - | [rankparse.md](integrations/rankparse.md) |
+| the-seo-agent | SEO | ✓ | ✓ | ✓ | - | [the-seo-agent.md](integrations/the-seo-agent.md) |
 | saascity | SEO | ✓ | ✓ | ✓ | ✓ | [saascity.md](integrations/saascity.md) |
 | wecookflow | SEO | - | ✓ | - | - | [wecookflow.md](integrations/wecookflow.md) |
 | searchapi | SEO | ✓ | ✓ | [✓](clis/searchapi.js) | - | [searchapi.md](integrations/searchapi.md) |
@@ -133,6 +134,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | savvycal | Scheduling | ✓ | ✓ | [✓](clis/savvycal.js) | - | [savvycal.md](integrations/savvycal.md) |
 | typeform | Forms | ✓ | ✓ | [✓](clis/typeform.js) | ✓ | [typeform.md](integrations/typeform.md) |
 | questionpunk | Forms | ✓ | ✓ | - | - | [questionpunk.md](integrations/questionpunk.md) |
+| poptin | Forms | ✓ | ✓ | - | - | [poptin.md](integrations/poptin.md) |
 | intercom | Messaging | ✓ | - | [✓](clis/intercom.js) | ✓ | [intercom.md](integrations/intercom.md) |
 | outreach | Sales Engagement | ✓ | ✓ | [✓](clis/outreach.js) | - | [outreach.md](integrations/outreach.md) |
 | heyreach | LinkedIn Outreach | ✓ | ✓ | ✓ | - | [heyreach.md](integrations/heyreach.md) |
@@ -229,11 +231,11 @@ Search engine optimization tools for keyword research, rank tracking, and site a
 | **rankparse** | Cheap, agent-friendly backlinks + domain data | Credit-based, MCP available |
 | **searchapi** | The live Google SERP (web, News, Shopping, Trends and more) as JSON, by country, language, city and device | API + hosted MCP + CLI; per-search billing; also Bing, YouTube, Amazon and 100+ engines |
 | **[seomator](integrations/seomator.md)** | A local, repeatable technical audit an agent or CI job can run | Open source, free, CLI + local MCP; no search-traffic data |
-| **[the-seo-agent](integrations/the-seo-agent.md)** | End-to-end audits, live Search Console quick wins, keyword volumes, and CMS or GitHub PR publishing | Official Claude Directory MCP (OAuth 2.1), REST API, GitHub Action; MIT standalone skills |
+| **the-seo-agent** | Audits, Search Console opportunities, and keyword data in one workflow that ends in a CMS post or GitHub pull request | MCP (OAuth 2.1), REST API, GitHub Action; publishing needs user confirmation |
+| **saascity** | Filtering startup and AI directories by Ahrefs DR, link type, and price, and checking a live directory backlink | Keyless MCP + CLI + dataset; also lists projects on SaaSCity's own directory |
 | **wecookflow** | Guest post prices for the same sites across link marketplaces, site search by DR, traffic and price | Hosted MCP, free tier, OAuth optional |
 
 **Choosing**: Google Search Console is free and is the only source of Google's own data for your site. Manifold MCP fits when you need SEO, AEO, social, and local data through one hosted MCP server without individual platform accounts. Semrush and Ahrefs fit competitive research. DataForSEO fits programmatic SERP data. Keywords Everywhere fits quick keyword lookups. RankParse fits agent workflows where per-call cost matters (backlinks, domain authority, tech stack).
-**Choosing**: Google Search Console is free and is the only source of Google's own data for your site. Semrush and Ahrefs fit competitive research. DataForSEO fits programmatic SERP data. Keywords Everywhere fits quick keyword lookups. RankParse fits agent workflows where per-call cost matters (backlinks, domain authority, tech stack). SearchApi fits pulling the live result page itself (positions, snippets, SERP features) for a query and locale, with no keyword volumes or backlinks.
 
 ### CRM
 
@@ -368,6 +370,7 @@ Form builders and survey platforms.
 |------|----------|-------|
 | **typeform** | Interactive forms, surveys | MCP available |
 | **questionpunk** | Surveys and AI-moderated interviews with follow-up questions | REST API and hosted MCP |
+| **poptin** | Popups and embedded forms on a website or store, with audience segments and email campaigns | REST API + hosted MCP (OAuth) |
 
 **Choosing**: Typeform for engaging forms and surveys.
 
@@ -393,10 +396,10 @@ Social media scheduling, management, and analytics for accounts you own.
 | **[magister](integrations/magister.md)** (house tool, built by this repository's maintainer) | Drafting and scheduling posts to connected social accounts over MCP | Posts are drafted or scheduled, not published on create |
 | **adeli** | Publishing, comments, DMs, and ads for many brands from one key | Per-client profiles; also Meta, TikTok, and LinkedIn Ads |
 | **tublish** | Posting and scheduling one post, carousel, Story or video to a brand's connected accounts on 11 platforms | API + MCP; the same account holds a link-in-bio page, website, newsletter and calendar |
-
-**Choosing**: Use the scheduler the user already has. Each one schedules across platforms through an API or an MCP server.
 | **postonce** | Posting one video or post to many platforms, automatic crossposting from one account to others, per-post analytics | Workflows repost each new post from a source account |
 | **publora** | Drafting, scheduling, and publishing posts to 10 networks, including Bluesky, Mastodon, and Telegram, with first comments and agency client workspaces | API + MCP; long X and Threads text becomes a thread |
+
+**Choosing**: Use the scheduler the user already has. Each one schedules across platforms through an API or an MCP server.
 
 ### Social Data & Listening
 
@@ -406,7 +409,7 @@ Reading public posts, comments, profiles, and trending lists on accounts you don
 |------|--------------|-------|
 | **◆ aisa** | Social data for X, Instagram, Reddit, Pinterest, and YouTube, beside SEO and search APIs | One account, per-call pricing; quotes before running |
 | **apify** | Store Actors for individual sites, including scrapers for some social platforms | Per-Actor pricing; check each Actor's and the platform's terms |
-| **dataxapi** | Posts, comments, accounts, hot lists, keyword indexes, creator marketplaces and ad libraries on 21 platforms, including Douyin, Xiaohongshu, WeChat, Weibo, Bilibili, TikTok, YouTube, X and Reddit | REST + hosted MCP + CLI; per call in dollars from a prepaid balance, failed calls not charged; read-only |
+| **dataxapi** | Chinese platforms: Douyin, Xiaohongshu and WeChat keyword indexes, Douyin and Xiaohongshu creator marketplaces with rates, and public posts on Weibo, Bilibili and Zhihu | REST + hosted MCP + CLI; per call in dollars from a prepaid balance, failed calls not charged; read-only |
 | **glasser** | Social scraping providers inside a pay-per-call broker of 20+ data vendors, with one provider for Chinese platforms | CLI + MCP; raw provider payloads |
 | **socialtoai** | Posts, comments, profiles, and trending lists on 18 platforms, including Reddit, X, TikTok, Instagram, YouTube, LinkedIn, Xiaohongshu, Douyin, Weibo, Bilibili, and WeChat | Hosted MCP (OAuth or API key) + REST; per call from prepaid credits, failed calls free; read-only |
 
@@ -499,8 +502,9 @@ Reading and managing an app's own App Store presence.
 | Tool | Fits | Notes |
 |------|------|-------|
 | **[app-store-connect-cli](integrations/app-store-connect-cli.md)** | The user's own iOS or macOS app: reviews by rating and country, ratings, review summaries, weekly numbers, listing metadata | Open source CLI over Apple's API; `--read-only` mode; Apple only, no competitor data |
+| **asoscan** | Keyword volume and difficulty, daily keyword ranks, and competitors' keywords and listing changes on the App Store and Google Play | API + MCP; paid plans with a trial; covers apps the user adds, including competitors |
 
-**Choosing**: For the user's own Apple app, read App Store Connect through the CLI or the web console. For public reviews of any app, including competitors and Google Play, see signalshelf under Competitive Intelligence. Google Play's own data comes from Google Play Console.
+**Choosing**: For the user's own Apple app, read App Store Connect through the CLI or the web console. For public reviews of any app, including competitors and Google Play, see signalshelf under Competitive Intelligence. Google Play's own data comes from Google Play Console. For keyword volume, daily ranks, and competitors' keywords on both stores, asoscan is an option.
 
 ### Reviews
 
@@ -679,9 +683,8 @@ AI-powered web search APIs built for LLMs and agents. Return structured results 
 | **parallel** | Web search with source passages and URL extraction | Anonymous Unified MCP access; optional account key; native CLI |
 | **exa** | Neural/semantic web search, content research, competitor discovery | Search + findSimilar + Contents; MCP and SDKs available |
 | **specstream** | Lists of companies, people or places with a source URL on every value; live web search; page text extraction | Search + Extract + Deep Search; MCP, CLI and SDKs available |
-| **searchapi** | What Google, Bing, YouTube or Amazon actually show for a query, as JSON | One GET per results page; hosted MCP with one tool per engine; no page contents or summaries |
 
-**Choosing**: Exa for neural search over the open web — content research, competitor/similar-page discovery, link prospecting, news monitoring, and audience research. Pairs well with seo-audit, content-strategy, and competitor-profiling skills. SearchApi fits when the agent needs the engine's own result page (rank, snippets, news with timestamps, shopping prices) rather than a neural index.
+**Choosing**: Exa for neural search over the open web — content research, competitor/similar-page discovery, link prospecting, news monitoring, and audience research. Pairs well with seo-audit, content-strategy, and competitor-profiling skills.
 
 ### Press Release Distribution
 

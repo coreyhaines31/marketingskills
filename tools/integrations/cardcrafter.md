@@ -75,20 +75,14 @@ curl -sS https://api.cardcrafter.cn/openapi/v1/records/rec_xxxx \
 
 Hosted remote MCP (Streamable HTTP) exposing the same operations as the REST API — 17 tools including `get_me`, `list_styles`, `generate_viral_outline`, `generate_series_split`, `generate_cover`, `generate_card`, `generate_image`, and `get_record`. No OAuth; pass the API key as a header.
 
-For Claude Desktop / Claude Code via `mcp-remote`:
+For Claude Code, with the key in the `KAKA_API_KEY` environment variable:
 
-```json
-{
-  "mcpServers": {
-    "cardcrafter": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://api.cardcrafter.cn/mcp", "--header", "Authorization: Bearer KAKA_API_KEY"]
-    }
-  }
-}
+```bash
+claude mcp add --transport http cardcrafter https://api.cardcrafter.cn/mcp \
+  --header "Authorization: Bearer $KAKA_API_KEY"
 ```
 
-Replace `KAKA_API_KEY` with the real key; keep it in the environment or a secret store, not in the repo. Any client that speaks Streamable HTTP can connect to `https://api.cardcrafter.cn/mcp` directly with the same header.
+Keep the key in the environment or a secret store, never in a config file in the repo. Any client that speaks Streamable HTTP can connect to `https://api.cardcrafter.cn/mcp` directly with the same header.
 
 ## Pricing & Limits
 

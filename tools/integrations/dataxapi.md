@@ -144,6 +144,7 @@ Ten ready-made tasks (`comments`, `competitors`, `mentions`, `trends`, `account-
 - Shortlisting creators with marketplace rates and audience data on Douyin and Xiaohongshu
 - Competitor ads in the Meta and Google ad libraries
 - Not for publishing, direct messages, or anything behind a login: it reads public data only
+- Not for LinkedIn: don't call the LinkedIn endpoints, since this library doesn't use LinkedIn scraping (see the sales-outbound rules in [REGISTRY.md](../REGISTRY.md))
 
 ## Rate Limits and Pricing
 

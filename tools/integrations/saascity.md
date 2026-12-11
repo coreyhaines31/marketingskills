@@ -143,14 +143,14 @@ curl -sS -X POST https://saascity.io/api/mcp \
   }'
 ```
 
-### Create a human-confirmed draft listing on SaaSCity
+### List a project on SaaSCity's own directory
 
-`submit_project` saves an unpublished draft and returns a `claimUrl`. Nothing is published or billed until the human opens the link, signs in, chooses a free badge slot or paid plan, and submits. Track progress with `get_submission_status` and check badge markup with `check_badge`.
+This lists the user's project on the vendor's own directory; it's one directory among many, so treat it like any other row in the dataset. `submit_project` saves an unpublished draft and returns a `claimUrl`. Nothing is published or billed until the human opens the link, signs in, chooses a free badge slot or paid plan, and submits. Track progress with `get_submission_status` and check badge markup with `check_badge`.
 
 ## How to Read the Output
 
 - `linkType: "unknown"` and `pricing: "unknown"` mean the directory has not been confirmed in the latest sweep; do not assume free or dofollow.
-- `drCheckedAt` reports when Domain Rating was last updated per row; `dataUpdatedAt` reports the last list sweep date.
+- DR is Ahrefs Domain Rating as of each row's `drCheckedAt`, not live; `dataUpdatedAt` reports the last list sweep date.
 - `check_launch_readiness` and `check_backlink` read static HTML only (matching how directory bots and link-preview fetchers read pages). Client-side JS-only links report `not_found`.
 
 ## Constraints
@@ -173,7 +173,7 @@ curl -sS -X POST https://saascity.io/api/mcp \
 ## Relevant Skills
 
 - **directory-submissions**: filter candidate directories, vet paid listings, and verify live backlinks
-- **launch-strategy**: run pre-launch homepage checks and sequence launch-day vs evergreen directories
+- **launch**: run pre-launch homepage checks and sequence launch-day vs evergreen directories
 - **seo-audit**: check static HTML metadata, canonicals, `robots.txt`, and `sitemap.xml`
 
 ## Links

@@ -14,7 +14,7 @@ Hosted popups, embedded forms, audience segments, and email campaigns for websit
 ## Authentication
 
 - **MCP:** Use the client’s browser OAuth flow and select the intended Poptin account. Do not configure a static bearer token for the MCP endpoint.
-- **REST API:** Create an account-scoped key in Poptin’s API settings and store it as `POPTIN_API_KEY` in an environment variable or secret manager. Send `Authorization: Bearer` only to the REST API. See the [authentication guide](https://developers.poptin.com/docs/authentication).
+- **REST API:** Create an account-scoped key in Poptin’s API settings and keep it in the `POPTIN_API_KEY` environment variable or a secret manager. REST calls to `https://api.popt.in/v1` use it as a Bearer token; the MCP endpoint uses OAuth instead. See the [authentication guide](https://developers.poptin.com/docs/authentication).
 
 ## MCP setup
 

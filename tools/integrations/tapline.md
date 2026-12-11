@@ -1,6 +1,6 @@
 # Tapline
 
-Public data API for agents. For YouTube it returns a video's replay heatmap (the "most replayed" graph) for videos you don't own. Useful when a marketing task needs to know which moments of a competitor's or a category's videos viewers watch again. Billed in credits.
+General public-data API for agents. Its endpoints span many sources, including LinkedIn, Google Maps, and crypto data; this guide covers only YouTube, where it returns a video's replay heatmap (the "most replayed" graph) for videos you don't own. Useful when a marketing task needs to know which moments of a competitor's or a category's videos viewers watch again. Billed in credits.
 
 Facts below were checked against the [OpenAPI spec](https://api.tapline.sh/openapi.json) and live calls on 2026-12-07.
 
@@ -64,6 +64,10 @@ curl "https://api.tapline.sh/v1/youtube/videos/dQw4w9WgXcQ/heatmap" \
 - `--dry-run` prints the request with the key masked and makes no network call. No arguments prints JSON help. Neither needs a key.
 - `--timeout-ms <1-600000>` sets the per-request deadline (default 120000).
 - HTTP errors exit 1 and print the API's error payload. Requests send `marketingskills/tapline-cli` as the User-Agent.
+
+## Usage rules
+
+- Use only the YouTube endpoints this guide documents. Don't call Tapline's LinkedIn or Google Maps endpoints, through REST or the MCP server's `call_endpoint` tool: this library doesn't use LinkedIn scraping or Google Maps scrapers (see the sales-outbound rules in [REGISTRY.md](../REGISTRY.md)).
 
 ## Limits and costs
 

@@ -1,18 +1,6 @@
 # ASOScan
 
-ASOScan is a complete App Store Optimization (ASO) platform for the App Store and Google Play. People use it in the web dashboard, and agents use the same account through the REST API, the hosted MCP server, the ChatGPT app and the open-source ASOScan skills.
-
-What it covers:
-
-- Keyword research with search volume and difficulty, and keyword opportunities from a six-source engine
-- Daily keyword rank tracking on iOS and Android, in every store market, with full history
-- Competitor intelligence: the keywords a competitor ranks for, and diffs of every listing change
-- An ASO score with recommendations, and a metadata simulator that scores a draft before it ships
-- AI built in: native-language listing drafts, review replies in the reviewer's language, keyword suggestions
-- Ratings, reviews and review sentiment, with replies posted for apps connected to App Store Connect or Google Play Console
-- AI Visibility (how often AI assistants recommend the app), client-ready reports, and HMAC-signed webhooks
-
-Everything works on the apps and competitors in your own account.
+App Store Optimization tool for the App Store and Google Play: keyword research with volume and difficulty, daily rank tracking, competitor keyword and listing changes, and reviews, through a REST API and a hosted MCP server.
 
 Facts below were checked against the [OpenAPI spec](https://asoscan.com/api/public/v1/openapi.json), the [developer docs](https://asoscan.com/developers) and the [pricing page](https://asoscan.com/pricing) on 2026-11-23.
 
@@ -126,7 +114,7 @@ Errors use RFC 7807 problem details.
 
 - Usage is a monthly credit allowance that scales by plan. Opportunities, keyword spy and every write cost 2 credits; live keyword research costs 8; `GET /usage` is free. Responses carry `X-ApiCredits-Limit`, `X-ApiCredits-Remaining` and `X-ApiCredits-Used` headers.
 - Per-key burst limit; a 429 comes with `Retry-After`. The MCP server allows 120 requests a minute per connection on top of the API limits.
-- The API is on every paid plan and the 7-day free trial (no card; the trial has a smaller allowance). Plans are $15, $59, $149 and $299 a month; Enterprise is custom.
+- The API is on every paid plan and the 7-day free trial (no card; the trial has a smaller allowance).
 - Check [asoscan.com/pricing](https://asoscan.com/pricing) for current prices and [asoscan.com/developers](https://asoscan.com/developers) for allowances.
 
 ## Tradeoffs

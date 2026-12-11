@@ -112,6 +112,10 @@ node tools/clis/searchapi.js account
 
 The server asks for a SearchApi sign-in on first connect (OAuth 2.1 with PKCE and dynamic client registration) and exposes one tool per engine; each tool call counts as one search on that account. Hosted MCP sign-in suits interactive sessions; unattended runs (a nightly rank sweep) should use the API key through the CLI or the API instead.
 
+## Usage rules
+
+- Don't use the Google Maps engine: this library doesn't use Google Maps scrapers (see the sales-outbound rules in [REGISTRY.md](../REGISTRY.md)).
+
 ## Limits
 
 - One request returns one results page. Rank tracking across many keywords and locales means one search per keyword, locale and page.

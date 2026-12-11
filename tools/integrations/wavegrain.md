@@ -64,6 +64,14 @@ Settings > Connectors > add a custom connector with the URL `https://wavegrain.c
 
 Every tool description ends with the permission it needs.
 
+A typical run prices the slideshow, asks the user to accept that cost, then generates with a ceiling and polls the job (about every 20 seconds; don't call `generate_slideshow` again while it runs, since each call is charged):
+
+```
+estimate_cost()
+generate_slideshow(topic="5 mistakes new runners make", maxCredits=5)
+get_generation_status(jobId="<jobId from generate_slideshow>")
+```
+
 ## When to Use
 
 - An agent should produce image carousels or photo slideshows for TikTok, Instagram or LinkedIn in a consistent brand style, rather than single images or video.

@@ -129,7 +129,7 @@ Use the remote URL `https://api.wavespeed.ai/mcp` with an `Authorization: Bearer
   "mcpServers": {
     "wavespeed": {
       "command": "npx",
-      "args": ["-y", "@wavespeed/mcp@latest"],
+      "args": ["-y", "@wavespeed/mcp@1.3.7"],
       "env": { "WAVESPEED_API_KEY": "YOUR_API_KEY" }
     }
   }
