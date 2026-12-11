@@ -93,7 +93,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | sendgrid | Email | ✓ | - | [✓](clis/sendgrid.js) | ✓ | [sendgrid.md](integrations/sendgrid.md) |
 | resend | Email | ✓ | ✓ | [✓](clis/resend.js) | ✓ | [resend.md](integrations/resend.md) |
 | sequenzy | Email | ✓ | ✓ | ✓ | - | [sequenzy.md](integrations/sequenzy.md) |
-| nitrosend | Email | ✓ | ✓ | - | - | [nitrosend.md](integrations/nitrosend.md) |
+| nitrosend | Email | ✓ | ✓ | ✓ | ✓ | [nitrosend.md](integrations/nitrosend.md) |
 | kit | Email | ✓ | ✓ | [✓](clis/kit.js) | ✓ | [kit.md](integrations/kit.md) |
 | beehiiv | Newsletter | ✓ | ✓ | [✓](clis/beehiiv.js) | - | [beehiiv.md](integrations/beehiiv.md) |
 | klaviyo | Email/SMS | ✓ | ✓ | [✓](clis/klaviyo.js) | ✓ | [klaviyo.md](integrations/klaviyo.md) |
@@ -264,7 +264,7 @@ Email marketing, transactional email, and automation platforms.
 | **mailchimp** | SMB email marketing | ✓ |
 | **customer-io** | Behavior-based messaging | ✓ |
 | **sendgrid** | Transactional email at scale | - |
-| **resend** | Developer-friendly transactional | ✓ |
+| **resend** | Developer-first transactional, broadcasts, event-triggered automations | ✓ |
 | **sequenzy** | Lifecycle email, sequences, transactional email | ✓ |
 | **kit** | Creator/newsletter focused | ✓ |
 | **beehiiv** | Newsletter platform | ✓ |
@@ -272,8 +272,9 @@ Email marketing, transactional email, and automation platforms.
 | **postmark** | Deliverability-focused transactional | - |
 | **brevo** | Email + SMS, popular in EU | ✓ |
 | **activecampaign** | Email automation + CRM | ✓ |
+| **nitrosend** | Agent-run email marketing + transactional | ✓ |
 
-**Choosing**: Resend for transactional (dev-friendly). Sequenzy for lifecycle email, sequences, and agent-driven email marketing. Postmark for deliverability. Customer.io for advanced automation. Kit for creators. Beehiiv for newsletters. Klaviyo for e-commerce email/SMS. ActiveCampaign for email + CRM combo.
+**Choosing**: Resend for developer-first transactional email plus event-triggered lifecycle automations and broadcasts. Sequenzy for lifecycle email, sequences, and agent-driven email marketing. Postmark for deliverability. Customer.io for advanced automation. Kit for creators. Beehiiv for newsletters. Klaviyo for e-commerce email/SMS. ActiveCampaign for email + CRM combo.
 
 ### SMS / Messaging
 
@@ -607,7 +608,7 @@ Answer engine optimization tools for AI visibility monitoring, competitor benchm
 | **[omnia](integrations/omnia.md)** | AI visibility monitoring, prompt discovery, competitor benchmarking, citation analysis, and agent-assisted content optimization and outreach | REST API + OAuth MCP for data access; built-in agent for execution |
 | **◆ [manifold-mcp](integrations/manifold-mcp.md)** | AI answer tracking: what ChatGPT, Claude, Gemini, Perplexity, and Google AI Overviews say and cite about your brand or category | Hosted OAuth MCP + REST API; free tier with 250 credits/month |
 | **[magister](integrations/magister.md)** (house tool, built by this repository's maintainer) | AI visibility checks and an AEO audit as an API or MCP call | REST API (async jobs) + OAuth MCP; credit-based |
-| **[cloro](integrations/cloro.md)** | Raw answers and cited sources from ChatGPT, Google AI Mode, Bing AI Mode, and Gemini, and Google results with the AI Overview, per country | API (sync and async batch), hosted MCP, CLI; credit-based; no dashboard |
+| **[cloro](integrations/cloro.md)** | Raw answers and cited sources from ChatGPT, Google AI Mode, Bing AI Mode, Gemini, and Meta AI, and Google and Bing results with the AI Overview, per country | API (sync and async batch), hosted MCP, CLI; credit-based; no dashboard |
 
 **Agent note**: Omnia and cloro have integration guides here. Omnia is a monitoring platform with history and reports; cloro returns the raw answers and sources, and the agent does the counting. Manifold MCP includes AEO tools alongside SEO and social data in one MCP server. The ai-seo skill's monitoring tools table lists the alternatives (Otterly AI, Peec AI, ZipTie, LLMrefs, Profound, Ahrefs Brand Radar, Semrush) and a DIY method; choose on coverage and fit. With Omnia, use MCP for interactive analysis or the API for recurring reports; the built-in Omnia Agent handles content updates, publishing, and outreach with user approval.
 
@@ -724,7 +725,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **stripe** - Payment and subscription management
 - **mailchimp** - Email campaign management
 - **google-ads** - Ad campaign management
-- **resend** - Transactional email sending
+- **resend** - Transactional sends, broadcasts, contacts, and automations
 - **zapier** - Workflow automation + SDK for 8,000+ app integrations
 - **zoominfo** - B2B contacts and intent data
 - **clay** - Data enrichment and outbound automation
@@ -735,7 +736,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **crossbeam** - Partner ecosystem data
 - **introw** - Partner relationship management
 - **omnia** - AI visibility, competitor mentions, and citation data (OAuth)
-- **cloro** - AI answers with cited sources, and Google results with the AI Overview
+- **cloro** - AI answers with cited sources, and Google and Bing results with the AI Overview
 - **exa** - AI-powered web search for LLMs and agents
 - **apollo** - B2B prospecting, enrichment, and sequences
 - **hubspot** - CRM read and write
@@ -833,7 +834,7 @@ Use Glasser for occasional lookups across several paid vendors when no accounts 
 
 ### Setting up email automation
 1. Read [customer-io.md](integrations/customer-io.md) for behavior-based automation
-2. Read [resend.md](integrations/resend.md) for transactional email
+2. Read [resend.md](integrations/resend.md) for event-triggered automations and transactional email
 
 ### Running sales outbound (list → signals → enrich → verify → send → LinkedIn → CRM)
 

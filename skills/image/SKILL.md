@@ -2,7 +2,7 @@
 name: image
 description: "When the user wants to create, generate, edit, or optimize marketing images, or asks which approach to take (generate, design, or photograph): blog heroes, social graphics, product mockups, banners, OG images. For ad images, see ad-creative. For video, see video."
 metadata:
-  version: 2.0.8
+  version: 2.0.9
 ---
 
 # Image
@@ -77,6 +77,10 @@ These are options to compare, not rankings. Run the same brief through two or th
 ```
 Need text/headlines in the image?
 ├── Yes → options include Ideogram, Gemini image, GPT Image, Recraft
+└── No ↓
+
+Making Chinese social formats (multi-page Xiaohongshu/RedNote posts, WeChat article covers)?
+├── Yes → options include Canva (Chinese templates), generate-then-overlay, CardCrafter (Chinese platform formats, API/MCP); check Chinese glyphs by eye, since FLUX and Ideogram failed CJK text in third-party tests. For platform rules and search, see the social skill's chinese-platforms reference
 └── No ↓
 
 Need product/brand consistency across many images?

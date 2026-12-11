@@ -6,7 +6,7 @@ Current versions of all skills. Agents can compare against local versions to che
 |-------|---------|--------------|
 | ab-testing | 2.0.8 | 2026-12-09 |
 | ad-creative | 2.13.7 | 2026-12-11 |
-| ai-seo | 2.13.2 | 2026-12-11 |
+| ai-seo | 2.14.0 | 2026-12-11 |
 | analytics | 2.3.1 | 2026-12-09 |
 | aso | 2.1.2 | 2026-12-11 |
 | attribution | 1.2.0 | 2026-12-06 |
@@ -17,16 +17,16 @@ Current versions of all skills. Agents can compare against local versions to che
 | competitor-profiling | 2.1.9 | 2026-11-19 |
 | competitors | 2.3.3 | 2026-11-09 |
 | content-strategy | 2.1.8 | 2026-11-09 |
-| conversion-tracking | 1.0.6 | 2026-11-09 |
+| conversion-tracking | 1.1.0 | 2026-12-11 |
 | copy-editing | 2.2.4 | 2026-11-09 |
 | copywriting | 2.4.1 | 2026-12-09 |
-| cro | 2.1.0 | 2026-12-11 |
+| cro | 2.2.0 | 2026-12-11 |
 | customer-research | 2.0.9 | 2026-11-23 |
 | directory-submissions | 2.2.2 | 2026-12-11 |
-| emails | 2.2.3 | 2026-12-11 |
-| events | 1.0.4 | 2026-12-02 |
+| emails | 2.2.4 | 2026-12-11 |
+| events | 1.0.5 | 2026-12-11 |
 | free-tools | 2.0.6 | 2026-11-09 |
-| image | 2.0.8 | 2026-11-19 |
+| image | 2.0.9 | 2026-12-11 |
 | influencer-marketing | 1.4.4 | 2026-11-19 |
 | launch | 2.3.0 | 2026-12-06 |
 | lead-magnets | 2.1.5 | 2026-11-11 |
@@ -42,7 +42,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | paywalls | 2.1.5 | 2026-11-19 |
 | popups | 2.0.4 | 2026-11-09 |
 | pricing | 2.1.8 | 2026-12-06 |
-| product-marketing | 2.3.0 | 2026-12-11 |
+| product-marketing | 2.4.0 | 2026-12-11 |
 | programmatic-seo | 2.1.3 | 2026-11-09 |
 | prospecting | 1.9.0 | 2026-12-09 |
 | public-relations | 1.3.2 | 2026-12-09 |
@@ -56,9 +56,23 @@ Current versions of all skills. Agents can compare against local versions to che
 | site-architecture | 2.1.3 | 2026-11-09 |
 | sms | 1.1.5 | 2026-12-09 |
 | social | 2.7.0 | 2026-12-06 |
-| video | 2.4.7 | 2026-11-19 |
+| video | 2.4.8 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.57 (2026-12-11)
+
+Community batch. Each contributor's commits are merged as they wrote them; version numbers and the follow-ups noted below were added on top.
+
+- **conversion-tracking** (1.0.6 → 1.1.0): setup paths for Google Ads call conversions, from calls from ads to website call conversions, with a table for choosing among the five ways to track calls and an expanded call-tracking failure catalog (#1026 by @flipcyde101, from #985). Follow-ups: click-to-call links need a `phone_conversion_callback` to swap the dialled number, current UI labels, the call-asset and one-number-per-page requirements, and Google's own call upload import.
+- **ai-seo** (2.13.2 → 2.14.0): a fact-consistency check for your own pages, docs, and site chat (#1038 by @omergotlieb), and a `check-ai-crawlers.mjs` script that reads robots.txt per AI crawler and probes for CDN blocks (#1025 by @flipcyde101, from #987). Follow-ups: robots.txt wildcards are matched without a regex, so a hostile file can't freeze the script; blank lines no longer drop rules; CR-only line endings parse; the probe's IP caveat and the 4xx/5xx robots.txt rule are stated.
+- **cro** (2.1.0 → 2.2.0) and **product-marketing** (2.3.0 → 2.4.0): a phone-first check, and an optional per-brand folder for agencies' product marketing context (#1025). CONTRIBUTING.md asks skill outputs to lead with the deliverable and end with sources and assumptions.
+- **video** (2.4.7 → 2.4.8): after a recorded action, check that its visible result is readable in the final MP4 (#1062 by @ABO3SKRALMASAOODI). The link to the author's paid tool was removed.
+- **image** (2.0.8 → 2.0.9): options for Chinese social formats such as multi-page Xiaohongshu posts and WeChat covers (#1037 by @fan-look). The branch sits after the text question, lists tools neutrally, and points to the social skill's Chinese platforms reference.
+- **events** (1.0.4 → 1.0.5): speakers, attendees, and sponsors as promoters, with a ready-made card and post (#1028 by @vladrian). The link to a registry category that doesn't exist yet was cut.
+- **emails** (2.2.3 → 2.2.4): the Resend row in the tools table covers automations and broadcasts (#1091 by @zehfernandes).
+- **Tools**: the Resend guide covers Automations, events, contacts, segments, and broadcasts (#1091). The Nitrosend guide documents the CLI, OAuth, and current pricing (#1060 by @CosmoBlk), with Enterprise at 1,000,000+ emails. The cloro guide and CLI add Bing Search and Meta AI (#1035 by @rbatista191), with Meta AI's full list of unsupported countries.
+- **README**: the skill diagram is Mermaid (#1111 by @YadneshTeli); a `gh skill install --all` option (#1040 by @tommaso-moro); marketingskills-tr, a Turkish localization, under Related Libraries (#1160 by @berkantshn).
 
 ### 2.14.56 (2026-12-11)
 
