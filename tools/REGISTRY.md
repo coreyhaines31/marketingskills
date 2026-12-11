@@ -161,6 +161,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | hermoso | AI Content | ✓ | ✓ | ✓ | - | [hermoso.md](integrations/hermoso.md) |
 | marcora | AI Content | ✓ | ✓ | - | - | [marcora.md](integrations/marcora.md) |
 | cardcrafter | AI Content | ✓ | ✓ | - | - | [cardcrafter.md](integrations/cardcrafter.md) |
+| wavespeed | AI Content | ✓ | ✓ | ✓ | ✓ | [wavespeed.md](integrations/wavespeed.md) |
 | buffer | Social | ✓ | ✓ | [✓](clis/buffer.js) | - | [buffer.md](integrations/buffer.md) |
 | post-bridge | Social | ✓ | ✓ | ✓ | - | [post-bridge.md](integrations/post-bridge.md) |
 | postonce | Social | ✓ | ✓ | - | - | [postonce.md](integrations/postonce.md) |
@@ -658,6 +659,7 @@ AI-powered content generation and optimization platforms.
 | **hermoso** | Image and video ads from a brand's saved product photos, Meta, Google and LinkedIn ad library lookups, posting to connected accounts | API + MCP + CLI; credit-based; renders are async jobs |
 | **marcora** | Shared positioning, brand voice, product facts | Read-only REST API + hosted MCP |
 | **cardcrafter** | Multi-page Xiaohongshu (RedNote) posts, WeChat article covers, knowledge cards — Chinese social image formats | API + hosted MCP; energy-based; Chinese-market product, docs in Chinese |
+| **wavespeed** | Ad images, product videos from photos, and voice-overs from generation models | API + MCP + CLI + SDK; billed per generation; jobs are async |
 
 **Choosing**: AirOps for building AI content workflows that generate SEO-optimized content at scale. CardCrafter for Chinese-platform social image formats (Xiaohongshu/RedNote posts, WeChat covers).
 
@@ -803,6 +805,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **questionpunk** - Draft and publish surveys and AI-moderated interviews, then read responses and reports (OAuth)
 - **admakeai** - Ad images, UGC video ads and Meta Ad Library lookups
 - **hermoso** - Image and video ads, ad library lookups, and posting to connected social accounts
+- **wavespeed** - Image, video and voice generation models (hosted or local server)
 - **seomator** - Local SEO audit engine over stdio (open source)
 - **cardcrafter** - Chinese social image generation (Xiaohongshu posts, WeChat covers, knowledge cards)
 - **magister** - Connected marketing accounts, AI visibility checks, site audits, keyword research (house tool)
