@@ -191,8 +191,6 @@ async function main() {
       if (args['exclude-domains']) body.excludeDomains = args['exclude-domains'].split(',').map(s => s.trim())
       if (args['start-published']) body.startPublishedDate = args['start-published']
       if (args['end-published']) body.endPublishedDate = args['end-published']
-      if (args['start-crawl']) body.startCrawlDate = args['start-crawl']
-      if (args['end-crawl']) body.endCrawlDate = args['end-crawl']
       const contents = buildContents(args)
       if (contents) body.contents = contents
       result = await api('POST', '/findSimilar', body)

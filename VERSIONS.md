@@ -5,14 +5,14 @@ Current versions of all skills. Agents can compare against local versions to che
 | Skill | Version | Last Updated |
 |-------|---------|--------------|
 | ab-testing | 2.0.8 | 2026-12-09 |
-| ad-creative | 2.13.6 | 2026-12-09 |
+| ad-creative | 2.13.7 | 2026-12-11 |
 | ai-seo | 2.13.2 | 2026-12-11 |
 | analytics | 2.3.1 | 2026-12-09 |
-| aso | 2.1.1 | 2026-12-11 |
+| aso | 2.1.2 | 2026-12-11 |
 | attribution | 1.2.0 | 2026-12-06 |
-| churn-prevention | 2.0.7 | 2026-11-19 |
+| churn-prevention | 2.0.8 | 2026-12-11 |
 | co-marketing | 2.0.7 | 2026-11-19 |
-| cold-email | 2.3.1 | 2026-12-09 |
+| cold-email | 2.3.2 | 2026-12-11 |
 | community-marketing | 2.0.5 | 2026-11-09 |
 | competitor-profiling | 2.1.9 | 2026-11-19 |
 | competitors | 2.3.3 | 2026-11-09 |
@@ -20,10 +20,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | conversion-tracking | 1.0.6 | 2026-11-09 |
 | copy-editing | 2.2.4 | 2026-11-09 |
 | copywriting | 2.4.1 | 2026-12-09 |
-| cro | 2.0.6 | 2026-11-09 |
+| cro | 2.1.0 | 2026-12-11 |
 | customer-research | 2.0.9 | 2026-11-23 |
-| directory-submissions | 2.2.1 | 2026-11-19 |
-| emails | 2.2.2 | 2026-12-09 |
+| directory-submissions | 2.2.2 | 2026-12-11 |
+| emails | 2.2.3 | 2026-12-11 |
 | events | 1.0.4 | 2026-12-02 |
 | free-tools | 2.0.6 | 2026-11-09 |
 | image | 2.0.8 | 2026-11-19 |
@@ -37,21 +37,21 @@ Current versions of all skills. Agents can compare against local versions to che
 | marketing-plan | 1.2.7 | 2026-12-09 |
 | marketing-psychology | 2.0.3 | 2026-11-09 |
 | offers | 1.0.6 | 2026-11-09 |
-| onboarding | 2.0.6 | 2026-12-06 |
+| onboarding | 2.0.7 | 2026-12-11 |
 | ads | 2.8.1 | 2026-12-06 |
 | paywalls | 2.1.5 | 2026-11-19 |
 | popups | 2.0.4 | 2026-11-09 |
 | pricing | 2.1.8 | 2026-12-06 |
-| product-marketing | 2.2.3 | 2026-11-09 |
+| product-marketing | 2.3.0 | 2026-12-11 |
 | programmatic-seo | 2.1.3 | 2026-11-09 |
 | prospecting | 1.9.0 | 2026-12-09 |
 | public-relations | 1.3.2 | 2026-12-09 |
-| referrals | 2.2.7 | 2026-11-19 |
+| referrals | 2.2.8 | 2026-12-11 |
 | reverse-engineer-marketing | 1.2.2 | 2026-12-11 |
-| revops | 2.2.6 | 2026-12-06 |
+| revops | 2.3.0 | 2026-12-11 |
 | sales-enablement | 2.4.4 | 2026-11-17 |
 | schema | 2.0.5 | 2026-11-09 |
-| seo-audit | 2.2.13 | 2026-12-06 |
+| seo-audit | 2.3.0 | 2026-12-11 |
 | signup | 2.0.3 | 2026-11-09 |
 | site-architecture | 2.1.3 | 2026-11-09 |
 | sms | 1.1.5 | 2026-12-09 |
@@ -59,6 +59,24 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.56 (2026-12-11)
+
+Community fixes batch. Each contributor's commits are merged as they wrote them; version numbers and the small follow-ups below were added on top.
+
+- **cold-email** (2.3.1 → 2.3.2): a positive-reply draft takes meeting times and the booking link only from the sender's real calendar; without one it uses placeholders or asks, instead of inventing slots (#1108 by @es-77, fixes #1095). Eval 9 now expects that, and eval 12 covers a positive reply with no calendar.
+- **churn-prevention** (2.0.7 → 2.0.8): customer-facing drafts offer discounts, pauses, credits, or downgrades only when the business approved them, keep cancellation steps available, and leave out dunning consequences that can't be verified (#1101 by @Golden007-prog, fixes #1096).
+- **onboarding** (2.0.6 → 2.0.7): replaced the unsupported "+40% completion" endowed-progress figure with the study's actual result, 34% vs 19% redemption (#1081 by @benperry6, fixes #1082).
+- **referrals** (2.2.7 → 2.2.8): how to check that an existing partner link still credits the partner, with PartnerStack's parameters as the example (#1083 by @benperry6, fixes #1084).
+- **seo-audit** (2.2.13 → 2.3.0): a headless Lighthouse CLI fallback when PageSpeed Insights is unavailable, and sitemap status checks with at least one URL per page template (#1086 by @ecryptoguru, fixes #1074).
+- **cro** (2.0.6 → 2.1.0): a screen simplification pass with before and after word counts and a `screen-counts.mjs` checker; the script now carries the full MIT notice of the caveman-marketing code it adapts (#1067 by @TanmayShah29, fixes #1015).
+- **emails** (2.2.2 → 2.2.3): social proof in a welcome sequence comes from the user, and any sample quotes are marked in the copy (#1166 by @vigneshm1995personal).
+- **directory-submissions** (2.2.1 → 2.2.2): corrected Uneed's DR, prices, queue, and upvote thresholds, including that a free launch under score 10 can't rejoin the free line (#1172 by @T-Zahil), and Findly's listing terms (#1170 by @Drdruide).
+- **product-marketing** (2.2.3 → 2.3.0): a Brand Values section ahead of Brand Voice, with what each value costs and where it is enforced; auto-drafts propose values for the user to confirm and never invent a cost (#1173 by @rimemboadmin).
+- **aso** (2.1.1 → 2.1.2): a shorter description that routes related questions to other skills (#1039 by @electrifieradmin-sketch).
+- **ad-creative** (2.13.6 → 2.13.7): Performance Max asset counts match Google's spec: up to 15 headlines (min 3), 5 long headlines (min 1), 5 descriptions (min 2) (#1177 by @davidcelekli).
+- **revops** (2.2.6 → 2.3.0): a pipeline and funnel math reference, from reverse-funnel targets to pipeline coverage and stage-skip handling in HubSpot (#1178 by @davidcelekli).
+- **Tools**: the Exa CLI and guide stop sending the deprecated `startCrawlDate`/`endCrawlDate` on `search` and `find-similar` (#1109 by @brunobuddy). The Clay CLI and guide move to the documented Public API v0, with the structured `tables` query shape and the beta `GET /routines` noted (#1076 by @peteconnorCTG).
 
 ### 2.14.55 (2026-12-11)
 

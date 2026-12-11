@@ -2,7 +2,7 @@
 name: product-marketing
 description: "When the user wants to create or update the product marketing context doc (.agents/product-marketing.md), or asks what belongs in it or whether positioning or ICP is clear enough: product, ICP, positioning, competitors, customer language, brand voice. Use it before other marketing skills on a new project, when the audience or positioning changes, and to log learnings."
 metadata:
-  version: 2.2.3
+  version: 2.3.0
 ---
 
 # Product Marketing Context
@@ -111,20 +111,15 @@ The JTBD Four Forces:
 
 ### 10. Brand Values
 - 4-6 values. Each one a short phrase a person could say out loud, never an abstraction like Integrity or Innovation
-- One sentence of what it means, in the second person where the value is about the customer
+- One sentence of what it means, addressed to the customer ("you") when the value is a promise to them
 - **What it costs us**, on every single value. This is the section's whole discipline: a value with nothing in its cost line is a slogan, and the cost is what makes the rest believable
 - Where each one is enforced: a line of code, a published document, or a feature deliberately refused
 
-Derive these from what the product has already refused and paid for, never from
-adjectives chosen in a meeting. The test for each: name the thing it stops us
-doing. If nothing comes, it is not a value the company holds yet. Keep the
-reader-facing list simple and put the enforcement citations in a short block at
-the end, so one document serves both the person pasting it into a deck and the
-person checking whether it is true.
+Derive these from what the product has already refused and paid for, never from adjectives chosen in a meeting. The test for each: name the thing it stops us doing. If nothing comes, it is not a value the company holds yet. Keep the reader-facing list simple and put the enforcement citations in a short block at the end, so one document serves both the person pasting it into a deck and the person checking whether it is true.
 
-Values generate the voice and the refusals, so capture them before section 11
-and keep them consistent with Differentiation (section 6) and Anti-Personas
-(section 7). If a value and an anti-persona disagree, one of them is wrong.
+When auto-drafting, propose candidate values for the user to confirm. Never invent a cost or an enforcement citation; leave the line blank and ask.
+
+Values generate the voice and the refusals, so capture them before section 11 and keep them consistent with Differentiation (section 6) and Anti-Personas (section 7). If a value and an anti-persona disagree, one of them is wrong.
 
 ### 11. Brand Voice
 - 3-5 voice attributes, each with what it means, what it doesn't mean, and a real line from existing copy
@@ -240,9 +235,6 @@ Each value: a short sayable phrase, one sentence of meaning, and what it costs u
 
 **2.**
 *Costs us:*
-
-**What we will never sell:**
-**Not for:**
 
 **Where each one is enforced:** (code, a published document, or a refused feature)
 1.

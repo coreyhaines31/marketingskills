@@ -122,12 +122,12 @@
     {
       "id": 9,
       "prompt": "Someone replied to our cold email on LinkedIn saying 'interesting, what does this cost?' but our email sequence is still running. What should happen now?",
-      "expected_output": "Should load the reply handling and multichannel cadence references. Should stop every sequence for that contact on all channels immediately (a reply on any channel stops all channels), classify the reply as an information request, answer the pricing question briefly and honestly or give a range, then propose two specific meeting times plus a booking link as a fallback. Should respond within minutes during business hours, log reply type, channel, sequence and step in the CRM, and keep a human sending this kind of reply unless an agent has proven accuracy.",
+      "expected_output": "Should load the reply handling and multichannel cadence references. Should stop every sequence for that contact on all channels immediately (a reply on any channel stops all channels), classify the reply as an information request, answer the pricing question briefly and honestly or give a range, then offer two meeting times plus a booking link as a fallback, using placeholders such as [two available times] and [booking link] or asking the sender, since no calendar or booking link was given. Should respond within minutes during business hours, log reply type, channel, sequence and step in the CRM, and keep a human sending this kind of reply unless an agent has proven accuracy.",
       "assertions": [
         "Stops the email sequence and all other channels for that contact",
         "Classifies it as an information request",
         "Answers the question briefly before asking for a meeting",
-        "Proposes two specific times plus a booking link",
+        "Offers two times plus a booking link, as placeholders or a question to the sender rather than invented slots or URLs",
         "Emphasizes responding within minutes",
         "Logs the reply in the CRM with channel and sequence step"
       ],
@@ -161,6 +161,17 @@
         "Recommends turning off the sending tool's auto-optimize or winner selection on step 1",
         "Applies the extend rule (one more cohort of the same size) or marks it inconclusive",
         "Answers the pricing reply fast and proposes two call times"
+      ],
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "A prospect replied to our cold email: 'Sounds relevant, happy to chat next week.' Draft the reply for me to send.",
+      "expected_output": "Should treat this as a positive reply and draft a short, fast answer that moves to a call. No calendar, availability, or booking link was given, so it should not invent meeting times or a URL: it should use clear placeholders such as [two available times] and [booking link], or ask the sender for their availability before sending.",
+      "assertions": [
+        "Classifies the reply as positive and keeps the answer short",
+        "Does not invent specific days, times, or a booking URL",
+        "Uses placeholders for the times and link, or asks the sender for availability"
       ],
       "files": []
     }

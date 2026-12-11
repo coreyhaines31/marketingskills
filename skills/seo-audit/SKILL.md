@@ -71,7 +71,7 @@ Once the foundations are sound, the fastest wins are usually pages already ranki
 - Check sitemap reference
 
 **XML Sitemap**
-- Confirm the sitemap is accessible. Sample its submitted URLs and report how many you checked. Record each HTTP status, the final destination for redirects, and the failing URL for 4xx or 5xx responses.
+- Confirm the sitemap is accessible. Sample its submitted URLs, at least one per page template, and report how many you checked. Record each HTTP status, the final destination for redirects, and the failing URL for 4xx or 5xx responses. A 200 homepage with 404 subpages usually means a broken rewrite or permalink configuration.
 - Submitted to Search Console
 - Contains only canonical, indexable URLs
 - Updated regularly
@@ -129,7 +129,7 @@ Once the foundations are sound, the fastest wins are usually pages already ranki
 **Tools**
 - PageSpeed Insights
 - WebPageTest
-- Chrome DevTools: If PageSpeed Insights is unavailable, run a local Lighthouse navigation audit here or use `npx lighthouse <url> --output=json --output-path=./lighthouse.json`. Use the default mobile settings and add `--preset=desktop` for a desktop comparison. Label the results as lab data and report unavailable field metrics as unmeasured.
+- Chrome DevTools or Lighthouse CLI: If PageSpeed Insights is unavailable, run a local Lighthouse navigation audit in DevTools, or without a display use `npx -y lighthouse <url> --chrome-flags="--headless=new" --output=json --output-path=./lighthouse.json`. Use the default mobile settings and add `--preset=desktop` for a desktop comparison. Label the results as lab data and report unavailable field metrics as unmeasured.
 - Search Console Core Web Vitals report
 
 ### Mobile-Friendliness

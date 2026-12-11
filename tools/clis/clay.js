@@ -163,7 +163,7 @@ async function main() {
     case 'tables':
       switch (sub) {
         case 'query': {
-          if (!args.query) { result = { error: '--query required (JSON structured query, e.g. {"tables":["<table_id>"]})' }; break }
+          if (!args.query) { result = { error: '--query required (JSON structured query, e.g. {"tables":[{"id":"<table_id>"}]})' }; break }
           const query = jsonArg('query')
           if (query.error) { result = { error: query.error }; break }
           const limit = intArg('limit', 1, 100)

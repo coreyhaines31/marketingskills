@@ -88,7 +88,7 @@ node tools/clis/clay.js search run --id <search_id> --limit 50
 
 ### Enrich with a function (routine)
 
-Enrichment runs through routines: Clay-managed functions (work email, phone, company data, tech stack, funding, news) or custom functions built in the Clay UI. Custom function ids look like `function:t_...`. Get ids from `clay routines list` or the Clay app. The Public API has no list endpoint.
+Enrichment runs through routines: Clay-managed functions (work email, phone, company data, tech stack, funding, news) or custom functions built in the Clay UI. Custom function ids look like `function:t_...`. Get ids from `clay routines list`, the Clay app, or the API's beta `GET /routines?mode=sync`, which works only when routine discovery is enabled for the workspace.
 
 ```bash
 POST https://api.clay.com/public/v0/routines/{routine_id}/run
@@ -129,13 +129,13 @@ Structured queries against tables you already have (Enterprise plan). Pass the r
 POST https://api.clay.com/public/v0/tables/query
 
 {
-  "query": { "tables": ["<table_id>"] },
+  "query": { "tables": [{ "id": "<table_id>" }] },
   "limit": 50
 }
 ```
 
 ```bash
-node tools/clis/clay.js tables query --query '{"tables":["<table_id>"]}' --limit 50
+node tools/clis/clay.js tables query --query '{"tables":[{"id":"<table_id>"}]}' --limit 50
 ```
 
 `query` also accepts `select`, `filter`, `join`, `group_by` and `order_by`; see the [tables guide](https://developers.clay.com/tables.md). The Public API has no endpoint for inserting table rows. Send inbound records to a table through its webhook source in Clay.
