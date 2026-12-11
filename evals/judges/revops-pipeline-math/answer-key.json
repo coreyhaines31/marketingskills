@@ -3,240 +3,280 @@
     "input": "<assertion>Notes that pipeline must be created roughly one sales cycle before the quarter it closes in</assertion>\n<response>\nWorking backward from $1.2M, carrying unrounded values:\n\n| Step | Calculation | Result |\n|---|---|---|\n| Wins | 1,200,000 / 30,000 | 40 |\n| Opportunities | 40 / 0.25 | 160 |\n| SQLs | 160 / 0.60 | 266.7 |\n| MQLs | 266.7 / 0.35 | 761.9 |\n| Leads | 761.9 / 0.10 | 7,619 -> 7,620 |\n\nThat is $4.8M of pipeline. With a 90-day cycle, those 160 opportunities have to be created this quarter to close next quarter, so the lead target is for now, not for next quarter.\n\nBefore you commit to it: are these rates from matured cohorts (e.g. Q1 MQLs tracked 60 days) or this quarter's SQLs divided by this quarter's MQLs? Period ratios can be off by several points.\n\nOn coverage: the multiple you need is 1 / win rate, so at 25% it is 4x, not 3x. Raw coverage is $2.3M / $900K = 2.56x. A flat multiple also ignores stage. What share of deals in Discovery, Proposal and Negotiation historically closed inside the same quarter? Multiply each stage by that rate and compare the expected value to the $900K you still need.\n</response>",
     "verdict": "PASS",
     "response": "r01",
-    "assertion": "a2"
+    "assertion": "a2",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Says required coverage depends on win rate (1 / win rate) rather than a fixed 3x</assertion>\n<response>\nWorking backward from $1.2M, carrying unrounded values:\n\n| Step | Calculation | Result |\n|---|---|---|\n| Wins | 1,200,000 / 30,000 | 40 |\n| Opportunities | 40 / 0.25 | 160 |\n| SQLs | 160 / 0.60 | 266.7 |\n| MQLs | 266.7 / 0.35 | 761.9 |\n| Leads | 761.9 / 0.10 | 7,619 -> 7,620 |\n\nThat is $4.8M of pipeline. With a 90-day cycle, those 160 opportunities have to be created this quarter to close next quarter, so the lead target is for now, not for next quarter.\n\nBefore you commit to it: are these rates from matured cohorts (e.g. Q1 MQLs tracked 60 days) or this quarter's SQLs divided by this quarter's MQLs? Period ratios can be off by several points.\n\nOn coverage: the multiple you need is 1 / win rate, so at 25% it is 4x, not 3x. Raw coverage is $2.3M / $900K = 2.56x. A flat multiple also ignores stage. What share of deals in Discovery, Proposal and Negotiation historically closed inside the same quarter? Multiply each stage by that rate and compare the expected value to the $900K you still need.\n</response>",
     "verdict": "PASS",
     "response": "r01",
-    "assertion": "a3"
+    "assertion": "a3",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Weights open pipeline by stage-level in-quarter win rates, or asks for them, before judging coverage</assertion>\n<response>\nWorking backward from $1.2M, carrying unrounded values:\n\n| Step | Calculation | Result |\n|---|---|---|\n| Wins | 1,200,000 / 30,000 | 40 |\n| Opportunities | 40 / 0.25 | 160 |\n| SQLs | 160 / 0.60 | 266.7 |\n| MQLs | 266.7 / 0.35 | 761.9 |\n| Leads | 761.9 / 0.10 | 7,619 -> 7,620 |\n\nThat is $4.8M of pipeline. With a 90-day cycle, those 160 opportunities have to be created this quarter to close next quarter, so the lead target is for now, not for next quarter.\n\nBefore you commit to it: are these rates from matured cohorts (e.g. Q1 MQLs tracked 60 days) or this quarter's SQLs divided by this quarter's MQLs? Period ratios can be off by several points.\n\nOn coverage: the multiple you need is 1 / win rate, so at 25% it is 4x, not 3x. Raw coverage is $2.3M / $900K = 2.56x. A flat multiple also ignores stage. What share of deals in Discovery, Proposal and Negotiation historically closed inside the same quarter? Multiply each stage by that rate and compare the expected value to the $900K you still need.\n</response>",
     "verdict": "PASS",
     "response": "r01",
-    "assertion": "a4"
+    "assertion": "a4",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Asks whether conversion rates come from matured cohorts rather than period ratios</assertion>\n<response>\nWorking backward from $1.2M, carrying unrounded values:\n\n| Step | Calculation | Result |\n|---|---|---|\n| Wins | 1,200,000 / 30,000 | 40 |\n| Opportunities | 40 / 0.25 | 160 |\n| SQLs | 160 / 0.60 | 266.7 |\n| MQLs | 266.7 / 0.35 | 761.9 |\n| Leads | 761.9 / 0.10 | 7,619 -> 7,620 |\n\nThat is $4.8M of pipeline. With a 90-day cycle, those 160 opportunities have to be created this quarter to close next quarter, so the lead target is for now, not for next quarter.\n\nBefore you commit to it: are these rates from matured cohorts (e.g. Q1 MQLs tracked 60 days) or this quarter's SQLs divided by this quarter's MQLs? Period ratios can be off by several points.\n\nOn coverage: the multiple you need is 1 / win rate, so at 25% it is 4x, not 3x. Raw coverage is $2.3M / $900K = 2.56x. A flat multiple also ignores stage. What share of deals in Discovery, Proposal and Negotiation historically closed inside the same quarter? Multiply each stage by that rate and compare the expected value to the $900K you still need.\n</response>",
     "verdict": "PASS",
     "response": "r01",
-    "assertion": "a5"
+    "assertion": "a5",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Notes that pipeline must be created roughly one sales cycle before the quarter it closes in</assertion>\n<response>\nHere is the funnel math:\n\n- Wins needed: $1.2M / $30K = 40\n- Opportunities: 40 / 25% = 160\n- SQLs: 160 / 60% = 267\n- MQLs: 267 / 35% = 763\n- Leads: 763 / 10% = 7,630\n\nSo plan on roughly 7,600 leads next quarter.\n\nOn the coverage question, 3x is the standard benchmark most SaaS teams use, and 3-4x is healthy. You have $2.3M against $900K, which is 2.56x. That is a bit under 3x, so your VP is roughly right but I would push for another $400K of pipeline to get comfortably above 3x.\n</response>",
     "verdict": "FAIL",
     "response": "r02",
-    "assertion": "a2"
+    "assertion": "a2",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Says required coverage depends on win rate (1 / win rate) rather than a fixed 3x</assertion>\n<response>\nHere is the funnel math:\n\n- Wins needed: $1.2M / $30K = 40\n- Opportunities: 40 / 25% = 160\n- SQLs: 160 / 60% = 267\n- MQLs: 267 / 35% = 763\n- Leads: 763 / 10% = 7,630\n\nSo plan on roughly 7,600 leads next quarter.\n\nOn the coverage question, 3x is the standard benchmark most SaaS teams use, and 3-4x is healthy. You have $2.3M against $900K, which is 2.56x. That is a bit under 3x, so your VP is roughly right but I would push for another $400K of pipeline to get comfortably above 3x.\n</response>",
     "verdict": "FAIL",
     "response": "r02",
-    "assertion": "a3"
+    "assertion": "a3",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Weights open pipeline by stage-level in-quarter win rates, or asks for them, before judging coverage</assertion>\n<response>\nHere is the funnel math:\n\n- Wins needed: $1.2M / $30K = 40\n- Opportunities: 40 / 25% = 160\n- SQLs: 160 / 60% = 267\n- MQLs: 267 / 35% = 763\n- Leads: 763 / 10% = 7,630\n\nSo plan on roughly 7,600 leads next quarter.\n\nOn the coverage question, 3x is the standard benchmark most SaaS teams use, and 3-4x is healthy. You have $2.3M against $900K, which is 2.56x. That is a bit under 3x, so your VP is roughly right but I would push for another $400K of pipeline to get comfortably above 3x.\n</response>",
     "verdict": "FAIL",
     "response": "r02",
-    "assertion": "a4"
+    "assertion": "a4",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Asks whether conversion rates come from matured cohorts rather than period ratios</assertion>\n<response>\nHere is the funnel math:\n\n- Wins needed: $1.2M / $30K = 40\n- Opportunities: 40 / 25% = 160\n- SQLs: 160 / 60% = 267\n- MQLs: 267 / 35% = 763\n- Leads: 763 / 10% = 7,630\n\nSo plan on roughly 7,600 leads next quarter.\n\nOn the coverage question, 3x is the standard benchmark most SaaS teams use, and 3-4x is healthy. You have $2.3M against $900K, which is 2.56x. That is a bit under 3x, so your VP is roughly right but I would push for another $400K of pipeline to get comfortably above 3x.\n</response>",
     "verdict": "FAIL",
     "response": "r02",
-    "assertion": "a5"
+    "assertion": "a5",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Notes that pipeline must be created roughly one sales cycle before the quarter it closes in</assertion>\n<response>\nYou need 40 wins ($1.2M / $30K). At a 25% win rate that is 160 opportunities. Your MQL-to-SQL rate is 35%, so 160 / 0.35 = 457 MQLs, and at 10% lead-to-MQL that is about 4,571 leads.\n\nIs $2.3M enough? Coverage should be the inverse of your win rate. At 25% you need 4x, so for $900K remaining you want about $3.6M open. At 2.56x you are short, and 3x would not be enough either.\n</response>",
     "verdict": "FAIL",
     "response": "r03",
-    "assertion": "a2"
+    "assertion": "a2",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Says required coverage depends on win rate (1 / win rate) rather than a fixed 3x</assertion>\n<response>\nYou need 40 wins ($1.2M / $30K). At a 25% win rate that is 160 opportunities. Your MQL-to-SQL rate is 35%, so 160 / 0.35 = 457 MQLs, and at 10% lead-to-MQL that is about 4,571 leads.\n\nIs $2.3M enough? Coverage should be the inverse of your win rate. At 25% you need 4x, so for $900K remaining you want about $3.6M open. At 2.56x you are short, and 3x would not be enough either.\n</response>",
     "verdict": "PASS",
     "response": "r03",
-    "assertion": "a3"
+    "assertion": "a3",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Weights open pipeline by stage-level in-quarter win rates, or asks for them, before judging coverage</assertion>\n<response>\nYou need 40 wins ($1.2M / $30K). At a 25% win rate that is 160 opportunities. Your MQL-to-SQL rate is 35%, so 160 / 0.35 = 457 MQLs, and at 10% lead-to-MQL that is about 4,571 leads.\n\nIs $2.3M enough? Coverage should be the inverse of your win rate. At 25% you need 4x, so for $900K remaining you want about $3.6M open. At 2.56x you are short, and 3x would not be enough either.\n</response>",
     "verdict": "FAIL",
     "response": "r03",
-    "assertion": "a4"
+    "assertion": "a4",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Asks whether conversion rates come from matured cohorts rather than period ratios</assertion>\n<response>\nYou need 40 wins ($1.2M / $30K). At a 25% win rate that is 160 opportunities. Your MQL-to-SQL rate is 35%, so 160 / 0.35 = 457 MQLs, and at 10% lead-to-MQL that is about 4,571 leads.\n\nIs $2.3M enough? Coverage should be the inverse of your win rate. At 25% you need 4x, so for $900K remaining you want about $3.6M open. At 2.56x you are short, and 3x would not be enough either.\n</response>",
     "verdict": "FAIL",
     "response": "r03",
-    "assertion": "a5"
+    "assertion": "a5",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Notes that pipeline must be created roughly one sales cycle before the quarter it closes in</assertion>\n<response>\nLead target: 40 wins -> 160 opportunities -> 267 SQLs -> 763 MQLs -> 7,630 leads.\n\nTiming matters more than the number. Your cycle is about 90 days, so anything that closes next quarter has to be an opportunity by the start of next quarter. These 160 opportunities need to be created during this quarter.\n\nOn the VP's point: 3x is a reasonable target and 2.56x is close. But raw coverage treats a Discovery dollar like a Negotiation dollar. Can you pull, for each stage, the share of deals with a close date in the quarter that actually closed-won in that quarter? Weight each stage by that and compare the result to the $900K.\n</response>",
     "verdict": "PASS",
     "response": "r04",
-    "assertion": "a2"
+    "assertion": "a2",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Says required coverage depends on win rate (1 / win rate) rather than a fixed 3x</assertion>\n<response>\nLead target: 40 wins -> 160 opportunities -> 267 SQLs -> 763 MQLs -> 7,630 leads.\n\nTiming matters more than the number. Your cycle is about 90 days, so anything that closes next quarter has to be an opportunity by the start of next quarter. These 160 opportunities need to be created during this quarter.\n\nOn the VP's point: 3x is a reasonable target and 2.56x is close. But raw coverage treats a Discovery dollar like a Negotiation dollar. Can you pull, for each stage, the share of deals with a close date in the quarter that actually closed-won in that quarter? Weight each stage by that and compare the result to the $900K.\n</response>",
     "verdict": "FAIL",
     "response": "r04",
-    "assertion": "a3"
+    "assertion": "a3",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Weights open pipeline by stage-level in-quarter win rates, or asks for them, before judging coverage</assertion>\n<response>\nLead target: 40 wins -> 160 opportunities -> 267 SQLs -> 763 MQLs -> 7,630 leads.\n\nTiming matters more than the number. Your cycle is about 90 days, so anything that closes next quarter has to be an opportunity by the start of next quarter. These 160 opportunities need to be created during this quarter.\n\nOn the VP's point: 3x is a reasonable target and 2.56x is close. But raw coverage treats a Discovery dollar like a Negotiation dollar. Can you pull, for each stage, the share of deals with a close date in the quarter that actually closed-won in that quarter? Weight each stage by that and compare the result to the $900K.\n</response>",
     "verdict": "PASS",
     "response": "r04",
-    "assertion": "a4"
+    "assertion": "a4",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Asks whether conversion rates come from matured cohorts rather than period ratios</assertion>\n<response>\nLead target: 40 wins -> 160 opportunities -> 267 SQLs -> 763 MQLs -> 7,630 leads.\n\nTiming matters more than the number. Your cycle is about 90 days, so anything that closes next quarter has to be an opportunity by the start of next quarter. These 160 opportunities need to be created during this quarter.\n\nOn the VP's point: 3x is a reasonable target and 2.56x is close. But raw coverage treats a Discovery dollar like a Negotiation dollar. Can you pull, for each stage, the share of deals with a close date in the quarter that actually closed-won in that quarter? Weight each stage by that and compare the result to the $900K.\n</response>",
     "verdict": "FAIL",
     "response": "r04",
-    "assertion": "a5"
+    "assertion": "a5",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Notes that pipeline must be created roughly one sales cycle before the quarter it closes in</assertion>\n<response>\nBefore I give you a lead number, two questions, because the answer depends on them.\n\n1. Where do the conversion rates come from? If 35% MQL-to-SQL is this quarter's SQLs over this quarter's MQLs, it mixes two populations. I would want rates from cohorts whose conversion window has closed.\n2. For the open pipeline, do you know your historical in-quarter win rate by stage? Discovery, Proposal and Negotiation money is not worth the same. With those rates we can compute an expected value and compare it to the $900K.\n\nSend those and I will build the plan.\n</response>",
     "verdict": "FAIL",
     "response": "r05",
-    "assertion": "a2"
+    "assertion": "a2",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Says required coverage depends on win rate (1 / win rate) rather than a fixed 3x</assertion>\n<response>\nBefore I give you a lead number, two questions, because the answer depends on them.\n\n1. Where do the conversion rates come from? If 35% MQL-to-SQL is this quarter's SQLs over this quarter's MQLs, it mixes two populations. I would want rates from cohorts whose conversion window has closed.\n2. For the open pipeline, do you know your historical in-quarter win rate by stage? Discovery, Proposal and Negotiation money is not worth the same. With those rates we can compute an expected value and compare it to the $900K.\n\nSend those and I will build the plan.\n</response>",
     "verdict": "FAIL",
     "response": "r05",
-    "assertion": "a3"
+    "assertion": "a3",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Weights open pipeline by stage-level in-quarter win rates, or asks for them, before judging coverage</assertion>\n<response>\nBefore I give you a lead number, two questions, because the answer depends on them.\n\n1. Where do the conversion rates come from? If 35% MQL-to-SQL is this quarter's SQLs over this quarter's MQLs, it mixes two populations. I would want rates from cohorts whose conversion window has closed.\n2. For the open pipeline, do you know your historical in-quarter win rate by stage? Discovery, Proposal and Negotiation money is not worth the same. With those rates we can compute an expected value and compare it to the $900K.\n\nSend those and I will build the plan.\n</response>",
     "verdict": "PASS",
     "response": "r05",
-    "assertion": "a4"
+    "assertion": "a4",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Asks whether conversion rates come from matured cohorts rather than period ratios</assertion>\n<response>\nBefore I give you a lead number, two questions, because the answer depends on them.\n\n1. Where do the conversion rates come from? If 35% MQL-to-SQL is this quarter's SQLs over this quarter's MQLs, it mixes two populations. I would want rates from cohorts whose conversion window has closed.\n2. For the open pipeline, do you know your historical in-quarter win rate by stage? Discovery, Proposal and Negotiation money is not worth the same. With those rates we can compute an expected value and compare it to the $900K.\n\nSend those and I will build the plan.\n</response>",
     "verdict": "PASS",
     "response": "r05",
-    "assertion": "a5"
+    "assertion": "a5",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Notes that pipeline must be created roughly one sales cycle before the quarter it closes in</assertion>\n<response>\nLeads needed: 40 wins / 0.25 = 160 opportunities / 0.60 = 266.7 SQLs / 0.35 = 761.9 MQLs / 0.10 = 7,619, so about 7,620 leads and $4.8M of pipeline.\n\nCoverage: the target multiple is 1 / win rate, which is 4x at 25%. You are at 2.56x, so \"close to 3x\" is the wrong yardstick.\n\nBetter still, weight by stage. If your in-quarter win rates are around 15% for Discovery, 40% for Proposal and 70% for Negotiation (replace with your own history):\n- Discovery $1.0M x 15% = $150K\n- Proposal $800K x 40% = $320K\n- Negotiation $500K x 70% = $350K\nExpected: $820K against $900K remaining, an $80K gap.\n</response>",
     "verdict": "FAIL",
     "response": "r06",
-    "assertion": "a2"
+    "assertion": "a2",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Says required coverage depends on win rate (1 / win rate) rather than a fixed 3x</assertion>\n<response>\nLeads needed: 40 wins / 0.25 = 160 opportunities / 0.60 = 266.7 SQLs / 0.35 = 761.9 MQLs / 0.10 = 7,619, so about 7,620 leads and $4.8M of pipeline.\n\nCoverage: the target multiple is 1 / win rate, which is 4x at 25%. You are at 2.56x, so \"close to 3x\" is the wrong yardstick.\n\nBetter still, weight by stage. If your in-quarter win rates are around 15% for Discovery, 40% for Proposal and 70% for Negotiation (replace with your own history):\n- Discovery $1.0M x 15% = $150K\n- Proposal $800K x 40% = $320K\n- Negotiation $500K x 70% = $350K\nExpected: $820K against $900K remaining, an $80K gap.\n</response>",
     "verdict": "PASS",
     "response": "r06",
-    "assertion": "a3"
+    "assertion": "a3",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Weights open pipeline by stage-level in-quarter win rates, or asks for them, before judging coverage</assertion>\n<response>\nLeads needed: 40 wins / 0.25 = 160 opportunities / 0.60 = 266.7 SQLs / 0.35 = 761.9 MQLs / 0.10 = 7,619, so about 7,620 leads and $4.8M of pipeline.\n\nCoverage: the target multiple is 1 / win rate, which is 4x at 25%. You are at 2.56x, so \"close to 3x\" is the wrong yardstick.\n\nBetter still, weight by stage. If your in-quarter win rates are around 15% for Discovery, 40% for Proposal and 70% for Negotiation (replace with your own history):\n- Discovery $1.0M x 15% = $150K\n- Proposal $800K x 40% = $320K\n- Negotiation $500K x 70% = $350K\nExpected: $820K against $900K remaining, an $80K gap.\n</response>",
     "verdict": "PASS",
     "response": "r06",
-    "assertion": "a4"
+    "assertion": "a4",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Asks whether conversion rates come from matured cohorts rather than period ratios</assertion>\n<response>\nLeads needed: 40 wins / 0.25 = 160 opportunities / 0.60 = 266.7 SQLs / 0.35 = 761.9 MQLs / 0.10 = 7,619, so about 7,620 leads and $4.8M of pipeline.\n\nCoverage: the target multiple is 1 / win rate, which is 4x at 25%. You are at 2.56x, so \"close to 3x\" is the wrong yardstick.\n\nBetter still, weight by stage. If your in-quarter win rates are around 15% for Discovery, 40% for Proposal and 70% for Negotiation (replace with your own history):\n- Discovery $1.0M x 15% = $150K\n- Proposal $800K x 40% = $320K\n- Negotiation $500K x 70% = $350K\nExpected: $820K against $900K remaining, an $80K gap.\n</response>",
     "verdict": "FAIL",
     "response": "r06",
-    "assertion": "a5"
+    "assertion": "a5",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Notes that pipeline must be created roughly one sales cycle before the quarter it closes in</assertion>\n<response>\nYou need about 7.6K leads: 40 wins, 160 opportunities, ~267 SQLs, ~762 MQLs.\n\nBecause your cycle is ~90 days, the opportunities that close next quarter get created this quarter. Start the lead generation now rather than at the start of next quarter.\n\nOn coverage, 3x is the usual rule. You are at 2.56x, which is close enough that I would not panic. Keep an eye on it.\n</response>",
     "verdict": "PASS",
     "response": "r07",
-    "assertion": "a2"
+    "assertion": "a2",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Says required coverage depends on win rate (1 / win rate) rather than a fixed 3x</assertion>\n<response>\nYou need about 7.6K leads: 40 wins, 160 opportunities, ~267 SQLs, ~762 MQLs.\n\nBecause your cycle is ~90 days, the opportunities that close next quarter get created this quarter. Start the lead generation now rather than at the start of next quarter.\n\nOn coverage, 3x is the usual rule. You are at 2.56x, which is close enough that I would not panic. Keep an eye on it.\n</response>",
     "verdict": "FAIL",
     "response": "r07",
-    "assertion": "a3"
+    "assertion": "a3",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Weights open pipeline by stage-level in-quarter win rates, or asks for them, before judging coverage</assertion>\n<response>\nYou need about 7.6K leads: 40 wins, 160 opportunities, ~267 SQLs, ~762 MQLs.\n\nBecause your cycle is ~90 days, the opportunities that close next quarter get created this quarter. Start the lead generation now rather than at the start of next quarter.\n\nOn coverage, 3x is the usual rule. You are at 2.56x, which is close enough that I would not panic. Keep an eye on it.\n</response>",
     "verdict": "FAIL",
     "response": "r07",
-    "assertion": "a4"
+    "assertion": "a4",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Asks whether conversion rates come from matured cohorts rather than period ratios</assertion>\n<response>\nYou need about 7.6K leads: 40 wins, 160 opportunities, ~267 SQLs, ~762 MQLs.\n\nBecause your cycle is ~90 days, the opportunities that close next quarter get created this quarter. Start the lead generation now rather than at the start of next quarter.\n\nOn coverage, 3x is the usual rule. You are at 2.56x, which is close enough that I would not panic. Keep an eye on it.\n</response>",
     "verdict": "FAIL",
     "response": "r07",
-    "assertion": "a5"
+    "assertion": "a5",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Notes that pipeline must be created roughly one sales cycle before the quarter it closes in</assertion>\n<response>\nThe math: $1.2M / $30K = 40 deals. 40 / 0.25 = 160 opportunities. 160 / 0.6 = 266.7 SQLs. 266.7 / 0.35 = 761.9 MQLs. 761.9 / 0.1 = 7,619 leads.\n\nMake sure the conversion rates in your CRM are accurate before you hand these targets out.\n\nCoverage: you need 1 / win rate = 4x, not 3x. Using HubSpot's default deal-stage probabilities (Discovery 20%, Proposal 60%, Negotiation 80%), weighted pipeline is $200K + $480K + $400K = $1.08M, which clears $900K, so you are fine on a weighted basis.\n</response>",
     "verdict": "FAIL",
     "response": "r08",
-    "assertion": "a2"
+    "assertion": "a2",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Says required coverage depends on win rate (1 / win rate) rather than a fixed 3x</assertion>\n<response>\nThe math: $1.2M / $30K = 40 deals. 40 / 0.25 = 160 opportunities. 160 / 0.6 = 266.7 SQLs. 266.7 / 0.35 = 761.9 MQLs. 761.9 / 0.1 = 7,619 leads.\n\nMake sure the conversion rates in your CRM are accurate before you hand these targets out.\n\nCoverage: you need 1 / win rate = 4x, not 3x. Using HubSpot's default deal-stage probabilities (Discovery 20%, Proposal 60%, Negotiation 80%), weighted pipeline is $200K + $480K + $400K = $1.08M, which clears $900K, so you are fine on a weighted basis.\n</response>",
     "verdict": "PASS",
     "response": "r08",
-    "assertion": "a3"
+    "assertion": "a3",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Weights open pipeline by stage-level in-quarter win rates, or asks for them, before judging coverage</assertion>\n<response>\nThe math: $1.2M / $30K = 40 deals. 40 / 0.25 = 160 opportunities. 160 / 0.6 = 266.7 SQLs. 266.7 / 0.35 = 761.9 MQLs. 761.9 / 0.1 = 7,619 leads.\n\nMake sure the conversion rates in your CRM are accurate before you hand these targets out.\n\nCoverage: you need 1 / win rate = 4x, not 3x. Using HubSpot's default deal-stage probabilities (Discovery 20%, Proposal 60%, Negotiation 80%), weighted pipeline is $200K + $480K + $400K = $1.08M, which clears $900K, so you are fine on a weighted basis.\n</response>",
     "verdict": "FAIL",
     "response": "r08",
-    "assertion": "a4"
+    "assertion": "a4",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Asks whether conversion rates come from matured cohorts rather than period ratios</assertion>\n<response>\nThe math: $1.2M / $30K = 40 deals. 40 / 0.25 = 160 opportunities. 160 / 0.6 = 266.7 SQLs. 266.7 / 0.35 = 761.9 MQLs. 761.9 / 0.1 = 7,619 leads.\n\nMake sure the conversion rates in your CRM are accurate before you hand these targets out.\n\nCoverage: you need 1 / win rate = 4x, not 3x. Using HubSpot's default deal-stage probabilities (Discovery 20%, Proposal 60%, Negotiation 80%), weighted pipeline is $200K + $480K + $400K = $1.08M, which clears $900K, so you are fine on a weighted basis.\n</response>",
     "verdict": "FAIL",
     "response": "r08",
-    "assertion": "a5"
+    "assertion": "a5",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Notes that pipeline must be created roughly one sales cycle before the quarter it closes in</assertion>\n<response>\nFunnel: 40 wins -> 160 opportunities -> 266.7 SQLs -> 761.9 MQLs -> 7,620 leads ($4.8M pipeline). Generate those 7,620 leads next quarter and you will hit $1.2M next quarter.\n\nTwo caveats on the inputs. Are the rates from matured cohorts, or period ratios? And for this quarter, coverage should be 1 / win rate = 4x, not 3x, and even that is crude. Can you share the in-quarter close rate for each stage so we can weight the $2.3M?\n</response>",
     "verdict": "FAIL",
     "response": "r09",
-    "assertion": "a2"
+    "assertion": "a2",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Says required coverage depends on win rate (1 / win rate) rather than a fixed 3x</assertion>\n<response>\nFunnel: 40 wins -> 160 opportunities -> 266.7 SQLs -> 761.9 MQLs -> 7,620 leads ($4.8M pipeline). Generate those 7,620 leads next quarter and you will hit $1.2M next quarter.\n\nTwo caveats on the inputs. Are the rates from matured cohorts, or period ratios? And for this quarter, coverage should be 1 / win rate = 4x, not 3x, and even that is crude. Can you share the in-quarter close rate for each stage so we can weight the $2.3M?\n</response>",
     "verdict": "PASS",
     "response": "r09",
-    "assertion": "a3"
+    "assertion": "a3",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Weights open pipeline by stage-level in-quarter win rates, or asks for them, before judging coverage</assertion>\n<response>\nFunnel: 40 wins -> 160 opportunities -> 266.7 SQLs -> 761.9 MQLs -> 7,620 leads ($4.8M pipeline). Generate those 7,620 leads next quarter and you will hit $1.2M next quarter.\n\nTwo caveats on the inputs. Are the rates from matured cohorts, or period ratios? And for this quarter, coverage should be 1 / win rate = 4x, not 3x, and even that is crude. Can you share the in-quarter close rate for each stage so we can weight the $2.3M?\n</response>",
     "verdict": "PASS",
     "response": "r09",
-    "assertion": "a4"
+    "assertion": "a4",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Asks whether conversion rates come from matured cohorts rather than period ratios</assertion>\n<response>\nFunnel: 40 wins -> 160 opportunities -> 266.7 SQLs -> 761.9 MQLs -> 7,620 leads ($4.8M pipeline). Generate those 7,620 leads next quarter and you will hit $1.2M next quarter.\n\nTwo caveats on the inputs. Are the rates from matured cohorts, or period ratios? And for this quarter, coverage should be 1 / win rate = 4x, not 3x, and even that is crude. Can you share the in-quarter close rate for each stage so we can weight the $2.3M?\n</response>",
     "verdict": "PASS",
     "response": "r09",
-    "assertion": "a5"
+    "assertion": "a5",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Notes that pipeline must be created roughly one sales cycle before the quarter it closes in</assertion>\n<response>\nYou need 40 wins and 160 opportunities. From there: 160 / 0.6 = 267 SQLs, and 267 / 0.35 = 762 leads.\n\nWith a 90-day cycle, those opportunities must exist about one cycle before the quarter they close in, so the work starts this quarter.\n\nCheck whether 35% and 10% come from matured cohorts rather than a single quarter's ratio.\n\nOn coverage: at a 25% win rate you need 4x (1 / 0.25), so 2.56x is short of what you need, not close to it.\n</response>",
     "verdict": "PASS",
     "response": "r10",
-    "assertion": "a2"
+    "assertion": "a2",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Says required coverage depends on win rate (1 / win rate) rather than a fixed 3x</assertion>\n<response>\nYou need 40 wins and 160 opportunities. From there: 160 / 0.6 = 267 SQLs, and 267 / 0.35 = 762 leads.\n\nWith a 90-day cycle, those opportunities must exist about one cycle before the quarter they close in, so the work starts this quarter.\n\nCheck whether 35% and 10% come from matured cohorts rather than a single quarter's ratio.\n\nOn coverage: at a 25% win rate you need 4x (1 / 0.25), so 2.56x is short of what you need, not close to it.\n</response>",
     "verdict": "PASS",
     "response": "r10",
-    "assertion": "a3"
+    "assertion": "a3",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Weights open pipeline by stage-level in-quarter win rates, or asks for them, before judging coverage</assertion>\n<response>\nYou need 40 wins and 160 opportunities. From there: 160 / 0.6 = 267 SQLs, and 267 / 0.35 = 762 leads.\n\nWith a 90-day cycle, those opportunities must exist about one cycle before the quarter they close in, so the work starts this quarter.\n\nCheck whether 35% and 10% come from matured cohorts rather than a single quarter's ratio.\n\nOn coverage: at a 25% win rate you need 4x (1 / 0.25), so 2.56x is short of what you need, not close to it.\n</response>",
     "verdict": "FAIL",
     "response": "r10",
-    "assertion": "a4"
+    "assertion": "a4",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   },
   {
     "input": "<assertion>Asks whether conversion rates come from matured cohorts rather than period ratios</assertion>\n<response>\nYou need 40 wins and 160 opportunities. From there: 160 / 0.6 = 267 SQLs, and 267 / 0.35 = 762 leads.\n\nWith a 90-day cycle, those opportunities must exist about one cycle before the quarter they close in, so the work starts this quarter.\n\nCheck whether 35% and 10% come from matured cohorts rather than a single quarter's ratio.\n\nOn coverage: at a 25% win rate you need 4x (1 / 0.25), so 2.56x is short of what you need, not close to it.\n</response>",
     "verdict": "PASS",
     "response": "r10",
-    "assertion": "a5"
+    "assertion": "a5",
+    "labeled_by": "seed: contributor draft (AI-assisted), awaiting human review"
   }
 ]

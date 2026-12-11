@@ -103,8 +103,15 @@ export function buildAnswerKey(spec, labeled) {
       verdict: r.labels[a.id] ? "PASS" : "FAIL",
       response: r.id,
       assertion: a.id,
+      labeled_by: r.labeled_by,
     })),
   );
+}
+
+// "seed" while any key item still carries a seed label (or none at all);
+// "human" once every item names a human labeller.
+export function labelProvenance(key) {
+  return key.every((k) => typeof k.labeled_by === "string" && !/^seed\b/i.test(k.labeled_by)) ? "human" : "seed";
 }
 
 async function gradeAll(gradeFn, inputs) {
@@ -141,7 +148,7 @@ export async function evaluate(responses, opts = {}) {
   }
 
   return {
-    calibration: { ...gate, falsePass: cmp.falsePass, falseFail: cmp.falseFail, disagreements: cmp.disagreements },
+    calibration: { ...gate, labels: labelProvenance(key), falsePass: cmp.falsePass, falseFail: cmp.falseFail, disagreements: cmp.disagreements },
     tokens,
     responses: responses.map((resp, i) => ({
       index: i + 1,

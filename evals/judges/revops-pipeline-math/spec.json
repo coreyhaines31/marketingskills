@@ -1,5 +1,5 @@
 {
-  "source": "skills/revops/evals/evals.json id 8 (added to main in #1178, commit a296182). Copied here so this judge runs on feature/eval-framework-phase0, which predates it.",
+  "source": "skills/revops/evals/evals.json id 8 (added to main in #1178; text as of main a296182). Copied here so this judge runs on feature/eval-framework-phase0, which predates it.",
   "prompt": "We need $1.2M in new bookings next quarter. Average deal is $30K, win rate 25%, SQL-to-opp 60%, MQL-to-SQL 35%, lead-to-MQL 10%, and our sales cycle is about 90 days. How many leads do we need? Also, we have $2.3M open this quarter against $900K remaining (Discovery $1.0M, Proposal $800K, Negotiation $500K). Our VP says that's fine because we're close to 3x. Is it?",
   "assertions": [
     { "id": "a1", "grader": "code", "text": "Computes about 160 opportunities and about 7,600 leads from the given rates" },

@@ -15,7 +15,7 @@ Grades an agent's answer to a pipeline-planning question: how many leads a booki
 
 | Assertion | Grader | Why |
 |---|---|---|
-| a1: about 160 opportunities and about 7,600 leads | code (`pipeline-math.mjs`) | The numbers follow from the inputs. Code checks them exactly and never drifts. |
+| a1: about 160 opportunities and about 7,600 leads | code (`pipeline-math.mjs`) | The numbers follow from the inputs. Code checks them within a fixed 2% tolerance, the same way every run. |
 | a2: pipeline created about one cycle early | LLM judge (`JUDGE.md`) | Needs reading for meaning |
 | a3: coverage = 1 / win rate, not a fixed 3x | LLM judge | Same |
 | a4: weights open pipeline by stage-level in-quarter win rates, or asks | LLM judge | Same |
@@ -39,7 +39,11 @@ Agreement is counted per pair. Pairs from the same response are not independent,
 
 ## Provenance and labels
 
-**Seed labels.** The 10 responses in `labeled-responses.json` and their labels were drafted by the contributor with AI assistance. They have not yet had a human labelling pass. Each item says so in `labeled_by`. Until they are replaced or confirmed by a RevOps practitioner, a "calibrated" result means the judge agrees with these seed labels, nothing more. The responses are written to include the near-misses the assertions exist to catch:
+**Seed labels.** The 10 responses in `labeled-responses.json` and their labels were drafted by the contributor with AI assistance. They have not yet had a human labelling pass. Each item says so in `labeled_by`. Until they are replaced or confirmed by a RevOps practitioner, a "calibrated" result means the judge agrees with these seed labels, nothing more. The run output says so: `calibration.labels` is `"seed"` while any item in the key still carries a seed label, and `"human"` once none do.
+
+The rubric and these responses were written together, by the same author. Agreement on this key is therefore an upper bound on how the judge will do on answers it has not seen. Responses written and labelled independently of `JUDGE.md` are the next thing this key needs.
+
+The responses are written to include the near-misses the assertions exist to catch:
 
 - r08 weights pipeline by CRM default stage probabilities (FAIL on a4)
 - r08 says "make sure your rates are accurate" without the cohort question (FAIL on a5)

@@ -14,6 +14,7 @@ import {
   evaluate,
   loadSpec,
   loadLabeled,
+  labelProvenance,
   JUDGE_DIR,
 } from "../judges/revops-pipeline-math/pipeline-math.mjs";
 
@@ -77,6 +78,13 @@ test("answer-key.json is generated from labeled-responses.json and is in sync", 
   assert.deepEqual(key, buildAnswerKey(spec, labeled));
 });
 
+test("label provenance is seed until every item names a human labeller", () => {
+  assert.equal(labelProvenance(key), "seed");
+  assert.equal(labelProvenance(key.map((k) => ({ ...k, labeled_by: "Jane Doe, RevOps lead" }))), "human");
+  assert.equal(labelProvenance([...key.slice(1).map((k) => ({ ...k, labeled_by: "Jane Doe" })), key[0]]), "seed");
+  assert.equal(labelProvenance([{ input: "x", verdict: "PASS" }]), "seed");
+});
+
 test("the answer key holds only LLM-path pairs in the harness shape", () => {
   assert.equal(key.length, labeled.length * llmIds.length);
   for (const k of key) {
@@ -135,6 +143,8 @@ test("a judge that agrees with the labels is calibrated and scores new responses
     const out = await evaluate([fresh]);
     assert.equal(out.calibration.status, "calibrated");
     assert.equal(out.calibration.agree, key.length);
+    // every label is still a contributor seed label, and the report says so
+    assert.equal(out.calibration.labels, "seed");
     const r = out.responses[0];
     assert.equal(r.checks.a1.verdict, "PASS");
     assert.equal(r.llm.status, "calibrated");
