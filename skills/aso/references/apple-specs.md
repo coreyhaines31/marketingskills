@@ -8,7 +8,7 @@ All data from developer.apple.com as of March 2026.
 | ----------------------- | ---------------- | ------------------------ | -------------------------------------------------------- |
 | App Name                | 30 chars (min 2) | Yes                      | Must be unique; no trademarks, competitor names, pricing |
 | Subtitle                | 30 chars         | Yes                      | No unverifiable claims                                   |
-| Keywords                | 100 bytes        | Yes (hidden)             | Commas, no spaces between terms                          |
+| Keywords                | 100 chars        | Yes (hidden)             | Commas, no spaces between terms                          |
 | Description             | 4,000 chars      | **No**                   | Plain text only, no HTML                                 |
 | Promotional Text        | 170 chars        | **No** (Apple confirmed) | Updatable without new version                            |
 | What's New              | 4,000 chars      | No                       | Required for all versions after first                    |
@@ -18,9 +18,13 @@ All data from developer.apple.com as of March 2026.
 | In-App Event Short Desc | 50 chars         | Yes                      | Sentence case                                            |
 | In-App Event Long Desc  | 120 chars        | No                       | Sentence case                                            |
 
-**Keywords field is 100 bytes, not 100 characters.** Non-Latin scripts (Arabic,
-Chinese, Japanese, Korean) use 2-3 bytes per character, reducing effective
-keyword count significantly.
+**Keywords field: plan for 100 characters per localization.** Apple's Help page
+says "up to 100 bytes", but App Store Connect's validator counts characters: a
+100-character Korean string (about 270 UTF-8 bytes) saves, and 102 characters is
+rejected with "Keywords for Korean cannot be longer than 100 characters" (observed
+December 2026). Chinese, Japanese, Korean, and Arabic listings get the full 100
+characters, not a third of it. Check the remaining count in App Store Connect before
+submitting, since Apple may change either side.
 
 ## Screenshot Specs
 
