@@ -185,7 +185,7 @@ Most outbound that works in 2026 runs on more than one channel:
 
 ## When They Reply
 
-Classify every reply (positive, information request, objection, not now, referral, out of office, unsubscribe), answer positive replies within minutes, and book with two proposed times plus a link. A **positive** is a reply that is interested, asks about price or details, accepts an offer, or asks for a call; nothing else counts. What an agent can handle alone and what needs a human is in [reply-handling.md](references/reply-handling.md).
+Classify every reply (positive, information request, objection, not now, referral, out of office, unsubscribe), answer positive replies within minutes, and book with two proposed times plus a link. Take the times only from the sender's actual calendar or stated availability, and the link only from their real booking page. Without either, never invent times or URLs: use placeholders such as `[two available times]` and `[booking link]`, or ask the sender before sending. A **positive** is a reply that is interested, asks about price or details, accepts an offer, or asks for a call; nothing else counts. What an agent can handle alone and what needs a human is in [reply-handling.md](references/reply-handling.md).
 
 ---
 
