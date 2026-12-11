@@ -19,6 +19,11 @@ node grade.mjs judges/ad-hooks --file my-hooks.txt
 node harness.mjs judges/ad-hooks
 ```
 
+```bash
+# Offline tests (stubbed judge, no API key)
+npm test
+```
+
 Set `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` (auto-detected). Override the model with `EVAL_MODEL`. Zero dependencies, Node 18+.
 
 No API key? The judge is just a prompt — open any `judges/<name>/JUDGE.md`, copy everything below the first `---`, paste it into Claude/ChatGPT, and hand it your inputs. You just became the harness.
@@ -32,6 +37,7 @@ evals/
 ├── pricing.json           # versioned model registry + $/1M-token prices (contestants & judges)
 ├── lib.mjs                # provider-agnostic model calls; loads judges; tokens + latency + cost
 ├── harness.mjs            # run a judge over its answer key → agreement % + confusion + cost/time
+├── calibration.mjs        # Wilson-95% gate: trust a judge only if its agreement's lower bound clears a floor
 ├── trigger-harness.mjs    # skill-activation/routing eval → does the right skill fire? (triggers/router.json)
 ├── grade.mjs              # grade new inputs against any judge (BYO key)
 ├── benchmark.mjs          # rank models on a task by quality × cost × time (blind consensus)
@@ -51,6 +57,8 @@ evals/
 ```
 
 **Calibrated vs seed:** `ad-hooks` is calibrated (human-graded key, published agreement number). The rest are **seed** — rubric + a starter corpus with AI-drafted verdicts awaiting a human labeling pass by the framework's calibrator (Corey Haines). No agreement number is published for a seed judge until it's labeled. See `METHODOLOGY.md`.
+
+**Gated judges:** `revops-pipeline-math` grades an answer per assertion. The arithmetic assertion is checked by code; the judgement assertions go to the LLM judge only if, in the same run, its agreement with the labelled key has a Wilson 95% lower bound at or above the judge's floor. Below the floor it reports `"uncalibrated"` and gives no verdict. See its README.
 
 Adding a judge is deliberately boring: create `judges/<name>/` with a `JUDGE.md` + `answer-key.json`, run `node harness.mjs judges/<name>` until the agreement number is good, commit. The harness never changes.
 

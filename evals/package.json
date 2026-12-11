@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "grade": "node grade.mjs",
-    "eval": "node harness.mjs"
+    "eval": "node harness.mjs",
+    "test": "node --test test/calibration.test.mjs test/revops-pipeline-math.test.mjs"
   },
   "keywords": ["eval", "evals", "marketing", "llm", "judge", "benchmark", "creative-strategy"],
   "license": "MIT",

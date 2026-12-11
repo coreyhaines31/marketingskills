@@ -32,6 +32,10 @@ The rubric is not written from a chair — it's tuned:
 
 Publish the agreement number. The `ad-hooks` judge agrees with its human ~74% with a Sonnet-class model — that number is its credibility badge.
 
+## Gate on the lower bound, not the percentage
+
+A small key makes the agreement number noisy: 10/10 and 36/40 are both "high," but the first could easily be luck. Where a judge's verdicts feed something automatic, gate on the **Wilson 95% lower bound** of its agreement (`calibration.mjs`) and set the floor per judge, next to its key. Below the floor, report the judge as uncalibrated and withhold its verdicts rather than publish a number nobody should trust. `judges/revops-pipeline-math` does this on every run.
+
 ## Read the confusion, not just the percentage
 
 The harness reports **false PASS** (too lenient) and **false FAIL** (too harsh) separately. For a bad-X detector, you *want* the errors skewed toward too-harsh — it means a PASS is trustworthy. Decide your intended error bias and calibrate toward it. A PASS means "cleared the bar, now go test it," never "guaranteed winner."
