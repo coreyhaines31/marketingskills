@@ -170,16 +170,24 @@ curl -s "https://example.com/feed/" | xmllint --xpath "//item[position()<6]" - 2
 
 ### LinkedIn & X — use the browser
 
-LinkedIn and X don't expose useful public APIs, but you can drive a real browser session. **dev-browser** (MCP, already in the global setup) and **Playwright** both maintain persistent state — log in once, the session stays alive, Claude can navigate the authenticated feed.
+LinkedIn and X don't expose useful public APIs, but a browser session can read them.
 
-**dev-browser workflow (preferred — already wired up):**
-1. User logs into LinkedIn / X once in the dev-browser session
+**Check what browser tooling you have first.** Look for a browser tool that can keep a logged-in session, such as a browser MCP server (dev-browser or similar), Playwright, or the host's built-in browser. Don't assume any particular one is installed. If none is available, ask the user to paste the posts or export them, use public pages through `curl` or a fetch tool, or use one of the paid tools below.
+
+**Account risk.** Reading LinkedIn or X through the user's logged-in personal account can get that account restricted. LinkedIn's terms prohibit automated access, and restriction can follow from browsing alone, not just posting. Before you browse logged in, tell the user this and let them decide. Then:
+- Prefer public pages, official APIs, or listening tools over a logged-in session.
+- Keep volume low: a few target pages a day at human pace, the user's own account, at their own risk.
+- Never use fake accounts, borrowed cookies, or scraped LinkedIn profiles (the same rule as in [tools/REGISTRY.md](../../../tools/REGISTRY.md)).
+- Never automate posting, commenting, or reacting (see step 5).
+
+**Browser workflow:**
+1. User logs into LinkedIn / X once in the browser session
 2. Claude navigates to a target URL (feed, profile, saved search, hashtag)
 3. Claude reads the accessibility tree / page text, extracts posts
 4. Claude scores using the [rubric](#scoring-rubric) and drafts comments
-5. User reviews and posts manually (don't auto-post — high-stakes, bot detection risk)
+5. User reviews and posts manually (don't auto-post: high stakes, and bot detection can restrict the account)
 
-**Useful URLs to feed dev-browser:**
+**Useful URLs to open in the browser:**
 
 | URL pattern | What it shows |
 |-------------|---------------|
@@ -193,7 +201,7 @@ LinkedIn and X don't expose useful public APIs, but you can drive a real browser
 **Tips:**
 - On X, build a private list of target accounts and use the list URL. Far cleaner than the algorithmic feed.
 - LinkedIn's `/recent-activity/all/` URL is the cleanest way to see one person's posts without the algorithm.
-- For both platforms, scroll programmatically (dev-browser supports it) to load more posts before extracting.
+- For both platforms, scroll to load more posts before extracting, if your browser tool supports it.
 
 **Paid alternatives if you don't want to drive a browser:**
 
@@ -201,6 +209,7 @@ LinkedIn and X don't expose useful public APIs, but you can drive a real browser
 |----------|-------|
 | LinkedIn | Sales Navigator (saved searches), Taplio (engagement) |
 | X | TweetDeck/X Pro (saved columns), Typefully, Taplio, Tweet Hunter |
+| Web + Reddit mentions | MentionDrop (mention alerts, MCP; [guide](../../../tools/integrations/mentiondrop.md)) |
 
 **X through Grok.** Grok-based agents (Grok Bot, or your own agent on xAI's API, which offers X search as a tool) can search and read X directly, with no browser session. Check xAI's current docs for the tool name, limits, and pricing. Uses that fit the loops in this skill:
 
@@ -236,14 +245,14 @@ A post is an outlier against its own account, not against the internet. A 40,000
 ## Per-Platform Notes
 
 ### LinkedIn
-- **Browser-driven** (dev-browser with persistent session) — see [LinkedIn & X — use the browser](#linkedin--x--use-the-browser)
+- **Browser-driven** (any browser tool with a persistent session; mind the account risk). See [LinkedIn & X — use the browser](#linkedin--x--use-the-browser)
 - **First-hour comments matter most** — algorithm weights early engagement heavily. Prioritize posts <2h old from target accounts.
 - Comments with 5+ words get more reach than reactions
 - Replying to other commenters can put you in front of their network
 - Tag the author in your reply only if it adds context
 
 ### Twitter/X
-- **Browser-driven** (dev-browser) — build a private list of target accounts and point dev-browser at the list URL
+- **Browser-driven** (any browser tool): build a private list of target accounts and open the list URL
 - Reply within first 30 min for max reach on big accounts
 - Quote-tweet > reply when adding substantial value
 - Threading your reply (multi-tweet) signals effort

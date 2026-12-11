@@ -4,6 +4,16 @@ The 12-month outlook in every plan (Section 10) describes a trajectory. This doc
 
 Excerpted and adapted from *Founding Marketing* by Corey Haines.
 
+## Contents
+- [The long, slow SaaS ramp of death](#the-long-slow-saas-ramp-of-death)
+- [Two real growth patterns (and the exponential myth)](#two-real-growth-patterns-and-the-exponential-myth)
+- [Layering growth curves: Channel × Product × Market](#layering-growth-curves--channel--product--market)
+- [The 70/20/10 resource-allocation rule](#the-702010-resource-allocation-rule)
+- [Weekly tracking cadence and plateau alerts](#weekly-tracking-cadence-and-plateau-alerts)
+- [The 3-3-2-2-2 VC growth path](#the-3-3-2-2-2-vc-growth-path)
+- [How this informs the plan](#how-this-informs-the-plan)
+- [Operational guidance for the planner](#operational-guidance-for-the-planner)
+
 ## The long, slow SaaS ramp of death
 
 Pitch decks show hockey sticks. Real growth shows a series of S-curves — each representing a distinct phase followed by a plateau that tests resolve and creativity.

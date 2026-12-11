@@ -2,6 +2,16 @@
 
 Google's v0.1 markdown spec for representing site content as an agent-readable bundle. Introduced on the [Google Cloud blog](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) on 2026-06-12 and shipped inside Knowledge Catalog.
 
+## Contents
+- [What it is](#what-it-is)
+- [Honest framing](#honest-framing)
+- [What it does for AI search today](#what-it-does-for-ai-search-today)
+- [Where OKF fits in the agent-readable stack](#where-okf-fits-in-the-agent-readable-stack)
+- [How to ship one](#how-to-ship-one)
+- [Hosting & discovery](#hosting--discovery)
+- [When to skip](#when-to-skip)
+- [What to watch](#what-to-watch)
+
 ## What it is
 
 OKF is a directory of cross-linked markdown files. Each file has:

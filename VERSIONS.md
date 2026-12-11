@@ -4,29 +4,29 @@ Current versions of all skills. Agents can compare against local versions to che
 
 | Skill | Version | Last Updated |
 |-------|---------|--------------|
-| ab-testing | 2.0.8 | 2026-12-09 |
+| ab-testing | 2.0.9 | 2026-12-11 |
 | ad-creative | 2.13.7 | 2026-12-11 |
-| ai-seo | 2.14.0 | 2026-12-11 |
-| analytics | 2.3.1 | 2026-12-09 |
+| ai-seo | 2.14.1 | 2026-12-11 |
+| analytics | 2.3.2 | 2026-12-11 |
 | aso | 2.1.2 | 2026-12-11 |
-| attribution | 1.2.0 | 2026-12-06 |
+| attribution | 1.2.1 | 2026-12-11 |
 | churn-prevention | 2.0.8 | 2026-12-11 |
 | co-marketing | 2.0.7 | 2026-11-19 |
 | cold-email | 2.3.2 | 2026-12-11 |
 | community-marketing | 2.0.5 | 2026-11-09 |
 | competitor-profiling | 2.1.9 | 2026-11-19 |
 | competitors | 2.3.3 | 2026-11-09 |
-| content-strategy | 2.1.8 | 2026-11-09 |
+| content-strategy | 2.1.9 | 2026-12-11 |
 | conversion-tracking | 1.1.0 | 2026-12-11 |
 | copy-editing | 2.2.4 | 2026-11-09 |
 | copywriting | 2.4.1 | 2026-12-09 |
-| cro | 2.2.0 | 2026-12-11 |
+| cro | 2.2.1 | 2026-12-11 |
 | customer-research | 2.0.9 | 2026-11-23 |
 | directory-submissions | 2.2.2 | 2026-12-11 |
 | emails | 2.2.4 | 2026-12-11 |
 | events | 1.0.5 | 2026-12-11 |
 | free-tools | 2.0.6 | 2026-11-09 |
-| image | 2.0.9 | 2026-12-11 |
+| image | 2.1.0 | 2026-12-11 |
 | influencer-marketing | 1.4.4 | 2026-11-19 |
 | launch | 2.3.0 | 2026-12-06 |
 | lead-magnets | 2.1.5 | 2026-11-11 |
@@ -34,11 +34,11 @@ Current versions of all skills. Agents can compare against local versions to che
 | marketing-council | 1.0.3 | 2026-11-09 |
 | marketing-ideas | 2.0.5 | 2026-11-09 |
 | marketing-loops | 1.9.1 | 2026-11-23 |
-| marketing-plan | 1.2.7 | 2026-12-09 |
+| marketing-plan | 1.2.8 | 2026-12-11 |
 | marketing-psychology | 2.0.3 | 2026-11-09 |
 | offers | 1.0.6 | 2026-11-09 |
-| onboarding | 2.0.7 | 2026-12-11 |
-| ads | 2.8.1 | 2026-12-06 |
+| onboarding | 2.0.8 | 2026-12-11 |
+| ads | 2.8.2 | 2026-12-11 |
 | paywalls | 2.1.5 | 2026-11-19 |
 | popups | 2.0.4 | 2026-11-09 |
 | pricing | 2.1.8 | 2026-12-06 |
@@ -51,14 +51,28 @@ Current versions of all skills. Agents can compare against local versions to che
 | revops | 2.3.0 | 2026-12-11 |
 | sales-enablement | 2.4.4 | 2026-11-17 |
 | schema | 2.0.5 | 2026-11-09 |
-| seo-audit | 2.3.0 | 2026-12-11 |
-| signup | 2.0.3 | 2026-11-09 |
+| seo-audit | 2.3.1 | 2026-12-11 |
+| signup | 2.0.4 | 2026-12-11 |
 | site-architecture | 2.1.3 | 2026-11-09 |
 | sms | 1.1.5 | 2026-12-09 |
-| social | 2.7.0 | 2026-12-06 |
-| video | 2.4.8 | 2026-12-11 |
+| social | 2.7.1 | 2026-12-11 |
+| video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.59 (2026-12-11)
+
+Small fixes from the roadmap triage.
+
+- **seo-audit** (2.3.0 → 2.3.1): the detailed checks moved into `technical-seo.md`, `on-page-and-content.md`, and an audit checklist in `international-seo.md`, and a Reference Routing table opens the skill (#406, #1064). SKILL.md went from 499 to 219 lines; no instructions were dropped.
+- **ai-seo** (2.14.0 → 2.14.1): "How AI Search Works" moved to `how-ai-search-works.md` with a routing row, and long references got contents lists (#1064). SKILL.md went from 499 to 442 lines.
+- **analytics** (2.3.1 → 2.3.2), **onboarding** (2.0.7 → 2.0.8), **signup** (2.0.3 → 2.0.4): a check that says which step to go back to when the work fails verification (#1064). **content-strategy** (2.1.8 → 2.1.9) and **cro** (2.2.0 → 2.2.1): contents lists on long references.
+- **attribution** (1.2.0 → 1.2.1): normalize currency, time zone, IDs, and status names before comparing sources; every number carries its source and date range; the readout table gains delta and tolerance columns (#1018).
+- **ads** (2.8.1 → 2.8.2) and **ab-testing** (2.0.8 → 2.0.9): dated Meta change checks (product browsing on existing ads, website promo codes, Product showcase on API-built ads, Threads placements), framed as "audit every new default", and platform-setting changes logged as test confounds (#932).
+- **image** (2.0.9 → 2.1.0): code-built product UI as the alternative when a real screenshot won't work; AI-generated UI is still out (#938).
+- **video** (2.4.8 → 2.4.9): every one-off workflow keeps a `project/` folder of edit sources next to the export (#1075).
+- **social** (2.7.0 → 2.7.1) and **marketing-plan** (1.2.7 → 1.2.8): listening no longer assumes a particular browser tool and warns about logged-in LinkedIn and X browsing; contents lists on long references; marketing-plan's quality bar is a check-and-fix loop and doesn't assume which data tools are connected (#856).
+- **Tools**: a MentionDrop guide for web and Reddit mention monitoring (#430). The Tool Index, the registry's MCP list, and AGENTS.md now list the same 111 MCP tools, and a duplicate manifold-mcp row is gone (#1013, list sync only; vendor re-checks remain).
 
 ### 2.14.58 (2026-12-11)
 

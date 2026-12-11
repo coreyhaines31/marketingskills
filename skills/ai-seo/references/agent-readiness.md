@@ -13,6 +13,12 @@ For developer documentation specifically, Fern's **Agent Score** grades a docs s
 
 Run one before and after any agent-readiness work — the score is a shareable artifact and the failed checks are your worklist. (All of these are vendor tools with a product behind them; the *checks* are the value, not the pitch.)
 
+## Contents
+- [The AgentReady standard](#the-agentready-standard)
+- [The three questions](#the-three-questions)
+- [Emerging: agent-actionable, not just agent-readable](#emerging-agent-actionable-not-just-agent-readable)
+- [Citation-source volatility (why you diversify)](#citation-source-volatility-why-you-diversify)
+
 ## The AgentReady standard
 
 [AgentReady.org](https://agentready.org) (launched October 21, 2026) is an open spec for what a product should implement to be usable by agents. Ora leads it with a group of collaborators that includes Vercel, Stripe, and Google (current list on the site). It orders practices the way agents meet a site — **find → read → act** — and gives each a stable ID and a strength:

@@ -6,6 +6,18 @@ Sources cited throughout: Princeton GEO study (KDD 2024), SE Ranking's domain st
 
 **Evidence order.** Weigh claims in this order: (1) official engine documentation and webmaster guidance, (2) controlled experiments and primary research, (3) large observational datasets, (4) practitioner case studies and commentary. When official guidance and observational data conflict, follow the documentation for eligibility and crawler controls and test the observation. Every number below is a dated snapshot of a moving system; re-check it before quoting it to a client.
 
+## Contents
+- [The Fundamentals](#the-fundamentals)
+- [Google AI Overviews](#google-ai-overviews)
+- [EEA Aggregator and Supplier Features](#eea-aggregator-and-supplier-features)
+- [ChatGPT](#chatgpt)
+- [Perplexity](#perplexity)
+- [Microsoft Copilot](#microsoft-copilot)
+- [Claude](#claude)
+- [Meta AI and Muse](#meta-ai-and-muse)
+- [Allowing AI Bots in robots.txt](#allowing-ai-bots-in-robotstxt)
+- [Where to Start](#where-to-start)
+
 ---
 
 ## The Fundamentals
