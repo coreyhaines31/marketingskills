@@ -2,7 +2,7 @@
 name: product-marketing
 description: "When the user wants to create or update the product marketing context doc (.agents/product-marketing.md), or asks what belongs in it or whether positioning or ICP is clear enough: product, ICP, positioning, competitors, customer language, brand voice. Use it before other marketing skills on a new project, when the audience or positioning changes, and to log learnings."
 metadata:
-  version: 2.2.3
+  version: 2.3.0
 ---
 
 # Product Marketing Context
@@ -109,25 +109,37 @@ The JTBD Four Forces:
 - Words/phrases to avoid
 - Glossary of product-specific terms
 
-### 10. Brand Voice
+### 10. Brand Values
+- 4-6 values. Each one a short phrase a person could say out loud, never an abstraction like Integrity or Innovation
+- One sentence of what it means, addressed to the customer ("you") when the value is a promise to them
+- **What it costs us**, on every single value. This is the section's whole discipline: a value with nothing in its cost line is a slogan, and the cost is what makes the rest believable
+- Where each one is enforced: a line of code, a published document, or a feature deliberately refused
+
+Derive these from what the product has already refused and paid for, never from adjectives chosen in a meeting. The test for each: name the thing it stops us doing. If nothing comes, it is not a value the company holds yet. Keep the reader-facing list simple and put the enforcement citations in a short block at the end, so one document serves both the person pasting it into a deck and the person checking whether it is true.
+
+When auto-drafting, propose candidate values for the user to confirm. Never invent a cost or an enforcement citation; leave the line blank and ask.
+
+Values generate the voice and the refusals, so capture them before section 11 and keep them consistent with Differentiation (section 6) and Anti-Personas (section 7). If a value and an anti-persona disagree, one of them is wrong.
+
+### 11. Brand Voice
 - 3-5 voice attributes, each with what it means, what it doesn't mean, and a real line from existing copy
 - Tone by context: how the voice shifts for support, launches, errors, sales, and social
 - Brand words: terms you own, words you never use (with the reason)
 
 Build this from copy that already performed and from the founder's own writing, rather than from adjectives picked in a meeting. See [references/brand-voice.md](references/brand-voice.md) for the extraction steps, a worked profile, before/after examples, and per-person voice guides.
 
-### 11. Proof Points
+### 12. Proof Points
 - Key metrics or results to cite
 - Notable customers/logos
 - Testimonial snippets
 - Main value themes and supporting evidence
 
-### 12. Goals
+### 13. Goals
 - Primary business goal
 - Key conversion action (what you want people to do)
 - Current metrics (if known)
 
-### 13. Paid Ads (optional, only if they run ads)
+### 14. Paid Ads (optional, only if they run ads)
 The **ads** skill reads this so the user doesn't re-explain the account every session.
 - Margin reality: the target CPA or ROAS that keeps the business profitable, and the hard floor (the ROAS below which, or CPA above which, to flag immediately)
 - Budget and pacing: monthly budget and acceptable daily variance
@@ -135,7 +147,7 @@ The **ads** skill reads this so the user doesn't re-explain the account every se
 - Campaign naming convention and what each campaign is for, one line each
 - What the agent may do (read, compare, flag, draft, recommend) and may not do without approval (change budgets or bids, pause or launch, edit tracking, publish ads)
 
-### 14. Learnings
+### 15. Learnings
 Start this empty. It fills up as work ships (see "Maintaining Learnings" below).
 
 ---
@@ -214,6 +226,19 @@ After gathering information, create `.agents/product-marketing.md` with this str
 | Term | Meaning |
 |------|---------|
 | | |
+
+## Brand Values
+Each value: a short sayable phrase, one sentence of meaning, and what it costs us.
+
+**1.**
+*Costs us:*
+
+**2.**
+*Costs us:*
+
+**Where each one is enforced:** (code, a published document, or a refused feature)
+1.
+2.
 
 ## Brand Voice
 | Attribute | Means | Doesn't mean | Example line |

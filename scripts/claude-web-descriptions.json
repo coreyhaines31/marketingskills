@@ -20,7 +20,7 @@
     "description": "Set up or audit GA4, conversion events, UTMs, partner link patterns, and tracking plans. Computes metrics from row-level data and compares rates only over matching closed windows."
   },
   "aso": {
-    "source_description_sha256": "87ad66bdf2020122c0124d4c24971ae55b1dda031ee365a51e514befbf8922a8",
+    "source_description_sha256": "5212b6d4aba84400bfd78ea4ef01685cecc66468cc55542a0cdcc864bdd80953",
     "description": "Audit and optimize App Store or Google Play listings, app keywords, visibility, rankings, and listing conversion."
   },
   "attribution": {

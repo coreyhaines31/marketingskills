@@ -2,7 +2,7 @@
 name: seo-audit
 description: "When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflang, or redirects is right: technical SEO, indexing, Google updates, on-page and titles, Core Web Vitals, local SEO. Start here when someone just says their SEO is bad. For pages at scale, see programmatic-seo. For structured data, see schema. For AI search, see ai-seo."
 metadata:
-  version: 2.2.13
+  version: 2.3.0
 ---
 
 # SEO Audit
@@ -71,7 +71,7 @@ Once the foundations are sound, the fastest wins are usually pages already ranki
 - Check sitemap reference
 
 **XML Sitemap**
-- Exists and accessible
+- Confirm the sitemap is accessible. Sample its submitted URLs, at least one per page template, and report how many you checked. Record each HTTP status, the final destination for redirects, and the failing URL for 4xx or 5xx responses. A 200 homepage with 404 subpages usually means a broken rewrite or permalink configuration.
 - Submitted to Search Console
 - Contains only canonical, indexable URLs
 - Updated regularly
@@ -129,7 +129,7 @@ Once the foundations are sound, the fastest wins are usually pages already ranki
 **Tools**
 - PageSpeed Insights
 - WebPageTest
-- Chrome DevTools
+- Chrome DevTools or Lighthouse CLI: If PageSpeed Insights is unavailable, run a local Lighthouse navigation audit in DevTools, or without a display use `npx -y lighthouse <url> --chrome-flags="--headless=new" --output=json --output-path=./lighthouse.json`. Use the default mobile settings and add `--preset=desktop` for a desktop comparison. Label the results as lab data and report unavailable field metrics as unmeasured.
 - Search Console Core Web Vitals report
 
 ### Mobile-Friendliness

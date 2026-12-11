@@ -133,6 +133,10 @@ For annual plans or high-value subscriptions:
 
 ## Dunning Email Sequence
 
+These templates illustrate a possible schedule and policy. Before using them for
+a customer-facing draft, confirm any dates, changes to access, and data retention
+with the applicable billing policy. Omit claims you cannot verify.
+
 ### Email 1: Payment Failed (Day 0)
 
 **Tone:** Friendly, matter-of-fact. No alarm.
