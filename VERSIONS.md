@@ -6,9 +6,9 @@ Current versions of all skills. Agents can compare against local versions to che
 |-------|---------|--------------|
 | ab-testing | 2.0.8 | 2026-12-09 |
 | ad-creative | 2.13.6 | 2026-12-09 |
-| ai-seo | 2.13.1 | 2026-12-06 |
+| ai-seo | 2.13.2 | 2026-12-11 |
 | analytics | 2.3.1 | 2026-12-09 |
-| aso | 2.1.0 | 2026-11-23 |
+| aso | 2.1.1 | 2026-12-11 |
 | attribution | 1.2.0 | 2026-12-06 |
 | churn-prevention | 2.0.7 | 2026-11-19 |
 | co-marketing | 2.0.7 | 2026-11-19 |
@@ -47,7 +47,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | prospecting | 1.9.0 | 2026-12-09 |
 | public-relations | 1.3.2 | 2026-12-09 |
 | referrals | 2.2.7 | 2026-11-19 |
-| reverse-engineer-marketing | 1.2.1 | 2026-12-07 |
+| reverse-engineer-marketing | 1.2.2 | 2026-12-11 |
 | revops | 2.2.6 | 2026-12-06 |
 | sales-enablement | 2.4.4 | 2026-11-17 |
 | schema | 2.0.5 | 2026-11-09 |
@@ -59,6 +59,13 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.55 (2026-12-11)
+
+- **reverse-engineer-marketing** (1.2.1 → 1.2.2): `scripts/teardown.mjs` drops `Authorization` and cookie headers when a redirect leaves the original origin, so the GitHub token only goes to GitHub. Fixes the six CodeQL alerts in #1162: script and style blocks now end on tags like `</script >`, HTML entities are decoded once (`&amp;lt;` stays `&lt;`), and only a leading `%40` is unescaped in npm package names.
+- **aso** (2.1.0 → 2.1.1): the Apple keyword field is 100 characters per localization, as App Store Connect enforces, not 100 bytes, so CJK and Arabic listings get the full field (#1159).
+- **ai-seo** (2.13.1 → 2.13.2): replaced a Something Inc. link that a security scanner flagged with an inline, credited summary of its findings (#1180).
+- **README**: `CLAUDE.md` is now a regular file that imports `AGENTS.md` instead of a symlink, so GitHub's release source archive has no symlinks, and the Claude install steps say to upload the per-skill ZIPs, not that archive (#1098).
 
 ### 2.14.54 (2026-12-09)
 

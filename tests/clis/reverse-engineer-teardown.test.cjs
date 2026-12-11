@@ -239,6 +239,9 @@ test('extractHero keeps apostrophes, extractPhones survives bad escapes, posInt 
   const { extractHero, extractPhones, posInt } = await load();
   assert.equal(extractHero(`<meta name="description" content="We're fast">`).description, "We're fast");
   assert.deepEqual(extractPhones('<a href="tel:555%">x</a>'), ['555']);
+  // Entities are decoded once: escaped markup stays text, and a spaced end tag still closes a script.
+  assert.equal(extractHero('<title>Use &amp;lt;b&amp;gt; for bold</title>').title, 'Use &lt;b&gt; for bold');
+  assert.deepEqual(extractPhones('<script>var x="555-000-0000"</script ><p>(555) 765-4321</p>'), ['5557654321']);
   assert.equal(posInt(undefined, 24, 'months'), 24);
   assert.equal(posInt('6', 24, 'months'), 6);
   for (const bad of ['0', '-1', 'abc', true]) assert.throws(() => posInt(bad, 24, 'months'), /whole number/);
@@ -449,6 +452,20 @@ test('safeGet re-checks every redirect hop', async () => {
     await assert.rejects(safeGet(`${base}/loop`, { isAllowed: onlyLoopback }), /too many redirects/);
     assert.equal((await safeGet(`${base}/ok`, { isAllowed: onlyLoopback })).toString(), 'fine');
   });
+});
+
+test('safeGet keeps the auth header on same-origin redirects and drops it across origins', async () => {
+  const { safeGet } = await load();
+  const echo = (req, res) => res.end(`${req.headers.authorization || 'none'} ${req.headers['x-keep'] || ''}`);
+  await withServer(echo, async other => withServer((req, res) => {
+    if (req.url === '/echo') return echo(req, res);
+    res.writeHead(302, { location: req.url === '/same' ? '/echo' : `${other}/echo` });
+    res.end();
+  }, async base => {
+    const opts = { isAllowed: ip => ip === '127.0.0.1', headers: { Authorization: 'Bearer t0k', 'x-keep': 'yes' } };
+    assert.equal((await safeGet(`${base}/same`, opts)).toString(), 'Bearer t0k yes');
+    assert.equal((await safeGet(`${base}/away`, opts)).toString(), 'none yes');
+  }));
 });
 
 test('safeGet caps the body, declared, streamed, or decompressed', async () => {

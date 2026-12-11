@@ -118,7 +118,7 @@ export const SIGNATURES = [
 // Only executable scripts and resource URLs are scanned, so a tool named in page copy, JSON-LD, or a plain link
 // isn't mistaken for an installed one.
 export function scriptSurface(html) {
-  const scripts = [...html.matchAll(/<script\b([^>]*)>[\s\S]*?<\/script>/gi)]
+  const scripts = [...html.matchAll(/<script\b([^>]*)>[\s\S]*?<\/script[^>]*>/gi)]
     .filter(m => !/\btype=["']?(?:application\/(?:ld\+)?json|text\/(?:template|html|x-template))/i.test(m[1]))
     .map(m => m[0]);
   const urls = [...html.matchAll(/<(?!a\b)[a-z][\w-]*\b[^>]*?\b(?:src|href|data-src|action)=["']([^"']+)["']/gi)].map(m => m[1]);
@@ -291,7 +291,10 @@ export function filterSubdomains(subs, domain) {
   return { subdomains: kept, groups: multi, dropped };
 }
 
-const decodeEntities = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ');
+// Script and style blocks, including end tags with whitespace or junk such as `</script >`.
+const SCRIPT_STYLE = /<script\b[^>]*>[\s\S]*?<\/script[^>]*>|<style\b[^>]*>[\s\S]*?<\/style[^>]*>/gi;
+// &amp; is decoded last, so `&amp;lt;` stays the literal text `&lt;` instead of becoming `<`.
+const decodeEntities = s => s.replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 const stripTags = s => decodeEntities(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
 export function extractHero(html) {
@@ -626,7 +629,10 @@ export async function safeGet(url, { headers = {}, maxBytes = MAX_BYTES, isAllow
     if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location) {
       res.resume();
       if (hop >= MAX_REDIRECTS) throw new Error(`too many redirects ${url}`);
-      current = new URL(res.headers.location, current);
+      const next = new URL(res.headers.location, current);
+      // Credentials, such as the GitHub token, only go to the origin they were meant for.
+      if (next.origin !== current.origin) headers = Object.fromEntries(Object.entries(headers).filter(([k]) => !/^(authorization|cookie|proxy-authorization)$/i.test(k)));
+      current = next;
       continue;
     }
     if (res.statusCode < 200 || res.statusCode > 299) {
@@ -745,7 +751,7 @@ async function cmdHistory(url, opts) {
   for (const s of snaps) {
     try {
       const html = await get(`https://web.archive.org/web/${s.timestamp}id_/${s.original}`);
-      const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      const text = html.replace(SCRIPT_STYLE, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
       const prices = [...new Set(text.match(/[$€£]\s?\d[\d,.]*(?:\s?\/\s?(?:mo|month|yr|year|user|seat))?/gi) || [])];
       const month = `${s.timestamp.slice(0, 4)}-${s.timestamp.slice(4, 6)}`;
       const sig = prices.join(' ');
@@ -947,7 +953,7 @@ export const INDUSTRY_RULES = [
 
 export function detectIndustry({ html = '', tools = [], linked = [], cnames = [] }) {
   const types = schemaTypes(html);
-  const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ');
+  const text = html.replace(SCRIPT_STYLE, ' ');
   const scores = INDUSTRY_RULES.map(rule => {
     const reasons = [];
     for (const t of rule.tools) {
@@ -975,7 +981,7 @@ export function detectIndustry({ html = '', tools = [], linked = [], cnames = []
 export function extractPhones(html) {
   const decode = s => { try { return decodeURIComponent(s); } catch { return s; } };
   const tel = [...html.matchAll(/href=["']tel:([^"']+)["']/gi)].map(m => decode(m[1]).replace(/[^\d+]/g, ''));
-  const text = stripTags(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' '));
+  const text = stripTags(html.replace(SCRIPT_STYLE, ' '));
   const shown = [...text.matchAll(/(?:\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g)].map(m => m[0].replace(/[^\d+]/g, ''));
   return [...new Set([...tel, ...shown])];
 }
@@ -1650,7 +1656,7 @@ async function cmdAdoption(opts) {
   if (opts.npm) {
     const days = [];
     for (const r of npmRanges(months)) {
-      const json = await getJson(`https://api.npmjs.org/downloads/range/${r.from}:${r.to}/${encodeURIComponent(opts.npm).replace('%40', '@')}`);
+      const json = await getJson(`https://api.npmjs.org/downloads/range/${r.from}:${r.to}/${encodeURIComponent(opts.npm).replace(/^%40/, '@')}`);
       days.push(...(json.downloads || []));
     }
     // Days before the package's first download are zeros, not a real flat start.

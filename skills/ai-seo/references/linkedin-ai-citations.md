@@ -126,6 +126,6 @@ All dated; most are vendor studies running their own trackers, so none is fully 
 - Cloro, LinkedIn articles vs posts (Aug–Sep 2026): https://cloro.dev/blog/linkedin-articles-vs-posts/
 - Goodie, social media AI citations study (Sep 2026): https://higoodie.com/blog/social-media-ai-citations-study-2026/
 - Scrunch, LinkedIn posts and ChatGPT citations (May 2026): https://scrunch.com/blog/linkedin-posts-robots-cant-resist-what-data-says-about-chatgpt-citations
-- Mid-August 2026 ChatGPT source shift (Promptwatch, Petra Labs): https://somethinginc.com/blog/chatgpt-citation-sources-docs-replaced-reddit/
+- Mid-August 2026 ChatGPT source shift (Josh Bernstein, Something Inc., summarizing Promptwatch and Petra Labs data; link removed after a security scanner flagged the site). Dated observations, with the limits of those studies: ChatGPT cut Reddit and LinkedIn citations and cited more first-party product docs, help centers, integration pages, and marketplace listings. The lesson that holds beyond August: citation sources shift fast and differ by engine, so don't stake visibility on one third-party platform; keep crawlable, specific, self-contained first-party answers (not behind logins or JavaScript-only UI); and track brand recommendations separately from citation share, since an engine can change which URLs it cites while recommending the same brands.
 - Ahrefs AI responses data by URL path, pulled 2026-10-02 (directional; the prompt pool changes over time)
 - LinkedIn robots.txt, fetched 2026-10-02; LinkedIn's AEO guide (Mar 2026)
