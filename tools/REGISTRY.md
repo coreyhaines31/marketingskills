@@ -61,9 +61,15 @@ Anyone — including tool makers and partners — may contribute content that na
 | dataforseo | SEO | ✓ | - | [✓](clis/dataforseo.js) | ✓ | [dataforseo.md](integrations/dataforseo.md) |
 | seomator | SEO | - | ✓ | ✓ | ✓ | [seomator.md](integrations/seomator.md) |
 | app-store-connect-cli | App Store | - | - | ✓ | - | [app-store-connect-cli.md](integrations/app-store-connect-cli.md) |
+| asoscan | ASO | ✓ | ✓ | - | - | [asoscan.md](integrations/asoscan.md) |
+| dataxapi | Social Data | ✓ | ✓ | ✓ | ✓ | [dataxapi.md](integrations/dataxapi.md) |
 | goanyapi | SEO / Data APIs | ✓ | ✓ | [✓](clis/goanyapi.js) | - | [goanyapi.md](integrations/goanyapi.md) |
 | keywords-everywhere | SEO | ✓ | - | [✓](clis/keywords-everywhere.js) | - | [keywords-everywhere.md](integrations/keywords-everywhere.md) |
 | rankparse | SEO | ✓ | ✓ | [✓](clis/rankparse.js) | - | [rankparse.md](integrations/rankparse.md) |
+| the-seo-agent | SEO | ✓ | ✓ | ✓ | - | [the-seo-agent.md](integrations/the-seo-agent.md) |
+| saascity | SEO | ✓ | ✓ | ✓ | ✓ | [saascity.md](integrations/saascity.md) |
+| wecookflow | SEO | - | ✓ | - | - | [wecookflow.md](integrations/wecookflow.md) |
+| searchapi | SEO | ✓ | ✓ | [✓](clis/searchapi.js) | - | [searchapi.md](integrations/searchapi.md) |
 | omnia | AEO | ✓ | ✓ | - | - | [omnia.md](integrations/omnia.md) |
 | cloro | AEO | ✓ | ✓ | [✓](clis/cloro.js) | - | [cloro.md](integrations/cloro.md) |
 | clearbit | Data Enrichment (legacy) | ✓ | - | [✓](clis/clearbit.js) | ✓ | [clearbit.md](integrations/clearbit.md) |
@@ -120,12 +126,15 @@ Anyone — including tool makers and partners — may contribute content that na
 | meta-ads | Ads | ✓ | ✓ | [✓](clis/meta-ads.js) | ✓ | [meta-ads.md](integrations/meta-ads.md) |
 | linkedin-ads | Ads | ✓ | - | [✓](clis/linkedin-ads.js) | - | [linkedin-ads.md](integrations/linkedin-ads.md) |
 | tiktok-ads | Ads | ✓ | - | [✓](clis/tiktok-ads.js) | ✓ | [tiktok-ads.md](integrations/tiktok-ads.md) |
+| adkit | Ads | - | ✓ | ✓ | - | [adkit.md](integrations/adkit.md) |
 | zapier | Automation | ✓ | ✓ | [✓](clis/zapier.js) | ✓ | [zapier.md](integrations/zapier.md) |
 | hotjar | CRO | ✓ | - | [✓](clis/hotjar.js) | - | [hotjar.md](integrations/hotjar.md) |
 | optimizely | A/B Testing | ✓ | ✓ | [✓](clis/optimizely.js) | ✓ | [optimizely.md](integrations/optimizely.md) |
 | calendly | Scheduling | ✓ | ✓ | [✓](clis/calendly.js) | - | [calendly.md](integrations/calendly.md) |
 | savvycal | Scheduling | ✓ | ✓ | [✓](clis/savvycal.js) | - | [savvycal.md](integrations/savvycal.md) |
 | typeform | Forms | ✓ | ✓ | [✓](clis/typeform.js) | ✓ | [typeform.md](integrations/typeform.md) |
+| questionpunk | Forms | ✓ | ✓ | - | - | [questionpunk.md](integrations/questionpunk.md) |
+| poptin | Forms | ✓ | ✓ | - | - | [poptin.md](integrations/poptin.md) |
 | intercom | Messaging | ✓ | - | [✓](clis/intercom.js) | ✓ | [intercom.md](integrations/intercom.md) |
 | outreach | Sales Engagement | ✓ | ✓ | [✓](clis/outreach.js) | - | [outreach.md](integrations/outreach.md) |
 | heyreach | LinkedIn Outreach | ✓ | ✓ | ✓ | - | [heyreach.md](integrations/heyreach.md) |
@@ -136,8 +145,10 @@ Anyone — including tool makers and partners — may contribute content that na
 | scrapecreators | Competitive Intelligence | ✓ | ✓ | ✓ | - | [scrapecreators.md](integrations/scrapecreators.md) |
 | adspy | Competitive Intelligence | ✓ | ✓ | - | - | [adspy.md](integrations/adspy.md) |
 | getyoutubetranscript | Competitive Intelligence | ✓ | ✓ | ✓ | - | [getyoutubetranscript.md](integrations/getyoutubetranscript.md) |
+| tapline | Competitive Intelligence | ✓ | ✓ | [✓](clis/tapline.js) | - | [tapline.md](integrations/tapline.md) |
 | scrapewhale | Competitive Intelligence | ✓ | ✓ | - | - | [scrapewhale.md](integrations/scrapewhale.md) |
 | signalshelf | Competitive Intelligence | ✓ | ✓ | - | - | [signalshelf.md](integrations/signalshelf.md) |
+| abwatcher | Competitive Intelligence | ✓ | ✓ | - | - | [abwatcher.md](integrations/abwatcher.md) |
 | parallel | AI Search | ✓ | ✓ | [✓](clis/parallel.js) | ✓ | [parallel.md](integrations/parallel.md) |
 | exa | AI Search | ✓ | ✓ | [✓](clis/exa.js) | ✓ | [exa.md](integrations/exa.md) |
 | specstream | AI Search | ✓ | ✓ | ✓ | ✓ | [specstream.md](integrations/specstream.md) |
@@ -145,6 +156,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | calven | Competitive Intelligence | - | ✓ | - | - | [calven.md](integrations/calven.md) |
 | sparktoro | Audience Research | - | - | - | - | [sparktoro.md](integrations/sparktoro.md) |
 | adlicio | Audience Research | ✓ | ✓ | ✓ | - | [adlicio.md](integrations/adlicio.md) |
+| hicreator | Audience Research | ✓ | ✓ | - | - | [hicreator.md](integrations/hicreator.md) |
 | rb2b | Visitor Identification | ✓ | - | - | - | [rb2b.md](integrations/rb2b.md) |
 | theirstack | Hiring & Tech Signals | ✓ | ✓ | - | - | [theirstack.md](integrations/theirstack.md) |
 | gong | Revenue Intelligence | ✓ | - | - | - | [gong.md](integrations/gong.md) |
@@ -152,10 +164,15 @@ Anyone — including tool makers and partners — may contribute content that na
 | admakeai | AI Content | ✓ | ✓ | - | - | [admakeai.md](integrations/admakeai.md) |
 | hermoso | AI Content | ✓ | ✓ | ✓ | - | [hermoso.md](integrations/hermoso.md) |
 | marcora | AI Content | ✓ | ✓ | - | - | [marcora.md](integrations/marcora.md) |
+| cardcrafter | AI Content | ✓ | ✓ | - | - | [cardcrafter.md](integrations/cardcrafter.md) |
+| wavespeed | AI Content | ✓ | ✓ | ✓ | ✓ | [wavespeed.md](integrations/wavespeed.md) |
+| wavegrain | AI Content | ✓ | ✓ | - | - | [wavegrain.md](integrations/wavegrain.md) |
 | buffer | Social | ✓ | ✓ | [✓](clis/buffer.js) | - | [buffer.md](integrations/buffer.md) |
 | post-bridge | Social | ✓ | ✓ | ✓ | - | [post-bridge.md](integrations/post-bridge.md) |
 | postonce | Social | ✓ | ✓ | - | - | [postonce.md](integrations/postonce.md) |
+| publora | Social | ✓ | ✓ | - | - | [publora.md](integrations/publora.md) |
 | adeli | Social | ✓ | ✓ | - | ✓ | [adeli.md](integrations/adeli.md) |
+| tublish | Social | ✓ | ✓ | - | - | [tublish.md](integrations/tublish.md) |
 | socialtoai | Social Data | ✓ | ✓ | - | - | [socialtoai.md](integrations/socialtoai.md) |
 | wistia | Video | ✓ | - | [✓](clis/wistia.js) | - | [wistia.md](integrations/wistia.md) |
 | heygen | Video | ✓ | ✓ | - | ✓ | [heygen.md](integrations/heygen.md) |
@@ -165,6 +182,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | onesignal | Push | ✓ | - | [✓](clis/onesignal.js) | ✓ | [onesignal.md](integrations/onesignal.md) |
 | demio | Webinar | ✓ | - | [✓](clis/demio.js) | - | [demio.md](integrations/demio.md) |
 | ◆ livestorm | Webinar | ✓ | ✓ | [✓](clis/livestorm.js) | - | [livestorm.md](integrations/livestorm.md) |
+| attendir | Event Promotion | ✓ | ✓ | - | - | [attendir.md](integrations/attendir.md) |
 | agent-press-wire | Press Release Distribution | ✓ | ✓ | - | - | [agent-press-wire.md](integrations/agent-press-wire.md) |
 | shopify | Commerce | ✓ | - | ✓ | ✓ | [shopify.md](integrations/shopify.md) |
 | wordpress | CMS | ✓ | - | ✓ | ✓ | [wordpress.md](integrations/wordpress.md) |
@@ -211,7 +229,11 @@ Search engine optimization tools for keyword research, rank tracking, and site a
 | **goanyapi** | SERP + keyword + backlink + Google Ads transparency from one key | Credit-based, MCP available |
 | **keywords-everywhere** | Quick keyword research, traffic estimates | Credit-based |
 | **rankparse** | Cheap, agent-friendly backlinks + domain data | Credit-based, MCP available |
+| **searchapi** | The live Google SERP (web, News, Shopping, Trends and more) as JSON, by country, language, city and device | API + hosted MCP + CLI; per-search billing; also Bing, YouTube, Amazon and 100+ engines |
 | **[seomator](integrations/seomator.md)** | A local, repeatable technical audit an agent or CI job can run | Open source, free, CLI + local MCP; no search-traffic data |
+| **the-seo-agent** | Audits, Search Console opportunities, and keyword data in one workflow that ends in a CMS post or GitHub pull request | MCP (OAuth 2.1), REST API, GitHub Action; publishing needs user confirmation |
+| **saascity** | Filtering startup and AI directories by Ahrefs DR, link type, and price, and checking a live directory backlink | Keyless MCP + CLI + dataset; also lists projects on SaaSCity's own directory |
+| **wecookflow** | Guest post prices for the same sites across link marketplaces, site search by DR, traffic and price | Hosted MCP, free tier, OAuth optional |
 
 **Choosing**: Google Search Console is free and is the only source of Google's own data for your site. Manifold MCP fits when you need SEO, AEO, social, and local data through one hosted MCP server without individual platform accounts. Semrush and Ahrefs fit competitive research. DataForSEO fits programmatic SERP data. Keywords Everywhere fits quick keyword lookups. RankParse fits agent workflows where per-call cost matters (backlinks, domain authority, tech stack).
 
@@ -304,6 +326,7 @@ Paid advertising platforms and campaign management.
 | **linkedin-ads** | B2B, job title targeting | - |
 | **tiktok-ads** | Younger demographics, video | - |
 | **adeli** | Running Meta, TikTok, and LinkedIn Ads for several clients through one API | ✓ |
+| **adkit** | Managing and reporting on Meta, Google, TikTok, Reddit, and LinkedIn campaigns from one MCP server or CLI, with changes saved as drafts | ✓ |
 
 **Choosing**: Google Ads for search intent. Meta for demand generation. LinkedIn for B2B.
 
@@ -346,6 +369,8 @@ Form builders and survey platforms.
 | Tool | Fits | Notes |
 |------|----------|-------|
 | **typeform** | Interactive forms, surveys | MCP available |
+| **questionpunk** | Surveys and AI-moderated interviews with follow-up questions | REST API and hosted MCP |
+| **poptin** | Popups and embedded forms on a website or store, with audience segments and email campaigns | REST API + hosted MCP (OAuth) |
 
 **Choosing**: Typeform for engaging forms and surveys.
 
@@ -370,9 +395,11 @@ Social media scheduling, management, and analytics for accounts you own.
 | **hermoso** | Publishing and scheduling posts, including carousels, to a brand's connected accounts | API + MCP + CLI; channel limits checked when the post is created |
 | **[magister](integrations/magister.md)** (house tool, built by this repository's maintainer) | Drafting and scheduling posts to connected social accounts over MCP | Posts are drafted or scheduled, not published on create |
 | **adeli** | Publishing, comments, DMs, and ads for many brands from one key | Per-client profiles; also Meta, TikTok, and LinkedIn Ads |
+| **tublish** | Posting and scheduling one post, carousel, Story or video to a brand's connected accounts on 11 platforms | API + MCP; the same account holds a link-in-bio page, website, newsletter and calendar |
+| **postonce** | Posting one video or post to many platforms, automatic crossposting from one account to others, per-post analytics | Workflows repost each new post from a source account |
+| **publora** | Drafting, scheduling, and publishing posts to 10 networks, including Bluesky, Mastodon, and Telegram, with first comments and agency client workspaces | API + MCP; long X and Threads text becomes a thread |
 
 **Choosing**: Use the scheduler the user already has. Each one schedules across platforms through an API or an MCP server.
-| **postonce** | Posting one video or post to many platforms, automatic crossposting from one account to others, per-post analytics | Workflows repost each new post from a source account |
 
 ### Social Data & Listening
 
@@ -382,6 +409,7 @@ Reading public posts, comments, profiles, and trending lists on accounts you don
 |------|--------------|-------|
 | **◆ aisa** | Social data for X, Instagram, Reddit, Pinterest, and YouTube, beside SEO and search APIs | One account, per-call pricing; quotes before running |
 | **apify** | Store Actors for individual sites, including scrapers for some social platforms | Per-Actor pricing; check each Actor's and the platform's terms |
+| **dataxapi** | Chinese platforms: Douyin, Xiaohongshu and WeChat keyword indexes, Douyin and Xiaohongshu creator marketplaces with rates, and public posts on Weibo, Bilibili and Zhihu | REST + hosted MCP + CLI; per call in dollars from a prepaid balance, failed calls not charged; read-only |
 | **glasser** | Social scraping providers inside a pay-per-call broker of 20+ data vendors, with one provider for Chinese platforms | CLI + MCP; raw provider payloads |
 | **socialtoai** | Posts, comments, profiles, and trending lists on 18 platforms, including Reddit, X, TikTok, Instagram, YouTube, LinkedIn, Xiaohongshu, Douyin, Weibo, Bilibili, and WeChat | Hosted MCP (OAuth or API key) + REST; per call from prepaid credits, failed calls free; read-only |
 
@@ -474,8 +502,9 @@ Reading and managing an app's own App Store presence.
 | Tool | Fits | Notes |
 |------|------|-------|
 | **[app-store-connect-cli](integrations/app-store-connect-cli.md)** | The user's own iOS or macOS app: reviews by rating and country, ratings, review summaries, weekly numbers, listing metadata | Open source CLI over Apple's API; `--read-only` mode; Apple only, no competitor data |
+| **asoscan** | Keyword volume and difficulty, daily keyword ranks, and competitors' keywords and listing changes on the App Store and Google Play | API + MCP; paid plans with a trial; covers apps the user adds, including competitors |
 
-**Choosing**: For the user's own Apple app, read App Store Connect through the CLI or the web console. For public reviews of any app, including competitors and Google Play, see signalshelf under Competitive Intelligence. Google Play's own data comes from Google Play Console.
+**Choosing**: For the user's own Apple app, read App Store Connect through the CLI or the web console. For public reviews of any app, including competitors and Google Play, see signalshelf under Competitive Intelligence. Google Play's own data comes from Google Play Console. For keyword volume, daily ranks, and competitors' keywords on both stores, asoscan is an option.
 
 ### Reviews
 
@@ -508,6 +537,20 @@ Webinar and virtual event platforms.
 | **livestorm** | Video engagement, webinars | Full event platform |
 
 **Choosing**: Demio for marketing-focused webinars. Livestorm for full event engagement.
+
+### Event Promotion
+
+Getting speakers, attendees, and sponsors to announce an event from their own social accounts, usually with a branded card that carries their photo. Only Attendir has an integration guide here; the rest are listed so an agent can compare.
+
+| Tool | Fits | Notes |
+|------|----------|-------|
+| **[attendir](integrations/attendir.md)** | LinkedIn share campaigns for B2B events, with a tracked link per person and auto-invites for Eventbrite and Luma registrants | MCP (OAuth) + widget API; $490/mo or $4,900/yr and up (checked 2026-11-22). Added by its maker |
+| **Go Spread** | "Meet me at" graphics people post to LinkedIn or download, with no account | From €79 one-time per event, up to 250 attendees; free tier to test (checked 2026-11-22) |
+| **Im-Attending** | "Meet me at" and speaker graphics people download and post themselves, with no account | From €79 one-time per event, up to 250 attendees (checked 2026-11-22) |
+| **Snapbar** | Branded photos guests take at the event (AI portraits, headshots, trading cards) and post | Priced per experience; covers the event itself, not the weeks before |
+| **Design template** | A Canva or Figma card with space for a photo, plus a suggested post | Free; no tracking; manual beyond a handful of people |
+
+**Choosing**: Decide by when people share (before the event or at it), how many will share, and whether you need to see results per person. One-time per-event tools cost less for a single small event; a subscription suits an organizer running several. In every option each person posts from their own account.
 
 ### Sales Engagement
 
@@ -550,8 +593,10 @@ Traffic analytics, competitor benchmarking, and market research.
 | **calven** | A company's approved positioning, messaging, ICP, personas, battlecards and win/loss | MCP only (OAuth); reads the workspace, no web search |
 | **adspy** | Public Meta and Google ads with stored creative analysis; brands' organic TikTok, YouTube and Instagram posts | MCP (REST API on Enterprise); credit-based reports; no spend or ROAS data |
 | **getyoutubetranscript** | YouTube transcripts, video and channel search, a channel's or playlist's full video list | API + MCP + CLI; credit-based; YouTube only, captions not speech-to-text |
+| **tapline** | A public YouTube video's replay heatmap (most-replayed moments) | API + MCP + CLI; credit-based; for videos you don't own (YouTube Studio covers your own) |
 | **scrapewhale** | Traffic estimates, SEO metrics, Meta and Google ad libraries, social profiles, Google results and AI Overviews for a brand from one key | API + MCP; credit-based; not for LinkedIn, Maps or people data |
 | **signalshelf** | Public reviews and news about a product or competitor (App Store, Google Play, Trustpilot, Amazon ratings, Google News) | API + MCP; credit-based; Trustpilot review text only for companies with review widgets; not for LinkedIn, Google Maps, or people data |
+| **abwatcher** | A/B tests caught on other brands' public pages (what changed, both screenshots, likely hypothesis) and the testing tools found on each brand's pages | API + MCP; read-only; Free plan sees tests 30 days after detection; does not run your own tests |
 
 **Choosing**: Similarweb for competitor traffic analysis and market benchmarking.
 
@@ -565,6 +610,7 @@ Audience intelligence and behavioral research tools.
 |------|----------|-------|
 | **sparktoro** | Audience affinities, behavioral data | Clickstream + social data |
 | **adlicio** | Customer language from public comments and reviews | Reddit, Amazon, YouTube, TikTok, review sites; MCP + CLI |
+| **hicreator** | Finding and vetting creators on Instagram, TikTok, YouTube and X: search from a brief, lookalikes, public business emails, audience and fake-follower reports | API + MCP; credit-based; emails only when publicly listed |
 
 **Choosing**: SparkToro fits discovering where your ICP spends time: what they read, watch, listen to, follow, and search for. That feeds customer research, content strategy, and media buying.
 
@@ -622,8 +668,11 @@ AI-powered content generation and optimization platforms.
 | **admakeai** | Meta and TikTok ad images, UGC-style video ads, Meta Ad Library lookups | API + MCP; credit-based; publishes to Meta as paused drafts |
 | **hermoso** | Image and video ads from a brand's saved product photos, Meta, Google and LinkedIn ad library lookups, posting to connected accounts | API + MCP + CLI; credit-based; renders are async jobs |
 | **marcora** | Shared positioning, brand voice, product facts | Read-only REST API + hosted MCP |
+| **cardcrafter** | Multi-page Xiaohongshu (RedNote) posts, WeChat article covers, knowledge cards — Chinese social image formats | API + hosted MCP; energy-based; Chinese-market product, docs in Chinese |
+| **wavespeed** | Ad images, product videos from photos, and voice-overs from generation models | API + MCP + CLI + SDK; billed per generation; jobs are async |
+| **wavegrain** | TikTok photo slideshows and Instagram carousels in a brand's style, a content calendar, posting with user confirmation | MCP + REST API; credit-based; each paid call takes a credit ceiling |
 
-**Choosing**: AirOps for building AI content workflows that generate SEO-optimized content at scale.
+**Choosing**: AirOps for building AI content workflows that generate SEO-optimized content at scale. CardCrafter for Chinese-platform social image formats (Xiaohongshu/RedNote posts, WeChat covers).
 
 ### AI Search
 
@@ -738,6 +787,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **omnia** - AI visibility, competitor mentions, and citation data (OAuth)
 - **cloro** - AI answers with cited sources, and Google and Bing results with the AI Overview
 - **exa** - AI-powered web search for LLMs and agents
+- **searchapi** - Google, Bing, YouTube and Amazon result pages as structured JSON (OAuth or token)
 - **apollo** - B2B prospecting, enrichment, and sequences
 - **hubspot** - CRM read and write
 - **attio** - CRM read and write (writes need confirmation)
@@ -756,19 +806,27 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **scrapecreators** - Public social posts and ad libraries
 - **calven** - Approved positioning, messaging, personas, battlecards and win/loss
 - **adspy** - Meta and Google ad research and organic social posts
+- **adkit** - Ad campaign management and reporting across ad platforms, changes saved as drafts, and ad library search
 - **getyoutubetranscript** - YouTube transcripts, search and channel video lists
+- **tapline** - YouTube replay heatmaps
 - **signalshelf** - Public app store, Trustpilot, and news data
 - **firecrawl** - Page scraping and crawling
 - **browserbase** - Cloud browser automation
 - **calendly** - Availability and booking links
 - **ploy** - Site builder agent, sites, forms, visitors, databases, and publishing (remote MCP at `https://ploy.ai/api/mcp`, OAuth, no API token)
+- **questionpunk** - Draft and publish surveys and AI-moderated interviews, then read responses and reports (OAuth)
 - **admakeai** - Ad images, UGC video ads and Meta Ad Library lookups
 - **hermoso** - Image and video ads, ad library lookups, and posting to connected social accounts
+- **wavespeed** - Image, video and voice generation models (hosted or local server)
 - **seomator** - Local SEO audit engine over stdio (open source)
+- **cardcrafter** - Chinese social image generation (Xiaohongshu posts, WeChat covers, knowledge cards)
 - **magister** - Connected marketing accounts, AI visibility checks, site audits, keyword research (house tool)
 - **◆ axl** - Hosted CRM, pages, email, booking, webinars and automations on one customer record (OAuth)
 - **agent-press-wire** - Press release publishing and newswire distribution (paid per call)
 - **socialtoai** - Public posts, comments, profiles, and trending lists on 18 social platforms (OAuth or API key)
+- **attendir** - Event share campaigns for B2B events: event, share card, campaign, and share link (OAuth)
+- **wecookflow** - Guest post prices across link marketplaces and guest post site search (OAuth optional)
+- **dataxapi** - Public market data on 21 platforms: posts, comments, hot lists, keyword indexes, creator marketplaces (API key or OAuth)
 
 To use MCP tools, ensure the appropriate MCP server is configured in your environment. Most hosted servers sign in with per-user OAuth, which suits interactive sessions; for scheduled or unattended agent runs, use the tool's API key (with the CLI or API, or an MCP that accepts a key header). MCP status checked 2026-10-07.
 

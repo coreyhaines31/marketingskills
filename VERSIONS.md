@@ -60,6 +60,20 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ## Recent Changes
 
+### 2.14.58 (2026-12-11)
+
+Tools registry batch: 18 new integration guides, most written by the tools' makers and edited for neutrality. No skill changes. Each contributor's commits are merged as they wrote them; edits from review are in the last commit.
+
+- **Competitive intelligence**: ABWatcher, other brands' A/B tests and testing tools (#1179 by @karamanbk); Tapline, YouTube replay heatmaps, with a CLI (#1167 by @bibbycodes).
+- **Social**: Tublish (#1161 by @EitanArbel) and Publora (#1068 by @publora-team) for scheduling; DataXAPI for Chinese platforms' keyword indexes and creator marketplaces (#1020 by @data-x-api).
+- **Creators and events**: hiCreator for finding and vetting creators (#1099 by @Archivev); Attendir and a new Event Promotion category (#1027 by @vladrian).
+- **Ads**: AdKit, campaign management and reporting with changes saved as drafts (#1087 by @jeannen).
+- **SEO and links**: The SEO Agent (#1135 by @jeremy665); SaaSCity's directory dataset (#1078 by @best-directories); WeCookFlow guest post price comparison (#1034 by @WeCookHub); SearchApi live result pages, with a CLI (#1022 by @gabsferreira).
+- **App stores**: ASOScan keyword research and rank tracking (#1077 by @KKitar).
+- **Forms and surveys**: Poptin popups and forms (#1156 by @poptins); QuestionPunk AI-moderated interviews (#1072 by @livejake).
+- **AI content**: CardCrafter Chinese social formats (#1036 by @fan-look); WaveSpeedAI generation models (#1033 by @chengzeyi); Wavegrain slideshows and carousels (#1021 by @destination).
+- **Edits from review**: guides for APIs that also reach LinkedIn or Google Maps (Tapline, SearchApi, DataXAPI) now say not to use those endpoints; feature tours, "recommended" wording, and steps that install a vendor's own skills were cut; WeCookFlow notes the sponsored/nofollow rule for bought links; keys stay out of MCP config files; registry rows were added or moved where missing.
+
 ### 2.14.57 (2026-12-11)
 
 Community batch. Each contributor's commits are merged as they wrote them; version numbers and the follow-ups noted below were added on top.
