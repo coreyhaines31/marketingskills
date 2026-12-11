@@ -163,6 +163,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | marcora | AI Content | ✓ | ✓ | - | - | [marcora.md](integrations/marcora.md) |
 | cardcrafter | AI Content | ✓ | ✓ | - | - | [cardcrafter.md](integrations/cardcrafter.md) |
 | wavespeed | AI Content | ✓ | ✓ | ✓ | ✓ | [wavespeed.md](integrations/wavespeed.md) |
+| wavegrain | AI Content | ✓ | ✓ | - | - | [wavegrain.md](integrations/wavegrain.md) |
 | buffer | Social | ✓ | ✓ | [✓](clis/buffer.js) | - | [buffer.md](integrations/buffer.md) |
 | post-bridge | Social | ✓ | ✓ | ✓ | - | [post-bridge.md](integrations/post-bridge.md) |
 | postonce | Social | ✓ | ✓ | - | - | [postonce.md](integrations/postonce.md) |
@@ -663,6 +664,7 @@ AI-powered content generation and optimization platforms.
 | **marcora** | Shared positioning, brand voice, product facts | Read-only REST API + hosted MCP |
 | **cardcrafter** | Multi-page Xiaohongshu (RedNote) posts, WeChat article covers, knowledge cards — Chinese social image formats | API + hosted MCP; energy-based; Chinese-market product, docs in Chinese |
 | **wavespeed** | Ad images, product videos from photos, and voice-overs from generation models | API + MCP + CLI + SDK; billed per generation; jobs are async |
+| **wavegrain** | TikTok photo slideshows and Instagram carousels in a brand's style, a content calendar, posting with user confirmation | MCP + REST API; credit-based; each paid call takes a credit ceiling |
 
 **Choosing**: AirOps for building AI content workflows that generate SEO-optimized content at scale. CardCrafter for Chinese-platform social image formats (Xiaohongshu/RedNote posts, WeChat covers).
 
