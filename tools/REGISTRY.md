@@ -130,6 +130,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | zapier | Automation | ✓ | ✓ | [✓](clis/zapier.js) | ✓ | [zapier.md](integrations/zapier.md) |
 | hotjar | CRO | ✓ | - | [✓](clis/hotjar.js) | - | [hotjar.md](integrations/hotjar.md) |
 | optimizely | A/B Testing | ✓ | ✓ | [✓](clis/optimizely.js) | ✓ | [optimizely.md](integrations/optimizely.md) |
+| preflight | A/B Testing | ✓ | ✓ | ✓ | - | [preflight.md](integrations/preflight.md) |
 | calendly | Scheduling | ✓ | ✓ | [✓](clis/calendly.js) | - | [calendly.md](integrations/calendly.md) |
 | savvycal | Scheduling | ✓ | ✓ | [✓](clis/savvycal.js) | - | [savvycal.md](integrations/savvycal.md) |
 | typeform | Forms | ✓ | ✓ | [✓](clis/typeform.js) | ✓ | [typeform.md](integrations/typeform.md) |
@@ -348,6 +349,7 @@ Conversion rate optimization, heatmaps, and experimentation.
 |------|----------|-------|
 | **hotjar** | Heatmaps, recordings, surveys | Visual behavior data |
 | **optimizely** | A/B testing, feature flags | MCP available |
+| **preflight** | Pre-launch blind comparison and copy evolution for ads, landing pages, paywalls, and emails | MCP + CLI (`npx run-preflight`); screens drafts before traffic, does not run live split tests |
 
 **Choosing**: Hotjar for understanding user behavior. Optimizely for running experiments.
 
