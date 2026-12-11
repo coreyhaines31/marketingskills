@@ -82,6 +82,7 @@ For a busy screen, run the three answers test in [screen-simplification.md](refe
 - Are the most important elements visually prominent?
 - Is there enough white space?
 - Do images support or distract from the message?
+- **Phone-first first screen:** At phone width before scrolling, are the promise, at least one proof point, and the phone number or primary action all visible?
 
 ### 5. Trust Signals and Social Proof
 
@@ -92,7 +93,7 @@ For a busy screen, run the three answers test in [screen-simplification.md](refe
 - Review scores and counts
 - Security badges (where relevant)
 
-**Placement:** Near CTAs and after benefit claims
+**Placement:** Near CTAs, after benefit claims, and with at least one proof point visible on the first phone screen
 
 ### 6. Objection Handling
 
@@ -140,11 +141,13 @@ For key elements (headlines, CTAs), provide 2-3 alternatives with rationale.
 - Clear positioning for cold visitors
 - Quick path to most common conversion
 - Handle both "ready to buy" and "still researching"
+- Phone-width first-screen check: promise, proof point, and phone number or primary CTA visible without scrolling
 
 ### Landing Page CRO
 - Message match with traffic source
 - Single CTA (remove navigation if possible)
 - Complete argument on one page
+- Phone-width first-screen check: promise, proof point, and phone number or primary action visible without scrolling
 
 ### Pricing Page CRO
 - Clear plan comparison
