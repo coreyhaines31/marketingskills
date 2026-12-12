@@ -69,6 +69,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | saascity | SEO | ✓ | ✓ | ✓ | ✓ | [saascity.md](integrations/saascity.md) |
 | wecookflow | SEO | - | ✓ | - | - | [wecookflow.md](integrations/wecookflow.md) |
 | searchapi | SEO | ✓ | ✓ | [✓](clis/searchapi.js) | - | [searchapi.md](integrations/searchapi.md) |
+| searlo | SEO / AEO | ✓ | ✓ | [✓](clis/searlo.js) | ✓ | [searlo.md](integrations/searlo.md) |
 | omnia | AEO | ✓ | ✓ | - | - | [omnia.md](integrations/omnia.md) |
 | cloro | AEO | ✓ | ✓ | [✓](clis/cloro.js) | - | [cloro.md](integrations/cloro.md) |
 | clearbit | Data Enrichment (legacy) | ✓ | - | [✓](clis/clearbit.js) | ✓ | [clearbit.md](integrations/clearbit.md) |
@@ -230,6 +231,7 @@ Search engine optimization tools for keyword research, rank tracking, and site a
 | **keywords-everywhere** | Quick keyword research, traffic estimates | Credit-based |
 | **rankparse** | Cheap, agent-friendly backlinks + domain data | Credit-based, MCP available |
 | **searchapi** | The live Google SERP (web, News, Shopping, Trends and more) as JSON, by country, language, city and device | API + hosted MCP + CLI; per-search billing; also Bing, YouTube, Amazon and 100+ engines |
+| **[searlo](integrations/searlo.md)** | Live results pages as JSON with the AI Overview and its sources, People Also Ask and rank checks for a domain, by country and language | API + hosted MCP + CLI; prepaid credits; no keyword volumes or backlinks |
 | **[seomator](integrations/seomator.md)** | A local, repeatable technical audit an agent or CI job can run | Open source, free, CLI + local MCP; no search-traffic data |
 | **the-seo-agent** | Audits, Search Console opportunities, and keyword data in one workflow that ends in a CMS post or GitHub pull request | MCP (OAuth 2.1), REST API, GitHub Action; publishing needs user confirmation |
 | **saascity** | Filtering startup and AI directories by Ahrefs DR, link type, and price, and checking a live directory backlink | Keyless MCP + CLI + dataset; also lists projects on SaaSCity's own directory |
@@ -656,6 +658,7 @@ Answer engine optimization tools for AI visibility monitoring, competitor benchm
 | **◆ [manifold-mcp](integrations/manifold-mcp.md)** | AI answer tracking: what ChatGPT, Claude, Gemini, Perplexity, and Google AI Overviews say and cite about your brand or category | Hosted OAuth MCP + REST API; free tier with 250 credits/month |
 | **[magister](integrations/magister.md)** (house tool, built by this repository's maintainer) | AI visibility checks and an AEO audit as an API or MCP call | REST API (async jobs) + OAuth MCP; credit-based |
 | **[cloro](integrations/cloro.md)** | Raw answers and cited sources from ChatGPT, Google AI Mode, Bing AI Mode, Gemini, and Meta AI, and Google and Bing results with the AI Overview, per country | API (sync and async batch), hosted MCP, CLI; credit-based; no dashboard |
+| **[searlo](integrations/searlo.md)** | Answers and cited sources from ChatGPT, Copilot and Gemini, and the AI Overview with its sources on a full results page, per country | API + hosted MCP + CLI; prepaid credits |
 
 **Agent note**: Omnia and cloro have integration guides here. Omnia is a monitoring platform with history and reports; cloro returns the raw answers and sources, and the agent does the counting. Manifold MCP includes AEO tools alongside SEO and social data in one MCP server. The ai-seo skill's monitoring tools table lists the alternatives (Otterly AI, Peec AI, ZipTie, LLMrefs, Profound, Ahrefs Brand Radar, Semrush) and a DIY method; choose on coverage and fit. With Omnia, use MCP for interactive analysis or the API for recurring reports; the built-in Omnia Agent handles content updates, publishing, and outreach with user approval.
 
@@ -790,6 +793,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **saascity** - Launch-readiness audits, startup directory filtering, and directory backlink checks (no key)
 - **wecookflow** - Guest post prices across link marketplaces and guest post site search (OAuth optional)
 - **searchapi** - Google, Bing, YouTube and Amazon result pages as structured JSON (OAuth or token)
+- **searlo** - Search results pages, news and AI answers with cited sources (API key header)
 - **omnia** - AI visibility, competitor mentions, and citation data (OAuth)
 - **cloro** - AI answers with cited sources, and Google and Bing results with the AI Overview
 - **apollo** - B2B prospecting, enrichment, and sequences
