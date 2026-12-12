@@ -174,9 +174,12 @@ export function robotsPatternMatches(pattern, path) {
   return path.indexOf(last, pos) !== -1;
 }
 
+// RFC 9309 compares paths with non-ASCII characters percent-encoded, so `/café` and `/caf%C3%A9` match.
+const encodeNonAscii = (s) => s.replace(/[^\x00-\x7F]+/g, encodeURIComponent);
+
 export function evaluateBotAccess(groups, botToken, targetPath = '/') {
   const normalizedToken = botToken.toLowerCase();
-  const normalizedPath = targetPath.startsWith('/') ? targetPath : `/${targetPath}`;
+  const normalizedPath = encodeNonAscii(targetPath.startsWith('/') ? targetPath : `/${targetPath}`);
 
   // Per RFC 9309, named groups replace the wildcard group for that bot.
   const namedGroups = groups.filter((g) => g.agents.includes(normalizedToken));
@@ -198,9 +201,10 @@ export function evaluateBotAccess(groups, botToken, targetPath = '/') {
   for (const rule of rules) {
     // An empty Disallow directive means allow everything; it matches nothing to block.
     if (rule.pattern === '') continue;
-    if (!robotsPatternMatches(rule.pattern, normalizedPath)) continue;
+    const pattern = encodeNonAscii(rule.pattern);
+    if (!robotsPatternMatches(pattern, normalizedPath)) continue;
 
-    const specificity = rule.pattern.length;
+    const specificity = pattern.length;
     if (
       !bestMatch ||
       specificity > bestMatch.specificity ||
