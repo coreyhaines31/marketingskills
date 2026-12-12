@@ -85,6 +85,19 @@ test('robots.txt parsing keeps rules after blank lines, reads CR-only files, and
   assert.ok(Date.now() - start < 200);
 });
 
+test('evaluateBotAccess matches non-ASCII robots.txt paths in either encoding', async () => {
+  const { parseRobotsTxt, evaluateBotAccess, normalizeTarget } = await load();
+  const raw = parseRobotsTxt('User-agent: GPTBot\nDisallow: /café\n');
+  const encoded = parseRobotsTxt('User-agent: GPTBot\nDisallow: /caf%C3%A9\n');
+  // A URL target arrives percent-encoded; --path can arrive raw.
+  const fromUrl = normalizeTarget('https://example.com/café/menu').defaultPath;
+  for (const groups of [raw, encoded]) {
+    assert.equal(evaluateBotAccess(groups, 'GPTBot', fromUrl).status, 'disallowed');
+    assert.equal(evaluateBotAccess(groups, 'GPTBot', '/café/menu').status, 'disallowed');
+    assert.equal(evaluateBotAccess(groups, 'GPTBot', '/cafe').status, 'allowed');
+  }
+});
+
 test('classifyHttpResponse detects WAF blocks, challenges, and rate limits', async () => {
   const { classifyHttpResponse } = await load();
   assert.equal(classifyHttpResponse({ status: 200, headers: {}, bodySnippet: '<html>ok</html>' }).outcome, 'ok');
