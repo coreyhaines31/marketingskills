@@ -148,6 +148,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | scrapewhale | Competitive Intelligence | ✓ | ✓ | - | - | [scrapewhale.md](integrations/scrapewhale.md) |
 | signalshelf | Competitive Intelligence | ✓ | ✓ | - | - | [signalshelf.md](integrations/signalshelf.md) |
 | abwatcher | Competitive Intelligence | ✓ | ✓ | - | - | [abwatcher.md](integrations/abwatcher.md) |
+| vaneform | Competitive Intelligence | ✓ | ✓ | ✓ | - | [vaneform.md](integrations/vaneform.md) |
 | parallel | AI Search | ✓ | ✓ | [✓](clis/parallel.js) | ✓ | [parallel.md](integrations/parallel.md) |
 | exa | AI Search | ✓ | ✓ | [✓](clis/exa.js) | ✓ | [exa.md](integrations/exa.md) |
 | specstream | AI Search | ✓ | ✓ | ✓ | ✓ | [specstream.md](integrations/specstream.md) |
@@ -598,6 +599,7 @@ Traffic analytics, competitor benchmarking, and market research.
 | **scrapewhale** | Traffic estimates, SEO metrics, Meta and Google ad libraries, social profiles, Google results and AI Overviews for a brand from one key | API + MCP; credit-based; not for LinkedIn, Maps or people data |
 | **signalshelf** | Public reviews and news about a product or competitor (App Store, Google Play, Trustpilot, Amazon ratings, Google News) | API + MCP; credit-based; Trustpilot review text only for companies with review widgets; not for LinkedIn, Google Maps, or people data |
 | **abwatcher** | A/B tests caught on other brands' public pages (what changed, both screenshots, likely hypothesis) and the testing tools found on each brand's pages | API + MCP; read-only; Free plan sees tests 30 days after detection; does not run your own tests |
+| **vaneform** | Check a competitor's traffic estimate alongside domain registration and link rank | REST and MCP. Cached estimates distinguish whole-site visits from search traffic. |
 
 **Choosing**: Similarweb for competitor traffic analysis and market benchmarking.
 
