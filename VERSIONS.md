@@ -10,7 +10,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | analytics | 2.3.2 | 2026-12-11 |
 | aso | 2.1.2 | 2026-12-11 |
 | attribution | 1.2.1 | 2026-12-11 |
-| churn-prevention | 2.0.8 | 2026-12-11 |
+| churn-prevention | 2.0.9 | 2026-12-13 |
 | co-marketing | 2.0.7 | 2026-11-19 |
 | cold-email | 2.3.2 | 2026-12-11 |
 | community-marketing | 2.0.5 | 2026-11-09 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.60 (2026-12-13)
+
+- **churn-prevention** (2.0.8 → 2.0.9): replace the outdated FTC Click-to-Cancel rule citation in `SKILL.md` and `references/cancel-flow-patterns.md`. Note that the FTC's 2024 Click-to-Cancel amendments were vacated by the Eighth Circuit in *Custom Communications, Inc. v. FTC*, No. 24-3137 (July 8, 2025) and formally withdrawn in FR Doc. 2026-02866 (91 FR 6507, Feb. 12, 2026), and cite ROSCA (`15 U.S.C. § 8403`) and state automatic-renewal laws instead.
 
 ### 2.14.59 (2026-12-11)
 
