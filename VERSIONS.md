@@ -18,7 +18,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | competitors | 2.3.3 | 2026-11-09 |
 | content-strategy | 2.1.9 | 2026-12-11 |
 | conversion-tracking | 1.1.0 | 2026-12-11 |
-| copy-editing | 2.2.4 | 2026-11-09 |
+| copy-editing | 2.2.5 | 2026-12-13 |
 | copywriting | 2.4.1 | 2026-12-09 |
 | cro | 2.2.1 | 2026-12-11 |
 | customer-research | 2.0.9 | 2026-11-23 |
@@ -49,7 +49,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | referrals | 2.2.8 | 2026-12-11 |
 | reverse-engineer-marketing | 1.2.2 | 2026-12-11 |
 | revops | 2.3.0 | 2026-12-11 |
-| sales-enablement | 2.4.4 | 2026-11-17 |
+| sales-enablement | 2.4.5 | 2026-12-13 |
 | schema | 2.0.5 | 2026-11-09 |
 | seo-audit | 2.3.1 | 2026-12-11 |
 | signup | 2.0.4 | 2026-12-11 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.60 (2026-12-13)
+
+- **copy-editing** (2.2.4 → 2.2.5), **sales-enablement** (2.4.4 → 2.4.5): replace unsubstantiated example metrics (such as "2,847 teams", "4 hours every week", "cut reporting time by 80%") with sourced placeholders naming the required evidence, aligning with `copy-editing`'s `[NEED: ...]` rule, `sales-enablement`'s "Don't invent a stat" rule, and the FTC Policy Statement Regarding Advertising Substantiation.
 
 ### 2.14.59 (2026-12-11)
 
