@@ -41,7 +41,7 @@ Google AI Overviews pull from Google's own index and lean heavily on E-E-A-T sig
 **AI Overviews don't just recycle the traditional Top 10.** Some studies have put the overlap between AI Overview sources and conventional organic results as low as ~15%, though figures vary widely by study, date, and query set. Pages that wouldn't crack page 1 can still get cited with clear, extractable answers. Even so, practitioners consistently find that better organic rankings mean better AI visibility, so don't treat the low-overlap stat as permission to skip SEO.
 
 **What to focus on:**
-- Schema markup gives AI Overviews structured context (Article, HowTo, Product). It's one lever among several, and Google says no special markup is required for AI features. Google limited FAQ rich results to government and health sites in 2023, so don't promise an AI lift from FAQPage schema
+- Supported schema markup gives Search structured context (such as `Article`, `Product`, `Organization`). Google states that ["Structured data isn't required for generative AI search"](https://developers.google.com/search/docs/appearance/ai-features), retired HowTo rich results in September 2023, and stopped showing FAQ rich results on May 7, 2026 (including the earlier government/health exception); see the **schema** skill before recommending schema types
 - Build topical authority through content clusters with strong internal linking
 - Include named, sourced citations in your content (not just claims)
 - Author bios with real credentials matter — E-E-A-T is weighted heavily
@@ -90,14 +90,14 @@ Perplexity always cites its sources with clickable links, making it the most tra
 **What makes Perplexity different:** It's the most "research-oriented" AI search engine, and its citation behavior reflects that. Third-party analyses (2025, unconfirmed by Perplexity) report curated lists of authoritative domains (Amazon, GitHub, major academic sites) that get ranking boosts, and a time-decay factor that gives fresh content a real shot at citation.
 
 **Perplexity has unique content preferences:**
-- **FAQ Schema (JSON-LD)** — Pages with FAQ structured data get cited noticeably more often
+- **Visible FAQ sections** — Clear question-and-answer blocks give extractable answers; no well-documented study isolates a lift from `FAQPage` JSON-LD alone
 - **PDF documents** — Publicly accessible PDFs (whitepapers, research reports) are prioritized. If you have authoritative PDF content gated behind a form, consider making a version public.
 - **Publishing velocity** — How frequently you publish matters more than keyword targeting
 - **Self-contained paragraphs** — Perplexity prefers atomic, semantically complete paragraphs it can extract cleanly
 
 **What to focus on:**
 - Allow PerplexityBot in robots.txt
-- Implement FAQPage schema on any page with Q&A content
+- Include visible Q&A sections for common questions (check the **schema** skill before adding structured data)
 - Host PDF resources publicly (whitepapers, guides, reports)
 - Add Article schema with publication and modification timestamps
 - Write in clear, self-contained paragraphs that work as standalone answers
@@ -195,13 +195,13 @@ If you're optimizing for AI search for the first time, focus your effort where y
 
 **Then address ChatGPT** — It's the most-used standalone AI search tool for tech and business audiences. Focus on freshness (update content monthly), domain authority, and matching your content structure to how ChatGPT formats its responses.
 
-**Then expand to Perplexity** — Especially valuable if your audience includes researchers, early adopters, or tech professionals. Add FAQ schema, publish PDF resources, and write in clear, self-contained paragraphs.
+**Then expand to Perplexity** — Especially valuable if your audience includes researchers, early adopters, or tech professionals. Add clear visible Q&A sections, publish PDF resources, and write in clear, self-contained paragraphs.
 
 **Copilot, Claude, and Meta AI are lower priority** unless your audience skews enterprise/Microsoft (Copilot), developer/analyst (Claude), or consumer shopping on Meta's apps (Meta AI and Muse). But the fundamentals — structured content, cited sources, schema markup — help across all platforms.
 
 **Actions that help everywhere:**
 1. Set an explicit, purpose-specific robots policy: allow relevant discovery crawlers while deciding training and user-triggered retrieval separately
-2. Implement schema markup (FAQPage, Article, Organization at minimum)
+2. Implement supported schema markup matching visible content (`Article`, `Organization`, `Product` as applicable — see the **schema** skill)
 3. Include statistics with named sources in your content
 4. Update content regularly — monthly for competitive topics
 5. Use clear heading structure (H1 > H2 > H3)

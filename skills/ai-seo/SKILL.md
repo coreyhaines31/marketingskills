@@ -2,7 +2,7 @@
 name: ai-seo
 description: "When the user wants to get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks why AI cites a competitor, which content gets cited, or whether llms.txt or a page format is worth it: AEO, GEO, AI visibility, agent-readable sites. For technical and on-page SEO, see seo-audit. For structured data, see schema."
 metadata:
-  version: 2.14.1
+  version: 2.14.2
 ---
 
 # AI SEO
@@ -115,11 +115,13 @@ For each priority page, verify:
 | Statistics with sources cited? | |
 | Comparison tables for "[X] vs [Y]" queries? | |
 | FAQ section with natural-language questions? | |
-| Schema markup (FAQ, HowTo, Article, Product)? | |
+| Supported structured data matching visible content (e.g., Article, Product, Organization)? | |
 | Expert attribution (author name, credentials)? | |
 | Recently updated (within 6 months)? | |
 | Heading structure matches query patterns? | |
 | AI crawler policy matches discovery and training goals? | |
+
+Google states that ["Structured data isn't required for generative AI search"](https://developers.google.com/search/docs/appearance/ai-features), stopped showing FAQ rich results on May 7, 2026, and retired HowTo rich results in September 2023. Check the **schema** skill's Google feature-support guidance before implementing schema types.
 
 ### Step 4: AI Bot Access Check
 
@@ -290,19 +292,17 @@ Google [introduced OKF](https://cloud.google.com/blog/products/data-analytics/ho
 
 ### Schema Markup for AI
 
-Structured data helps AI systems understand your content. Key schemas:
+Structured data can help search engines parse entities and page facts when it matches visible content. Common supported schemas:
 
 | Content Type | Schema | Why It Helps |
 |-------------|--------|-------------|
 | Articles/Blog posts | `Article`, `BlogPosting` | Author, date, topic identification |
-| How-to content | `HowTo` | Step extraction for process queries |
-| FAQs | `FAQPage` | Direct Q&A extraction |
 | Products | `Product` | Pricing, features, reviews |
-| Comparisons | `ItemList` | Structured comparison data |
+| Comparisons | `ItemList` | Structured list data |
 | Reviews | `Review`, `AggregateRating` | Trust signals |
 | Organization | `Organization` | Entity recognition |
 
-No well-documented study isolates a schema lift on AI citations, so treat schema as context that helps engines parse your pages and expect no fixed lift from it. **Google's note**: structured data is "not required for generative AI search" but is recommended for overall SEO strategy. For implementation, use the **schema** skill.
+No well-documented study isolates a schema lift on AI citations, so treat schema as context that helps engines parse your pages and expect no fixed lift from it. **Google's note**: ["Structured data isn't required for generative AI search"](https://developers.google.com/search/docs/appearance/ai-features) but remains useful for supported Search features. Do not add `FAQPage` (Google stopped FAQ rich results May 7, 2026) or `HowTo` (retired September 2023) expecting Google rich results or guaranteed AI extraction — check the **schema** skill's Google feature-support guidance before implementing.
 
 ---
 

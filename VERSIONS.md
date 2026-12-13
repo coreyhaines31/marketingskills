@@ -6,7 +6,7 @@ Current versions of all skills. Agents can compare against local versions to che
 |-------|---------|--------------|
 | ab-testing | 2.0.9 | 2026-12-11 |
 | ad-creative | 2.13.7 | 2026-12-11 |
-| ai-seo | 2.14.1 | 2026-12-11 |
+| ai-seo | 2.14.2 | 2026-12-13 |
 | analytics | 2.3.2 | 2026-12-11 |
 | aso | 2.1.2 | 2026-12-11 |
 | attribution | 1.2.1 | 2026-12-11 |
@@ -15,14 +15,14 @@ Current versions of all skills. Agents can compare against local versions to che
 | cold-email | 2.3.2 | 2026-12-11 |
 | community-marketing | 2.0.5 | 2026-11-09 |
 | competitor-profiling | 2.1.9 | 2026-11-19 |
-| competitors | 2.3.3 | 2026-11-09 |
+| competitors | 2.3.4 | 2026-12-13 |
 | content-strategy | 2.1.9 | 2026-12-11 |
 | conversion-tracking | 1.1.0 | 2026-12-11 |
 | copy-editing | 2.2.4 | 2026-11-09 |
 | copywriting | 2.4.1 | 2026-12-09 |
 | cro | 2.2.1 | 2026-12-11 |
 | customer-research | 2.0.9 | 2026-11-23 |
-| directory-submissions | 2.2.2 | 2026-12-11 |
+| directory-submissions | 2.2.3 | 2026-12-13 |
 | emails | 2.2.4 | 2026-12-11 |
 | events | 1.0.5 | 2026-12-11 |
 | free-tools | 2.0.6 | 2026-11-09 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.60 (2026-12-13)
+
+- **directory-submissions** (2.2.2 → 2.2.3), **competitors** (2.3.3 → 2.3.4), **ai-seo** (2.14.1 → 2.14.2): align schema advice with the `schema` skill (#767) after Google stopped FAQ rich results (May 7, 2026) and retired HowTo rich results (September 2023). Remove unsubstantiated AI-weighting claims for `FAQPage` JSON-LD and retired `FAQ`/`HowTo` schema recommendations across these skills and `ai-seo` references, note Google's guidance that structured data isn't required for generative AI search, and point to the `schema` skill's Google feature-support guidance.
 
 ### 2.14.59 (2026-12-11)
 
