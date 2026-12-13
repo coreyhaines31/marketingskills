@@ -54,6 +54,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | segment | Analytics | ✓ | - | [✓](clis/segment.js) | ✓ | [segment.md](integrations/segment.md) |
 | adobe-analytics | Analytics | ✓ | - | [✓](clis/adobe-analytics.js) | ✓ | [adobe-analytics.md](integrations/adobe-analytics.md) |
 | plausible | Analytics | ✓ | - | [✓](clis/plausible.js) | - | [plausible.md](integrations/plausible.md) |
+| a7s-analytics | Analytics | ✓ | ✓ | - | - | [a7s-analytics.md](integrations/a7s-analytics.md) |
 | google-search-console | SEO | ✓ | - | [✓](clis/google-search-console.js) | ✓ | [google-search-console.md](integrations/google-search-console.md) |
 | semrush | SEO | ✓ | ✓ | [✓](clis/semrush.js) | - | [semrush.md](integrations/semrush.md) |
 | ahrefs | SEO | ✓ | ✓ | [✓](clis/ahrefs.js) | - | [ahrefs.md](integrations/ahrefs.md) |
@@ -212,6 +213,7 @@ Track user behavior, measure conversions, and analyze marketing performance.
 | **segment** | Customer data platform, routing | - |
 | **adobe-analytics** | Enterprise analytics | - |
 | **plausible** | Privacy-focused analytics | - |
+| **a7s-analytics** | Human + AI crawler/referral traffic, Search Console, Cloudflare edge logs, and first-touch revenue attribution | ✓ |
 
 **Choosing**: GA4 fits sites in the Google ecosystem. Mixpanel and Amplitude fit deeper product analytics. Plausible fits privacy-focused sites.
 
@@ -779,6 +781,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **mixpanel** - Product analytics queries (OAuth or service account)
 - **amplitude** - Product analytics, charts, and experiments
 - **posthog** - Product analytics, session replay, and feature flags
+- **a7s-analytics** - Human and AI crawler/assistant traffic, Search Console SEO radars, Cloudflare edge logs, and first-touch revenue attribution (OAuth 2.1 or API key)
 - **semrush** - Keyword, domain, and backlink research (OAuth or API key)
 - **ahrefs** - Backlink, keyword, and site research
 - **seomator** - Local SEO audit engine over stdio (open source)
