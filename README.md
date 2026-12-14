@@ -133,9 +133,12 @@ Use [npx skills](https://github.com/vercel-labs/skills) to install skills direct
 
 ```bash
 # Install all skills
+npx skills add coreyhaines31/marketingskills --all
+
+# Install specific skills by choosing skills from the menu
 npx skills add coreyhaines31/marketingskills
 
-# Install specific skills
+# Install specific skills from cli
 npx skills add coreyhaines31/marketingskills --skill cro copywriting
 
 # List available skills
