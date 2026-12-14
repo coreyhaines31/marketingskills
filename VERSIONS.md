@@ -24,7 +24,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | customer-research | 2.0.9 | 2026-11-23 |
 | directory-submissions | 2.2.2 | 2026-12-11 |
 | emails | 2.2.4 | 2026-12-11 |
-| events | 1.0.5 | 2026-12-11 |
+| events | 1.0.6 | 2026-12-14 |
 | free-tools | 2.0.6 | 2026-11-09 |
 | image | 2.1.0 | 2026-12-11 |
 | influencer-marketing | 1.4.4 | 2026-11-19 |
@@ -59,6 +59,13 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.60 (2026-12-14)
+
+Livestorm partner fixes from Livestorm's review.
+
+- **events** (1.0.5 → 1.0.6): Livestorm ◆ added to Tool Integrations next to AXL, and the registry's Webinar row carries the ◆ partner marker.
+- **Tools**: the Livestorm guide adds the one-click Claude and ChatGPT connector and links Livestorm's 26-prompt library.
 
 ### 2.14.59 (2026-12-11)
 
