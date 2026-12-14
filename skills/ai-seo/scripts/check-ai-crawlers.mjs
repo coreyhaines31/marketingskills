@@ -174,8 +174,9 @@ export function robotsPatternMatches(pattern, path) {
   return path.indexOf(last, pos) !== -1;
 }
 
-// RFC 9309 compares paths with non-ASCII characters percent-encoded, so `/café` and `/caf%C3%A9` match.
-const encodeNonAscii = (s) => s.replace(/[^\x00-\x7F]+/g, encodeURIComponent);
+// RFC 9309/3986 compare percent-encoded non-ASCII paths with case-insensitive hex, so `/café`, `/caf%C3%A9`, and `/caf%c3%a9` match.
+const encodeNonAscii = (s) =>
+  s.replace(/[^\x00-\x7F]+/g, encodeURIComponent).replace(/%[0-9a-f]{2}/gi, (m) => m.toUpperCase());
 
 export function evaluateBotAccess(groups, botToken, targetPath = '/') {
   const normalizedToken = botToken.toLowerCase();
