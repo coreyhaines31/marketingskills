@@ -6,7 +6,7 @@ Current versions of all skills. Agents can compare against local versions to che
 |-------|---------|--------------|
 | ab-testing | 2.0.9 | 2026-12-11 |
 | ad-creative | 2.13.7 | 2026-12-11 |
-| ai-seo | 2.14.1 | 2026-12-11 |
+| ai-seo | 2.14.2 | 2026-12-12 |
 | analytics | 2.3.2 | 2026-12-11 |
 | aso | 2.1.2 | 2026-12-11 |
 | attribution | 1.2.1 | 2026-12-11 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.60 (2026-12-12)
+
+- **ai-seo** (2.14.1 → 2.14.2): `check-ai-crawlers.mjs` percent-encodes non-ASCII characters in robots.txt rules and the tested path before matching (RFC 9309), so `Disallow: /café` now applies to `https://example.com/café/` instead of reporting the page as allowed.
 
 ### 2.14.59 (2026-12-11)
 
