@@ -535,7 +535,7 @@ Webinar and virtual event platforms.
 | Tool | Fits | Notes |
 |------|----------|-------|
 | **demio** | Marketing webinars | Simple, focused |
-| **livestorm** | Video engagement, webinars | Full event platform |
+| **◆ livestorm** | Video engagement, webinars | Full event platform |
 
 **Choosing**: Demio for marketing-focused webinars. Livestorm for full event engagement.
 

@@ -65,7 +65,7 @@ A secondary benefit that pays off today regardless: **generating the bundle is i
 | `llms.txt` | Points an agent at the handful of pages you most want read |
 | `/pricing.md` | Structured pricing for agent-buyer comparisons |
 | **`/okf/` bundle** | Hands over the content itself as cross-linked concepts |
-| Schema markup | Per-page structured data (Article, FAQPage, Product, etc.) |
+| Schema markup | Per-page structured data (Article, Organization, Product, etc.) |
 
 These stack rather than compete. `llms.txt` is a signpost, OKF is the library.
 

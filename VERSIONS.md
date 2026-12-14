@@ -6,25 +6,25 @@ Current versions of all skills. Agents can compare against local versions to che
 |-------|---------|--------------|
 | ab-testing | 2.0.9 | 2026-12-11 |
 | ad-creative | 2.13.7 | 2026-12-11 |
-| ai-seo | 2.14.1 | 2026-12-11 |
+| ai-seo | 2.14.2 | 2026-12-14 |
 | analytics | 2.3.2 | 2026-12-11 |
 | aso | 2.1.2 | 2026-12-11 |
 | attribution | 1.2.1 | 2026-12-11 |
-| churn-prevention | 2.0.8 | 2026-12-11 |
+| churn-prevention | 2.0.9 | 2026-12-14 |
 | co-marketing | 2.0.7 | 2026-11-19 |
 | cold-email | 2.3.2 | 2026-12-11 |
 | community-marketing | 2.0.5 | 2026-11-09 |
 | competitor-profiling | 2.1.9 | 2026-11-19 |
-| competitors | 2.3.3 | 2026-11-09 |
+| competitors | 2.3.4 | 2026-12-14 |
 | content-strategy | 2.1.9 | 2026-12-11 |
 | conversion-tracking | 1.1.0 | 2026-12-11 |
-| copy-editing | 2.2.5 | 2026-12-13 |
+| copy-editing | 2.2.5 | 2026-12-14 |
 | copywriting | 2.4.1 | 2026-12-09 |
 | cro | 2.2.1 | 2026-12-11 |
 | customer-research | 2.0.9 | 2026-11-23 |
-| directory-submissions | 2.2.2 | 2026-12-11 |
+| directory-submissions | 2.2.3 | 2026-12-14 |
 | emails | 2.2.4 | 2026-12-11 |
-| events | 1.0.5 | 2026-12-11 |
+| events | 1.0.6 | 2026-12-14 |
 | free-tools | 2.0.6 | 2026-11-09 |
 | image | 2.1.0 | 2026-12-11 |
 | influencer-marketing | 1.4.4 | 2026-11-19 |
@@ -49,7 +49,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | referrals | 2.2.8 | 2026-12-11 |
 | reverse-engineer-marketing | 1.2.2 | 2026-12-11 |
 | revops | 2.3.0 | 2026-12-11 |
-| sales-enablement | 2.4.5 | 2026-12-13 |
+| sales-enablement | 2.4.5 | 2026-12-14 |
 | schema | 2.0.5 | 2026-11-09 |
 | seo-audit | 2.3.1 | 2026-12-11 |
 | signup | 2.0.4 | 2026-12-11 |
@@ -60,9 +60,24 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ## Recent Changes
 
-### 2.14.60 (2026-12-13)
+### 2.14.63 (2026-12-14)
 
 - **copy-editing** (2.2.4 → 2.2.5), **sales-enablement** (2.4.4 → 2.4.5): replace unsubstantiated example metrics (such as "2,847 teams", "4 hours every week", "cut reporting time by 80%") with sourced placeholders naming the required evidence, aligning with `copy-editing`'s `[NEED: ...]` rule, `sales-enablement`'s "Don't invent a stat" rule, and the FTC Policy Statement Regarding Advertising Substantiation.
+
+### 2.14.62 (2026-12-14)
+
+- **directory-submissions** (2.2.2 → 2.2.3), **competitors** (2.3.3 → 2.3.4), **ai-seo** (2.14.1 → 2.14.2): align schema advice with the `schema` skill (#767) after Google stopped FAQ rich results (May 7, 2026) and retired HowTo rich results (September 2023). Remove unsubstantiated AI-weighting claims for `FAQPage` JSON-LD and retired `FAQ`/`HowTo` schema recommendations across these skills and `ai-seo` references, note Google's guidance that structured data isn't required for generative AI search, and point to the `schema` skill's Google feature-support guidance.
+
+### 2.14.61 (2026-12-14)
+
+- **churn-prevention** (2.0.8 → 2.0.9): replace the outdated FTC Click-to-Cancel rule citation in `SKILL.md` and `references/cancel-flow-patterns.md`. Note that the FTC's 2024 Click-to-Cancel amendments were vacated by the Eighth Circuit in *Custom Communications, Inc. v. FTC*, No. 24-3137 (July 8, 2025) and formally withdrawn in FR Doc. 2026-02866 (91 FR 6507, Feb. 12, 2026), and cite ROSCA (`15 U.S.C. § 8403`) and state automatic-renewal laws instead.
+
+### 2.14.60 (2026-12-14)
+
+Livestorm partner fixes from Livestorm's review.
+
+- **events** (1.0.5 → 1.0.6): Livestorm ◆ added to Tool Integrations next to AXL, and the registry's Webinar row carries the ◆ partner marker.
+- **Tools**: the Livestorm guide adds the one-click Claude and ChatGPT connector and links Livestorm's 26-prompt library.
 
 ### 2.14.59 (2026-12-11)
 
