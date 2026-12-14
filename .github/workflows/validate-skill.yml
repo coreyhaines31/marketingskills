@@ -61,6 +61,6 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - name: Validate ${{ matrix.skill }}
-        uses: Flash-Brew-Digital/validate-skill@ede25f3d5bf3629c2f8c16d0e793856ae3cd3d32 # v1
+        uses: Flash-Brew-Digital/validate-skill@39c9da973b7ce3fd4d9632672a0c355bdd733d89 # v1
         with:
           path: ${{ matrix.skill }}
