@@ -10,7 +10,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | analytics | 2.3.2 | 2026-12-11 |
 | aso | 2.1.2 | 2026-12-11 |
 | attribution | 1.2.1 | 2026-12-11 |
-| churn-prevention | 2.0.9 | 2026-12-14 |
+| churn-prevention | 2.1.0 | 2026-12-15 |
 | co-marketing | 2.0.7 | 2026-11-19 |
 | cold-email | 2.3.2 | 2026-12-11 |
 | community-marketing | 2.0.5 | 2026-11-09 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.64 (2026-12-15)
+
+- **churn-prevention** (2.0.9 → 2.1.0): new `retention-math.md` reference with worked examples: GRR, NRR, and logo churn from one starting group, turning monthly churn into annual, annual contracts, why Stripe's churn rate differs from a dashboard's, and measuring a save flow against a control group. The Key Churn Metrics table gains GRR and NRR rows, and net revenue churn now counts downgrades. Four eval cases.
 
 ### 2.14.63 (2026-12-14)
 
