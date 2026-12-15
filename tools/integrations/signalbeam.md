@@ -1,54 +1,57 @@
-# SignalBeam Hiring Signals
+# SignalBeam Careers Directory
 
-Check a list of company domains for open roles before prioritizing accounts in a CRM.
+Add a careers link column to a company list before researching target accounts. The directory covers selected Greenhouse, Ashby and Lever boards. A link gives you a place to check. Vacancy counts and current hiring status are unavailable.
 
 ## Capabilities
 
 | Interface | Available | Notes |
 | --- | --- | --- |
-| REST API | Yes | JSON by employer domain and title |
-| MCP | Yes | Hosted, read-only Streamable HTTP |
-| CLI | Yes | Optional [Node.js lookup](https://github.com/danhper/company-hiring-signals) for up to ten domains |
+| API | Yes | 1 to 20 public employer domains per request |
+| MCP | Yes | Hosted, read-only domain lookup |
+| CLI | Yes | Node.js script matches up to 500 domains locally |
 | SDK | No | Use an HTTP client |
 
 ## Authentication
 
-The public API and MCP server need no key. Both receive the domains and title you submit. For a confidential list, download the [public SDR counts](https://hiring.signalbeam.dev/sdr-hiring.csv) and join locally on `domain`. The CSV covers a fixed sales development role definition.
+The REST API and read-only MCP server are free. Both receive the domains you submit and require no credentials. For lists you need to keep private, use the browser or CLI below. Both match locally against the full public directory.
 
-## Check a target account
+## Look up a public list by API
 
-For a sales enablement product, check whether a target employer is hiring sales development representatives. This Bash example uses curl and jq.
+For a briefing on Stripe, include a second domain outside the directory to check that missing links stay visible. Repeat the `domain` parameter with 1 to 20 bare company domains per request. This example needs Bash, curl and jq.
 
 ```bash
 set -o pipefail
-curl -fsSG 'https://hiring.signalbeam.dev/api/company' \
-  --data-urlencode 'domain=attio.com' \
-  --data-urlencode 'title=sales development representative' |
-  jq -e '{domain, status, checkedAt, matchingJobs, examples: [.examples[]? | {title, url}]}'
+curl -fsS 'https://hiring.signalbeam.dev/api/links?domain=stripe.com&domain=example.org' |
+  jq -e '{
+    reviewDate,
+    hiringCountsAvailable,
+    results: [.results[] | {domain, status, name, boardUrl, provider}]
+  }'
 ```
 
-Use a bare domain. The title filter matches literal text anywhere in the title. Check the [directory](https://hiring.signalbeam.dev/api/coverage) for coverage across Greenhouse, Ashby and Lever.
+- Join `results` to your input in order and check each returned domain. Keep the original rows.
+- `stripe.com` returns `matched`. Add `boardUrl`, `name` and `provider` to the row. Verify the employer page before citing any role.
+- `example.org` returns `unknown`. The three fields are null. Leave the cells blank and flag the company for manual review.
+- `reviewDate` dates the directory review. It says nothing about the age of a posting. `hiringCountsAvailable` is false.
 
-## Review a list with MCP
+See the [API guide](https://hiring.signalbeam.dev/docs#api) and [OpenAPI schema](https://hiring.signalbeam.dev/openapi.json).
 
-Add `https://hiring.signalbeam.dev/mcp` to a Streamable HTTP client. For example, in Claude Code run the following command.
+## Use an MCP client
 
-```bash
-claude mcp add --transport http signalbeam-hiring https://hiring.signalbeam.dev/mcp
-```
-
-Call `list_employers` with `{"domains":["attio.com","linear.app","example.com"]}` to see board coverage. For each covered domain call `get_company_hiring` with the same title filter.
+Add `https://hiring.signalbeam.dev/mcp` as a Streamable HTTP server without authentication. Call [find_careers_pages](https://hiring.signalbeam.dev/docs#mcp) with the same limit of 20 public domains.
 
 ```json
-{"domain":"linear.app","title":"sales development representative"}
+{"domains":["stripe.com","example.org"]}
 ```
 
-Keep the last check time, count and a sample posting link beside each domain.
+The structured output uses the same fields and order as REST. Keep a failed call separate from a successful response with unknown domains.
 
-- With `status: "matched"`, use `matchingJobs` for the full count, including zero. The response shows at most three examples.
-- For `not_indexed`, `unavailable` or a failed request, leave the count blank. Check the employer's careers page directly.
-- Confirm the opening at its source. Hiring alone does not establish budget or purchase intent.
+## Keep a private list local
 
-If you already use the standalone CLI, run `node check-hiring.mjs attio.com linear.app --title 'sales development representative' --csv` from its repository to export both counts.
+Use the [browser matcher](https://hiring.signalbeam.dev/) for up to 500 domains or review the [CLI download and verification steps](https://github.com/danhper/company-hiring-signals). With Node.js 22 or later, run this in the directory containing the verified script.
 
-[API reference](https://hiring.signalbeam.dev/docs#company) · [MCP setup](https://hiring.signalbeam.dev/docs#mcp)
+```bash
+printf 'stripe.com\nexample.org\n' | node check-hiring.mjs --links --csv
+```
+
+For a private list, feed one bare domain per line on standard input. The script downloads [the full directory](https://hiring.signalbeam.dev/links.json) and matches domains on your machine. The resulting CSV contains the input domains, so keep it private too.

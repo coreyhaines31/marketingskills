@@ -78,6 +78,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | fullenrich | Data Enrichment | ✓ | ✓ | - | - | [fullenrich.md](integrations/fullenrich.md) |
 | leadmagic | Data Enrichment | ✓ | ✓ | ✓ | - | [leadmagic.md](integrations/leadmagic.md) |
 | rowbound | Data Enrichment | - | ✓ | ✓ | - | [rowbound.md](integrations/rowbound.md) |
+| signalbeam | Data Enrichment | ✓ | ✓ | ✓ | - | [signalbeam.md](integrations/signalbeam.md) |
 | supermetrics | Data Aggregation | ✓ | ✓ | [✓](clis/supermetrics.js) | - | [supermetrics.md](integrations/supermetrics.md) |
 | coupler | Data Aggregation | ✓ | ✓ | [✓](clis/coupler.js) | - | [coupler.md](integrations/coupler.md) |
 | hubspot | CRM | ✓ | ✓ | ✓ | ✓ | [hubspot.md](integrations/hubspot.md) |
@@ -158,7 +159,6 @@ Anyone — including tool makers and partners — may contribute content that na
 | hicreator | Audience Research | ✓ | ✓ | - | - | [hicreator.md](integrations/hicreator.md) |
 | rb2b | Visitor Identification | ✓ | - | - | - | [rb2b.md](integrations/rb2b.md) |
 | theirstack | Hiring & Tech Signals | ✓ | ✓ | - | - | [theirstack.md](integrations/theirstack.md) |
-| signalbeam | Hiring & Tech Signals | ✓ | ✓ | ✓ | - | [signalbeam.md](integrations/signalbeam.md) |
 | gong | Revenue Intelligence | ✓ | - | - | - | [gong.md](integrations/gong.md) |
 | airops | AI Content | ✓ | - | [✓](clis/airops.js) | - | [airops.md](integrations/airops.md) |
 | admakeai | AI Content | ✓ | ✓ | - | - | [admakeai.md](integrations/admakeai.md) |
@@ -442,6 +442,7 @@ Company and person data enrichment for sales and marketing.
 | **fullenrich** | Waterfall email + mobile finding | Many providers per lookup; charges only on a hit; verify its catch-all results |
 | **leadmagic** | Email finding, job changes, technographics, lookalikes | Credit-based API; charges only on a hit |
 | **rowbound** | Open-source Sheets enrichment, waterfalls | MIT · CLI + MCP · self-hosted/BYOK Clay alternative |
+| **signalbeam** | Add careers links to employer domains | Limited directory, local matching for private lists, no hiring counts |
 
 **Choosing**: Apollo for prospecting and outbound. Clearbit only if you already hold a legacy API key (otherwise Breeze Intelligence inside HubSpot). ZoomInfo for enterprise B2B data with intent signals. Clay for waterfall enrichment across multiple providers. Rowbound is the open-source, self-hosted alternative to Clay: native waterfalls from a Google Sheet, driven by CLI or MCP with your own provider keys.
 
@@ -633,7 +634,6 @@ Buying signals from job postings and technology adoption: who is hiring for a ro
 | Tool | Fits | Notes |
 |------|----------|-------|
 | **theirstack** | Companies hiring for a role; tech stack inferred from job postings | API + hosted MCP (OAuth or API key); webhooks for new postings |
-| **signalbeam** | Check a target account list for open roles by domain and title | No key required for API or MCP. Coverage limited to indexed Greenhouse, Ashby and Lever boards. |
 | **leadmagic** | Job-change checks for past champions; per-company technographics and funding | Credit-based API + MCP |
 
 **Choosing**: Use hiring and tech signals to time and justify outreach, not as the whole list. Combine 2–3 signals with ICP fit, and act within days of a fresh signal.
@@ -800,6 +800,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **fullenrich** - Waterfall email and mobile enrichment
 - **leadmagic** - Enrichment, job changes, technographics
 - **rowbound** - Open-source Sheets enrichment with waterfalls (stdio MCP)
+- **signalbeam** - Careers page links by employer domain
 - **supermetrics** - Cross-platform marketing data
 - **coupler** - Marketing data pipelines
 - **hubspot** - CRM read and write
@@ -860,7 +861,6 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **adlicio** - Customer-language research from public comments and reviews
 - **hicreator** - Creator search, vetting, and audience reports for Instagram, TikTok, YouTube, and X
 - **theirstack** - Hiring and technographic signals
-- **signalbeam** - Public job counts by employer domain and title
 - **admakeai** - Ad images, UGC video ads and Meta Ad Library lookups
 - **hermoso** - Image and video ads, ad library lookups, and posting to connected social accounts
 - **marcora** - Positioning, brand voice, and product facts for GTM teams (OAuth or API key)
