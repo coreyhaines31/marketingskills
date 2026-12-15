@@ -97,6 +97,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | customer-io | Email | ✓ | ✓ | [✓](clis/customer-io.js) | ✓ | [customer-io.md](integrations/customer-io.md) |
 | sendgrid | Email | ✓ | - | [✓](clis/sendgrid.js) | ✓ | [sendgrid.md](integrations/sendgrid.md) |
 | resend | Email | ✓ | ✓ | [✓](clis/resend.js) | ✓ | [resend.md](integrations/resend.md) |
+| sendery | Email | ✓ | ✓ | - | ✓ | [sendery.md](integrations/sendery.md) |
 | sequenzy | Email | ✓ | ✓ | ✓ | - | [sequenzy.md](integrations/sequenzy.md) |
 | nitrosend | Email | ✓ | ✓ | ✓ | ✓ | [nitrosend.md](integrations/nitrosend.md) |
 | kit | Email | ✓ | ✓ | [✓](clis/kit.js) | ✓ | [kit.md](integrations/kit.md) |
@@ -287,6 +288,7 @@ Email marketing, transactional email, and automation platforms.
 | **customer-io** | Behavior-based messaging | ✓ |
 | **sendgrid** | Transactional email at scale | - |
 | **resend** | Developer-first transactional, broadcasts, event-triggered automations | ✓ |
+| **sendery** | Transactional email and event-triggered workflows with editable, multilingual templates | ✓ |
 | **sequenzy** | Lifecycle email, sequences, transactional email | ✓ |
 | **kit** | Creator/newsletter focused | ✓ |
 | **beehiiv** | Newsletter platform | ✓ |
@@ -812,6 +814,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **mailchimp** - Email campaign management
 - **customer-io** - Behavior-based email, push, SMS, and in-app messaging
 - **resend** - Transactional sends, broadcasts, contacts, and automations
+- **sendery** - Template and workflow drafts, previews, and event definitions (OAuth; publishing in Sendery)
 - **sequenzy** - Lifecycle campaigns, sequences, subscribers, and analytics (stdio MCP)
 - **nitrosend** - Email campaigns, flows, contacts, and transactional email (OAuth)
 - **kit** - Creator email: subscribers, broadcasts, sequences (OAuth)
