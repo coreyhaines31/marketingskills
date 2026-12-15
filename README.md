@@ -32,6 +32,8 @@ The library is free and MIT-licensed. [Verified Partners](tools/REGISTRY.md#veri
 > ◆ **[Manifold MCP](https://manifoldmcp.com)** — *SEO tools.* One MCP server sign-in gives Claude, ChatGPT, or Cursor live data from Google search, AI answers, Search Console, Analytics, Google Maps, Reddit, TikTok, Instagram, YouTube, Facebook, LinkedIn, ad libraries, app stores, Amazon, Google Shopping, and company/people enrichment — without an account at each platform. Free plan includes 250 credits/month. → [Integration guide](tools/integrations/manifold-mcp.md)
 
 > ◆ **[AXL](https://axl.tech)** — *AI-native sales & marketing OS.* Comes with a hosted MCP server. Agents can build and operate connected websites, CRM, booking, payments, email campaigns, AI chatbots, messaging, courses, live and automated webinars, video hosting and automations from one customer history. → [Integration guide](tools/integrations/axl.md)
+
+> ◆ **[Serpzilla](https://serpzilla.com)** — *Link placement marketplace.* Check which sites on a domain list offer paid placements, compare formats and prices, and find similar sites by language, domain zone, and available metrics. The agent shows an estimate and asks for approval before placing an order. → [Integration guide](tools/integrations/serpzilla.md)
 <!-- PARTNERS:END -->
 
 <!-- The Partners block above is generated from partners.json — run `node scripts/sync-partners.mjs` after editing it. -->

@@ -396,6 +396,7 @@ Loops are grouped by function. Naming follows the "The X loop" convention.
   1. Find new prospects: sites linking to two or more competitors' ranking pages, unlinked brand mentions, the third-party pages AI engines cite for the target prompts, resource pages, and broken links to dead resources.
   2. Qualify by relevance, legitimacy, and value to a target page (checks in `link-building`'s prospecting reference).
   3. Draft outreach for the top targets, one ask each.
+  4. If the user wants paid options and has a placement budget, check the qualified domains in their chosen marketplace. List available formats and prices alongside the outreach options. Flag sites already in active outreach. Ask the user to choose the route and approve the exact sites and total before any purchase.
 - **Self-check**: Is the target genuinely relevant, or a low-quality link that could hurt? Skip spammy sites, and never propose paying for a followed link.
 - **State / idempotency**: The outreach tracker is the state: skip anyone already contacted, respect a single follow-up, don't re-pitch cold.
 - **Stop / bail-out**: No qualified new targets → skip. Human-approve outreach sends.

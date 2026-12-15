@@ -2,7 +2,7 @@
 name: link-building
 description: "When the user wants backlinks and mentions that lift rankings and AI citations, or asks how to get sites to link, whether a link tactic is safe, or where to buy placements: link gaps, unlinked mentions, broken links, guest posts, link marketplaces. On paid links, state Google's rule (rel=sponsored or nofollow) and the risk, then let the user decide. For press, see public-relations. For directories, see directory-submissions. For reviews, see referrals. For communities, see community-marketing."
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 ---
 
 # Link Building
@@ -154,7 +154,7 @@ Each tool is listed with what it is and when to reach for it. Name the ones that
 | Google Alerts, mention monitors | Alerts for new pages that name your brand | Catching unlinked mentions as they publish |
 | [Hunter](../../tools/integrations/hunter.md) | Email finder by domain | The site's own about or contact page has no address for the editor |
 | [LinkDR](https://linkdr.com) | Managed placement service that sources sites, pitches editors, and confirms links go live | There's budget, no time, and the user wants the outreach done for them |
-| [Serpzilla](https://serpzilla.com) | Self-serve marketplace of publisher sites selling guest posts, insertions into existing pages, and monthly rented links, with an MCP server | There's budget, little time, and the user wants to pick each site and price themselves |
+| [Serpzilla](https://serpzilla.com) | Self-serve marketplace of publisher sites selling guest posts, insertions into existing pages, and monthly rented links, with an [MCP integration guide](../../tools/integrations/serpzilla.md) | There's budget, little time, and the user wants to pick each site and price themselves |
 | [Collaborator](https://collaborator.pro), [WhitePress](https://www.whitepress.com), [Adsy](https://adsy.com) | Self-serve marketplaces for paid guest posts and articles on publisher sites | The same need; compare catalogs for the user's language and niche |
 
 Placements bought through a managed service or a marketplace are paid links. Say so, give the rule and the risk from Step 5, and run the site checks in [references/risk-policy.md](references/risk-policy.md) on each site.

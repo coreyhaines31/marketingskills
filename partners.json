@@ -98,6 +98,20 @@
       "integration": "tools/integrations/axl.md",
       "active": true,
       "noRef": true
+    },
+    {
+      "id": "serpzilla",
+      "name": "Serpzilla",
+      "url": "https://serpzilla.com",
+      "category": "Link placement marketplaces",
+      "categoryShort": "Link placement marketplace",
+      "tier": "skill-partner",
+      "tagline": "Check, compare, and order link placements from your agent",
+      "blurb": "Check which sites on a domain list offer paid placements, compare formats and prices, and find similar sites by language, domain zone, and available metrics. The agent shows an estimate and asks for approval before placing an order.",
+      "logoUrl": "https://serpzilla.com/favicon.ico",
+      "integration": "tools/integrations/serpzilla.md",
+      "active": true,
+      "noRef": true
     }
   ]
 }

@@ -30,10 +30,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | influencer-marketing | 1.4.4 | 2026-11-19 |
 | launch | 2.3.0 | 2026-12-06 |
 | lead-magnets | 2.1.5 | 2026-11-11 |
-| link-building | 1.1.0 | 2026-11-18 |
+| link-building | 1.1.1 | 2026-12-15 |
 | marketing-council | 1.0.3 | 2026-11-09 |
 | marketing-ideas | 2.0.5 | 2026-11-09 |
-| marketing-loops | 1.9.1 | 2026-11-23 |
+| marketing-loops | 1.10.0 | 2026-12-15 |
 | marketing-plan | 1.2.8 | 2026-12-11 |
 | marketing-psychology | 2.0.3 | 2026-11-09 |
 | offers | 1.0.6 | 2026-11-09 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.64 (2026-12-15)
+
+Link the Serpzilla integration guide from link-building and add an optional paid-placement check to the backlink-prospecting loop.
 
 ### 2.14.63 (2026-12-14)
 

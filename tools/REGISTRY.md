@@ -32,6 +32,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | ◆ Livestorm | Webinars & virtual events | [livestorm.md](integrations/livestorm.md) |
 | ◆ Manifold MCP | SEO tools | [manifold-mcp.md](integrations/manifold-mcp.md) |
 | ◆ AXL | AI-native sales & marketing OS | [axl.md](integrations/axl.md) |
+| ◆ Serpzilla | Link placement marketplace | [serpzilla.md](integrations/serpzilla.md) |
 <!-- PARTNERS:END -->
 
 <!-- The table above is generated from partners.json — run `node scripts/sync-partners.mjs`. -->
@@ -56,6 +57,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | plausible | Analytics | ✓ | - | [✓](clis/plausible.js) | - | [plausible.md](integrations/plausible.md) |
 | google-search-console | SEO | ✓ | - | [✓](clis/google-search-console.js) | ✓ | [google-search-console.md](integrations/google-search-console.md) |
 | semrush | SEO | ✓ | ✓ | [✓](clis/semrush.js) | - | [semrush.md](integrations/semrush.md) |
+| ◆ serpzilla | SEO | ✓ | ✓ | - | - | [serpzilla.md](integrations/serpzilla.md) |
 | ahrefs | SEO | ✓ | ✓ | [✓](clis/ahrefs.js) | - | [ahrefs.md](integrations/ahrefs.md) |
 | dataforseo | SEO | ✓ | - | [✓](clis/dataforseo.js) | ✓ | [dataforseo.md](integrations/dataforseo.md) |
 | seomator | SEO | - | ✓ | ✓ | ✓ | [seomator.md](integrations/seomator.md) |
