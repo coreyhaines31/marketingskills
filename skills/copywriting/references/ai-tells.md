@@ -216,6 +216,7 @@ Favored words drift as models change ("delve" peaked in 2024; "enhance," "showca
 - **Title Case Everywhere** (Cap): use sentence case unless the brand style guide says otherwise.
 - **Unicode decoration** (Ban): arrows, ×, 𝗯𝗼𝗹𝗱 letters in body copy.
 - **Label headings** (Cap): "What / Why / How" sections. Write headings that make a claim.
+- **Eyebrow on every section** (Cap): a small label over each heading ("HOW IT WORKS," "WHY US"). Keep one above the hero H1 naming the category, and on feature sections the feature's name over a benefit headline. Cut the rest.
 
 ---
 

@@ -2,7 +2,7 @@
 name: emails
 description: "When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an email or flow is working: welcome, onboarding, nurture, and win-back flows. No AI tells like 'it's not X, it's Y', 'no X, no Y, no Z' lists, or fake 'Re:' subject lines. For cold outreach, see cold-email. For in-app onboarding, see onboarding. For texts, see sms."
 metadata:
-  version: 2.2.0
+  version: 2.2.4
 ---
 
 # Email Sequence Design
@@ -69,6 +69,10 @@ Before creating a sequence, understand:
 - Segment for relevance
 - Quality > frequency
 
+When one flow runs for several segments, each segment's version differs in substance: the situation it opens on, the example or proof it uses, and the next step it asks for. A version that changes only the greeting or one noun is the same email sent twice. Test it by reading one segment's email under another segment's name. If it still fits, rewrite it.
+
+Within a sequence, each email brings something the one before didn't. A proof point or example that already appeared comes back only when the later email adds to it.
+
 ### 4. Clear Path Forward
 - Every email moves them somewhere
 - Links should do something useful
@@ -106,6 +110,7 @@ Consider:
 - Benefit or curiosity-driven
 - 40-60 characters ideal
 - Test emoji (they're polarizing)
+- A subject line is a claim read on its own. Keep a fact's condition in it ("Up to 40% off annual plans," not "Up to 40% off" with the condition in the body), and put nothing in it the source material doesn't support
 
 **Patterns that work:**
 - Question: "Still struggling with X?"
@@ -132,7 +137,7 @@ Key emails:
 1. Welcome + deliver promised value (immediate)
 2. Quick win (day 1-2)
 3. Story/Why (day 3-4)
-4. Social proof (day 5-6)
+4. Social proof (day 5-6). Social proof (testimonials, customer quotes, customer or user counts, logos, ratings, results) comes only from the user's input or the product marketing context. If there is none, use a clearly marked placeholder such as [customer quote] and tell the user what to collect; never write it yourself. If the user asks for sample ones anyway, mark each one inside the copy itself (a bracketed name and `[SAMPLE, replace before sending]` next to the quote), not only in a note, so it can't go out as is.
 5. Overcome objection (day 7-8)
 6. Core feature highlight (day 9-11)
 7. Conversion (day 12-14)
@@ -279,7 +284,21 @@ For the full blacklist, use the **copywriting** skill's AI-tells reference.
 
 ---
 
+## Correcting an Existing Sequence
+
+When the job is to repair or correct a draft, change what is wrong and keep what is right.
+
+- Rewrite or remove only the lines the facts contradict or can't support, plus what the request names (a typo, the tone, the length)
+- Keep everything the facts support: what the product does and for whom, its specifics, the terms of the offer, the structure and timing
+- Add no claim, section, or email the request didn't ask for
+
+A corrected sequence that is accurate but has lost the draft's accurate specifics is a rewrite. The reader lost content nobody asked to remove.
+
+---
+
 ## Output Format
+
+When the request fixes the output ("only the corrected sequence," "return the four emails"), deliver those emails and nothing else: no change log, no list of what you removed, no notes after the last email. Anything else goes in a separate message.
 
 ### Sequence Overview
 ```
@@ -334,7 +353,7 @@ For implementation, see the [tools registry](https://github.com/coreyhaines31/ma
 | **Customer.io** | Behavior-based automation | ✓ | [customer-io.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/customer-io.md) |
 | **Mailchimp** | SMB email marketing | ✓ | [mailchimp.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/mailchimp.md) |
 | **Nitrosend** | AI-native email (sequences via prompts) | ✓ | [nitrosend.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/nitrosend.md) |
-| **Resend** | Developer-friendly transactional | ✓ | [resend.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/resend.md) |
+| **Resend** | Developer-first transactional and event-triggered automations | ✓ | [resend.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/resend.md) |
 | **SendGrid** | Transactional email at scale | - | [sendgrid.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/sendgrid.md) |
 | **Kit** | Creator/newsletter focused | ✓ | [kit.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/kit.md) |
 | **AXL** ◆ | Email inside an all-in-one CRM and sales platform | ✓ | [axl.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/axl.md) |

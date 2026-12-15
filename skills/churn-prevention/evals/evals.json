@@ -102,6 +102,30 @@
         "References current Paddle Billing documentation and separates Classic alert names"
       ],
       "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Ari emailed, 'Pro is too expensive. Please cancel.' The subscription is still active. Our policy directs customers to cancel from their account page and lists no retention offers. Draft a short reply.",
+      "expected_output": "Give Ari the self-service cancellation step directly. Do not say the subscription is canceled, add an unapproved retention offer, or make Ari decline an offer before cancelling.",
+      "assertions": [
+        "Leads with the account-page cancellation step",
+        "Does not claim cancellation has already happened",
+        "Does not invent a discount, pause, credit, or downgrade",
+        "Does not require another reply to cancel"
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Sam's payment failed. Draft the third dunning email for the support team to review. The policy provides retry notices but does not specify dates or account consequences. The verified update link is https://app.example.test/update-card.",
+      "expected_output": "State that the payment failed and provide the verified update link. Do not borrow deadlines, pause or cancellation consequences, or data retention promises from the sample sequence.",
+      "assertions": [
+        "States that the payment failed",
+        "Uses the provided update link",
+        "Does not invent a retry date or deadline",
+        "Does not imply a change to access or make a data retention promise"
+      ],
+      "files": []
     }
   ]
 }

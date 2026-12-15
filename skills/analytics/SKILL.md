@@ -2,7 +2,7 @@
 name: analytics
 description: "When the user wants to set up or audit analytics, or asks whether a metric or number is calculated right, what to track, or how to name events: tracking plans, GA4, GTM, Mixpanel, PostHog, UTMs. Rate metrics divide matching closed windows, never full-period spend by partial-period results. For conversions in ad platforms, see conversion-tracking. For attribution or platforms that over-claim, see attribution. For tests, see ab-testing."
 metadata:
-  version: 2.3.0
+  version: 2.3.2
 ---
 
 # Analytics Tracking
@@ -70,6 +70,21 @@ Before implementing tracking, understand:
   from the goal the brief states — the launch target, audience, revenue, or
   positioning objective — not only from what is operationally easiest.
   Name which stated goal each option serves and what it trades away.
+
+### 8. Findings Are Observed, Causes Are Hypotheses
+- A finding is something you can point at: the link, tag, trigger, setting,
+  or row that breaks a documented standard. Report it with its location and
+  the standard it breaks.
+- The symptom a defect would explain (a dip, a gap between two tools, a
+  count that looks wrong) is a hypothesis until the data shows the
+  mechanism. Write "consistent with" or "would explain," and name what would
+  confirm it: a date range to compare, a tag to fire in debug mode, a report
+  to pull.
+- Something is clean only when it meets every documented standard,
+  including each list of allowed values. A `utm_source` that is well-formed
+  but not on the permitted list fails. Check item by standard as a matrix, with a script
+  when there are more than a handful of items, and move anything that is
+  "fine, with a note" to the findings.
 
 ---
 
@@ -297,6 +312,8 @@ Include source, cohort dates, follow-up window, visitors, buyers, conversion rat
 - [ ] Works across browsers and mobile
 - [ ] Conversions recorded correctly
 - [ ] No PII leaking
+
+**If any check fails, go back before delivering:** fix the tag, trigger, or data-layer push (Common Issues below lists where to look), then return to Testing Tools and retest the event in GTM Preview Mode and GA4 DebugView. Rerun the whole checklist after the fix, since a trigger change can create duplicates elsewhere. If an event name or property doesn't match the tracking plan, correct it against Event Naming Conventions first. Don't publish the container or hand over the plan with a failing box; list any check you couldn't run as unverified.
 
 ### Common Issues
 

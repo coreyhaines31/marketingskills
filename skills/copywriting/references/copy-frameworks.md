@@ -378,7 +378,7 @@ Miss any beat and the reader stalls. No discomfort = no reason to move. No visio
 
 | Beat | Where it usually lives | Example |
 |------|------------------------|---------|
-| Current discomfort | Eyebrow, subhead, or problem-framed headline | "You shouldn't have to feel awkward sending out your scheduling link" |
+| Current discomfort | Subhead or problem-framed headline | "You shouldn't have to feel awkward sending out your scheduling link" |
 | Better vision | Headline or subhead | "Scheduling that feels considerate, not one-sided" |
 | Path to action | CTA + supporting proof | "Start scheduling free" |
 

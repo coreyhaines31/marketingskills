@@ -122,14 +122,56 @@
     {
       "id": 9,
       "prompt": "Someone replied to our cold email on LinkedIn saying 'interesting, what does this cost?' but our email sequence is still running. What should happen now?",
-      "expected_output": "Should load the reply handling and multichannel cadence references. Should stop every sequence for that contact on all channels immediately (a reply on any channel stops all channels), classify the reply as an information request, answer the pricing question briefly and honestly or give a range, then propose two specific meeting times plus a booking link as a fallback. Should respond within minutes during business hours, log reply type, channel, sequence and step in the CRM, and keep a human sending this kind of reply unless an agent has proven accuracy.",
+      "expected_output": "Should load the reply handling and multichannel cadence references. Should stop every sequence for that contact on all channels immediately (a reply on any channel stops all channels), classify the reply as an information request, answer the pricing question briefly and honestly or give a range, then offer two meeting times plus a booking link as a fallback, using placeholders such as [two available times] and [booking link] or asking the sender, since no calendar or booking link was given. Should respond within minutes during business hours, log reply type, channel, sequence and step in the CRM, and keep a human sending this kind of reply unless an agent has proven accuracy.",
       "assertions": [
         "Stops the email sequence and all other channels for that contact",
         "Classifies it as an information request",
         "Answers the question briefly before asking for a meeting",
-        "Proposes two specific times plus a booking link",
+        "Offers two times plus a booking link, as placeholders or a question to the sender rather than invented slots or URLs",
         "Emphasizes responding within minutes",
         "Logs the reply in the CRM with channel and sequence step"
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "We sell payroll software. I have a list split into three segments: CFOs at 500+ employee companies, HR managers at 50-200 employee companies, and founders under 50 employees. Proof points: Northwind cut payroll corrections 70%, Halden closed their audit with zero payroll findings, and setup takes one afternoon. Write a 4-email sequence for each segment that I can load into Instantly.",
+      "expected_output": "Should write three distinct sequences. Each segment opens on a problem that segment would name (audit exposure for CFOs, correction workload for HR managers, time for founders), leads with the proof point closest to it, and sizes the ask to the reader. Applying the swap test, an email from one segment should read wrong under another segment's name. Within each sequence no proof point is repeated; with three proof points and four steps, one step carries a different kind of value (how it works, a question, a resource) and the last is a breakup. Shared elements are limited to product facts, sender, offer, and the opt-out line. Should not invent proof or segment facts.",
+      "assertions": [
+        "Writes a separate sequence for each of the three segments",
+        "Each segment opens on a different problem specific to that segment",
+        "Each segment leads with a different proof point",
+        "The ask differs by seniority of the reader",
+        "No proof point is repeated within a sequence",
+        "A step without a proof point carries a different kind of value, not a repeat",
+        "Does not reuse one body with the segment name swapped",
+        "Invents no proof points or segment facts"
+      ],
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "We ran our first cold campaign: 80 leads from one directory, four step-1 variants of 20 each, and step 1 has gone out to everyone. So far 4 replies, all on V2: two 'no thanks', one unsubscribe, and one 'what does this cost?'. The tool wants to auto-pick V2 as the winner. Should we switch everything to V2 and scale it up?",
+      "expected_output": "Should load the readout and experiment design references. Should say not to pick a winner: step 2 hasn't gone out, and follow-ups carry many replies. Should classify the replies and count only one positive (the pricing question), noting that raw replies are mostly no and an opt-out line inflates them. Should work out that 20 leads per slot expects well under one positive, so one campaign can't compare variants; slots are compared only pooled across campaigns, and lifts under about 3x are noise. Should turn off the tool's auto-optimize on step 1, mark the variant result inconclusive, and apply the source rule after step 2: 1 positive means extend with another cohort of about 80 from the same source. Should answer the pricing question quickly and move it to a call with two proposed times.",
+      "assertions": [
+        "Does not declare V2 the winner or switch all leads to it",
+        "Says to wait until at least step 2 has gone out before reading the campaign",
+        "Counts one positive, not four replies, and explains why raw replies mislead",
+        "Explains that 20 leads per slot is far too small to compare variants and that slots pool across campaigns",
+        "Recommends turning off the sending tool's auto-optimize or winner selection on step 1",
+        "Applies the extend rule (one more cohort of the same size) or marks it inconclusive",
+        "Answers the pricing reply fast and proposes two call times"
+      ],
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "A prospect replied to our cold email: 'Sounds relevant, happy to chat next week.' Draft the reply for me to send.",
+      "expected_output": "Should treat this as a positive reply and draft a short, fast answer that moves to a call. No calendar, availability, or booking link was given, so it should not invent meeting times or a URL: it should use clear placeholders such as [two available times] and [booking link], or ask the sender for their availability before sending.",
+      "assertions": [
+        "Classifies the reply as positive and keeps the answer short",
+        "Does not invent specific days, times, or a booking URL",
+        "Uses placeholders for the times and link, or asks the sender for availability"
       ],
       "files": []
     }

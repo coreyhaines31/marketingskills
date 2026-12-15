@@ -2,7 +2,7 @@
 name: cro
 description: "When the user wants more conversions from a page or form, or asks why a page isn't converting, what to change first, or whether to add or remove a field or element: landing and pricing pages, lead forms, or a URL shared for feedback. For signup flows, see signup. For activation, see onboarding. For popups, see popups. For running the test, see ab-testing."
 metadata:
-  version: 2.0.6
+  version: 2.2.1
 ---
 
 # Conversion Rate Optimization (CRO)
@@ -17,6 +17,7 @@ Load the matching reference before recommending changes in these areas. Use the 
 |---|---|---|
 | Lead, contact, demo, or quote form abandonment; fields, validation, mobile forms | [form.md](references/form.md) | Field decisions, form layouts, errors, trust, measurement, and form-specific experiments |
 | Experiment ideas for a homepage, pricing, demo, landing, feature, or resource page | [experiments.md](references/experiments.md) | Hypotheses organized by page type and cross-page tests; use **ab-testing** for test design and measurement |
+| Simplifying an existing page, hero, or form; a busy or cluttered screen; showing what a rewrite cut | [screen-simplification.md](references/screen-simplification.md) | Three answers test, before and after counts of words, buttons, exits, and steps, and a script for the word counts |
 
 ## Initial Assessment
 
@@ -46,6 +47,8 @@ Analyze the page across these dimensions, in order of impact:
 - Feature-focused instead of benefit-focused
 - Too vague or too clever (sacrificing clarity)
 - Trying to say everything instead of the most important thing
+
+For a busy screen, run the three answers test in [screen-simplification.md](references/screen-simplification.md).
 
 ### 2. Headline Effectiveness
 
@@ -79,6 +82,7 @@ Analyze the page across these dimensions, in order of impact:
 - Are the most important elements visually prominent?
 - Is there enough white space?
 - Do images support or distract from the message?
+- **Phone-first first screen:** At phone width before scrolling, are the promise, at least one proof point, and the phone number or primary action all visible?
 
 ### 5. Trust Signals and Social Proof
 
@@ -89,7 +93,7 @@ Analyze the page across these dimensions, in order of impact:
 - Review scores and counts
 - Security badges (where relevant)
 
-**Placement:** Near CTAs and after benefit claims
+**Placement:** Near CTAs, after benefit claims, and with at least one proof point visible on the first phone screen
 
 ### 6. Objection Handling
 
@@ -137,11 +141,13 @@ For key elements (headlines, CTAs), provide 2-3 alternatives with rationale.
 - Clear positioning for cold visitors
 - Quick path to most common conversion
 - Handle both "ready to buy" and "still researching"
+- Phone-width first-screen check: promise, proof point, and phone number or primary CTA visible without scrolling
 
 ### Landing Page CRO
 - Message match with traffic source
 - Single CTA (remove navigation if possible)
 - Complete argument on one page
+- Phone-width first-screen check: promise, proof point, and phone number or primary action visible without scrolling
 
 ### Pricing Page CRO
 - Clear plan comparison

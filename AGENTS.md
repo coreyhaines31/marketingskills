@@ -62,6 +62,8 @@ Do not bump y for content added to an existing skill, no matter how substantial 
 
 Bump the repo release version in the same PR that ships the change (2.7.0 and 2.8.0 shipped without touching plugin.json/marketplace.json and needed a catch-up later).
 
+Bumps are manual edits; no script writes the version. Change the existing `"version"` value in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (`metadata.version`), and `.codex-plugin/plugin.json`. Never add a second `"version"` line, including when a rebase conflicts on it: keep one line with the new number. A repeated key passes `JSON.parse` but breaks `codex plugin add` (#1171), and the Check JSON workflow (`node scripts/check-json-duplicates.mjs`) fails on it.
+
 CI enforces both layers on PRs. Fetch first so `origin/main` is current, then run it locally before pushing:
 
 ```bash
@@ -120,6 +122,7 @@ skills/skill-name/
 - Use H2 (`##`) for main sections, H3 (`###`) for subsections
 - Use bullet points and numbered lists liberally
 - Short paragraphs (2-4 sentences max)
+- Lead with the finished deliverable and close with a short **Sources and assumptions** note in skill outputs (see `CONTRIBUTING.md`)
 
 ### Tone
 
@@ -204,7 +207,7 @@ This repository includes a tools registry for agent-compatible marketing tools.
 - **Tool discovery**: Read `tools/REGISTRY.md` to see available tools and their capabilities
 - **Connecting accounts**: For a new local setup, follow `tools/SETUP.md`: check the environment, configure only chosen tools, keep secrets local, and verify a read before proposing broader work
 - **Integration details**: See `tools/integrations/{tool}.md` for API endpoints, auth, and common operations
-- **MCP-enabled tools** (checked 2026-10-30; the registry is the source of truth): ga4, stripe, mailchimp, google-ads, meta-ads, resend, zapier, zoominfo, clay, supermetrics, coupler, outreach, crossbeam, introw, cloro, exa, apollo, hubspot, attio, close, instantly, lemlist, heyreach, hunter, truelist, fullenrich, leadmagic, rowbound, theirstack, apify, scrapecreators, firecrawl, browserbase, calendly, savvycal, mixpanel, amplitude, posthog, semrush, ahrefs, similarweb, salesforce, kit, klaviyo, brevo, activecampaign, beehiiv, optimizely, customer-io, typeform, buffer, post-bridge, livestorm, partnerstack, tolt, twilio, attentive, webflow, composio, magister, postonce, socialtoai, seomator
+- **MCP-enabled tools** (mirrors the registry's MCP column; the registry is the source of truth): converly, ploy, aisa, manifold-mcp, axl, ga4, mixpanel, amplitude, posthog, semrush, ahrefs, seomator, asoscan, dataxapi, goanyapi, rankparse, the-seo-agent, saascity, wecookflow, searchapi, omnia, cloro, apollo, zoominfo, clay, fullenrich, leadmagic, rowbound, supermetrics, coupler, hubspot, salesforce, close, attio, stripe, agentaos, tolt, linkjolt, partnerstack, mailchimp, customer-io, resend, sequenzy, nitrosend, kit, beehiiv, klaviyo, brevo, activecampaign, twilio, attentive, hunter, truelist, precleared, firecrawl, browserbase, apify, lemlist, instantly, google-ads, meta-ads, adkit, zapier, optimizely, calendly, savvycal, typeform, questionpunk, poptin, outreach, heyreach, crossbeam, introw, similarweb, scrapecreators, adspy, getyoutubetranscript, tapline, scrapewhale, signalshelf, abwatcher, parallel, exa, specstream, calven, adlicio, hicreator, theirstack, admakeai, hermoso, marcora, cardcrafter, wavespeed, wavegrain, buffer, post-bridge, postonce, publora, adeli, tublish, socialtoai, mentiondrop, heygen, livestorm, attendir, agent-press-wire, webflow, composio, magister, cogny, glasser
 - **Composio** (integration layer): Adds MCP access to OAuth-heavy tools without native MCP servers (Salesforce, LinkedIn Ads, Google Sheets, Slack, etc.). See `tools/integrations/composio.md`
 
 ### Registry Structure
