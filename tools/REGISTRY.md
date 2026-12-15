@@ -69,6 +69,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | saascity | SEO | ✓ | ✓ | ✓ | ✓ | [saascity.md](integrations/saascity.md) |
 | wecookflow | SEO | - | ✓ | - | - | [wecookflow.md](integrations/wecookflow.md) |
 | searchapi | SEO | ✓ | ✓ | [✓](clis/searchapi.js) | - | [searchapi.md](integrations/searchapi.md) |
+| seo-mcp | SEO | - | ✓ | - | ✓ | [seo-mcp.md](integrations/seo-mcp.md) |
 | omnia | AEO | ✓ | ✓ | - | - | [omnia.md](integrations/omnia.md) |
 | cloro | AEO | ✓ | ✓ | [✓](clis/cloro.js) | - | [cloro.md](integrations/cloro.md) |
 | clearbit | Data Enrichment (legacy) | ✓ | - | [✓](clis/clearbit.js) | ✓ | [clearbit.md](integrations/clearbit.md) |
@@ -234,8 +235,9 @@ Search engine optimization tools for keyword research, rank tracking, and site a
 | **the-seo-agent** | Audits, Search Console opportunities, and keyword data in one workflow that ends in a CMS post or GitHub pull request | MCP (OAuth 2.1), REST API, GitHub Action; publishing needs user confirmation |
 | **saascity** | Filtering startup and AI directories by Ahrefs DR, link type, and price, and checking a live directory backlink | Keyless MCP + CLI + dataset; also lists projects on SaaSCity's own directory |
 | **wecookflow** | Guest post prices for the same sites across link marketplaces, site search by DR, traffic and price | Hosted MCP, free tier, OAuth optional |
+| **seo-mcp** | Local, free audit combining a site crawl with your own Search Console, GA4, and Bing data, plus IndexNow submission and AI-visibility checks | Open source (MIT) MCP server; bring your own Google, Bing, and Anthropic accounts; crawl-only checks need no auth |
 
-**Choosing**: Google Search Console is free and is the only source of Google's own data for your site. Manifold MCP fits when you need SEO, AEO, social, and local data through one hosted MCP server without individual platform accounts. Semrush and Ahrefs fit competitive research. DataForSEO fits programmatic SERP data. Keywords Everywhere fits quick keyword lookups. RankParse fits agent workflows where per-call cost matters (backlinks, domain authority, tech stack).
+**Choosing**: Google Search Console is free and is the only source of Google's own data for your site. Manifold MCP fits when you need SEO, AEO, social, and local data through one hosted MCP server without individual platform accounts. Semrush and Ahrefs fit competitive research. DataForSEO fits programmatic SERP data. Keywords Everywhere fits quick keyword lookups. RankParse fits agent workflows where per-call cost matters (backlinks, domain authority, tech stack). SEO MCP fits local audits that combine a crawl with your own Search Console, GA4, and Bing data without another paid API.
 
 ### CRM
 
@@ -790,6 +792,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **saascity** - Launch-readiness audits, startup directory filtering, and directory backlink checks (no key)
 - **wecookflow** - Guest post prices across link marketplaces and guest post site search (OAuth optional)
 - **searchapi** - Google, Bing, YouTube and Amazon result pages as structured JSON (OAuth or token)
+- **seo-mcp** - Local SEO audit of a crawl plus Search Console, GA4, Bing, IndexNow, PageSpeed, and AI-visibility checks (own accounts, open source)
 - **omnia** - AI visibility, competitor mentions, and citation data (OAuth)
 - **cloro** - AI answers with cited sources, and Google and Bing results with the AI Overview
 - **apollo** - B2B prospecting, enrichment, and sequences
