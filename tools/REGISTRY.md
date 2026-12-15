@@ -158,6 +158,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | hicreator | Audience Research | ✓ | ✓ | - | - | [hicreator.md](integrations/hicreator.md) |
 | rb2b | Visitor Identification | ✓ | - | - | - | [rb2b.md](integrations/rb2b.md) |
 | theirstack | Hiring & Tech Signals | ✓ | ✓ | - | - | [theirstack.md](integrations/theirstack.md) |
+| signalbeam | Hiring & Tech Signals | ✓ | ✓ | ✓ | - | [signalbeam.md](integrations/signalbeam.md) |
 | gong | Revenue Intelligence | ✓ | - | - | - | [gong.md](integrations/gong.md) |
 | airops | AI Content | ✓ | - | [✓](clis/airops.js) | - | [airops.md](integrations/airops.md) |
 | admakeai | AI Content | ✓ | ✓ | - | - | [admakeai.md](integrations/admakeai.md) |
@@ -632,6 +633,7 @@ Buying signals from job postings and technology adoption: who is hiring for a ro
 | Tool | Fits | Notes |
 |------|----------|-------|
 | **theirstack** | Companies hiring for a role; tech stack inferred from job postings | API + hosted MCP (OAuth or API key); webhooks for new postings |
+| **signalbeam** | Check a target account list for open roles by domain and title | No key required for API or MCP. Coverage limited to indexed Greenhouse, Ashby and Lever boards. |
 | **leadmagic** | Job-change checks for past champions; per-company technographics and funding | Credit-based API + MCP |
 
 **Choosing**: Use hiring and tech signals to time and justify outreach, not as the whole list. Combine 2–3 signals with ICP fit, and act within days of a fresh signal.
@@ -858,6 +860,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **adlicio** - Customer-language research from public comments and reviews
 - **hicreator** - Creator search, vetting, and audience reports for Instagram, TikTok, YouTube, and X
 - **theirstack** - Hiring and technographic signals
+- **signalbeam** - Public job counts by employer domain and title
 - **admakeai** - Ad images, UGC video ads and Meta Ad Library lookups
 - **hermoso** - Image and video ads, ad library lookups, and posting to connected social accounts
 - **marcora** - Positioning, brand voice, and product facts for GTM teams (OAuth or API key)
