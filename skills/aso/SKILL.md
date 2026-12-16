@@ -1,8 +1,8 @@
 ---
 name: aso
-description: "When the user wants to audit or optimize an App Store or Google Play listing, or asks which title, keywords, or screenshots to pick or why downloads are low: subtitle, description, ratings, and comparing listings with competitors."
+description: "When the user wants to audit or optimize an App Store or Google Play listing, or asks which title, keywords, or screenshots to pick or why downloads are low: subtitle, description, ratings, and comparing listings with competitors. For app ad creative, see ad-creative. For web pages that drive installs, see cro."
 metadata:
-  version: 2.1.0
+  version: 2.1.2
 ---
 
 # ASO Audit
@@ -230,8 +230,8 @@ The report must include:
 
 ### Apple App Store — Key Facts
 
-- Title (30 chars) + Subtitle (30 chars) + Keyword field (100 **bytes**, hidden) = indexed text
-- Keywords field is bytes not chars — Arabic/CJK use 2-3 bytes per char
+- Title (30 chars) + Subtitle (30 chars) + Keyword field (100 chars, hidden) = indexed text
+- Keyword field: App Store Connect enforces 100 **characters** per localization, so CJK and Arabic get the full 100 even though Apple's Help page says "100 bytes". Check the remaining count in App Store Connect
 - Long description is NOT indexed for search — optimize for conversion only
 - Promotional text (170 chars) does NOT affect search (Apple confirmed)
 - Never repeat words across title/subtitle/keyword field (Apple indexes each word once)

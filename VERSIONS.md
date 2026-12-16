@@ -4,29 +4,29 @@ Current versions of all skills. Agents can compare against local versions to che
 
 | Skill | Version | Last Updated |
 |-------|---------|--------------|
-| ab-testing | 2.0.8 | 2026-12-09 |
-| ad-creative | 2.13.6 | 2026-12-09 |
-| ai-seo | 2.13.1 | 2026-12-06 |
-| analytics | 2.3.1 | 2026-12-09 |
-| aso | 2.1.0 | 2026-11-23 |
-| attribution | 1.2.0 | 2026-12-06 |
-| churn-prevention | 2.0.7 | 2026-11-19 |
+| ab-testing | 2.0.9 | 2026-12-11 |
+| ad-creative | 2.13.7 | 2026-12-11 |
+| ai-seo | 2.14.2 | 2026-12-14 |
+| analytics | 2.3.2 | 2026-12-11 |
+| aso | 2.1.2 | 2026-12-11 |
+| attribution | 1.2.1 | 2026-12-11 |
+| churn-prevention | 2.0.9 | 2026-12-14 |
 | co-marketing | 2.0.7 | 2026-11-19 |
-| cold-email | 2.3.1 | 2026-12-09 |
+| cold-email | 2.3.2 | 2026-12-11 |
 | community-marketing | 2.0.5 | 2026-11-09 |
 | competitor-profiling | 2.1.9 | 2026-11-19 |
-| competitors | 2.3.3 | 2026-11-09 |
-| content-strategy | 2.1.8 | 2026-11-09 |
-| conversion-tracking | 1.0.6 | 2026-11-09 |
-| copy-editing | 2.2.4 | 2026-11-09 |
+| competitors | 2.3.4 | 2026-12-14 |
+| content-strategy | 2.1.9 | 2026-12-11 |
+| conversion-tracking | 1.1.0 | 2026-12-11 |
+| copy-editing | 2.2.5 | 2026-12-14 |
 | copywriting | 2.4.1 | 2026-12-09 |
-| cro | 2.0.6 | 2026-11-09 |
+| cro | 2.2.1 | 2026-12-11 |
 | customer-research | 2.0.9 | 2026-11-23 |
-| directory-submissions | 2.2.1 | 2026-11-19 |
-| emails | 2.2.2 | 2026-12-09 |
-| events | 1.0.4 | 2026-12-02 |
+| directory-submissions | 2.2.3 | 2026-12-14 |
+| emails | 2.2.4 | 2026-12-11 |
+| events | 1.0.6 | 2026-12-14 |
 | free-tools | 2.0.6 | 2026-11-09 |
-| image | 2.0.8 | 2026-11-19 |
+| image | 2.1.0 | 2026-12-11 |
 | influencer-marketing | 1.4.4 | 2026-11-19 |
 | launch | 2.3.0 | 2026-12-06 |
 | lead-magnets | 2.1.5 | 2026-11-11 |
@@ -34,31 +34,121 @@ Current versions of all skills. Agents can compare against local versions to che
 | marketing-council | 1.0.3 | 2026-11-09 |
 | marketing-ideas | 2.0.5 | 2026-11-09 |
 | marketing-loops | 1.9.1 | 2026-11-23 |
-| marketing-plan | 1.2.7 | 2026-12-09 |
+| marketing-plan | 1.2.8 | 2026-12-11 |
 | marketing-psychology | 2.0.3 | 2026-11-09 |
 | offers | 1.0.6 | 2026-11-09 |
-| onboarding | 2.0.6 | 2026-12-06 |
-| ads | 2.8.1 | 2026-12-06 |
+| onboarding | 2.0.8 | 2026-12-11 |
+| ads | 2.8.2 | 2026-12-11 |
 | paywalls | 2.1.5 | 2026-11-19 |
 | popups | 2.0.4 | 2026-11-09 |
 | pricing | 2.1.8 | 2026-12-06 |
-| product-marketing | 2.2.3 | 2026-11-09 |
+| product-marketing | 2.4.0 | 2026-12-11 |
 | programmatic-seo | 2.1.3 | 2026-11-09 |
 | prospecting | 1.9.0 | 2026-12-09 |
 | public-relations | 1.3.2 | 2026-12-09 |
-| referrals | 2.2.7 | 2026-11-19 |
-| reverse-engineer-marketing | 1.2.0 | 2026-11-19 |
-| revops | 2.2.6 | 2026-12-06 |
-| sales-enablement | 2.4.4 | 2026-11-17 |
+| referrals | 2.2.8 | 2026-12-11 |
+| reverse-engineer-marketing | 1.2.2 | 2026-12-11 |
+| revops | 2.3.0 | 2026-12-11 |
+| sales-enablement | 2.4.5 | 2026-12-14 |
 | schema | 2.0.5 | 2026-11-09 |
-| seo-audit | 2.2.13 | 2026-12-06 |
-| signup | 2.0.3 | 2026-11-09 |
+| seo-audit | 2.3.1 | 2026-12-11 |
+| signup | 2.0.4 | 2026-12-11 |
 | site-architecture | 2.1.3 | 2026-11-09 |
 | sms | 1.1.5 | 2026-12-09 |
-| social | 2.7.0 | 2026-12-06 |
-| video | 2.4.7 | 2026-11-19 |
+| social | 2.7.1 | 2026-12-11 |
+| video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.63 (2026-12-14)
+
+- **copy-editing** (2.2.4 → 2.2.5), **sales-enablement** (2.4.4 → 2.4.5): replace unsubstantiated example metrics (such as "2,847 teams", "4 hours every week", "cut reporting time by 80%") with sourced placeholders naming the required evidence, aligning with `copy-editing`'s `[NEED: ...]` rule, `sales-enablement`'s "Don't invent a stat" rule, and the FTC Policy Statement Regarding Advertising Substantiation.
+
+### 2.14.62 (2026-12-14)
+
+- **directory-submissions** (2.2.2 → 2.2.3), **competitors** (2.3.3 → 2.3.4), **ai-seo** (2.14.1 → 2.14.2): align schema advice with the `schema` skill (#767) after Google stopped FAQ rich results (May 7, 2026) and retired HowTo rich results (September 2023). Remove unsubstantiated AI-weighting claims for `FAQPage` JSON-LD and retired `FAQ`/`HowTo` schema recommendations across these skills and `ai-seo` references, note Google's guidance that structured data isn't required for generative AI search, and point to the `schema` skill's Google feature-support guidance.
+
+### 2.14.61 (2026-12-14)
+
+- **churn-prevention** (2.0.8 → 2.0.9): replace the outdated FTC Click-to-Cancel rule citation in `SKILL.md` and `references/cancel-flow-patterns.md`. Note that the FTC's 2024 Click-to-Cancel amendments were vacated by the Eighth Circuit in *Custom Communications, Inc. v. FTC*, No. 24-3137 (July 8, 2025) and formally withdrawn in FR Doc. 2026-02866 (91 FR 6507, Feb. 12, 2026), and cite ROSCA (`15 U.S.C. § 8403`) and state automatic-renewal laws instead.
+
+### 2.14.60 (2026-12-14)
+
+Livestorm partner fixes from Livestorm's review.
+
+- **events** (1.0.5 → 1.0.6): Livestorm ◆ added to Tool Integrations next to AXL, and the registry's Webinar row carries the ◆ partner marker.
+- **Tools**: the Livestorm guide adds the one-click Claude and ChatGPT connector and links Livestorm's 26-prompt library.
+
+### 2.14.59 (2026-12-11)
+
+Small fixes from the roadmap triage.
+
+- **seo-audit** (2.3.0 → 2.3.1): the detailed checks moved into `technical-seo.md`, `on-page-and-content.md`, and an audit checklist in `international-seo.md`, and a Reference Routing table opens the skill (#406, #1064). SKILL.md went from 499 to 219 lines; no instructions were dropped.
+- **ai-seo** (2.14.0 → 2.14.1): "How AI Search Works" moved to `how-ai-search-works.md` with a routing row, and long references got contents lists (#1064). SKILL.md went from 499 to 442 lines.
+- **analytics** (2.3.1 → 2.3.2), **onboarding** (2.0.7 → 2.0.8), **signup** (2.0.3 → 2.0.4): a check that says which step to go back to when the work fails verification (#1064). **content-strategy** (2.1.8 → 2.1.9) and **cro** (2.2.0 → 2.2.1): contents lists on long references.
+- **attribution** (1.2.0 → 1.2.1): normalize currency, time zone, IDs, and status names before comparing sources; every number carries its source and date range; the readout table gains delta and tolerance columns (#1018).
+- **ads** (2.8.1 → 2.8.2) and **ab-testing** (2.0.8 → 2.0.9): dated Meta change checks (product browsing on existing ads, website promo codes, Product showcase on API-built ads, Threads placements), framed as "audit every new default", and platform-setting changes logged as test confounds (#932).
+- **image** (2.0.9 → 2.1.0): code-built product UI as the alternative when a real screenshot won't work; AI-generated UI is still out (#938).
+- **video** (2.4.8 → 2.4.9): every one-off workflow keeps a `project/` folder of edit sources next to the export (#1075).
+- **social** (2.7.0 → 2.7.1) and **marketing-plan** (1.2.7 → 1.2.8): listening no longer assumes a particular browser tool and warns about logged-in LinkedIn and X browsing; contents lists on long references; marketing-plan's quality bar is a check-and-fix loop and doesn't assume which data tools are connected (#856).
+- **Tools**: a MentionDrop guide for web and Reddit mention monitoring (#430). The Tool Index, the registry's MCP list, and AGENTS.md now list the same 111 MCP tools, and a duplicate manifold-mcp row is gone (#1013, list sync only; vendor re-checks remain).
+
+### 2.14.58 (2026-12-11)
+
+Tools registry batch: 18 new integration guides, most written by the tools' makers and edited for neutrality. No skill changes. Each contributor's commits are merged as they wrote them; edits from review are in the last commit.
+
+- **Competitive intelligence**: ABWatcher, other brands' A/B tests and testing tools (#1179 by @karamanbk); Tapline, YouTube replay heatmaps, with a CLI (#1167 by @bibbycodes).
+- **Social**: Tublish (#1161 by @EitanArbel) and Publora (#1068 by @publora-team) for scheduling; DataXAPI for Chinese platforms' keyword indexes and creator marketplaces (#1020 by @data-x-api).
+- **Creators and events**: hiCreator for finding and vetting creators (#1099 by @Archivev); Attendir and a new Event Promotion category (#1027 by @vladrian).
+- **Ads**: AdKit, campaign management and reporting with changes saved as drafts (#1087 by @jeannen).
+- **SEO and links**: The SEO Agent (#1135 by @jeremy665); SaaSCity's directory dataset (#1078 by @best-directories); WeCookFlow guest post price comparison (#1034 by @WeCookHub); SearchApi live result pages, with a CLI (#1022 by @gabsferreira).
+- **App stores**: ASOScan keyword research and rank tracking (#1077 by @KKitar).
+- **Forms and surveys**: Poptin popups and forms (#1156 by @poptins); QuestionPunk AI-moderated interviews (#1072 by @livejake).
+- **AI content**: CardCrafter Chinese social formats (#1036 by @fan-look); WaveSpeedAI generation models (#1033 by @chengzeyi); Wavegrain slideshows and carousels (#1021 by @destination).
+- **Edits from review**: guides for APIs that also reach LinkedIn or Google Maps (Tapline, SearchApi, DataXAPI) now say not to use those endpoints; feature tours, "recommended" wording, and steps that install a vendor's own skills were cut; WeCookFlow notes the sponsored/nofollow rule for bought links; keys stay out of MCP config files; registry rows were added or moved where missing.
+
+### 2.14.57 (2026-12-11)
+
+Community batch. Each contributor's commits are merged as they wrote them; version numbers and the follow-ups noted below were added on top.
+
+- **conversion-tracking** (1.0.6 → 1.1.0): setup paths for Google Ads call conversions, from calls from ads to website call conversions, with a table for choosing among the five ways to track calls and an expanded call-tracking failure catalog (#1026 by @flipcyde101, from #985). Follow-ups: click-to-call links need a `phone_conversion_callback` to swap the dialled number, current UI labels, the call-asset and one-number-per-page requirements, and Google's own call upload import.
+- **ai-seo** (2.13.2 → 2.14.0): a fact-consistency check for your own pages, docs, and site chat (#1038 by @omergotlieb), and a `check-ai-crawlers.mjs` script that reads robots.txt per AI crawler and probes for CDN blocks (#1025 by @flipcyde101, from #987). Follow-ups: robots.txt wildcards are matched without a regex, so a hostile file can't freeze the script; blank lines no longer drop rules; CR-only line endings parse; the probe's IP caveat and the 4xx/5xx robots.txt rule are stated.
+- **cro** (2.1.0 → 2.2.0) and **product-marketing** (2.3.0 → 2.4.0): a phone-first check, and an optional per-brand folder for agencies' product marketing context (#1025). CONTRIBUTING.md asks skill outputs to lead with the deliverable and end with sources and assumptions.
+- **video** (2.4.7 → 2.4.8): after a recorded action, check that its visible result is readable in the final MP4 (#1062 by @ABO3SKRALMASAOODI). The link to the author's paid tool was removed.
+- **image** (2.0.8 → 2.0.9): options for Chinese social formats such as multi-page Xiaohongshu posts and WeChat covers (#1037 by @fan-look). The branch sits after the text question, lists tools neutrally, and points to the social skill's Chinese platforms reference.
+- **events** (1.0.4 → 1.0.5): speakers, attendees, and sponsors as promoters, with a ready-made card and post (#1028 by @vladrian). The link to a registry category that doesn't exist yet was cut.
+- **emails** (2.2.3 → 2.2.4): the Resend row in the tools table covers automations and broadcasts (#1091 by @zehfernandes).
+- **Tools**: the Resend guide covers Automations, events, contacts, segments, and broadcasts (#1091). The Nitrosend guide documents the CLI, OAuth, and current pricing (#1060 by @CosmoBlk), with Enterprise at 1,000,000+ emails. The cloro guide and CLI add Bing Search and Meta AI (#1035 by @rbatista191), with Meta AI's full list of unsupported countries.
+- **README**: the skill diagram is Mermaid (#1111 by @YadneshTeli); a `gh skill install --all` option (#1040 by @tommaso-moro); marketingskills-tr, a Turkish localization, under Related Libraries (#1160 by @berkantshn).
+
+### 2.14.56 (2026-12-11)
+
+Community fixes batch. Each contributor's commits are merged as they wrote them; version numbers and the small follow-ups below were added on top.
+
+- **cold-email** (2.3.1 → 2.3.2): a positive-reply draft takes meeting times and the booking link only from the sender's real calendar; without one it uses placeholders or asks, instead of inventing slots (#1108 by @es-77, fixes #1095). Eval 9 now expects that, and eval 12 covers a positive reply with no calendar.
+- **churn-prevention** (2.0.7 → 2.0.8): customer-facing drafts offer discounts, pauses, credits, or downgrades only when the business approved them, keep cancellation steps available, and leave out dunning consequences that can't be verified (#1101 by @Golden007-prog, fixes #1096).
+- **onboarding** (2.0.6 → 2.0.7): replaced the unsupported "+40% completion" endowed-progress figure with the study's actual result, 34% vs 19% redemption (#1081 by @benperry6, fixes #1082).
+- **referrals** (2.2.7 → 2.2.8): how to check that an existing partner link still credits the partner, with PartnerStack's parameters as the example (#1083 by @benperry6, fixes #1084).
+- **seo-audit** (2.2.13 → 2.3.0): a headless Lighthouse CLI fallback when PageSpeed Insights is unavailable, and sitemap status checks with at least one URL per page template (#1086 by @ecryptoguru, fixes #1074).
+- **cro** (2.0.6 → 2.1.0): a screen simplification pass with before and after word counts and a `screen-counts.mjs` checker; the script now carries the full MIT notice of the caveman-marketing code it adapts (#1067 by @TanmayShah29, fixes #1015).
+- **emails** (2.2.2 → 2.2.3): social proof in a welcome sequence comes from the user, and any sample quotes are marked in the copy (#1166 by @vigneshm1995personal).
+- **directory-submissions** (2.2.1 → 2.2.2): corrected Uneed's DR, prices, queue, and upvote thresholds, including that a free launch under score 10 can't rejoin the free line (#1172 by @T-Zahil), and Findly's listing terms (#1170 by @Drdruide).
+- **product-marketing** (2.2.3 → 2.3.0): a Brand Values section ahead of Brand Voice, with what each value costs and where it is enforced; auto-drafts propose values for the user to confirm and never invent a cost (#1173 by @rimemboadmin).
+- **aso** (2.1.1 → 2.1.2): a shorter description that routes related questions to other skills (#1039 by @electrifieradmin-sketch).
+- **ad-creative** (2.13.6 → 2.13.7): Performance Max asset counts match Google's spec: up to 15 headlines (min 3), 5 long headlines (min 1), 5 descriptions (min 2) (#1177 by @davidcelekli).
+- **revops** (2.2.6 → 2.3.0): a pipeline and funnel math reference, from reverse-funnel targets to pipeline coverage and stage-skip handling in HubSpot (#1178 by @davidcelekli).
+- **Tools**: the Exa CLI and guide stop sending the deprecated `startCrawlDate`/`endCrawlDate` on `search` and `find-similar` (#1109 by @brunobuddy). The Clay CLI and guide move to the documented Public API v0, with the structured `tables` query shape and the beta `GET /routines` noted (#1076 by @peteconnorCTG).
+
+### 2.14.55 (2026-12-11)
+
+- **reverse-engineer-marketing** (1.2.1 → 1.2.2): `scripts/teardown.mjs` drops `Authorization` and cookie headers when a redirect leaves the original origin, so the GitHub token only goes to GitHub. Fixes the six CodeQL alerts in #1162: script and style blocks now end on tags like `</script >`, HTML entities are decoded once (`&amp;lt;` stays `&lt;`), and only a leading `%40` is unescaped in npm package names.
+- **aso** (2.1.0 → 2.1.1): the Apple keyword field is 100 characters per localization, as App Store Connect enforces, not 100 bytes, so CJK and Arabic listings get the full field (#1159).
+- **ai-seo** (2.13.1 → 2.13.2): replaced a Something Inc. link that a security scanner flagged with an inline, credited summary of its findings (#1180).
+- **README**: `CLAUDE.md` is now a regular file that imports `AGENTS.md` instead of a symlink, so GitHub's release source archive has no symlinks, and the Claude install steps say to upload the per-skill ZIPs, not that archive (#1098).
+
+### 2.14.54 (2026-12-09)
+
+- **reverse-engineer-marketing** (1.2.0 → 1.2.1): `scripts/teardown.mjs` no longer trusts URLs the analysed site controls (#1094). Every request is http(s) only and goes to public addresses only, checked on the addresses DNS returns at connect time and again on each redirect hop, so `Sitemap:` lines, sitemap indexes, redirects, and a page's GrowthBook `apiHost` can't point it at localhost, a private network, or cloud metadata. Responses and `.gz` sitemaps stop at 50 MB (the sitemap protocol's limit), so a gzip bomb is skipped instead of expanded.
 
 ### 2.14.53 (2026-12-09)
 

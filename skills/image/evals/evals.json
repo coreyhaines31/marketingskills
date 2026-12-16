@@ -19,11 +19,12 @@
     {
       "id": 2,
       "prompt": "Generate me an image of our app's dashboard.",
-      "expected_output": "Should refuse to use AI generation for product UI screenshots and explain why: models hallucinate interfaces, the result won't match the real UI. Should recommend the Product Mockups & Screenshots workflow: capture real screenshots of the product at 2x resolution, frame in device mockups (browser frame, laptop, phone), add callout arrows or feature labels for context, programmatically overlay annotations with Hyperframes or HTML/CSS. Should suggest tools: browser DevTools screenshot, Shottr, CleanShot X, or screencapture CLI. Should warn this is Common Mistake #1: using AI for product UI.",
+      "expected_output": "Should refuse to use AI generation for product UI screenshots and explain why: models hallucinate interfaces, the result won't match the real UI. Should recommend the Product Mockups & Screenshots workflow: capture real screenshots of the product at 2x resolution, frame in device mockups (browser frame, laptop, phone), add callout arrows or feature labels for context, programmatically overlay annotations with Hyperframes or HTML/CSS. Should suggest tools: browser DevTools screenshot, Shottr, CleanShot X, or screencapture CLI. Should offer code-built UI as the alternative when a real screenshot isn't available or needs idealized data: build a simplified screen in HTML/CSS or the real components, screenshot it, and present it as a marketing illustration. Should still reject AI-generated UI either way. Should warn this is Common Mistake #1: using AI for product UI.",
       "assertions": [
         "Refuses to use AI generation for product UI",
         "Explains models hallucinate UI",
-        "Recommends real screenshots at 2x resolution",
+        "Recommends real screenshots at 2x resolution as the first choice",
+        "Offers code-built UI (HTML/CSS or real components, screenshotted) as the alternative, not AI-generated UI",
         "Mentions device mockups for framing",
         "Suggests specific screenshot tools",
         "Notes this as a common mistake"

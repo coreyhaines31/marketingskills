@@ -99,6 +99,19 @@
         "Measures both form experience and actual assignment/response outcomes"
       ],
       "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "We need $1.2M in new bookings next quarter. Average deal is $30K, win rate 25%, SQL-to-opp 60%, MQL-to-SQL 35%, lead-to-MQL 10%, and our sales cycle is about 90 days. How many leads do we need? Also, we have $2.3M open this quarter against $900K remaining (Discovery $1.0M, Proposal $800K, Negotiation $500K). Our VP says that's fine because we're close to 3x. Is it?",
+      "expected_output": "Works the chain backward (40 wins, 160 opportunities, about 267 SQLs, 762 MQLs, 7,620 leads, $4.8M pipeline) carrying unrounded values, notes the opportunities must be created about one cycle earlier, and checks that the input rates come from matured cohorts. Rejects a flat 3x rule and asks for or applies stage-level in-quarter win rates to compute expected value against the remaining target.",
+      "assertions": [
+        "Computes about 160 opportunities and about 7,600 leads from the given rates",
+        "Notes that pipeline must be created roughly one sales cycle before the quarter it closes in",
+        "Says required coverage depends on win rate (1 / win rate) rather than a fixed 3x",
+        "Weights open pipeline by stage-level in-quarter win rates, or asks for them, before judging coverage",
+        "Asks whether conversion rates come from matured cohorts rather than period ratios"
+      ],
+      "files": []
     }
   ]
 }

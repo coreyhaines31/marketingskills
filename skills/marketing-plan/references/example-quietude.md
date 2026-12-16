@@ -15,6 +15,21 @@ Use its specificity—owner-assigned moves, skipped ideas with reasons, and name
 - Ops stack (Section 11) included a concrete operational proof-point (Customer.io MCP used live by non-technical founder on the kickoff call)
 - Tactical idea bank (Section 12) cross-referenced all 139 marketing-ideas to AARRR + Quietude-specific status, including 23 explicit skips with rationale
 
+## Contents
+- [1. Executive summary](#1-executive-summary)
+- [2. Strategic frame](#2-strategic-frame)
+- [3. Current state](#3-current-state)
+- [4. Acquisition](#4-acquisition)
+- [5. Activation](#5-activation)
+- [6. Retention](#6-retention)
+- [7. Referral](#7-referral)
+- [8. Revenue](#8-revenue)
+- [9. 90-day roadmap](#9-90-day-roadmap)
+- [10. 12-month outlook](#10-12-month-outlook)
+- [11. Marketing operations stack](#11-marketing-operations-stack)
+- [12. Tactical idea bank: 139-idea cross-reference](#12-tactical-idea-bank--139-idea-cross-reference)
+- [13. Measurement, RACI, open decisions, appendix](#13-measurement-raci-open-decisions-appendix)
+
 ---
 
 # Quietude — Marketing Plan v1

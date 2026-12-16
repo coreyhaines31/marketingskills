@@ -2,7 +2,7 @@
 name: cold-email
 description: "When the user wants to write or run B2B cold outbound, or asks whether an opener, reason to reach out, or email works or why nobody replies: cold emails, follow-ups, sending domains, deliverability, LinkedIn, cadences. Send from secondary domains, verify lists first, turn off open tracking, stop every channel when a prospect replies. No AI tells like 'it's not X, it's Y'. For the list, see prospecting. For lifecycle email, see emails. For call scripts, see sales-enablement."
 metadata:
-  version: 2.3.1
+  version: 2.3.2
 ---
 
 # Cold Email Writing
@@ -185,7 +185,7 @@ Most outbound that works in 2026 runs on more than one channel:
 
 ## When They Reply
 
-Classify every reply (positive, information request, objection, not now, referral, out of office, unsubscribe), answer positive replies within minutes, and book with two proposed times plus a link. A **positive** is a reply that is interested, asks about price or details, accepts an offer, or asks for a call; nothing else counts. What an agent can handle alone and what needs a human is in [reply-handling.md](references/reply-handling.md).
+Classify every reply (positive, information request, objection, not now, referral, out of office, unsubscribe), answer positive replies within minutes, and book with two proposed times plus a link. Take the times only from the sender's actual calendar or stated availability, and the link only from their real booking page. Without either, never invent times or URLs: use placeholders such as `[two available times]` and `[booking link]`, or ask the sender before sending. A **positive** is a reply that is interested, asks about price or details, accepts an offer, or asks for a call; nothing else counts. What an agent can handle alone and what needs a human is in [reply-handling.md](references/reply-handling.md).
 
 ---
 

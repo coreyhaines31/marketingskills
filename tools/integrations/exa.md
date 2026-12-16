@@ -118,7 +118,6 @@ POST https://api.exa.ai/contents
 - `includeDomains` / `excludeDomains` - Restrict to or exclude specific domains (up to 1200)
 - `includeText` / `excludeText` - Require or forbid phrases in result pages
 - `startPublishedDate` / `endPublishedDate` - ISO 8601 publication date range
-- `startCrawlDate` / `endCrawlDate` - ISO 8601 crawl date range
 - `userLocation` - Two-letter country code (e.g., `US`)
 
 ### Contents (Mix and Match)

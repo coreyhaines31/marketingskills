@@ -9,7 +9,7 @@ Video engagement platform for webinars, virtual events, and online meetings with
 | Integration | Available | Notes |
 |-------------|-----------|-------|
 | API | ✓ | Events, Sessions, People, Recordings, Webhooks |
-| MCP | ✓ | Official remote server at `mcp.livestorm.co` ([docs](https://developers.livestorm.co/docs/model-context-protocol-mcp)), checked 2026-10-27 |
+| MCP | ✓ | Official remote server at `mcp.livestorm.co` ([docs](https://developers.livestorm.co/docs/model-context-protocol-mcp)), checked 2026-10-27. In Claude or ChatGPT, add Livestorm from the connectors directory and sign in ([setup](https://livestorm.co/integrations/livestorm-mcp)) |
 | CLI | ✓ | [livestorm.js](../clis/livestorm.js) |
 | SDK | - | REST API with JSON:API format |
 
@@ -310,6 +310,10 @@ Livestorm follows the JSON:API specification:
 - Rate limits shared across all API tokens in the organization
 - Plan accordingly for high-volume operations
 - Use webhooks instead of polling to conserve quota
+
+## Prompt Library
+
+Livestorm publishes [26 ready-to-use prompts](https://livestorm.co/prompt-library) that run on your own webinar data through the MCP, from planning a session to reporting on it. Connect the MCP first, then try one.
 
 ## Relevant Skills
 
