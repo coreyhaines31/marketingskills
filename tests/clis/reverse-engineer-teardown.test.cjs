@@ -239,6 +239,9 @@ test('extractHero keeps apostrophes, extractPhones survives bad escapes, posInt 
   const { extractHero, extractPhones, posInt } = await load();
   assert.equal(extractHero(`<meta name="description" content="We're fast">`).description, "We're fast");
   assert.deepEqual(extractPhones('<a href="tel:555%">x</a>'), ['555']);
+  // Entities are decoded once: escaped markup stays text, and a spaced end tag still closes a script.
+  assert.equal(extractHero('<title>Use &amp;lt;b&amp;gt; for bold</title>').title, 'Use &lt;b&gt; for bold');
+  assert.deepEqual(extractPhones('<script>var x="555-000-0000"</script ><p>(555) 765-4321</p>'), ['5557654321']);
   assert.equal(posInt(undefined, 24, 'months'), 24);
   assert.equal(posInt('6', 24, 'months'), 6);
   for (const bad of ['0', '-1', 'abc', true]) assert.throws(() => posInt(bad, 24, 'months'), /whole number/);
@@ -399,4 +402,92 @@ test('compareMatrix does not call a gap in a source it could not read for you', 
   const m = compareMatrix(profiles, 'me.com');
   assert.deepEqual(m.you_missing, [{ signal: 'pages: /templates', competitors: 2 }]);
   assert.deepEqual(m.you_unchecked, ['tool: Meta Pixel']);
+});
+
+test('isPublicAddress rejects private, loopback, link-local, and metadata addresses', async () => {
+  const { isPublicAddress } = await load();
+  for (const ip of ['93.184.216.34', '8.8.8.8', '2606:4700::1111', '::ffff:8.8.8.8', '64:ff9b::808:808', '2002:808:808::1']) assert.equal(isPublicAddress(ip), true, ip);
+  for (const ip of [
+    '127.0.0.1', '10.1.2.3', '172.16.0.1', '172.31.255.255', '192.168.1.1', '169.254.169.254', '100.64.0.1', '0.0.0.0', '224.0.0.1', '255.255.255.255',
+    '::', '::1', 'fe80::1', 'fd00:ec2::254', 'fc00::1', 'ff02::1', '::ffff:127.0.0.1', '::ffff:7f00:1', '::ffff:169.254.169.254', '::127.0.0.1',
+    '64:ff9b::a9fe:a9fe', '2002:7f00:1::1', '2001:db8::1', 'not-an-ip',
+  ]) assert.equal(isPublicAddress(ip), false, ip);
+});
+
+// A local server stands in for the target site, so these tests make no outside requests.
+async function withServer(handler, fn) {
+  const http = require('node:http');
+  const hits = [];
+  const server = http.createServer((req, res) => { hits.push(req.url); handler(req, res); });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  try { return await fn(`http://127.0.0.1:${server.address().port}`, hits); } finally { server.close(); }
+}
+
+test('safeGet refuses non-http URLs and non-public hosts before connecting', async () => {
+  const { safeGet } = await load();
+  await withServer((req, res) => res.end('secret'), async (base, hits) => {
+    const port = new URL(base).port;
+    for (const url of [base + '/', `http://[::1]:${port}/`, `http://[::ffff:127.0.0.1]:${port}/`, `http://0x7f.1:${port}/`, 'http://169.254.169.254/latest/meta-data/', 'file:///etc/passwd', 'ftp://example.com/x']) {
+      await assert.rejects(safeGet(url), /blocked/, url);
+    }
+    // Hostnames are checked on the addresses DNS returns (localhost resolves without a network).
+    await assert.rejects(safeGet(`http://localhost:${port}/`), /resolves to non-public address/);
+    assert.deepEqual(hits, []);
+  });
+});
+
+test('safeGet re-checks every redirect hop', async () => {
+  const { safeGet } = await load();
+  const onlyLoopback = ip => ip === '127.0.0.1';
+  await withServer((req, res) => {
+    const to = { '/meta': 'http://169.254.169.254/latest/meta-data/', '/file': 'file:///etc/passwd', '/name': '/x', '/loop': '/loop', '/ok': '/final' }[req.url];
+    if (to) { res.writeHead(302, { location: req.url === '/name' ? `http://localhost:${req.socket.localPort}/final` : to }); return res.end(); }
+    res.end('fine');
+  }, async base => {
+    await assert.rejects(safeGet(`${base}/meta`, { isAllowed: onlyLoopback }), /blocked http:\/\/169\.254\.169\.254/);
+    await assert.rejects(safeGet(`${base}/file`, { isAllowed: onlyLoopback }), /only http and https/);
+    // The first hop (an IP literal) is allowed; the redirect target's DNS answer is checked too.
+    let calls = 0;
+    await assert.rejects(safeGet(`${base}/name`, { isAllowed: () => calls++ === 0 }), /localhost: resolves to non-public address/);
+    await assert.rejects(safeGet(`${base}/loop`, { isAllowed: onlyLoopback }), /too many redirects/);
+    assert.equal((await safeGet(`${base}/ok`, { isAllowed: onlyLoopback })).toString(), 'fine');
+  });
+});
+
+test('safeGet keeps the auth header on same-origin redirects and drops it across origins', async () => {
+  const { safeGet } = await load();
+  const echo = (req, res) => res.end(`${req.headers.authorization || 'none'} ${req.headers['x-keep'] || ''}`);
+  await withServer(echo, async other => withServer((req, res) => {
+    if (req.url === '/echo') return echo(req, res);
+    res.writeHead(302, { location: req.url === '/same' ? '/echo' : `${other}/echo` });
+    res.end();
+  }, async base => {
+    const opts = { isAllowed: ip => ip === '127.0.0.1', headers: { Authorization: 'Bearer t0k', 'x-keep': 'yes' } };
+    assert.equal((await safeGet(`${base}/same`, opts)).toString(), 'Bearer t0k yes');
+    assert.equal((await safeGet(`${base}/away`, opts)).toString(), 'none yes');
+  }));
+});
+
+test('safeGet caps the body, declared, streamed, or decompressed', async () => {
+  const { safeGet } = await load();
+  const zlib = require('node:zlib');
+  const allow = () => true;
+  await withServer((req, res) => {
+    if (req.url === '/declared') { res.writeHead(200, { 'content-length': 5000 }); return res.end('x'.repeat(5000)); }
+    if (req.url === '/streamed') { res.write('x'.repeat(800)); res.write('x'.repeat(800)); return res.end(); }
+    if (req.url === '/bomb') { res.writeHead(200, { 'content-encoding': 'gzip' }); return res.end(zlib.gzipSync(Buffer.alloc(1024 * 1024))); }
+    if (req.url === '/small') { res.writeHead(200, { 'content-encoding': 'gzip' }); return res.end(zlib.gzipSync('<urlset/>')); }
+    res.end();
+  }, async base => {
+    for (const p of ['/declared', '/streamed', '/bomb']) await assert.rejects(safeGet(base + p, { isAllowed: allow, maxBytes: 1024 }), /too large/, p);
+    assert.equal((await safeGet(`${base}/small`, { isAllowed: allow, maxBytes: 1024 })).toString(), '<urlset/>');
+  });
+});
+
+test('decodeSitemap stops a gzip bomb at the cap', async () => {
+  const { decodeSitemap } = await load();
+  const zlib = require('node:zlib');
+  assert.equal(decodeSitemap(zlib.gzipSync('<urlset/>'), 'https://a.com/sitemap.xml.gz'), '<urlset/>');
+  assert.equal(decodeSitemap(Buffer.from('<urlset/>'), 'https://a.com/sitemap.xml'), '<urlset/>');
+  assert.throws(() => decodeSitemap(zlib.gzipSync(Buffer.alloc(1024 * 1024)), 'https://a.com/sitemap.xml.gz', 1024), { code: 'ERR_BUFFER_TOO_LARGE' });
 });

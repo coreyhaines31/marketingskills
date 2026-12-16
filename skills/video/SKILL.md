@@ -2,7 +2,7 @@
 name: video
 description: "When the user wants to create video with AI tools or code, or asks which approach to use (screen recording, AI avatar, generated, or templated) or how to make videos repeatably: product demos, AI generation (Veo, Sora, HeyGen), programmatic video with Remotion. For what to post, see social. For video ads, see ad-creative."
 metadata:
-  version: 2.4.7
+  version: 2.4.9
 ---
 
 # Video
@@ -248,6 +248,8 @@ To replicate the *style* of a video edit you admire — the cut rhythm, caption 
 
 ## Video Production Workflows
 
+**Keep the edit sources.** Each one-off workflow below ends by saving a `project/` folder next to the exported video: raw takes, screen recordings, scripts and compositions (assembly script, Hyperframes/Remotion source, overlay HTML plus rendered frames, caption timing), other assets, and a short `README.md` with the one-line rebuild command and where to change copy, voice, or the end card. Treat the video as an output of that folder. Anything left in session or temp storage will be gone when someone asks for a revision.
+
 ### Product Demo Video
 
 1. **Script** the key features and value props (use copywriting skill)
@@ -256,6 +258,7 @@ To replicate the *style* of a video edit you admire — the cut rhythm, caption 
 4. **AI B-roll** — generate establishing shots or lifestyle scenes with Veo/Runway
 5. **Voiceover** — record yourself or use AI avatar for narration
 6. **Export** at platform-appropriate specs
+7. **Save `project/`** beside the export (see Keep the edit sources)
 
 **Scripted in-app recording:** for a repeatable demo of a web app flow (re-recorded every release, run against a local build), drive the app with Playwright and add subtitles, a visible cursor, and optional TTS narration. See [references/product-demo-recording.md](references/product-demo-recording.md) for the workflow, step modes, and local-app gotchas.
 
@@ -268,6 +271,7 @@ To replicate the *style* of a video edit you admire — the cut rhythm, caption 
 3. **Build visuals** — programmatic slides, screen recordings, AI-generated scenes
 4. **Add captions** — always, for accessibility and engagement
 5. **Export** — landscape for YouTube/website, vertical for social
+6. **Save `project/`** beside the export (see Keep the edit sources)
 
 ### Batch Social Clips
 
@@ -276,7 +280,8 @@ To replicate the *style* of a video edit you admire — the cut rhythm, caption 
 3. **Render batch** — the same data rows through each layout
 4. **Check frames** — look at the peak-zoom frame of each size for a cropped product, logo, or text
 5. **Add platform-specific captions** via CapCut or Captions.ai
-6. **Schedule** across platforms
+6. **Save `project/`** with the templates and data rows (see Keep the edit sources)
+7. **Schedule** across platforms
 
 ### Personalized Video per Account
 
@@ -311,8 +316,10 @@ Veo/Runway API: Generate B-roll footage
     ↓
 Agent assembles final cut
     ↓
-Output: Ready-to-publish video
+Output: Ready-to-publish video + project/ folder beside it
 ```
+
+The agent saves the script, compositions, generated clips, and a rebuild README in `project/` (see [Keep the edit sources](#video-production-workflows)), so a later revision re-runs the edit instead of rebuilding it.
 
 **What makes this agent-native:**
 - Hyperframes uses HTML — any coding agent can generate it

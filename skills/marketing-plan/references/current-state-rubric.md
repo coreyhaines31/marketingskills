@@ -2,6 +2,14 @@
 
 This 17-section rubric is the source of truth for Section 3 ("Current State") of every marketing plan. Score each section 0–5 from available materials, then write a 2–4 sentence "shape interpretation" that names where strengths and gaps cluster.
 
+## Contents
+- [How to score](#how-to-score)
+- [The 17 sections (scored 0–5 each)](#the-17-sections-scored-05-each)
+- [How to compute the total + read the shape](#how-to-compute-the-total--read-the-shape)
+- [Common shapes](#common-shapes)
+- [When scores are subjective](#when-scores-are-subjective)
+- [When a prior scored audit exists](#when-a-prior-scored-audit-exists)
+
 ## How to score
 
 **From rich materials.** When the team has shared decks, prior content audits, a brand voice doc, kickoff transcript, app store and analytics snapshots — score each section from those artifacts. Mark "scored from materials" in the section heading so the team can push back where they have better data.

@@ -2,7 +2,7 @@
 name: signup
 description: "When the user wants better signup, registration, and trial start flows, or asks which fields or steps to cut or whether to require a card: SSO and drop-off before an account exists. For what happens after signup, see onboarding. For lead forms that don't create an account, see cro."
 metadata:
-  version: 2.0.3
+  version: 2.0.4
 ---
 
 # Signup Flow CRO
@@ -235,6 +235,8 @@ Organized by:
 - Field order
 - Copy for labels, placeholders, buttons, errors
 - Visual layout suggestions
+
+**Check before delivering:** every field you keep required must trace to data the business genuinely needs at signup (Initial Assessment, Business Constraints); if one doesn't, return to Field-by-Field Optimization and cut or defer it. If a finding claims a drop-off without the current completion rate or field-level data, return to Initial Assessment and ask, or mark it a hypothesis and add the tracking from Measurement. Confirm the mobile flow and the post-submit step were reviewed; if not, return to Mobile Signup Optimization and Post-Submit Experience.
 
 ---
 

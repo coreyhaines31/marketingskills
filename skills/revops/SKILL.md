@@ -2,7 +2,7 @@
 name: revops
 description: "When the user wants to design revenue operations, or asks when a lead is ready for sales or why sales and marketing disagree on lead quality: lifecycle stages, MQL and SQL, scoring, routing, handoff, pipeline stages, CRM automation. For outbound copy, see cold-email. For email flows, see emails."
 metadata:
-  version: 2.2.6
+  version: 2.3.0
 ---
 
 # RevOps
@@ -191,8 +191,10 @@ WHERE COALESCE(is_test_account, FALSE) = FALSE
 | Stage conversion rates | Where deals die |
 | Average time in stage | Where deals stall |
 | Pipeline velocity | Revenue per day through the funnel |
-| Coverage ratio | Pipeline value vs. quota (target 3-4x) |
+| Coverage ratio | Pipeline value vs. remaining quota; needed coverage is 1 ÷ win rate, not a flat 3-4x |
 | Win rate by source | Which channels produce real revenue |
+
+Measure stage conversion on matured cohorts, not this period's SQLs over this period's MQLs. For planning backward from a bookings target, velocity, stage-weighted coverage, and sourced vs. influenced pipeline, load [references/pipeline-math.md](references/pipeline-math.md).
 
 ---
 

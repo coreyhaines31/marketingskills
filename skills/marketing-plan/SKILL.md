@@ -2,7 +2,7 @@
 name: marketing-plan
 description: "When the user wants a full marketing or go-to-market plan for a client, an advised company, or their own product, or asks how to sequence or prioritize several initiatives with a fixed team and budget: channels, budget, team, goals across AARRR, market sizing. For positioning first, see product-marketing. For ideas only, see marketing-ideas."
 metadata:
-  version: 1.2.7
+  version: 1.2.8
 ---
 
 # Marketing Plan
@@ -44,7 +44,7 @@ The full workflow lives in `references/methodology.md`. Quick summary:
 
 ### Phase 1 — INIT (research + intake)
 
-Read all available materials about the client. Pull data from any wired tools (Ahrefs, GA4 MCP, Stripe MCP, etc.). Conduct structured intake covering: client overview, ICP, current funnel state, funding state, team composition, marketing budget, channels currently active, what's already been done, what's in-flight, what's stuck, tooling stack. Save to `research.md`.
+Read all available materials about the client. Pull SEO, analytics, and billing data through whatever tools are connected, such as an Ahrefs, GA4, or Stripe MCP server, or an export the client provides. Check which are available; don't assume any is connected. Conduct structured intake covering: client overview, ICP, current funnel state, funding state, team composition, marketing budget, channels currently active, what's already been done, what's in-flight, what's stuck, tooling stack. Save to `research.md`.
 
 Use the embedded 17-section current-state rubric (`references/current-state-rubric.md`) as your scoring lens for Section 3 — score each section 0–5 against available materials.
 
@@ -257,6 +257,27 @@ What separates a good plan from a generic one:
 - Ignoring brand voice — every plan section must respect the client's voice rules
 - Padding the plan with skills/ideas the client doesn't actually need
 - Not acknowledging work the team has already done
+
+**Check and fix before delivering.** After the Phase 3 verification pass, check the compiled draft against every signal and failure mode above, one by one. Copy this into your reply and mark each line:
+
+```
+Quality bar
+- [ ] Every move names its AARRR stage (fix in §4–8)
+- [ ] Recommendations use the client's real budget, team, and channels (fix in §3 and the section that drifted)
+- [ ] 90-day roadmap has an owner on every action (fix in §9)
+- [ ] Funding-stage changes are explained (fix in §10–11)
+- [ ] Ops stack names skills and tools per move (fix in §11)
+- [ ] Idea bank includes skipped ideas with rationale (fix in §12)
+- [ ] Exec summary stands alone (fix in §1)
+- [ ] Open decisions are explicit, including CAC and churn if unknown (fix in §13)
+- [ ] Moves are sequenced, sized to the current team, and specific (fix in §4–9)
+- [ ] No paid budget before the round closes (fix in §8–10)
+- [ ] Brand voice holds in every section (fix against §2)
+- [ ] No padding: every skill and idea serves this client (fix in §11–12)
+- [ ] Past work is acknowledged (fix in §3)
+```
+
+When an item fails, go back to the section named in parentheses, revise it, update `final_plan.md`, and check that item again, plus any section that cites the one you changed. Deliver only when every item passes, or list the ones that can't pass yet (missing client data, for example) as open decisions in §13.
 
 ## Output format
 

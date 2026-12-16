@@ -45,10 +45,12 @@ Complete character limits, format requirements, and best practices for each ad p
 
 | Element | Character Limit | Notes |
 |---------|----------------|-------|
-| Headline | 30 chars (5 required) | Short headlines for various placements |
-| Long headline | 90 chars (5 required) | Used in display, video, discover |
-| Description | 90 chars (1 required, 5 max) | Accompany various ad formats |
+| Headline | 30 chars (3 minimum, 15 max) | Short headlines for various placements; include at least one of 15 chars or fewer |
+| Long headline | 90 chars (1 minimum, 5 max) | Used in display, video, discover |
+| Description | 90 chars (2 minimum, 5 max) | Accompany various ad formats |
 | Business name | 25 chars | Required |
+
+Minimums are what Google requires to publish an asset group without a Merchant Center feed. Google recommends more for Ad Strength: 11+ headlines, 2+ long headlines, 4+ descriptions ([Performance Max specs](https://support.google.com/google-ads/answer/17091269)).
 
 ### Display Ads
 

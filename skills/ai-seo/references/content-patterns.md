@@ -109,7 +109,7 @@ Use for evaluation queries: "Is [X] worth it?", "Should I [X]?"
 
 ### FAQ Block
 
-Use for topic pages with multiple common questions. Essential for FAQ schema.
+Use for topic pages with multiple common questions.
 
 ```markdown
 ## Frequently Asked Questions

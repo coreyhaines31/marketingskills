@@ -44,35 +44,23 @@ Skills are markdown files that give AI agents specialized knowledge and workflow
 
 Skills reference each other and build on shared context. The `product-marketing` skill is the foundation — every other skill checks it first to understand your product, audience, and positioning before doing anything.
 
-```
-                            ┌──────────────────────────────────────┐
-                            │          product-marketing           │
-                            │    (read by all other skills first)  │
-                            └──────────────────┬───────────────────┘
-                                               │
-    ┌──────────────┬─────────────┬─────────────┼─────────────┬──────────────┬──────────────┐
-    ▼              ▼             ▼             ▼             ▼              ▼              ▼
-┌──────────┐ ┌──────────┐ ┌──────────┐ ┌────────────┐ ┌──────────┐ ┌─────────────┐ ┌───────────┐
-│  SEO &   │ │   CRO    │ │Content & │ │  Paid &    │ │ Growth & │ │  Sales &    │ │ Strategy  │
-│ Content  │ │          │ │   Copy   │ │Measurement │ │Retention │ │    GTM      │ │           │
-├──────────┤ ├──────────┤ ├──────────┤ ├────────────┤ ├──────────┤ ├─────────────┤ ├───────────┤
-│seo-audit │ │cro       │ │copywritin│ │ads         │ │referrals │ │revops       │ │mktg-ideas │
-│ai-seo    │ │signup    │ │copy-edit │ │ad-creative │ │free-tools│ │sales-enable │ │mktg-psych │
-│site-arch │ │onboarding│ │cold-email│ │ab-testing  │ │churn-    │ │launch       │ │customer-  │
-│programm  │ │popups    │ │emails    │ │analytics   │ │ prevent  │ │pricing      │ │ research  │
-│schema    │ │paywalls  │ │social    │ │            │ │community │ │competitors  │ │reverse-   │
-│content   │ │          │ │video     │ │            │ │lead-magnt│ │comp-profile │ │ eng-mktg  │
-│aso       │ │          │ │image     │ │            │ │co-mktg   │ │directory    │ │           │
-│link-build│ │          │ │sms       │ │            │ │          │ │prospecting  │ │           │
-└────┬─────┘ └────┬─────┘ └────┬─────┘ └─────┬──────┘ └────┬─────┘ └──────┬──────┘ └─────┬─────┘
-     │            │            │              │             │              │              │
-     └────────────┴─────┬──────┴──────────────┴─────────────┴──────────────┴──────────────┘
-                        │
-         Skills cross-reference each other:
-           copywriting ↔ cro ↔ ab-testing
-           revops ↔ sales-enablement ↔ cold-email
-           seo-audit ↔ schema ↔ ai-seo
-           customer-research → copywriting, cro, competitors
+```mermaid
+flowchart TD
+    PM["<b>product-marketing</b><br/><i>(read by all other skills first)</i>"]
+
+    PM --> SEO & CRO & CC & PAID & GR & GTM & STRAT
+
+    SEO["<b>SEO &amp; Content</b><br/><br/>seo-audit<br/>ai-seo<br/>site-arch<br/>programm<br/>schema<br/>content<br/>aso<br/>link-build"]
+    CRO["<b>CRO</b><br/><br/>cro<br/>signup<br/>onboarding<br/>popups<br/>paywalls"]
+    CC["<b>Content &amp; Copy</b><br/><br/>copywriting<br/>copy-edit<br/>cold-email<br/>emails<br/>social<br/>video<br/>image<br/>sms"]
+    PAID["<b>Paid &amp; Measurement</b><br/><br/>ads<br/>ad-creative<br/>ab-testing<br/>analytics"]
+    GR["<b>Growth &amp; Retention</b><br/><br/>referrals<br/>free-tools<br/>churn-prevent<br/>community<br/>lead-magnet<br/>co-mktg"]
+    GTM["<b>Sales &amp; GTM</b><br/><br/>revops<br/>sales-enable<br/>launch<br/>pricing<br/>competitors<br/>comp-profile<br/>directory<br/>prospecting"]
+    STRAT["<b>Strategy</b><br/><br/>mktg-ideas<br/>mktg-psych<br/>customer-research<br/>reverse-eng-mktg"]
+
+    SEO & CRO & CC & PAID & GR & GTM & STRAT --> XREF
+
+    XREF["<b>Skills cross-reference each other</b><br/><br/>copywriting ↔ cro ↔ ab-testing<br/>revops ↔ sales-enablement ↔ cold-email<br/>seo-audit ↔ schema ↔ ai-seo<br/>customer-research → copywriting, cro, competitors"]
 ```
 
 See each skill's **Related Skills** section for the full dependency map.
@@ -145,9 +133,12 @@ Use [npx skills](https://github.com/vercel-labs/skills) to install skills direct
 
 ```bash
 # Install all skills
+npx skills add coreyhaines31/marketingskills --all
+
+# Install specific skills by choosing skills from the menu
 npx skills add coreyhaines31/marketingskills
 
-# Install specific skills
+# Install specific skills from cli
 npx skills add coreyhaines31/marketingskills --skill cro copywriting
 
 # List available skills
@@ -162,6 +153,14 @@ The CLI detects which agents you have installed and asks where to install. For C
 > ```bash
 > npx skills add coreyhaines31/marketingskills -a claude-code
 > ```
+
+Or install them with the [GitHub CLI](https://cli.github.com/manual/gh_skill):
+
+```bash
+gh skill install coreyhaines31/marketingskills --all
+```
+
+Without `--all` it asks which skills to install, so add it when an agent runs the command, plus `--agent claude-code` to install into `.claude/skills/`. The command is in preview.
 
 ### Option 2: Claude Code Plugin
 
@@ -238,7 +237,7 @@ npx skillkit install coreyhaines31/marketingskills --list
 
 ### Option 8: Claude Web Skill ZIPs
 
-Download the desired `<name>-claude-web.zip` from [Releases](https://github.com/coreyhaines31/marketingskills/releases/latest), then use **Customize → Skills → + Create skill → Upload a skill** in Claude. Each archive contains one skill. Account permissions and code execution must allow skills.
+Download the desired `<name>-claude-web.zip` from [Releases](https://github.com/coreyhaines31/marketingskills/releases/latest), then use **Customize → Skills → + Create skill → Upload a skill** in Claude. Each archive contains one skill. Account permissions and code execution must allow skills. Don't upload the **Source code (zip)** that GitHub attaches to every release: it holds the whole repository, not one skill, so Claude rejects it.
 
 The web-target archive uses an explicitly reviewed shorter description; its instructions and resources are preserved. The attached web manifest lists any skills whose description still needs review; newly created release notes also summarize omissions. Installing a ZIP does not configure local CLIs, MCP servers, credentials, or related skills. See [release packaging and verification](docs/skill-release-packaging.md) for archive contents, source variants, and unverified client limitations.
 
@@ -275,6 +274,10 @@ mv .claude/product-marketing-context.md .agents/product-marketing.md 2>/dev/null
 ```
 
 Skills will still check `.claude/` and the legacy `product-marketing-context.md` filename as fallbacks, so nothing breaks if you don't migrate.
+
+### Per-client folders for agencies
+
+Single-brand workspaces keep the default `.agents/product-marketing.md` file. Agencies running multiple clients can place each client's `product-marketing.md` (using the same format, along with any client-specific checks file) in `.agents/brands/<slug>/` or `./brands/<slug>/`, and name the client folder when running a skill.
 
 ### Full rename map
 
@@ -385,6 +388,7 @@ You can also invoke skills directly:
 ## Related Libraries
 
 - [design-skills](https://github.com/zstvns/design-skills) by Zach Stevens: brand, logo, web, collateral, and motion design skills. It reads `.agents/product-marketing.md` for audience, voice, and competitors, and writes `.agents/brand.md` and `.agents/design.md`, which `image`, `ad-creative`, `video`, `social`, and `sales-enablement` read for colors, type, and logo files.
+- [marketingskills-tr](https://github.com/berkantshn/marketingskills-tr) by FALCREB: a Turkish localization of these skills (55 skills, MIT). US-specific law, payment providers, platforms and examples are replaced with Turkish ones (KVKK, İYS, Consumer Law No. 6502, Advertising Board rules, iyzico, Trendyol). It installs as a separate plugin and checks this repo monthly, opening an issue when an upstream skill changes.
 
 ## Contributing
 
