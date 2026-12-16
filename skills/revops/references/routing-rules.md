@@ -49,23 +49,22 @@ Customize this tree for your business. The key principle: **route to the most sp
 - Navigate to Automation → Workflows
 - Trigger: Contact property "Lifecycle Stage" equals "MQL"
 - Action: Rotate contact owner among selected users
-- Options: Even distribution, skip unavailable owners
-- Add delay + task creation after assignment
+- Contact workflows split records equally between the selected users or team
+- Create a follow-up task with the SLA deadline after assignment
 
-**Custom rotation with workflows:**
-1. Create a custom property "Rotation Counter" (number)
-2. Workflow trigger: New MQL created
-3. Branch by rotation counter value (0, 1, 2... for each rep)
-4. Set contact owner to corresponding rep
-5. Increment counter (reset at max)
-6. Create follow-up task with SLA deadline
+**Limits to plan for** ([HubSpot documentation](https://knowledge.hubspot.com/workflows/assign-and-rotate-record-owners-using-workflows)):
+- Load balanced, round robin, and random options, and "Assign to available users only," are for lead, deal, and ticket workflows. If everyone in the pool is Away, the record gets no owner, so add an alert for unowned records.
+- Adding or removing an owner resets the assignment counts. New records are then split evenly, whatever each rep received before.
+- The documentation describes no rep weights. For ramping reps, use custom code or a routing tool and check the result with [lead-response.md](lead-response.md#check-that-distribution-is-fair).
+- A counter stored in a contact property can't run a rotation. Each contact has its own copy, so every new contact starts at the same value and goes to the same rep.
 
 ### Salesforce Round-Robin Setup
 
 **Using Lead Assignment Rules:**
 1. Setup → Feature Settings → Marketing → Lead Assignment Rules
-2. Create rule entries in priority order (most specific first)
-3. For round-robin: Use assignment rule + custom logic
+2. Create rule entries in priority order (most specific first). Salesforce [stops at the first match](https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&type=5)
+3. End with an entry that has no criteria and assigns to a watched queue. Otherwise unmatched leads go to the default owner
+4. For round-robin: Route on a [formula field](https://help.salesforce.com/s/articleView?id=platform.useful_advanced_formulas_lead_mgmt.htm&type=5) that takes `MOD` of an auto-number by the number of queues. The number counts every lead, so if other rules take some leads first, check that the rest still split evenly
 
 **Using Flow for advanced routing:**
 1. Create a Record-Triggered Flow on Lead creation
@@ -159,26 +158,24 @@ When multiple contacts from the same account engage:
 
 ### Response Time Impact on Conversion
 
-| Response Time | Relative Qualification Rate | Notes |
-|---------------|---------------------------|-------|
-| Under 5 minutes | **21x** more likely to qualify | Gold standard |
-| 5-10 minutes | 10x more likely | Still strong |
-| 10-30 minutes | 4x more likely | Acceptable for most |
-| 30 min - 1 hour | 2x more likely | Below best practice |
-| 1-24 hours | Baseline | Industry average |
-| 24+ hours | 60% lower than baseline | Lead is effectively cold |
+| Comparison | Finding | Source |
+|------------|---------|--------|
+| First attempt within 1 hour vs. an hour later | Nearly 7x as likely to qualify | [HBR, 2011](https://hbr.org/2011/03/the-short-life-of-online-sales-leads) |
+| First attempt within 1 hour vs. 24+ hours | More than 60x as likely to qualify | HBR, 2011 |
+| Call at 5 minutes vs. 10 minutes | 4x higher odds of qualifying | [InsideSales.com/MIT, 2007](https://www.mortech.com/hs-fs/hub/25649/file-13535879-pdf/docs/mit_study.pdf) |
+| Call at 5 minutes vs. 30 minutes | 21x higher odds of qualifying | InsideSales.com/MIT, 2007 |
 
-Source: Lead Connect, InsideSales.com
+Both are old, observational studies of web leads, and neither reports closed deals. Use them to argue for speed, not to forecast a lift. For their limits, and for measuring the effect on your own leads, see [lead-response.md](lead-response.md).
 
 ### Implementing Speed-to-Lead
 
 1. **Instant notification** — Push notification + email to rep on MQL creation
-2. **Auto-task with timer** — Create task with 5-minute SLA countdown
+2. **Auto-task with timer** — Create task with a countdown to the SLA for that lead's tier (the times below fit a 5-minute SLA)
 3. **Escalation chain:**
    - 5 min: Original rep alerted
    - 15 min: Backup rep alerted
    - 30 min: Manager alerted
-   - 1 hour: Lead reassigned to next available rep
+   - 1 hour: Lead reassigned to next available rep, if the team has agreed a reassignment rule
 4. **Measure and report** — Track actual response times weekly; recognize fast responders
 
 ### Speed-to-Lead Automation
@@ -187,17 +184,17 @@ Source: Lead Connect, InsideSales.com
 **Actions:**
 1. Assign to rep via routing rules (instant)
 2. Send push notification + email to rep
-3. Create task: "Contact [Lead Name] — 5 min SLA"
+3. Create task: "Contact [Lead Name] within [SLA for this tier]"
 4. Start SLA timer
 5. If no activity logged in 15 min → alert backup rep
 6. If no activity in 30 min → alert manager
-7. If no activity in 60 min → reassign via round-robin
+7. If no activity in 60 min → reassign via round-robin under an agreed rule; otherwise alert the manager and keep the owner
 
 ### Measuring Speed-to-Lead
 
 Track these metrics weekly:
-- **Average time to first contact** (from MQL creation to first call/email)
-- **Median time to first contact** (less skewed by outliers)
-- **% of leads contacted within SLA** (target: 90%+)
+- **% of leads contacted within SLA** (untouched leads past the SLA count as misses)
+- **Median time to first contact** (from the moment the lead is workable; an average leaves out leads nobody touched)
+- **Leads never contacted** (count, by rep and source)
 - **Contact rate by time of day** (identify coverage gaps)
-- **Conversion rate by response time** (prove the ROI of speed)
+- **Conversion rate by response time, within one intent tier** (a blended rate can just reflect which leads reps call first)

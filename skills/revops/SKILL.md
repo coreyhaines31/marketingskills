@@ -2,7 +2,7 @@
 name: revops
 description: "When the user wants to design revenue operations, or asks when a lead is ready for sales or why sales and marketing disagree on lead quality: lifecycle stages, MQL and SQL, scoring, routing, handoff, pipeline stages, CRM automation. For outbound copy, see cold-email. For email flows, see emails."
 metadata:
-  version: 2.3.0
+  version: 2.4.0
 ---
 
 # RevOps
@@ -141,12 +141,13 @@ Define response times and document them:
 
 ### Speed-to-Lead
 
-Response time is the single biggest factor in lead conversion:
-- Contact within **5 minutes** = 21x more likely to qualify (Lead Connect)
-- After **30 minutes**, conversion drops by 10x
-- After **24 hours**, the lead is effectively cold
+Answer hand-raisers (demo and contact requests) first, and give them a shorter SLA than other MQLs:
+- Firms that tried to reach a web lead within **an hour** were nearly 7x as likely to qualify it as firms that tried an hour later ([HBR, 2011](https://hbr.org/2011/03/the-short-life-of-online-sales-leads))
+- The popular **21x** figure compares the odds of qualifying at 5 and 30 minutes, from phone calls at six companies in 2007. It is not a conversion lift to promise
 
-Build routing rules that prioritize speed. Alert reps immediately. Escalate if SLA is missed.
+Build routing rules that prioritize speed. Alert reps immediately. Escalate if SLA is missed. Report the share of leads answered within SLA and count untouched leads as misses; an average leaves them out.
+
+For SLA clock rules, response reporting, whether speed is raising conversion, and checking that leads are shared fairly, load [references/lead-response.md](references/lead-response.md).
 
 For form-submit enrichment, booking branches, missing-data fallbacks, and late results, load [the inbound-routing playbook](references/inbound-routing.md). Use it alongside the ownership and territory rules below.
 
@@ -295,7 +296,7 @@ Document every exception. Track which non-standard terms get requested most — 
 | Pipeline velocity | (# deals x avg deal size x win rate) / avg sales cycle | Varies by ACV |
 | CAC | Total sales + marketing spend / new customers | LTV:CAC > 3:1 |
 | LTV:CAC ratio | Customer lifetime value / CAC | 3:1 to 5:1 healthy |
-| Speed-to-lead | Time from form fill to first rep contact | < 5 minutes ideal |
+| Speed-to-lead | Time from form fill to first attempt by a person; report % within SLA | Set per intent tier |
 | Win rate | Closed-won / total opportunities | 20-30% (varies) |
 
 ### Dashboard Structure
