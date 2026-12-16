@@ -48,7 +48,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | public-relations | 1.3.2 | 2026-12-09 |
 | referrals | 2.2.8 | 2026-12-11 |
 | reverse-engineer-marketing | 1.2.2 | 2026-12-11 |
-| revops | 2.3.0 | 2026-12-11 |
+| revops | 2.4.0 | 2026-12-15 |
 | sales-enablement | 2.4.5 | 2026-12-14 |
 | schema | 2.0.5 | 2026-11-09 |
 | seo-audit | 2.3.1 | 2026-12-11 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.65 (2026-12-15)
+
+- **revops** (2.3.0 → 2.4.0): replace the speed-to-lead multipliers that no source supports with what the 2007 InsideSales.com/MIT and 2011 HBR studies report, and their limits. New `lead-response.md` covers SLA clock rules, response reporting that counts untouched leads, comparing conversion within one intent tier, and checking that a rotation is fair. The HubSpot rotation recipe no longer relies on a per-contact counter, which sends every new contact to the same rep.
 
 ### 2.14.63 (2026-12-14)
 

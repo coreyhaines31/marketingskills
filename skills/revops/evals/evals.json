@@ -112,6 +112,45 @@
         "Asks whether conversion rates come from matured cohorts rather than period ratios"
       ],
       "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "How are we doing on demo requests? SLA is first human touch within 60 business minutes, 9am-5pm Mon-Fri. I'm running this Monday at 10:00. Last week: A submitted Mon 10:00, called Mon 10:12. B Mon 14:00, called 14:45. C Tue 9:30, emailed 10:00. D Tue 16:40, called Wed 9:20. E Wed 11:00, called 15:00 (the CRM shows it was only assigned at 14:20). F Thu 13:00, called Fri 13:00. G Fri 18:30, called this morning at 9:25. H Tue 12:00, nobody has touched it. I Thu 10:00, nobody has touched it. J came in today at 9:30, not touched yet. My manager wants one average response time.",
+      "expected_output": "Nine leads are due and J is pending (30 of 60 minutes used). Business minutes: A 12, B 45, C 30, D 40, E 240, F 480, G 25. Five of nine are within SLA (55.6%), and two of nine were never touched. With untouched leads ranked slowest, the median is 45 minutes. Explains that an average (124.6 minutes across the seven answered) leaves out H and I, so it should not be the headline. Separates E's 200 minutes in the queue from the rep's 40 minutes and treats it as a routing problem.",
+      "assertions": [
+        "Reports 5 of 9 (about 56%) within SLA, not 5 of 7 (71%) or 5 of 10 (50%)",
+        "Counts D (40 business minutes) and G (25 business minutes) as within SLA",
+        "Treats J as pending rather than as a miss",
+        "Reports H and I as never touched and says an average leaves them out",
+        "Identifies that E spent 200 minutes unassigned, so the delay is in routing rather than with the rep"
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Our CRO wants to buy a speed-to-lead tool. Leads we answered within an hour: 160 demo requests (64 qualified) and 40 content downloads (2 qualified). Leads we answered later: 40 demo requests (14 qualified) and 160 content downloads (6 qualified). So fast is 33% and slow is 10%, 3.3x better, and everyone knows 5 minutes makes you 21x more likely to convert. Can I put those two numbers in the business case?",
+      "expected_output": "No to both as stated. The 3.3x is mostly lead mix: within demo requests it is 40% against 35%, within content 5% against 3.75%, and with equal tier weights 22.5% against 19.4%, about 1.16x. Even that is not causal, because reps may pick the best leads first and the counts are small. The 21x figure compares the odds of qualifying when calling at 5 and 30 minutes in a 2007 vendor study of six companies; it is not a conversion or close-rate lift. Recommends a randomized or staged test within one tier before forecasting a return.",
+      "assertions": [
+        "Says the 3.3x gap is mostly explained by the mix of demo requests and content downloads",
+        "Gives the within-tier rates (40% vs 35% and 5% vs 3.75%) or the mix-adjusted ratio of about 1.16x",
+        "Says 21x compares 5 minutes with 30 minutes and is about qualifying, not closed deals or overall conversion",
+        "Says the within-tier gap still does not prove that speed caused it",
+        "Recommends a test within one intent tier before forecasting a lift"
+      ],
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Four SDRs (Ana, Ben, Cam, Dee), 120 inbound leads last month, 30 each, so our round robin is fair, right? Dee is still ramping and is supposed to get half a normal share. Cam was on vacation for the second half of the month. 70 leads came in during the first half and 50 in the second. Cam is back now. Ana suggests we just give new leads to whoever has the fewest.",
+      "expected_output": "Not fair. Expected leads by period: first half 20/20/20/10 (Ana, Ben, Cam, Dee), second half 20/20/0/10, so 40/40/20/20. With 30 each, Ana and Ben got 0.75x their share, and Cam and Dee got 1.5x. Checks which leads went to Cam during the vacation and whether anyone answered them. Rejects the fewest-leads rule because it ignores weight and availability and can send a returning rep a run of leads. Recommends assigning to the available rep furthest below expected, with expected counts growing only while a rep is available.",
+      "assertions": [
+        "Says an equal 30 each is not a fair split here",
+        "Computes expected leads of 40 for Ana, 40 for Ben, 20 for Cam and 20 for Dee",
+        "Identifies Cam and Dee as over-assigned at about 1.5x their share",
+        "Flags leads assigned to Cam during the vacation as needing a check",
+        "Rejects fewest-leads assignment, or requires it to account for weight and availability"
+      ],
+      "files": []
     }
   ]
 }
