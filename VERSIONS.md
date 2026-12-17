@@ -9,7 +9,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | ai-seo | 2.14.2 | 2026-12-14 |
 | analytics | 2.3.2 | 2026-12-11 |
 | aso | 2.1.2 | 2026-12-11 |
-| attribution | 1.2.1 | 2026-12-11 |
+| attribution | 1.2.2 | 2026-12-18 |
 | churn-prevention | 2.0.9 | 2026-12-14 |
 | co-marketing | 2.0.7 | 2026-11-19 |
 | cold-email | 2.3.2 | 2026-12-11 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.65 (2026-12-18)
+
+- **attribution** (1.2.1 → 1.2.2): add `skills/attribution/references/pause-test.md` reference for small-budget incrementality checks via channel pause tests logged against phone and CRM logs, cross-linking brand search pause tests in `google-search-playbook.md` and linking from `attribution/SKILL.md` (#982).
 
 ### 2.14.64 (2026-12-17)
 
