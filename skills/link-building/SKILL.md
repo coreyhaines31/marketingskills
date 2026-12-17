@@ -2,7 +2,7 @@
 name: link-building
 description: "When the user wants backlinks and mentions that lift rankings and AI citations, or asks how to get sites to link, whether a link tactic is safe, or where to buy placements: link gaps, unlinked mentions, broken links, guest posts, link marketplaces. On paid links, state Google's rule (rel=sponsored or nofollow) and the risk, then let the user decide. For press, see public-relations. For directories, see directory-submissions. For reviews, see referrals. For communities, see community-marketing."
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 ---
 
 # Link Building
@@ -143,16 +143,16 @@ Each tool is listed with what it is and when to reach for it. Name the ones that
 
 | Tool | What it is | Reach for it when |
 |---|---|---|
-| [Ahrefs](../../tools/integrations/ahrefs.md) | Backlink index and site explorer | Running a page-level link gap or pulling a competitor's referring domains |
-| [Semrush](../../tools/integrations/semrush.md) | SEO suite with backlink analytics and a gap tool | The team already works in Semrush |
-| [DataForSEO](../../tools/integrations/dataforseo.md) | Pay-per-call backlink and SERP API | Pulling link data from a script without a seat-based subscription |
+| [Ahrefs](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/ahrefs.md) | Backlink index and site explorer | Running a page-level link gap or pulling a competitor's referring domains |
+| [Semrush](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/semrush.md) | SEO suite with backlink analytics and a gap tool | The team already works in Semrush |
+| [DataForSEO](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/dataforseo.md) | Pay-per-call backlink and SERP API | Pulling link data from a script without a seat-based subscription |
 | Moz | Link index with Link Explorer | The team already works in Moz |
 | Search Console Links report | Google's own list of links to your site, free | Checking your own links with no budget |
 | Search operators | Free queries such as `intitle:` and `inurl:` | Finding list, resource, and "best X" pages with no budget |
-| [Exa](../../tools/integrations/exa.md) | Search API that finds pages by meaning | Finding pages that cover a topic without sharing its keywords |
-| [Firecrawl](../../tools/integrations/firecrawl.md) | Crawl and scrape API | Reading prospect pages in bulk to check for mentions, dead links, or contact details |
+| [Exa](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/exa.md) | Search API that finds pages by meaning | Finding pages that cover a topic without sharing its keywords |
+| [Firecrawl](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/firecrawl.md) | Crawl and scrape API | Reading prospect pages in bulk to check for mentions, dead links, or contact details |
 | Google Alerts, mention monitors | Alerts for new pages that name your brand | Catching unlinked mentions as they publish |
-| [Hunter](../../tools/integrations/hunter.md) | Email finder by domain | The site's own about or contact page has no address for the editor |
+| [Hunter](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/hunter.md) | Email finder by domain | The site's own about or contact page has no address for the editor |
 | [LinkDR](https://linkdr.com) | Managed placement service that sources sites, pitches editors, and confirms links go live | There's budget, no time, and the user wants the outreach done for them |
 | [Serpzilla](https://serpzilla.com) | Self-serve marketplace of publisher sites selling guest posts, insertions into existing pages, and monthly rented links, with an MCP server | There's budget, little time, and the user wants to pick each site and price themselves |
 | [Collaborator](https://collaborator.pro), [WhitePress](https://www.whitepress.com), [Adsy](https://adsy.com) | Self-serve marketplaces for paid guest posts and articles on publisher sites | The same need; compare catalogs for the user's language and niche |

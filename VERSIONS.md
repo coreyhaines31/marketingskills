@@ -30,7 +30,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | influencer-marketing | 1.4.4 | 2026-11-19 |
 | launch | 2.3.0 | 2026-12-06 |
 | lead-magnets | 2.1.5 | 2026-11-11 |
-| link-building | 1.1.0 | 2026-11-18 |
+| link-building | 1.1.1 | 2026-12-17 |
 | marketing-council | 1.0.3 | 2026-11-09 |
 | marketing-ideas | 2.0.5 | 2026-11-09 |
 | marketing-loops | 1.9.1 | 2026-11-23 |
@@ -47,7 +47,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | prospecting | 1.9.0 | 2026-12-09 |
 | public-relations | 1.3.2 | 2026-12-09 |
 | referrals | 2.2.8 | 2026-12-11 |
-| reverse-engineer-marketing | 1.2.2 | 2026-12-11 |
+| reverse-engineer-marketing | 1.2.3 | 2026-12-17 |
 | revops | 2.3.0 | 2026-12-11 |
 | sales-enablement | 2.4.5 | 2026-12-14 |
 | schema | 2.0.5 | 2026-11-09 |
@@ -55,10 +55,14 @@ Current versions of all skills. Agents can compare against local versions to che
 | signup | 2.0.4 | 2026-12-11 |
 | site-architecture | 2.1.3 | 2026-11-09 |
 | sms | 1.1.5 | 2026-12-09 |
-| social | 2.7.1 | 2026-12-11 |
+| social | 2.7.2 | 2026-12-17 |
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.64 (2026-12-17)
+
+- **link-building** (1.1.0 → 1.1.1), **reverse-engineer-marketing** (1.2.2 → 1.2.3), **social** (2.7.1 → 2.7.2): 28 relative links to `tools/` are now absolute GitHub URLs, like the ones #581 converted, so they work after `npx skills add` installs a single skill.
 
 ### 2.14.63 (2026-12-14)
 

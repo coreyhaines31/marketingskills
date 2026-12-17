@@ -177,7 +177,7 @@ LinkedIn and X don't expose useful public APIs, but a browser session can read t
 **Account risk.** Reading LinkedIn or X through the user's logged-in personal account can get that account restricted. LinkedIn's terms prohibit automated access, and restriction can follow from browsing alone, not just posting. Before you browse logged in, tell the user this and let them decide. Then:
 - Prefer public pages, official APIs, or listening tools over a logged-in session.
 - Keep volume low: a few target pages a day at human pace, the user's own account, at their own risk.
-- Never use fake accounts, borrowed cookies, or scraped LinkedIn profiles (the same rule as in [tools/REGISTRY.md](../../../tools/REGISTRY.md)).
+- Never use fake accounts, borrowed cookies, or scraped LinkedIn profiles (the same rule as in [tools/REGISTRY.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md)).
 - Never automate posting, commenting, or reacting (see step 5).
 
 **Browser workflow:**
@@ -209,7 +209,7 @@ LinkedIn and X don't expose useful public APIs, but a browser session can read t
 |----------|-------|
 | LinkedIn | Sales Navigator (saved searches), Taplio (engagement) |
 | X | TweetDeck/X Pro (saved columns), Typefully, Taplio, Tweet Hunter |
-| Web + Reddit mentions | MentionDrop (mention alerts, MCP; [guide](../../../tools/integrations/mentiondrop.md)) |
+| Web + Reddit mentions | MentionDrop (mention alerts, MCP; [guide](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/mentiondrop.md)) |
 
 **X through Grok.** Grok-based agents (Grok Bot, or your own agent on xAI's API, which offers X search as a tool) can search and read X directly, with no browser session. Check xAI's current docs for the tool name, limits, and pricing. Uses that fit the loops in this skill:
 
