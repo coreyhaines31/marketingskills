@@ -2,6 +2,20 @@
   "_comment": "Canonical partner registry — single source of truth. Fill one object per partner from their onboarding packet, then run `node scripts/sync-partners.mjs` to regenerate the README Partners section and the Verified Partners table in tools/REGISTRY.md. The marketing-skills.com site fetches this file directly (raw GitHub). Deactivate a lapsed partner with active:false (keeps history, removes it everywhere).",
   "partners": [
     {
+      "id": "adplug",
+      "name": "AdPlug",
+      "url": "https://adplug.app",
+      "category": "Paid ads management",
+      "categoryShort": "Paid ads management",
+      "tier": "category-partner",
+      "tagline": "Hosted MCP server for ad platforms",
+      "blurb": "Hosted MCP server that connects Google Ads, Meta Ads, LinkedIn Ads, Microsoft Ads, Reddit Ads and Google Merchant Center to Claude, ChatGPT and other MCP clients. Agents read reports and make the changes a user approves from a preview.",
+      "logoUrl": "/logos/adplug.png",
+      "integration": "tools/integrations/adplug.md",
+      "active": true,
+      "noRef": true
+    },
+    {
       "id": "converly",
       "name": "Converly",
       "url": "https://converly.io",
