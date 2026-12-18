@@ -44,7 +44,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | pricing | 2.1.8 | 2026-12-06 |
 | product-marketing | 2.4.0 | 2026-12-11 |
 | programmatic-seo | 2.1.3 | 2026-11-09 |
-| prospecting | 1.9.0 | 2026-12-09 |
+| prospecting | 1.9.1 | 2026-12-18 |
 | public-relations | 1.3.2 | 2026-12-09 |
 | referrals | 2.2.8 | 2026-12-11 |
 | reverse-engineer-marketing | 1.2.2 | 2026-12-11 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.65 (2026-12-18)
+
+- **prospecting** (1.9.0 → 1.9.1): align the compliance guardrail with Phase 3, the quality check, and `references/sourcing-and-enrichment.md`: skip role addresses (info@, hello@, contact@) unless they're approved for a specific campaign or a Local SMB publishes one as its main contact (#1227).
 
 ### 2.14.64 (2026-12-17)
 
