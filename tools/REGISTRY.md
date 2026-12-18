@@ -228,7 +228,7 @@ Search engine optimization tools for keyword research, rank tracking, and site a
 | **ahrefs** | Backlink analysis, content research | MCP available |
 | **dataforseo** | SERP tracking, backlinks, on-page audits | Comprehensive API |
 | **goanyapi** | SERP + keyword + backlink + Google Ads transparency from one key | Credit-based, MCP available |
-| **[tenured](integrations/tenured.md)** | Dated, quote-verified SEO/AEO and growth playbooks from working practitioners | Free hosted OAuth MCP + REST API |
+| **[tenured](integrations/tenured.md)** | Dated, quote-verified SEO/AEO and growth playbooks from working practitioners | Free hosted OAuth MCP + API |
 | **keywords-everywhere** | Quick keyword research, traffic estimates | Credit-based |
 | **rankparse** | Cheap, agent-friendly backlinks + domain data | Credit-based, MCP available |
 | **searchapi** | The live Google SERP (web, News, Shopping, Trends and more) as JSON, by country, language, city and device | API + hosted MCP + CLI; per-search billing; also Bing, YouTube, Amazon and 100+ engines |

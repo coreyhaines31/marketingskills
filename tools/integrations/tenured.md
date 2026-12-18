@@ -1,20 +1,20 @@
 # Tenured
 
-Remote MCP server and REST API serving dated, quote-verified practitioner playbooks across marketing, SEO/AEO, copywriting, landing pages, paid ads, lifecycle email, sales, product, design, and engineering.
+Free MCP server and API giving AI agents dated, quote-verified practitioner playbooks across marketing, SEO/AEO, copywriting, landing pages, paid ads, lifecycle email, sales, product, design, and engineering.
 
 ## Capabilities
 
 | Integration | Available | Notes |
 |-------------|-----------|-------|
-| API | ✓ | Read-only REST endpoints for catalog, search, and lesson lookup (`/v1/*`) |
+| API | ✓ | Read-only HTTP API endpoints for catalog, search, and lesson lookup (`/v1/*`) |
 | MCP | ✓ | Streamable HTTP remote server at `https://asktenured.com/mcp` |
-| CLI | - | Use REST API or MCP directly |
+| CLI | - | Use the API or MCP directly |
 | SDK | - | Standard HTTP / MCP clients |
 
 ## Authentication
 
 - **MCP**: OAuth 2.1 (PKCE) via `https://asktenured.com/mcp`, or optional Bearer API key header (`Authorization: Bearer {TENURED_API_KEY}`)
-- **REST API**: API key in `Authorization: Bearer {TENURED_API_KEY}` header (public catalog endpoint `/v1/courses` requires no authentication)
+- **API**: API key in `Authorization: Bearer {TENURED_API_KEY}` header (public catalog endpoint `/v1/courses` requires no authentication)
 - **Get key**: Request a free key at [asktenured.com](https://asktenured.com/#access) and store it in `TENURED_API_KEY` (never commit keys to the repo)
 
 ## MCP Setup
