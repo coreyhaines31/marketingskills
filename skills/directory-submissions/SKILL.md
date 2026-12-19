@@ -2,7 +2,7 @@
 name: directory-submissions
 description: "When the user wants to list a product in startup, SaaS, AI, MCP, and review directories, or asks which directories are worth it or whether listings are working: Product Hunt, G2, Capterra, AlternativeTo, MCP registries, awesome lists, and a submission tracker. For the broader launch, see launch. For other link building, see link-building."
 metadata:
-  version: 2.2.3
+  version: 2.2.4
 ---
 
 # Directory Submissions
@@ -107,6 +107,8 @@ Full catalog in `references/directory-list.md`. Summary:
 **Indie launch sites:** many show high DR with almost no organic traffic, because their DR comes from badge-swap rings, and the free dofollow link often lasts only while you display their badge. They're worth an afternoon, not a strategy. Use the exact domains in the reference; some have lookalike `.com` domains for sale.
 
 **Triage rule:** Only submit where the product is a genuine fit. Forcing a listing into the wrong category burns the first-submission advantage and gets rejected by moderators.
+
+For directories that support agent-assisted submissions, compare the [directory submission options in the tools registry](../../tools/REGISTRY.md#directory-submissions) alongside the tier catalog.
 
 ### Step 3: Prepare asset variations
 

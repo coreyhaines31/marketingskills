@@ -185,6 +185,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | demio | Webinar | ✓ | - | [✓](clis/demio.js) | - | [demio.md](integrations/demio.md) |
 | ◆ livestorm | Webinar | ✓ | ✓ | [✓](clis/livestorm.js) | - | [livestorm.md](integrations/livestorm.md) |
 | attendir | Event Promotion | ✓ | ✓ | - | - | [attendir.md](integrations/attendir.md) |
+| telltheai | Directory Submissions | ✓ | ✓ | - | - | [telltheai.md](integrations/telltheai.md) |
 | agent-press-wire | Press Release Distribution | ✓ | ✓ | - | - | [agent-press-wire.md](integrations/agent-press-wire.md) |
 | shopify | Commerce | ✓ | - | ✓ | ✓ | [shopify.md](integrations/shopify.md) |
 | wordpress | CMS | ✓ | - | ✓ | ✓ | [wordpress.md](integrations/wordpress.md) |
@@ -238,6 +239,14 @@ Search engine optimization tools for keyword research, rank tracking, and site a
 | **wecookflow** | Guest post prices for the same sites across link marketplaces, site search by DR, traffic and price | Hosted MCP, free tier, OAuth optional |
 
 **Choosing**: Google Search Console is free and is the only source of Google's own data for your site. Manifold MCP fits when you need SEO, AEO, social, and local data through one hosted MCP server without individual platform accounts. Semrush and Ahrefs fit competitive research. DataForSEO fits programmatic SERP data. Keywords Everywhere fits quick keyword lookups. RankParse fits agent workflows where per-call cost matters (backlinks, domain authority, tech stack).
+
+### Directory Submissions
+
+| Option | Fits | Notes |
+|--------|------|-------|
+| **Direct submission** | A directory already selected from the [catalog](../skills/directory-submissions/references/directory-list.md) | Follow the directory’s own submission docs or form |
+| **[SaaSCity](integrations/saascity.md)** | Finding and filtering startup directories and verifying backlinks | Keyless MCP, CLI, and dataset |
+| **[TellTheAI](integrations/telltheai.md)** | Preparing a free listing in the TellTheAI directory | One HTTP request returns a private review link for the owner |
 
 ### CRM
 
@@ -793,6 +802,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **rankparse** - Backlinks, domain authority, tech stack, and on-page metadata
 - **the-seo-agent** - Site audits, Search Console opportunities, keyword research, drafts, and CMS publishing (OAuth)
 - **saascity** - Launch-readiness audits, startup directory filtering, and directory backlink checks (no key)
+- **telltheai** - Directory search and business listing workflows (OAuth for MCP account tools)
 - **wecookflow** - Guest post prices across link marketplaces and guest post site search (OAuth optional)
 - **searchapi** - Google, Bing, YouTube and Amazon result pages as structured JSON (OAuth or token)
 - **omnia** - AI visibility, competitor mentions, and citation data (OAuth)
