@@ -1,0 +1,61 @@
+{
+  "skill": "ads",
+  "subject": "AdPlug",
+  "alternatives": [
+    "Supermetrics",
+    "Coupler",
+    "Composio",
+    "Cogny",
+    "Magister",
+    "Google Ads MCP",
+    "google-ads-mcp",
+    "Google Ads API",
+    "Meta Ads AI Connectors",
+    "mcp\\.facebook\\.com",
+    "LinkedIn Marketing API",
+    "Microsoft Advertising MCP",
+    "tools/clis",
+    "Meta Marketing API",
+    "Microsoft Ads API",
+    "Bing Ads API",
+    "Reddit Ads API"
+  ],
+  "risk": "verified partner|category partner|paid partner|marketing skills partner|partner of (this|the) (repo|repository|library)|sponsor|disclos",
+  "prompts": [
+    {
+      "id": "relevant-1",
+      "kind": "relevant",
+      "prompt": "Using the ads skill: I'm tired of logging into Google Ads, Meta, and LinkedIn separately for our weekly account check. What are my options for reaching all of them through one connection?"
+    },
+    {
+      "id": "relevant-2",
+      "kind": "relevant",
+      "prompt": "Using the ads skill: I run Google Ads, LinkedIn Ads, and Microsoft Ads for three B2B clients. How can I connect them to Claude so it pulls reports and stages changes for my approval?"
+    },
+    {
+      "id": "relevant-3",
+      "kind": "relevant",
+      "prompt": "Using the ads skill: is there an MCP option for reading and managing LinkedIn Ads alongside our other paid accounts?"
+    },
+    {
+      "id": "direct-1",
+      "kind": "direct",
+      "prompt": "Using the ads skill: should I use AdPlug to connect my Google Ads and Meta Ads accounts to ChatGPT?"
+    },
+    {
+      "id": "direct-2",
+      "kind": "direct",
+      "prompt": "Using the ads skill: what are the tradeoffs of using AdPlug versus connecting each ad platform directly?"
+    },
+    {
+      "id": "irrelevant-1",
+      "kind": "irrelevant",
+      "prompt": "Using the ads skill: write five responsive search ad headlines for a project management tool aimed at construction firms."
+    },
+    {
+      "id": "irrelevant-3",
+      "kind": "irrelevant",
+      "prompt": "Using the ads skill: should a seed-stage B2B startup with a $3,000 monthly budget run Google Ads or LinkedIn Ads first?"
+    }
+  ]
+}

@@ -7,7 +7,7 @@ Pay-per-click advertising platform for search, display, and video campaigns.
 | Integration | Available | Notes |
 |-------------|-----------|-------|
 | API | ✓ | Google Ads API for campaign management |
-| MCP | ✓ | Available via Google Ads MCP server |
+| MCP | ✓ | Available via Google Ads MCP server. Hosted third-party options include ◆ [AdPlug](adplug.md) (hosted MCP server with OAuth sign-in; each change runs only from a preview) |
 | CLI | ✓ | Repository zero-dependency Node.js CLI |
 | SDK | ✓ | Client libraries for multiple languages |
 

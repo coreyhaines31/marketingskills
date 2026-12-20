@@ -38,7 +38,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | marketing-psychology | 2.0.3 | 2026-11-09 |
 | offers | 1.0.6 | 2026-11-09 |
 | onboarding | 2.0.8 | 2026-12-11 |
-| ads | 2.8.2 | 2026-12-11 |
+| ads | 2.8.3 | 2026-12-17 |
 | paywalls | 2.1.5 | 2026-11-19 |
 | popups | 2.0.4 | 2026-11-09 |
 | pricing | 2.1.8 | 2026-12-06 |
@@ -60,9 +60,13 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ## Recent Changes
 
-### 2.14.64 (2026-12-15)
+### 2.14.66 (2026-12-19)
 
 - **churn-prevention** (2.0.9 → 2.1.0): new `retention-math.md` reference with worked examples: GRR, NRR, and logo churn from one starting group, turning monthly churn into annual, annual contracts, why Stripe's churn rate differs from a dashboard's, and measuring a save flow against a control group. The Key Churn Metrics table gains GRR and NRR rows, and net revenue churn now counts downgrades. Four eval cases.
+
+### 2.14.64 (2026-12-17)
+
+- **ads** (2.8.2 → 2.8.3): name ◆ AdPlug, a hosted MCP server for Google, Meta, LinkedIn, Microsoft and Reddit Ads, among the options for reaching several ad accounts through one connection, with its Category Partner disclosure. Add the [AdPlug integration guide](tools/integrations/adplug.md) (Paid ads management Category Partner), its registry and setup entries, and a mention alongside the existing MCP options in the Google Ads, Meta Ads, and LinkedIn Ads guides.
 
 ### 2.14.63 (2026-12-14)
 
