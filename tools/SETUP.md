@@ -12,7 +12,7 @@ For a repository CLI, confirm the checkout path, then run `node --version` and c
 
 Ask which tools the user wants to connect and which account/property and environment (sandbox or production) to use. Work on one chosen tool at a time. Do not create applications, request unrelated scopes, or configure all tools by default.
 
-For SEO, search, social, or company data, options include direct providers in the [registry](REGISTRY.md), [AISA](aisa/README.md), and manual exports. [Composio](composio/README.md) is another option for connecting supported SaaS accounts. Choose based on the required operation, existing access, and cost; partner status does not select the provider.
+For SEO, search, social, or company data, options include direct providers in the [registry](REGISTRY.md), [AISA](aisa/README.md), and manual exports. [Composio](composio/README.md) is another option for connecting supported SaaS accounts. For paid ad accounts, options include each platform's own API, CLI, or MCP server, reporting connectors, and hosted multi-platform MCP servers listed in the [registry](REGISTRY.md#advertising). Choose based on the required operation, existing access, and cost; partner status does not select the provider.
 
 Keep each setup message to 3–5 lines: one action, why it is needed, the official link, and what nonsensitive confirmation to return. Wait for the user after app creation, permission approval, token generation, redirect setup, or account selection. Reuse completed steps and existing authorization. Never ask them to return a token, client secret, refresh token, or private key.
 
@@ -41,6 +41,7 @@ Build a template with only the chosen tool's variables from the table below. Use
 | GA4 | `GA4_ACCESS_TOKEN` | OAuth access token; numeric property ID is passed separately |
 | Stripe | `STRIPE_API_KEY` for the HTTP example below | Restricted server-side key with permission to read customers; use a sandbox first |
 | ◆ AISA | `AISA_API_KEY` for a Bearer-key connection; none for MCP browser OAuth | Keep client-managed OAuth tokens in the client; account access and billing belong to the selected credential |
+| ◆ AdPlug | None for MCP browser OAuth. Clients without OAuth use a personal server URL from the AdPlug dashboard, kept in a secret manager | Each ad platform is connected on AdPlug's Connections page with that platform's own sign-in. The client holds only the AdPlug sign-in |
 
 Refresh tokens and app secrets belong in the user's secret manager for the selected OAuth flow. The repository CLIs consume access tokens and do not refresh them automatically. Do not put refresh tokens into an access-token variable. The `.env.marketing` file is data: use Node's environment loader or client configuration, not shell `source`/`eval`.
 
@@ -83,6 +84,13 @@ Refresh tokens and app secrets belong in the user's secret manager for the selec
 3. Complete client-managed OAuth, or supply `AISA_API_KEY` through the client's secret/environment configuration for a key-based connection. There is no `tools/clis/aisa.js`; a remote MCP connection does not require installing a CLI.
 4. Verify with the free protected check below. Before any paid data lookup, confirm its scope, pricing, and sufficient budget authorization using the [integration guide](integrations/aisa.md#run-a-lookup-with-a-budget).
 
+### AdPlug
+
+1. AdPlug is a [◆ Verified Partner](REGISTRY.md#verified-partners); that status does not change provider selection. It is a hosted MCP server for Google Ads, Meta Ads, LinkedIn Ads, Microsoft Ads, Reddit Ads and Google Merchant Center (see [REGISTRY.md](REGISTRY.md#advertising) for the direct and other hosted options).
+2. The user creates an AdPlug account and connects each ad platform at https://adplug.app/dashboard/connections with that platform's own sign-in. An agent can't complete those sign-ins, so hand the user the link.
+3. Add `https://api.adplug.app/mcp` (every connected ad platform) or one platform's URL from the [integration guide](integrations/adplug.md#server-urls) to the client, then complete client-managed OAuth. There is no `tools/clis/adplug.js`.
+4. Verify with the read-only check below before proposing any change.
+
 ## 5. Test a Small Read and Inspect the Response
 
 Run from the repository root after the user authorizes the selected account read. These Node `--env-file` examples require Node 20.6+. With client-managed environment variables, omit `--env-file=.env.marketing`. Substitute the confirmed GA4 property ID.
@@ -113,6 +121,8 @@ node --env-file=.env.marketing -e '
 ```
 
 For AISA MCP, inspect the connected client's tool list and call its free `account` tool. If `account` is unavailable and the client exposes the legacy `use` interface, invoke the documented `account` operation with `operation_id: "account"` and any other required fields from that schema. Confirm successful authentication and the intended account locally. Report connection status and redact account details and identifiers. With an already authenticated CLI, `aisa balance` verifies that CLI session. Complete the free protected check before reporting that setup succeeded. Paid lookups require authorization for their scope and spend.
+
+For AdPlug MCP, call `adplug_get_status`: it reports which ad platforms are connected, the plan and write access, and gives the Connections link for any that aren't. Then run one account list (for example `google_ads_list_accounts`) and confirm the intended account with the user. Before any change, call that platform's preview tool and show the user the result. Never call an execute tool or `microsoft_ads_bulk_upload` during setup.
 
 Check both process status **and** provider response. Some older CLIs can exit zero with an error payload. Record account/property, environment, operation, and outcome without secrets or customer data. Empty results can be a valid connection; they do not prove a broken account or permission to write.
 
