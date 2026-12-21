@@ -146,6 +146,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | scrapecreators | Competitive Intelligence | ✓ | ✓ | ✓ | - | [scrapecreators.md](integrations/scrapecreators.md) |
 | adspy | Competitive Intelligence | ✓ | ✓ | - | - | [adspy.md](integrations/adspy.md) |
 | getyoutubetranscript | Competitive Intelligence | ✓ | ✓ | ✓ | - | [getyoutubetranscript.md](integrations/getyoutubetranscript.md) |
+| transcriptfetch | Competitive Intelligence | ✓ | ✓ | - | ✓ | [transcriptfetch.md](integrations/transcriptfetch.md) |
 | tapline | Competitive Intelligence | ✓ | ✓ | [✓](clis/tapline.js) | - | [tapline.md](integrations/tapline.md) |
 | scrapewhale | Competitive Intelligence | ✓ | ✓ | - | - | [scrapewhale.md](integrations/scrapewhale.md) |
 | signalshelf | Competitive Intelligence | ✓ | ✓ | - | - | [signalshelf.md](integrations/signalshelf.md) |
@@ -597,6 +598,7 @@ Traffic analytics, competitor benchmarking, and market research.
 | **calven** | A company's approved positioning, messaging, ICP, personas, battlecards and win/loss | MCP only (OAuth); reads the workspace, no web search |
 | **adspy** | Public Meta and Google ads with stored creative analysis; brands' organic TikTok, YouTube and Instagram posts | MCP (REST API on Enterprise); credit-based reports; no spend or ROAS data |
 | **getyoutubetranscript** | YouTube transcripts, video and channel search, a channel's or playlist's full video list | API + MCP + CLI; credit-based; YouTube only, captions not speech-to-text |
+| **transcriptfetch** | YouTube, TikTok and Instagram transcripts, audio and video file transcripts, YouTube search and channel lists, new-video monitors | API + MCP + SDK; credit-based; transcribes the audio when a video has no captions |
 | **tapline** | A public YouTube video's replay heatmap (most-replayed moments) | API + MCP + CLI; credit-based; for videos you don't own (YouTube Studio covers your own) |
 | **scrapewhale** | Traffic estimates, SEO metrics, Meta and Google ad libraries, social profiles, Google results and AI Overviews for a brand from one key | API + MCP; credit-based; not for LinkedIn, Maps or people data |
 | **signalshelf** | Public reviews and news about a product or competitor (App Store, Google Play, Trustpilot, Amazon ratings, Google News) | API + MCP; credit-based; Trustpilot review text only for companies with review widgets; not for LinkedIn, Google Maps, or people data |
@@ -852,6 +854,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **scrapecreators** - Public social posts and ad libraries
 - **adspy** - Meta and Google ad research and organic social posts
 - **getyoutubetranscript** - YouTube transcripts, search and channel video lists
+- **transcriptfetch** - YouTube, TikTok, Instagram and media file transcripts, with speech-to-text when there are no captions
 - **tapline** - YouTube replay heatmaps
 - **scrapewhale** - Brand traffic, domain authority, ad libraries, and public social profiles (OAuth)
 - **signalshelf** - Public app store, Trustpilot, and news data
