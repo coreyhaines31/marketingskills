@@ -61,6 +61,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | ahrefs | SEO | ✓ | ✓ | [✓](clis/ahrefs.js) | - | [ahrefs.md](integrations/ahrefs.md) |
 | dataforseo | SEO | ✓ | - | [✓](clis/dataforseo.js) | ✓ | [dataforseo.md](integrations/dataforseo.md) |
 | seomator | SEO | - | ✓ | ✓ | ✓ | [seomator.md](integrations/seomator.md) |
+| searchviu-seo-geo | SEO | - | ✓ | - | - | [searchviu-seo-geo.md](integrations/searchviu-seo-geo.md) |
 | app-store-connect-cli | App Store | - | - | ✓ | - | [app-store-connect-cli.md](integrations/app-store-connect-cli.md) |
 | asoscan | ASO | ✓ | ✓ | - | - | [asoscan.md](integrations/asoscan.md) |
 | dataxapi | Social Data | ✓ | ✓ | ✓ | ✓ | [dataxapi.md](integrations/dataxapi.md) |
@@ -233,6 +234,7 @@ Search engine optimization tools for keyword research, rank tracking, and site a
 | **rankparse** | Cheap, agent-friendly backlinks + domain data | Credit-based, MCP available |
 | **searchapi** | The live Google SERP (web, News, Shopping, Trends and more) as JSON, by country, language, city and device | API + hosted MCP + CLI; per-search billing; also Bing, YouTube, Amazon and 100+ engines |
 | **[seomator](integrations/seomator.md)** | A local, repeatable technical audit an agent or CI job can run | Open source, free, CLI + local MCP; no search-traffic data |
+| **[searchviu-seo-geo](integrations/searchviu-seo-geo.md)** | Matching a traffic or ranking change to Google, Bing and AI-search updates since 2003 | Free remote MCP, no sign-in; open JSON feeds; no data about your own site |
 | **the-seo-agent** | Audits, Search Console opportunities, and keyword data in one workflow that ends in a CMS post or GitHub pull request | MCP (OAuth 2.1), REST API, GitHub Action; publishing needs user confirmation |
 | **saascity** | Filtering startup and AI directories by Ahrefs DR, link type, and price, and checking a live directory backlink | Keyless MCP + CLI + dataset; also lists projects on SaaSCity's own directory |
 | **wecookflow** | Guest post prices for the same sites across link marketplaces, site search by DR, traffic and price | Hosted MCP, free tier, OAuth optional |
@@ -787,6 +789,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **semrush** - Keyword, domain, and backlink research (OAuth or API key)
 - **ahrefs** - Backlink, keyword, and site research
 - **seomator** - Local SEO audit engine over stdio (open source)
+- **searchviu-seo-geo** - Timeline of Google, Bing and AI-search updates since 2003 (remote MCP at `https://mcp.searchviu.com/mcp`, no sign-in)
 - **asoscan** - App Store and Google Play keywords, rank tracking, competitors, and reviews (OAuth)
 - **dataxapi** - Public market data on 21 platforms: posts, comments, hot lists, keyword indexes, creator marketplaces (API key or OAuth)
 - **goanyapi** - SEO, keyword, backlink, traffic, and Google Ads data on prepaid credits
