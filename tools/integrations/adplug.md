@@ -233,9 +233,9 @@ Report platforms side by side, each with its attribution window, never summing c
 ## Guardrails
 
 - **A preview before each change.** Every platform has a preview tool, which shows a change without making it, and an execute tool, which applies it. Claude and ChatGPT ask before running a change tool unless the user has set it to always allow.
-- **Paused by default.** New Google Ads, Microsoft Ads and Reddit Ads campaigns start paused unless the user asks for them live. Meta Ads campaigns, ad sets and ads always start paused, and automated rules start switched off. LinkedIn Ads campaign groups, ad sets and ads are created as drafts.
+- **Paused by default.** New Google Ads, Microsoft Ads and Reddit Ads campaigns start paused unless the user asks for them live. Meta Ads campaigns, ad sets and ads always start paused, and automated rules start switched off. LinkedIn Ads campaign groups, ad sets and ads are created as drafts unless the user asks for another status.
 - **View only per teammate.** On Max and Agency, a team owner sets each teammate to View only or Can edit for each platform. View only hides the change tools from that person and refuses any change.
-- **A log of account calls.** Every tool call that reads or changes an account is logged with the user, tool, platform and time, plus the ad account when the call names one.
+- **A log of account calls.** Every tool call that reads or changes an account is logged with the user, tool, platform and time.
 - **The platform's own change history.** Changes run as the user's own platform login, so Google Ads, Microsoft Ads and Meta Ads show that login in their change history.
 
 ## Notes for Agents
