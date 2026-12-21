@@ -7,7 +7,7 @@ Advertising platform for Facebook, Instagram, Messenger, and Audience Network.
 | Integration | Available | Notes |
 |-------------|-----------|-------|
 | API | ✓ | Marketing API for campaigns, audiences, reporting |
-| MCP | ✓ | Official remote server at `mcp.facebook.com/ads` (Meta Ads AI Connectors), open beta since 2026-04-29, read and write; see [Official MCP server](#official-mcp-server) |
+| MCP | ✓ | Official remote server at `mcp.facebook.com/ads` (Meta Ads AI Connectors), open beta since 2026-04-29, read and write; see [Official MCP server](#official-mcp-server). Hosted third-party options include ◆ [AdPlug](adplug.md) (hosted MCP server with OAuth sign-in; a preview before each change) |
 | CLI | - | Not available |
 | SDK | ✓ | Official SDKs for Python, PHP, Node.js |
 

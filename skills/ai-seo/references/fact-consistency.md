@@ -4,6 +4,18 @@
 
 It is also how you build the first claims ledger, the list the claim-drift loop in **marketing-loops** checks each product change against.
 
+## Contents
+- [When to run it](#when-to-run-it)
+- [1. Pick the facts](#1-pick-the-facts)
+- [2. List every surface that states them](#2-list-every-surface-that-states-them)
+- [3. Quote, don't paraphrase](#3-quote-dont-paraphrase)
+- [4. Compare and classify](#4-compare-and-classify)
+- [5. Name a source of truth and an owner](#5-name-a-source-of-truth-and-an-owner)
+- [6. Ask your own AI surfaces](#6-ask-your-own-ai-surfaces)
+- [7. Fix in order](#7-fix-in-order)
+- [Report](#report)
+- [Example](#example)
+
 ## When to run it
 
 - Before the first answer-accuracy audit, so its fixes don't fight each other

@@ -2,6 +2,16 @@
 
 Reference for choosing, modeling, and implementing a headless CMS for marketing content.
 
+## Contents
+- [When to Use This Reference](#when-to-use-this-reference)
+- [Headless vs Traditional CMS](#headless-vs-traditional-cms)
+- [Content Modeling for Marketing](#content-modeling-for-marketing)
+- [Editorial Workflows](#editorial-workflows)
+- [Platform Comparison](#platform-comparison)
+- [Integration with Marketing Skills](#integration-with-marketing-skills)
+- [Implementation Checklist](#implementation-checklist)
+- [Relevant Integration Guides](#relevant-integration-guides)
+
 ## When to Use This Reference
 
 Use this when selecting a CMS for a new project, designing content models for marketing sites, setting up editorial workflows, or connecting CMS content to programmatic pages.

@@ -2,7 +2,7 @@
 name: analytics
 description: "When the user wants to set up or audit analytics, or asks whether a metric or number is calculated right, what to track, or how to name events: tracking plans, GA4, GTM, Mixpanel, PostHog, UTMs. Rate metrics divide matching closed windows, never full-period spend by partial-period results. For conversions in ad platforms, see conversion-tracking. For attribution or platforms that over-claim, see attribution. For tests, see ab-testing."
 metadata:
-  version: 2.3.1
+  version: 2.3.2
 ---
 
 # Analytics Tracking
@@ -312,6 +312,8 @@ Include source, cohort dates, follow-up window, visitors, buyers, conversion rat
 - [ ] Works across browsers and mobile
 - [ ] Conversions recorded correctly
 - [ ] No PII leaking
+
+**If any check fails, go back before delivering:** fix the tag, trigger, or data-layer push (Common Issues below lists where to look), then return to Testing Tools and retest the event in GTM Preview Mode and GA4 DebugView. Rerun the whole checklist after the fix, since a trigger change can create duplicates elsewhere. If an event name or property doesn't match the tracking plan, correct it against Event Naming Conventions first. Don't publish the container or hand over the plan with a failing box; list any check you couldn't run as unverified.
 
 ### Common Issues
 

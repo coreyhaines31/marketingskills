@@ -4,6 +4,14 @@ This doc maps every marketing-skill and every relevant MCP/API integration to th
 
 > **Note on scope.** Skills below live in this `marketingskills` repo. A few references point to optional tools from adjacent Claude Code marketplaces (e.g., `vercel:agent-browser`, `compound-engineering:diagram-maker`) — substitute equivalents if not installed. When a plan references a skill or tool that isn't available, fall back to the underlying tactic and call it out in Section 13's open decisions.
 
+## Contents
+- [The thesis](#the-thesis)
+- [Marketing skills mapped to AARRR](#marketing-skills-mapped-to-aarrr)
+- [MCPs and APIs mapped to AARRR](#mcps-and-apis-mapped-to-aarrr)
+- [Capability unlocks by funding stage](#capability-unlocks-by-funding-stage)
+- [The concrete-example test](#the-concrete-example-test)
+- [When the stack doesn't apply (yet)](#when-the-stack-doesnt-apply-yet)
+
 ## The thesis
 
 A small team + fCMO + agentic tooling = output of a 15–20-person traditional marketing org. The skills + MCPs encode workflows that previously required dedicated headcount per channel.

@@ -2,7 +2,7 @@
 name: onboarding
 description: "When the user wants better onboarding and activation, or asks why new users don't stick or what the first session should do: first-run experience, aha moments, checklists, empty states, time to value. For the signup flow itself, see signup. For onboarding emails, see emails."
 metadata:
-  version: 2.0.7
+  version: 2.0.8
 ---
 
 # Onboarding CRO
@@ -221,6 +221,8 @@ For each issue: Finding → Impact → Recommendation → Priority
 - Empty state copy
 - Email sequence triggers
 - Metrics plan
+
+**Check before delivering:** name the activation event with its cohort and observation windows. If activation is undefined, or rests on a correlation from immature cohorts, return to Defining Activation and Find Your Aha Moment before recommending flow changes. Then confirm every checklist item, empty state, and prompt leads toward that event (if not, return to Onboarding Flow Design), and that the metrics plan reports activation rate and time to activation by cohort (if not, return to Measurement).
 
 ---
 

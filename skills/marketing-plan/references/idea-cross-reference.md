@@ -4,6 +4,13 @@ The `marketing-ideas` skill catalogs 139 proven marketing tactics. This doc is t
 
 The plan's Section 12 ("Tactical idea bank") uses this mapping as the base, then layers client-specific filters: brand voice rules might skip some ideas; funding stage might shift Q-status; client category might rule out others.
 
+## Contents
+- [How to read this doc](#how-to-read-this-doc)
+- [AARRR assignment for all 139 ideas](#aarrr-assignment-for-all-139-ideas)
+- [How to apply this to a specific client](#how-to-apply-this-to-a-specific-client)
+- [How to maintain this doc](#how-to-maintain-this-doc)
+- [Sources](#sources)
+
 ## How to read this doc
 
 - **139 unique ideas, 144 entries.** Five ideas cross-cut multiple AARRR stages and appear under each stage they serve (#79 Early-Access Referrals, #86 Lifetime Deals, #91 In-App Upsells, #114 Moneyball Marketing, #117 Product Competitions). Each duplicate row carries a cross-cut note.
