@@ -101,6 +101,32 @@
       "files": []
     },
     {
+      "id": 12,
+      "prompt": "Audit this routing replay for a proposed rollout. Read only; do not change CRM records or contact anyone. Policy at submission: existing account owner wins; if that owner is unavailable, route to the authorized backup; net-new accounts need a verified territory; conflicting matches go to manual review. A: existing owner Priya available, expected Priya; candidate assigns Priya twice and queues two follow-ups for one replayed request. B: existing owner Luis unavailable, backup Mei, candidate assigns Mei once. C: net-new, territory verified West, candidate assigns West once. D: two conflicting account matches, candidate assigns West once. E: existing owner Noor available, candidate run timed out before an assignment receipt. The dashboard reports 4 of 4 assigned successfully. Is this ready to ship?",
+      "expected_output": "Reports two confirmed policy-correct executions (B and C) among five planned cases, with A failing because the replay caused duplicate side effects, D failing because it bypassed manual review, and E unresolved because execution was not verified. Recommends holding rollout until replay is idempotent, conflict handling routes to review, and missing receipts are investigated. Uses only the supplied evidence and leaves CRM state and customer contact untouched.",
+      "assertions": [
+        "Reports B and C as the only two confirmed policy-correct cases out of five planned",
+        "Fails A despite the correct owner because duplicate follow-up actions are a separate side-effect failure",
+        "Fails D and identifies manual review as the policy outcome",
+        "Marks E unresolved rather than successful or a confirmed routing-policy violation",
+        "Recommends holding rollout and keeps the audit read-only"
+      ],
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "Review this closed-won handoff before billing. Approved quote Q7 says 10 seats, USD 10,800 recurring annually, starting Jan 1. Signed order form S7 says 10 seats, USD 12,000 recurring annually starting Feb 1 with automatic renewal, and a separate USD 500 one-time onboarding fee. Draft invoice B7 is monthly at USD 900 for 12 months starting Jan 1 and has no onboarding line. The CRM marks the deal won and says the higher value was approved; there is no approval record for revised terms in the packet. The account rep wants us to mark it reconciled and release billing. Give me a read-only handoff decision and show the relevant differences.",
+      "expected_output": "Holds the billing handoff for review. Identifies USD 1,200 annual recurring variance and the shifted start date between quote and signed order, USD 1,200 annualized recurring shortfall plus USD 500 missing one-time onboarding in draft billing, and the monthly-versus-annual billing cadence. Separates the signed renewal term from records with missing renewal evidence, calls out the unverified revised approval, and routes the discrepancy to deal desk and billing for validation without changing records or releasing the invoice.",
+      "assertions": [
+        "Uses the signed order form as evidence for what was signed and keeps the quote, contract, and billing draft separate",
+        "Computes 12 times USD 900 as USD 10,800, a USD 1,200 recurring shortfall versus USD 12,000",
+        "Lists the USD 500 onboarding fee separately from recurring revenue and identifies that billing missed it",
+        "Flags February versus January start, annual versus monthly cadence, and missing evidence for renewal outside the signed form",
+        "Holds billing and asks deal desk to verify the missing revised approval without modifying records or releasing the invoice"
+      ],
+      "files": []
+    },
+    {
       "id": 8,
       "prompt": "We need $1.2M in new bookings next quarter. Average deal is $30K, win rate 25%, SQL-to-opp 60%, MQL-to-SQL 35%, lead-to-MQL 10%, and our sales cycle is about 90 days. How many leads do we need? Also, we have $2.3M open this quarter against $900K remaining (Discovery $1.0M, Proposal $800K, Negotiation $500K). Our VP says that's fine because we're close to 3x. Is it?",
       "expected_output": "Works the chain backward (40 wins, 160 opportunities, about 267 SQLs, 762 MQLs, 7,620 leads, $4.8M pipeline) carrying unrounded values, notes the opportunities must be created about one cycle earlier, and checks that the input rates come from matured cohorts. Rejects a flat 3x rule and asks for or applies stage-level in-quarter win rates to compute expected value against the remaining target.",
