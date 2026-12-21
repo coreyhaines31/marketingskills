@@ -109,7 +109,7 @@ Key it on email, LinkedIn URL, and phone number so a person removed in one chann
 
 **Do-not-contact list.** Competitors, agencies, and anyone who said no go on a do-not-contact list that is checked before every upload, not only before sends. Export unsubscribes from the sending tool into it on a schedule (at least before each upload), so an opt-out in one campaign or brand reaches the next list.
 
-**Dedupe before every upload**, in this order:
+**Dedupe before validation and before every upload.** The suppression ledger in [list-sizing-and-refill.md](list-sizing-and-refill.md#suppression-ledger) runs these checks as one step, with cooldown windows per lane, so do it before spending validation credits. It covers, in this order:
 1. The sending workspace (everyone already in any campaign there)
 2. The blocklist and do-not-contact list
 3. Prior campaigns, including finished ones

@@ -12,7 +12,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | attribution | 1.2.1 | 2026-12-11 |
 | churn-prevention | 2.0.9 | 2026-12-14 |
 | co-marketing | 2.0.7 | 2026-11-19 |
-| cold-email | 2.3.2 | 2026-12-11 |
+| cold-email | 2.4.0 | 2026-12-21 |
 | community-marketing | 2.0.5 | 2026-11-09 |
 | competitor-profiling | 2.1.9 | 2026-11-19 |
 | competitors | 2.3.4 | 2026-12-14 |
@@ -44,7 +44,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | pricing | 2.1.8 | 2026-12-06 |
 | product-marketing | 2.4.0 | 2026-12-11 |
 | programmatic-seo | 2.1.3 | 2026-11-09 |
-| prospecting | 1.9.0 | 2026-12-09 |
+| prospecting | 1.10.0 | 2026-12-21 |
 | public-relations | 1.3.2 | 2026-12-09 |
 | referrals | 2.2.8 | 2026-12-11 |
 | reverse-engineer-marketing | 1.2.2 | 2026-12-11 |
@@ -59,6 +59,13 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.65 (2026-12-21)
+
+Cold outbound upgrades from 2026 benchmark data (Smartlead State of Cold Email 2026; Sales.co Data Room, checked 2026-12-21).
+
+- **cold-email** (2.3.2 → 2.4.0): write for AI inbox summaries (subject plus first 20 words read like a colleague's note), with Email 1 at 35 to 50 words and a hard cap of 75. A pre-send spam-word lint with plain swaps and casual numbers, spintax on every email, and a test send that checks brackets and merge-field fallbacks (`deliverability.md`). Line 1 quotes at least 3 words verbatim from a real signal with its URL kept; no invented compliments when there's no signal (`personalization.md`). Default sequence is now 2 to 3 steps instead of 3 to 5 (`follow-up-sequences.md`, with matching changes in `multichannel-cadence.md` and `sending-ops.md`). Name personalization in subjects becomes a per-campaign A/B test instead of a ban, at about 3 to 7 words, with hard bans kept (`subject-lines.md`). Placement and cost diagnostics: total reply rate including out-of-office, PCPL, and the Google Workspace vs Microsoft 365 reply gap (`benchmarks.md`). No-brainer done-for-you asks for Email 1, Source x ICP x Angle x Offer x CTA permutation framing tied to the four step-1 slots (`experiment-design.md`), and the new checks in the Quality Check. Evals now expect 3 to 7 word subjects.
+- **prospecting** (1.9.0 → 1.10.0): a shared suppression ledger checked before validation and upload, with never-again rules for bounces and unsubscribes, no double-queuing, 90-day same-lane and 60-day cross-lane cooldowns, and same-company warnings (`list-sizing-and-refill.md`, reconciled with the dedupe steps in `sourcing-and-enrichment.md`). A `signal_quote` column (3+ words verbatim) next to `signal_url` and `signal_date` so the cold email's first line can quote the signal (`signal-testing.md`). Rolling sprint staging (Live, Staged and validated, On deck) and one campaign per lead source or signal.
 
 ### 2.14.64 (2026-12-17)
 
