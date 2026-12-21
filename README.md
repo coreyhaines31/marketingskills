@@ -38,6 +38,20 @@ The library is free and MIT-licensed. [Verified Partners](tools/REGISTRY.md#veri
 
 <!-- The Partners block above is generated from partners.json — run `node scripts/sync-partners.mjs` after editing it. -->
 
+## Sponsors
+
+Sponsors support Marketing Skills through [GitHub Sponsors](https://github.com/sponsors/coreyhaines31). Sponsor listings are disclosed placements. They don't change what any skill recommends.
+
+<a href="https://retool.com/blog/introducing-retoolos">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/retool-logo-white.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/sponsors/retool-logo-black.png">
+    <img alt="Retool" src="assets/sponsors/retool-logo-black.png" height="32">
+  </picture>
+</a>
+
+**[RetoolOS](https://retool.com/blog/introducing-retoolos)** (Sponsor) — The enterprise runtime to deploy, govern, and share the agents and skills your team builds in Claude Code and Codex, with a personal agent for every employee.
+
 ## What are Skills?
 
 Skills are markdown files that give AI agents specialized knowledge and workflows for specific tasks. When you add these to your project, your agent can recognize when you're working on a marketing task and apply the right frameworks and best practices.
