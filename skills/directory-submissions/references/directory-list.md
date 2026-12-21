@@ -61,6 +61,7 @@ Domains verified live on 2026-10-02. Re-check before submitting (see the safety 
 | **IndieTool** | indietool.io | ~46 | — | Submit flow unverified |
 | **DiscoverLaunches** | discoverlaunches.com | ~27 | — | Free weekly launch after upvoting 3 launches and one comment; dofollow while their badge stays up, or $9 one-time |
 | **Launchator** | launchator.com | — | — | Free listing with a dofollow link, kept as long as your homepage links back to launchator.com (a site-wide footer link works). Agents can submit through its remote MCP server (`launchator.com/api/mcp`) instead of a web form. Launched 2026-10 |
+| **TinyDebuts** | [tinydebuts.com](https://tinydebuts.com/account/submit) | — | — | Indie launches and major updates. Free manual review without a badge, or instant publication after badge verification (keep badge for 30 days); both use nofollow. GitHub or email sign-in. Optional $9 one-time dofollow or $27 one-time with custom dofollow anchor and 30 days of Featured. [Placement terms](https://tinydebuts.com/terms) |
 
 ---
 
