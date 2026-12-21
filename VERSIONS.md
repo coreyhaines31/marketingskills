@@ -51,7 +51,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | revops | 2.3.0 | 2026-12-11 |
 | sales-enablement | 2.4.5 | 2026-12-14 |
 | schema | 2.0.5 | 2026-11-09 |
-| seo-audit | 2.3.1 | 2026-12-11 |
+| seo-audit | 2.3.2 | 2026-12-21 |
 | signup | 2.0.4 | 2026-12-11 |
 | site-architecture | 2.1.3 | 2026-11-09 |
 | sms | 1.1.5 | 2026-12-09 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.65 (2026-12-21)
+
+- **seo-audit** (2.3.1 → 2.3.2): when traffic dropped, ask when the drop started and compare the date with the Google Search Status Dashboard or an update timeline before attributing it. Add the Search Status Dashboard and [searchVIU SEO & GEO](tools/integrations/searchviu-seo-geo.md) to Tools Referenced, with a new integration guide and registry entries.
 
 ### 2.14.64 (2026-12-17)
 

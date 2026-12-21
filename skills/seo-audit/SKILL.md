@@ -2,7 +2,7 @@
 name: seo-audit
 description: "When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflang, or redirects is right: technical SEO, indexing, Google updates, on-page and titles, Core Web Vitals, local SEO. Start here when someone just says their SEO is bad. For pages at scale, see programmatic-seo. For structured data, see schema. For AI search, see ai-seo."
 metadata:
-  version: 2.3.1
+  version: 2.3.2
 ---
 
 # SEO Audit
@@ -42,6 +42,7 @@ Before auditing, understand:
    - Any known issues or concerns?
    - Current organic traffic level?
    - Recent changes or migrations?
+   - If traffic dropped, when did it start? Compare the date with the Google Search Status Dashboard or an update timeline (see Tools Referenced). A matching date is a candidate cause, not proof.
 
 3. **Scope**
    - Full site audit or specific pages?
@@ -184,6 +185,8 @@ Same format as above
 | Google Search Console | Google's own index, query, and crawl reports, free | Every audit. Start here |
 | Google PageSpeed Insights | Free Core Web Vitals and Lighthouse report for one URL | Checking page speed with field data |
 | Bing Webmaster Tools | Bing's index and crawl reports, free | Checking Bing, whose index ChatGPT and Copilot also draw on |
+| Google Search Status Dashboard | Google's own list of ranking updates and Search incidents with rollout dates, free | Checking whether a confirmed update or incident overlaps a traffic drop |
+| [searchVIU SEO & GEO](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/searchviu-seo-geo.md) | Free remote MCP server with a sourced timeline of Google, Bing and AI-search updates since 2003 | Matching a drop to updates from an agent, including unconfirmed volatility and Search Console reporting issues |
 | Rich Results Test | Google's schema checker, which renders JavaScript | Validating schema, including markup injected by JavaScript |
 | Schema Markup Validator | schema.org's syntax validator | Checking types Google doesn't show as rich results |
 | Screaming Frog | Desktop site crawler, free up to 500 URLs | A full crawl for broken links, redirects, and metadata |
