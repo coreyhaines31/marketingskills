@@ -22,7 +22,7 @@ Use AdPlug when an in-house marketer, PPC consultant or agency wants an agent wo
 
 - **Several platforms or clients.** `https://api.adplug.app/mcp` reaches Google Ads, Meta Ads, LinkedIn Ads, Microsoft Ads and Reddit Ads in one chat. Every plan covers unlimited ad accounts, including every client account under a Google Ads manager account (MCC) or a Microsoft Ads manager account. Google Merchant Center connects on its own URL, for the Shopping and Performance Max feeds behind Google Ads.
 - **Changes, not only reports.** An agent can make changes on Google Ads, Google Merchant Center, Meta Ads, LinkedIn Ads, Microsoft Ads and Reddit Ads, and [Tools by Platform](#tools-by-platform) lists what it can change on each. Batches take up to 500 products in Merchant Center, 200 new items on Meta Ads and 100 changes on Microsoft Ads.
-- **Guardrails.** A preview before each change, new campaigns paused by default (always paused on Meta Ads, drafts on LinkedIn Ads), View only per teammate on Max and Agency, and a log of every tool call. See [Guardrails](#guardrails).
+- **Guardrails.** A preview before each change, new campaigns paused by default (always paused on Meta Ads, drafts on LinkedIn Ads), View only per teammate on Max and Agency, and a log of every call that reads or changes an account. See [Guardrails](#guardrails).
 - **No developer apps.** Each platform connects with its own sign-in on AdPlug's Connections page. There's no Google Cloud project, LinkedIn Marketing API app, Microsoft Entra app or Meta developer app to set up.
 - **Claude, ChatGPT or a coding agent.** Listed in [Claude's connector directory](https://claude.ai/directory/connectors/adplug) and [ChatGPT's plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6a57d43e98c881919c69955b71824f6b), and works in Claude Code, Codex, VS Code and other MCP clients.
 
@@ -167,7 +167,7 @@ Four platforms usually mean four logins every Monday. On `https://api.adplug.app
 2. **Google Ads**: `google_ads_account_performance` with no account IDs (every account in one call, manager accounts skipped), then `google_ads_campaign_performance` with `level="serving"` for campaigns that aren't serving.
 3. **Microsoft Ads**: `microsoft_ads_list_accounts`, then `microsoft_ads_performance` with `report_type="campaign"` and `compare_previous_period=true`.
 4. **LinkedIn Ads**: `linkedin_ads_list_accounts`, then `linkedin_ads_performance` with `report_type="campaign_group"` (what LinkedIn's interface calls campaigns).
-5. **Meta Ads**: `meta_ads_list_accounts`, then `meta_ads_performance` with `report_type="campaign"` and `include_zero_spend=true`, once for each week (`start_date` and `end_date`), so campaigns that stopped spending still show.
+5. **Meta Ads**: `meta_ads_list_accounts`, then `meta_ads_performance` with `report_type="campaign"`, once for each week (`start_date` and `end_date`). A campaign in the earlier week but missing from the later one stopped spending.
 6. **Disapprovals and delivery**: `google_ads_query` on ad policy status, `linkedin_ads_list` for creatives and their review status, `microsoft_ads_list` with `entity_type="ads"` (editorial status, one ad group at a time), and `meta_ads_diagnose`.
 
 Step 2's first call, run on a Monday, compares last week with the week before for every Google Ads account:
@@ -188,7 +188,7 @@ Report platforms side by side, each with its attribution window, never summing c
 
 ### Google Ads (`/mcp/google-ads`, 17 tools)
 
-- **Reads**: every account's spend in one call, with the MCC hierarchy and the login customer ID detected for client accounts. Campaign, ad group, ad, keyword (with first page and first position CPC), location, bidding strategy, product and product group reports, split by day, week, month, quarter, day of week, hour, device or network. Why a campaign isn't serving, with Google's own reasons. Conversions by action, search terms (200 rows a page sorted by cost, Performance Max search terms included, Dynamic Search Ads search terms on request), shared negative lists, keyword ideas with search history and forecasts, Google's Recommendations, and custom GAQL queries with field docs.
+- **Reads**: every account's spend in one call, with the MCC hierarchy and the login customer ID detected for client accounts. Campaign, ad group, ad and keyword (with first page and first position CPC) reports, split by day, week, month, quarter, day of week, device or network (and by hour for campaigns and ad groups), plus location, bidding strategy, product and product group reports. Why a campaign isn't serving, with Google's own reasons. Conversions by action, search terms (200 rows a page sorted by cost, Performance Max search terms included, Dynamic Search Ads search terms on request), shared negative lists, keyword ideas with search history and forecasts, Google's Recommendations, and custom GAQL queries with field docs.
 - **Changes** through `google_ads_preview_mutation` and `google_ads_execute_mutation` (`operation="help"` lists them): campaigns, ad groups, ads, keywords, budgets and bidding, assets and asset groups, audiences and remarketing lists, conversions and conversion uploads, experiments, labels and targeting. Google's Recommendations can be applied or dismissed. `operation="batch"` applies up to 100 steps in one preview and execute pair, and a later step can use an earlier step's result (`"$0.asset_id"`). `validate=true` on a preview has Google check the change in its own test mode without changing anything. Negatives at campaign or ad group level, or in shared lists, go through `google_ads_preview_add_negatives` and `google_ads_execute_add_negatives`.
 - **Default**: new campaigns start paused unless the user asks for them live.
 - **Several Google logins**: Pro connects up to 3 Google logins and Max and Agency up to 5, for client accounts that sit under different logins. For each ad account, AdPlug uses the first connected login that can open it.
@@ -197,14 +197,14 @@ Report platforms side by side, each with its attribution window, never summing c
 ### Google Merchant Center (`/mcp/google-merchant-center`, 13 tools)
 
 - **Reads**: the product feeds that Google Ads Shopping and Performance Max campaigns run on. Product counts by status, disapproval issues ranked by products affected with Google's fix, a 90-day daily status record, landing page price and availability checks, catalogue audits, Shopping ads and free listing performance, price competitiveness and best sellers, and Google Ads link status.
-- **Changes**: `google_merchant_center_preview_mutation` and `google_merchant_center_execute_mutation` for products, custom labels, data sources, promotions, local and regional inventory, shipping and return policies, and account links. Up to 500 products per batch. Each product in a bulk change counts as one AI edit. A preview applies once and expires after 15 minutes.
+- **Changes**: `google_merchant_center_preview_mutation` and `google_merchant_center_execute_mutation` for products, custom labels, data sources, promotions, local and regional inventory, shipping and return policies, and account links. Up to 500 products per batch. Each product in a bulk change counts as one AI edit (one per product and region for regional inventory). A preview applies once and expires after 15 minutes.
 - **Main tools**: `google_merchant_center_list_accounts`, `google_merchant_center_health`, `google_merchant_center_issues`, `google_merchant_center_products`, `google_merchant_center_performance`, `google_merchant_center_insights`, `google_merchant_center_data_sources`, `google_merchant_center_audit`, `google_merchant_center_settings`, `google_merchant_center_query`, `google_merchant_center_preview_mutation`, `google_merchant_center_execute_mutation`.
 
 ### Meta Ads (`/mcp/meta-ads`, 10 tools)
 
 - **Reads**: ad accounts with their Facebook Pages and linked Instagram accounts. 10 report types (account, campaign, ad set, ad, daily by campaign, daily for the account, age and gender, placement, device, country) with conversions and purchase ROAS. Each ad set's conversions follow its own attribution setting, and `attribution_windows` splits them by window. A delivery check for ads that aren't running (the ad account's status and spend cap, each ad's effective status, Meta's review issues), targeting search with audience size, Meta Ad Library search across every ad running now in any country, ad previews and Meta's activity log.
 - **Changes** through `meta_ads_preview_mutation` and `meta_ads_execute_mutation`: campaigns, ad sets, ads and creatives, budgets, bids and placements, custom, website, engagement and lookalike audiences, customer lists (hashed before they reach Meta), custom conversions, Conversions API events, catalogues, product feeds and product sets, lead forms, automated rules, Meta's recommendations and A/B tests. Up to 200 new campaigns, ad sets, creatives or ads in one batch, and up to 50 edits in one previewed batch.
-- **Default**: campaigns, ad sets and ads always start paused, duplicates included, and automated rules start switched off. For campaign, ad set and most ad changes, the preview also runs Meta's own dry run, which checks the change with Meta without making it.
+- **Default**: campaigns, ad sets and ads always start paused, duplicates included, and automated rules start switched off. For most changes that create or edit a campaign, ad set or ad, or switch one on or off, the preview also runs Meta's own dry run, which checks the change with Meta without making it.
 - **Notes for agents**: Meta's Custom Audience and Lead Ads terms are accepted by a person in Meta. If a tool returns one of them, give the user the link and retry once they've accepted. `meta_ad_library_search` returns links to Meta's Ad Library website, not the ads: open them in a browser tool that isn't signed in to Facebook, or give the user the links. `meta_ad_library_search` works without a Meta connection.
 - **Main tools**: `meta_ads_list_accounts`, `meta_ads_performance`, `meta_ads_list`, `meta_ads_get`, `meta_ads_diagnose`, `meta_ads_targeting_search`, `meta_ad_library_search`, `meta_ads_preview_mutation`, `meta_ads_execute_mutation`.
 
@@ -232,17 +232,17 @@ Report platforms side by side, each with its attribution window, never summing c
 
 ## Guardrails
 
-- **A preview before each change.** Every platform has a preview tool, which shows a change without making it, and an execute tool, which applies it. AdPlug's server instructions tell the AI to show the user the preview and run the execute tool only after the user says yes. Claude and ChatGPT also ask before running a change tool unless the user has set it to always allow.
+- **A preview before each change.** Every platform has a preview tool, which shows a change without making it, and an execute tool, which applies it. Claude and ChatGPT ask before running a change tool unless the user has set it to always allow.
 - **Paused by default.** New Google Ads, Microsoft Ads and Reddit Ads campaigns start paused unless the user asks for them live. Meta Ads campaigns, ad sets and ads always start paused, and automated rules start switched off. LinkedIn Ads campaign groups, ad sets and ads are created as drafts.
 - **View only per teammate.** On Max and Agency, a team owner sets each teammate to View only or Can edit for each platform. View only hides the change tools from that person and refuses any change.
-- **A log of every call.** Every tool call is logged with the user, tool, platform and time, plus the ad account when the call names one.
+- **A log of account calls.** Every tool call that reads or changes an account is logged with the user, tool, platform and time, plus the ad account when the call names one.
 - **The platform's own change history.** Changes run as the user's own platform login, so Google Ads, Microsoft Ads and Meta Ads show that login in their change history.
 
 ## Notes for Agents
 
 - Run `adplug_get_status` first.
 - Before any change, including `microsoft_ads_bulk_upload`, show the user what will change, name the account and get a yes for that change (the ads skill's [audit guardrails](../../skills/ads/references/audit-guardrails.md) apply).
-- Tell the user that new campaigns start paused, or as drafts on LinkedIn Ads (on Google, Microsoft and Reddit Ads they can ask for them live), and that an edit to something already live applies as soon as they approve it.
+- Tell the user that new campaigns start paused, or as drafts on LinkedIn Ads (everywhere except Meta Ads they can ask for them live), and that an edit to something already live applies as soon as they approve it.
 - Where `adplug_get_status` shows View only, report and don't attempt changes.
 - On the Free plan, changes can be previewed but not applied, so say so before preparing one.
 
