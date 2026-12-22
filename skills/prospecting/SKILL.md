@@ -2,7 +2,7 @@
 name: prospecting
 description: "When the user wants to find and qualify prospects for outbound, or asks who to target first, which signal to prioritize, or where to spot buyers with the problem: buying signals, enrichment, verification, account research. Verify emails before a sequence, never scrape LinkedIn: define audiences in Sales Navigator and pull contacts from licensed data. For outreach, see cold-email. For competitor research, see competitor-profiling."
 metadata:
-  version: 1.9.0
+  version: 1.10.0
 ---
 
 # Prospecting
@@ -55,6 +55,10 @@ Output the ICP as a one-paragraph statement plus a checklist of pass/fail criter
 
 **Segment first, then source.** Write the segment's pain in one line before pulling a single lead, and build one list per segment or signal. A narrow segment beat a broad one by about 3× in human replies per contacted lead in one project. For outbound run as experiments, default to cohorts of about 80 leads (about 100 for Local SMB); a list under about 25 can't be read on its own, so merge it or wait for the next wave. Cut obvious non-fits and duplicates before you validate, since validation costs credits. For cohort sizing, the weekly refill, and gated vs ungated top-ups, see [references/list-sizing-and-refill.md](references/list-sizing-and-refill.md).
 
+**One campaign per lead source or signal.** Keep job-post leads, funding-list leads, and directory leads in separate campaigns so attribution stays clean; copy, offer, and CTA permutations are then tested inside each campaign (see the **cold-email** skill's experiment-design reference).
+
+**Stage in rolling sprints.** Keep three slots filled: **Live** (the current sprint, sending), **Staged and validated** (the next sprint's list, suppressed, validated, and written before the live sprint ends, for example by the middle of its second week), and **On deck** (the sprint after that, sourced). The next campaign is then always ready before the current one runs dry. Details in [references/list-sizing-and-refill.md](references/list-sizing-and-refill.md#rolling-sprint-staging).
+
 Source 2–3× more candidates than the user wants in the final list — qualification will cull aggressively.
 
 - **SaaS / B2B**: combine 2–3 sources for cross-verification. Apollo or ZoomInfo for firmographics; Clay or a waterfall aggregator (FullEnrich, LeadMagic) for enrichment; LinkedIn Sales Nav for decision-maker mapping.
@@ -73,7 +77,9 @@ Score every candidate against the ICP checklist. Add **evidence** (a source URL 
 - **Medium**: one credible source plus consistent search evidence
 - **Low**: incomplete or ambiguous evidence — flag what remains uncertain
 
-For email contacts (B2B / SaaS branches), **always verify deliverability right before upload**, and again within 7 days of sending if the list sat. Default catch-all policy: keep safest-bet results only (valid, plus accept-all addresses a deeper pass resolves to valid), run the deeper pass on the accept-all results only, and drop what is still accept-all unless the user opts in. Skip role addresses unless approved for a specific campaign. Dedupe against the workspace, the blocklist and do-not-contact list, prior campaigns, and sister brands, with one contact per company per campaign. Upload with the sending tool's own verification off and check a sample afterwards, because a validated list can stall as pending. See [references/sourcing-and-enrichment.md](references/sourcing-and-enrichment.md) for the verification actions, credit estimates, and the suppression list. Don't ship leads with invalid or risky emails.
+**Suppression check before validation.** Before validating or uploading anything, run the candidate list against a shared suppression ledger: every lead, per lane (offer or brand), with status (contacted, staged, draft), last contacted date, and bounce or unsubscribe status. Default rules: a bounced or unsubscribed lead is never contacted again in any lane; a lead already in a draft, staged, or queued sequence isn't added elsewhere; 90-day cooldown for a repeat contact in the same lane; 60-day cooldown after another lane's contact when one company runs several offers or brands; a different person at the same company domain inside those windows is a warning (optionally enforce one contact per company). Write survivors back as staged. This saves validation credits and stops campaigns from hitting the same people repeatedly. The ledger columns and steps are in [references/list-sizing-and-refill.md](references/list-sizing-and-refill.md#suppression-ledger).
+
+For email contacts (B2B / SaaS branches), **always verify deliverability right before upload**, and again within 7 days of sending if the list sat. Default catch-all policy: keep safest-bet results only (valid, plus accept-all addresses a deeper pass resolves to valid), run the deeper pass on the accept-all results only, and drop what is still accept-all unless the user opts in. Skip role addresses unless approved for a specific campaign. The suppression check above covers the workspace, the blocklist and do-not-contact list, prior campaigns, and sister brands, with one contact per company per campaign. Upload with the sending tool's own verification off and check a sample afterwards, because a validated list can stall as pending. See [references/sourcing-and-enrichment.md](references/sourcing-and-enrichment.md) for the verification actions, credit estimates, and the suppression list. Don't ship leads with invalid or risky emails.
 
 ### Phase 4 — Score and prioritize
 
@@ -103,7 +109,9 @@ After the table, always add **"Top outreach targets"** — the top 3–5 hot lea
 Columns vary by branch (see reference files), but every lead sheet includes:
 - score, business/company name, contact (where applicable), why-it's-a-prospect, source(s), confidence, last verified date
 
-For outbound run as experiments or refilled in waves, also include persona, wave, source tool, signal, and signal date, so each segment and refill can be read on its own.
+For outbound run as experiments or refilled in waves, also include persona, wave, source tool, signal, signal date, signal quote, and signal URL, so each segment and refill can be read on its own.
+
+**Verbatim signal quote.** For every lead with a public signal, capture a quote of at least 3 words copied exactly from that signal (job post, podcast, post, site page, tech stack listing), plus the signal's source URL and date. The cold email's first line anchors to that quote. Leave the fields blank when there is no real signal; never paraphrase or invent one.
 
 ---
 
@@ -194,7 +202,7 @@ SaaS / B2B columns:
 score,company,domain,industry,size_band,country,signal,contact_name,contact_title,contact_email,email_status,linkedin,source_urls,why_prospect,confidence,verified_date,notes
 ```
 
-For experiment-run outbound, add: `persona,wave,source_tool,signal_date,signal_url` (`signal_url` is an audit trail, never used in copy).
+For experiment-run outbound, add: `persona,wave,source_tool,signal_date,signal_quote,signal_url` (`signal_quote` is the 3+ word verbatim quote the email's first line uses; `signal_url` is an audit trail, never used in copy).
 
 Local SMB columns:
 
@@ -217,7 +225,10 @@ score,business,category,area,distance_km,website_status,website_url,social_urls,
 - [ ] No lead has an email that failed Truelist (or your validator) verification — move to a separate "invalid" bucket and flag for the user
 - [ ] Validated within 7 days of upload; unresolved accept-all addresses dropped unless the user opted in
 - [ ] Role addresses excluded unless approved for this campaign (Local SMB: a role address the business publishes as its main contact is fine)
-- [ ] Deduped against the workspace, do-not-contact list, prior campaigns, and sister brands; one contact per company per campaign
+- [ ] Suppression ledger checked **before validation**: deduped against the workspace, do-not-contact list, prior campaigns, and sister brands; bounced and unsubscribed leads removed in every lane; leads already drafted, staged, or queued not added; 90-day same-lane and 60-day cross-lane cooldowns applied; same-company warnings reviewed; one contact per company per campaign
+- [ ] Survivors written back to the ledger as staged
+- [ ] Every lead with a signal has a 3+ word verbatim `signal_quote`, `signal_url`, and `signal_date`
+- [ ] One source or signal per campaign; next sprint's list staged and validated before the live one runs dry
 - [ ] After upload, a sample checked in the sending tool (active, not stuck pending)
 - [ ] No lead labeled "Hot" lacks a clear buying signal
 - [ ] Confidence levels honest — "High" requires 2 independent sources, not just two of your own searches
