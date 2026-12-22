@@ -26,7 +26,7 @@ export TINYFISH_API_KEY=...
 
 | Endpoint | Purpose |
 |----------|---------|
-| `GET https://api.search.tinyfish.ai` | Search the web, news or research papers; filter by country, language, domain and date |
+| `GET https://api.search.tinyfish.ai` | Search the web, news or research papers; filter by country, language, domain and date (publication year for papers) |
 | `POST https://api.fetch.tinyfish.ai` | Read 1 to 10 URLs and return each page's title, description, author, date and text |
 
 ## MCP Setup
@@ -68,7 +68,7 @@ Each item in `results` has `position`, `title`, `url`, `snippet` and `site_name`
 
 - `domain_type`: `web` (default), `news` (adds `publisher` and `date`) or `research_paper` (adds authors, venue, year and citation count)
 - `include_domains` / `exclude_domains`: one comma-separated string, for example `g2.com,capterra.com`
-- `recency_minutes` (for example `10080` for the last week), or `after_date` / `before_date` as `YYYY-MM-DD`. Don't combine the two
+- `recency_minutes` (for example `10080` for the last week), or `after_date` / `before_date` as `YYYY-MM-DD`. Don't combine the two. Neither works with `domain_type=research_paper`; use `pub_year_min` / `pub_year_max` there
 - `location` (country code) and `language`
 - `page`: starts at `0`, up to `10`
 - `purpose`: an optional sentence saying what the results are for
@@ -118,7 +118,7 @@ Run a search, pick the result URLs worth reading, and send up to 10 of them to F
 ## Limits
 
 - Search returns one results page per call. Input sizes and error codes are in the [Search reference](https://docs.tinyfish.ai/tinysearch/reference).
-- Fetch reads several URLs per call and renders each page in a browser, so give requests a long client timeout. Request sizes, timeouts and error codes are in the [Fetch reference](https://docs.tinyfish.ai/tinyfetch/reference).
+- Fetch reads several URLs per call and renders pages that need JavaScript in a browser, so give requests a long client timeout. Request sizes, timeouts and error codes are in the [Fetch reference](https://docs.tinyfish.ai/tinyfetch/reference).
 
 ## Docs
 
