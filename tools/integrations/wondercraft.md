@@ -33,8 +33,10 @@ Pass the key as a header: add `--header "X-API-KEY: $WONDERCRAFT_API_KEY"` to th
 ### Gemini CLI
 
 ```bash
-gemini mcp add --transport http wondercraft https://mcp.wondercraft.ai/mcp
+gemini mcp add -s user --transport http --header 'X-API-KEY: $WONDERCRAFT_API_KEY' wondercraft https://mcp.wondercraft.ai/mcp
 ```
+
+Keep the single quotes and `-s user`: Gemini CLI then stores the variable name instead of the key, outside your repository.
 
 ### Claude / ChatGPT Custom Connectors
 
