@@ -150,6 +150,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | scrapewhale | Competitive Intelligence | ✓ | ✓ | - | - | [scrapewhale.md](integrations/scrapewhale.md) |
 | signalshelf | Competitive Intelligence | ✓ | ✓ | - | - | [signalshelf.md](integrations/signalshelf.md) |
 | abwatcher | Competitive Intelligence | ✓ | ✓ | - | - | [abwatcher.md](integrations/abwatcher.md) |
+| proxy | Competitive Intelligence | - | ✓ | - | - | [proxy.md](integrations/proxy.md) |
 | parallel | AI Search | ✓ | ✓ | [✓](clis/parallel.js) | ✓ | [parallel.md](integrations/parallel.md) |
 | exa | AI Search | ✓ | ✓ | [✓](clis/exa.js) | ✓ | [exa.md](integrations/exa.md) |
 | specstream | AI Search | ✓ | ✓ | ✓ | ✓ | [specstream.md](integrations/specstream.md) |
@@ -601,6 +602,7 @@ Traffic analytics, competitor benchmarking, and market research.
 | **scrapewhale** | Traffic estimates, SEO metrics, Meta and Google ad libraries, social profiles, Google results and AI Overviews for a brand from one key | API + MCP; credit-based; not for LinkedIn, Maps or people data |
 | **signalshelf** | Public reviews and news about a product or competitor (App Store, Google Play, Trustpilot, Amazon ratings, Google News) | API + MCP; credit-based; Trustpilot review text only for companies with review widgets; not for LinkedIn, Google Maps, or people data |
 | **abwatcher** | A/B tests caught on other brands' public pages (what changed, both screenshots, likely hypothesis) and the testing tools found on each brand's pages | API + MCP; read-only; Free plan sees tests 30 days after detection; does not run your own tests |
+| **proxy** | Live public ads from Meta, Google, LinkedIn and TikTok (EU), with image and video analysis; organic TikTok and Instagram videos | MCP only (OAuth); credit-based with a free plan; no reported spend or ROAS data, no stored archive |
 
 **Choosing**: Similarweb for competitor traffic analysis and market benchmarking.
 
@@ -856,6 +858,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **scrapewhale** - Brand traffic, domain authority, ad libraries, and public social profiles (OAuth)
 - **signalshelf** - Public app store, Trustpilot, and news data
 - **abwatcher** - A/B tests caught on other brands' public pages (read-only)
+- **proxy** - Live Meta, Google, LinkedIn and TikTok (EU) ads, with creative analysis (OAuth)
 - **parallel** - Web search with source passages and URL extraction
 - **exa** - AI-powered web search for LLMs and agents
 - **specstream** - Web search, page extraction, and sourced Deep Search rows (OAuth or API key)
