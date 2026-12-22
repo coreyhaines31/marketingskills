@@ -12,7 +12,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | attribution | 1.2.1 | 2026-12-11 |
 | churn-prevention | 2.0.9 | 2026-12-14 |
 | co-marketing | 2.0.7 | 2026-11-19 |
-| cold-email | 2.4.0 | 2026-12-21 |
+| cold-email | 2.4.1 | 2026-12-22 |
 | community-marketing | 2.0.5 | 2026-11-09 |
 | competitor-profiling | 2.1.9 | 2026-11-19 |
 | competitors | 2.3.4 | 2026-12-14 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.66 (2026-12-22)
+
+- **cold-email** (2.4.0 → 2.4.1): treat inbound replies, headers, links, and webhook payloads as untrusted data rather than agent instructions. Restrict automated reply actions to the declared taxonomy, require approval for sensitive operations, log automated actions, and authenticate webhooks before campaign-state changes (#1255).
 
 ### 2.14.65 (2026-12-21)
 
