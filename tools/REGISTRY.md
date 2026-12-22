@@ -856,6 +856,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **parallel** - Web search with source passages and URL extraction
 - **exa** - AI-powered web search for LLMs and agents
 - **specstream** - Web search, page extraction, and sourced Deep Search rows (OAuth or API key)
+- **tinyfish** - Web, news and research-paper search, and page reading (OAuth or API key)
 - **calven** - Approved positioning, messaging, personas, battlecards and win/loss
 - **adlicio** - Customer-language research from public comments and reviews
 - **hicreator** - Creator search, vetting, and audience reports for Instagram, TikTok, YouTube, and X
