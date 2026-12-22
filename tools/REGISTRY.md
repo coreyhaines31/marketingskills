@@ -164,6 +164,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | airops | AI Content | ✓ | - | [✓](clis/airops.js) | - | [airops.md](integrations/airops.md) |
 | admakeai | AI Content | ✓ | ✓ | - | - | [admakeai.md](integrations/admakeai.md) |
 | hermoso | AI Content | ✓ | ✓ | ✓ | - | [hermoso.md](integrations/hermoso.md) |
+| kliperio | AI Content | - | ✓ | - | - | [kliperio.md](integrations/kliperio.md) |
 | marcora | AI Content | ✓ | ✓ | - | - | [marcora.md](integrations/marcora.md) |
 | cardcrafter | AI Content | ✓ | ✓ | - | - | [cardcrafter.md](integrations/cardcrafter.md) |
 | wavespeed | AI Content | ✓ | ✓ | ✓ | ✓ | [wavespeed.md](integrations/wavespeed.md) |
@@ -671,6 +672,7 @@ AI-powered content generation and optimization platforms.
 | **airops** | AI content workflows, SEO content | Flow-based automation |
 | **admakeai** | Meta and TikTok ad images, UGC-style video ads, Meta Ad Library lookups | API + MCP; credit-based; publishes to Meta as paused drafts |
 | **hermoso** | Image and video ads from a brand's saved product photos, Meta, Google and LinkedIn ad library lookups, posting to connected accounts | API + MCP + CLI; credit-based; renders are async jobs |
+| **kliperio** | Ad images, short clips and UGC-style video ads from a prompt and product photos; finished video ads from a website link or a description | MCP only; prepaid balance, jobs priced in tokens and quoted first; jobs are async; doesn't publish |
 | **marcora** | Shared positioning, brand voice, product facts | Read-only REST API + hosted MCP |
 | **cardcrafter** | Multi-page Xiaohongshu (RedNote) posts, WeChat article covers, knowledge cards — Chinese social image formats | API + hosted MCP; energy-based; Chinese-market product, docs in Chinese |
 | **wavespeed** | Ad images, product videos from photos, and voice-overs from generation models | API + MCP + CLI + SDK; billed per generation; jobs are async |
@@ -865,6 +867,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **theirstack** - Hiring and technographic signals
 - **admakeai** - Ad images, UGC video ads and Meta Ad Library lookups
 - **hermoso** - Image and video ads, ad library lookups, and posting to connected social accounts
+- **kliperio** - Images, video clips and UGC-style ads, priced before each job
 - **marcora** - Positioning, brand voice, and product facts for GTM teams (OAuth or API key)
 - **cardcrafter** - Chinese social image generation (Xiaohongshu posts, WeChat covers, knowledge cards)
 - **wavespeed** - Image, video and voice generation models (hosted or local server)
