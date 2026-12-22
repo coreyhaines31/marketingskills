@@ -65,7 +65,7 @@ For the cross-cutting strategy, see [SKILL.md](../SKILL.md).
 **Optimize:**
 - Step-by-step format with numbered lists
 - Code examples where relevant
-- HowTo schema markup
+- Supported structured data matching visible content (Google retired HowTo rich results in September 2023; see the **schema** skill)
 - Screenshots with descriptive alt text
 - Clear prerequisites and expected outcomes
 

@@ -28,6 +28,29 @@ Specific, timely observations about that person connected to the problem you sol
 
 > Noticed you're hiring 3 SDRs. Sounds like you're scaling outbound fast. Most teams hit follow-up fatigue during onboarding.
 
+## The Three-Word Verbatim Rule
+
+Line 1 quotes **at least 3 words verbatim** from a real public signal, and the source URL stays in your notes (the prospecting skill's lead sheet carries `signal_quote`, `signal_url`, and `signal_date` for this). A quote proves you looked; a paraphrase can be invented.
+
+| Signal | Verbatim quote in Line 1 |
+|--------|--------------------------|
+| Job post | Your ops lead posting asks for someone to "own vendor reconciliation end to end." |
+| Podcast | On the episode last month you said onboarding "takes three full weeks." |
+| Post | Your post said the team is "drowning in manual QA" since the launch. |
+| Site observation | Your pricing page says "custom quote within 48 hours." |
+| Tech stack | Your careers page lists "two CRMs and a shared spreadsheet" in the stack. |
+
+**Two tests before it ships:**
+
+- **The removal test.** Delete Line 1. If the email still works, the personalization was decorative. The quote should set up the problem the rest of the email is about.
+- **The source test.** Open the URL and find the exact words. If they aren't there, cut the line.
+
+**No signal, no compliment.** When research finds nothing specific, don't invent flattery ("love what you're building," "impressive growth"). Open with a direct, problem-first question the segment would recognize:
+
+> How are you handling invoice matching now that volume has doubled?
+
+This rule draws on open-source cold email agents and coaches that require a quoted signal and ban invented praise (for example `cmj-hub/claude-cold-email` and `MADEVAL/cold-email-coach` on GitHub).
+
 ## Research Signal Stack
 
 | Signal            | Where to find it                   | How to use it                                                                |

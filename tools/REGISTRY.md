@@ -25,6 +25,7 @@ Anyone — including tool makers and partners — may contribute content that na
 <!-- PARTNERS:START -->
 | Partner | Category | Guide |
 |---------|----------|-------|
+| ◆ AdPlug | Paid ads management | [adplug.md](integrations/adplug.md) |
 | ◆ Converly | Conversion tracking / attribution | [converly.md](integrations/converly.md) |
 | ◆ Ploy | AI website & growth platform | [ploy.md](integrations/ploy.md) |
 | ◆ AISA | SEO, search & social data | [aisa.md](integrations/aisa.md) |
@@ -42,6 +43,7 @@ Anyone — including tool makers and partners — may contribute content that na
 
 | Tool | Category | API | MCP | CLI | SDK | Guide |
 |------|----------|:---:|:---:|:---:|:---:|-------|
+| ◆ adplug | Ads | - | ✓ | - | - | [adplug.md](integrations/adplug.md) |
 | ◆ converly | Conversion Tracking | ✓ | ✓ | ✓ | ✓ | [converly.md](integrations/converly.md) |
 | ◆ ploy | Website | ✓ | ✓ | ✓ | - | [ploy.md](integrations/ploy.md) |
 | ◆ aisa | SEO / Data APIs | ✓ | ✓ | ✓ | - | [aisa.md](integrations/aisa.md) |
@@ -322,6 +324,7 @@ Paid advertising platforms and campaign management.
 
 | Tool | Fits | MCP Available |
 |------|----------|:-------------:|
+| **◆ [adplug](integrations/adplug.md)** | Reporting on and changing Google, Meta, LinkedIn, Microsoft, and Reddit Ads across unlimited ad accounts from one hosted MCP server, plus Google Merchant Center feeds, with a preview before each change | ✓ |
 | **google-ads** | Search intent, high-intent traffic | ✓ |
 | **meta-ads** | Demand gen, visual products, B2C | ✓ |
 | **linkedin-ads** | B2B, job title targeting | - |
@@ -536,7 +539,7 @@ Webinar and virtual event platforms.
 | Tool | Fits | Notes |
 |------|----------|-------|
 | **demio** | Marketing webinars | Simple, focused |
-| **livestorm** | Video engagement, webinars | Full event platform |
+| **◆ livestorm** | Video engagement, webinars | Full event platform |
 
 **Choosing**: Demio for marketing-focused webinars. Livestorm for full event engagement.
 
@@ -736,6 +739,7 @@ Marketing data pipeline tools that connect multiple platforms for unified report
 | **supermetrics** | Cross-platform data pulling | 200+ connectors |
 | **coupler** | Automated data flows to sheets/BI | Scheduled pipelines |
 | **[magister](integrations/magister.md)** (house tool, built by this repository's maintainer) | Ad platform, GA4, and Search Console data read by an agent over MCP | No export to sheets or BI tools; credit-based |
+| **◆ [adplug](integrations/adplug.md)** | Ad platform data read, and approved changes made, by an agent over MCP | No export to sheets or BI tools |
 
 **Choosing**: Supermetrics fits pulling data from many marketing platforms into unified reports. Coupler.io fits automated flows to spreadsheets and BI tools. Magister fits an agent reading connected accounts over MCP, with no export step.
 
@@ -772,6 +776,7 @@ All CLIs follow a consistent pattern:
 
 These tools have Model Context Protocol servers available, enabling direct agent interaction:
 
+- **◆ adplug** - Google Ads, Meta Ads, LinkedIn Ads, Microsoft Ads, Reddit Ads and Google Merchant Center reports and previewed changes (remote MCP at `https://api.adplug.app/mcp`, OAuth)
 - **◆ converly** - Server-side conversion tracking setup and the conversion log
 - **◆ ploy** - Site builder agent, sites, forms, visitors, databases, and publishing (remote MCP at `https://ploy.ai/api/mcp`, OAuth, no API token)
 - **◆ aisa** - SEO, market, social, and search data across providers on one key (OAuth or key)
@@ -925,6 +930,10 @@ Use Cogny when you only need marketing channels and want to avoid running your o
 
 Use Magister when one connection to several marketing accounts, with marketing jobs built in, suits the work. Prefer Composio or Cogny for connectors alone, Supermetrics or Coupler for pipelines into sheets and BI tools, and a platform's own API or MCP server for deep control of one tool.
 
+### AdPlug Integration
+
+[◆ AdPlug](integrations/adplug.md) is a hosted MCP server, with OAuth sign-in, for reporting on and changing Google Ads, Meta Ads, LinkedIn Ads, Microsoft Ads, Reddit Ads and Google Merchant Center, with a preview before each change. ◆ marks it as this library's Paid ads management Category Partner: disclosure, not endorsement.
+
 ### Glasser Integration
 
 [Glasser](integrations/glasser.md) is a pay-per-call broker for paid data APIs — SEO metrics, SERP, web/news search, company and person enrichment, email finding, social scraping — under one key. Data APIs only; OAuth tools (GA4, ad platforms, CRMs) are not covered.
@@ -965,7 +974,7 @@ Strategy, copy, cadence, and compliance live in the `prospecting` and `cold-emai
 | 6 | LinkedIn steps | [heyreach](integrations/heyreach.md), [lemlist](integrations/lemlist.md) (email + LinkedIn) | API | ✓ |
 | 7 | Book meetings | [calendly](integrations/calendly.md), [savvycal](integrations/savvycal.md) | ✓ | ✓ |
 | 8 | Log in the CRM | [hubspot](integrations/hubspot.md), [attio](integrations/attio.md), [close](integrations/close.md), [salesforce](integrations/salesforce.md) | ✓ | ✓ (salesforce via [composio](integrations/composio.md)) |
-| 9 | Retarget target accounts | [linkedin-ads](integrations/linkedin-ads.md) (Matched Audiences) | ✓ | via composio |
+| 9 | Retarget target accounts | [linkedin-ads](integrations/linkedin-ads.md) (Matched Audiences) | ✓ | via composio or ◆ [adplug](integrations/adplug.md) |
 
 **Rules that apply to every run:**
 - **Verify every list before it reaches a sender** (step 4), and re-verify anything older than 30–60 days. Keep hard bounces under 2%.
