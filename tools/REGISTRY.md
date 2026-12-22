@@ -179,6 +179,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | wistia | Video | ✓ | - | [✓](clis/wistia.js) | - | [wistia.md](integrations/wistia.md) |
 | heygen | Video | ✓ | ✓ | - | ✓ | [heygen.md](integrations/heygen.md) |
 | hyperframes | Video | - | - | ✓ | ✓ | [hyperframes.md](integrations/hyperframes.md) |
+| magic-hour | Video / Image | ✓ | ✓ | ✓ | ✓ | [magic-hour.md](integrations/magic-hour.md) |
 | trustpilot | Reviews | ✓ | - | [✓](clis/trustpilot.js) | - | [trustpilot.md](integrations/trustpilot.md) |
 | g2 | Reviews | ✓ | - | [✓](clis/g2.js) | - | [g2.md](integrations/g2.md) |
 | onesignal | Push | ✓ | - | [✓](clis/onesignal.js) | ✓ | [onesignal.md](integrations/onesignal.md) |
@@ -428,6 +429,7 @@ Video hosting, creation, and AI generation.
 | **wistia** | Video hosting, marketing analytics | Best for marketing video hosting |
 | **heygen** | AI avatars, talking-head videos | MCP server available |
 | **hyperframes** | Programmatic video from HTML/CSS | Open source, agent-native |
+| **magic-hour** | Generated images, video, and audio | API, MCP, and CLI; uses credits |
 
 **Choosing**: HeyGen for AI avatar videos (MCP-enabled). Hyperframes for templated, data-driven video from code. Wistia for hosting and analytics.
 
@@ -878,6 +880,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **socialtoai** - Public posts, comments, profiles, and trending lists on 18 social platforms (OAuth or API key)
 - **mentiondrop** - Keyword monitoring across Reddit, Google News, and selected web results, with digests and reply drafts (API key)
 - **heygen** - AI avatar video generation
+- **magic-hour** - AI image, video, and audio generation (API key, uses credits)
 - **◆ livestorm** - Webinars and virtual events
 - **attendir** - Event share campaigns for B2B events: event, share card, campaign, and share link (OAuth)
 - **agent-press-wire** - Press release publishing and newswire distribution (paid per call)
