@@ -2,6 +2,8 @@
 
 ## Core Performance Metrics
 
+Sources added in December 2026: Smartlead, [State of Cold Email 2026](https://www.smartlead.ai/benchmarks/state-of-cold-email) (850M+ emails), and Sales.co, [Data Room](https://sales.co/research/data) (2026 sends). Both checked 2026-12-21; Sales.co updates its page, so recheck before quoting.
+
 Almost every public cold email benchmark comes from a vendor that sells sending, data, or agency services, and each measures differently (some count auto-replies as replies, some don't). Use these as ranges, and judge yourself against your own baseline.
 
 | Metric | Average | Good | Excellent | Source |
@@ -13,7 +15,27 @@ Almost every public cold email benchmark comes from a vendor that sells sending,
 | Bounce rate | — | under 2% | under 1% | Mailbox-provider guidance; see deliverability.md |
 | Spam complaints | — | under 0.1% | — | Google sender guidelines |
 
+**Where replies come from.** In Sales.co's 2026 data (about 1.26M threads), emails 1 and 2 drew 74.1% and 20.0% of human replies, about 94% combined. See [follow-up-sequences.md](follow-up-sequences.md).
+
 **Don't use open rate.** Apple Mail Privacy Protection opens tracked emails automatically, many filters treat the tracking pixel as a spam signal, and one large sender dataset found reply rates roughly doubled with open tracking off. Measure replies, positive replies, and meetings.
+
+## Diagnostics: Placement, Cost, and Provider
+
+Positives and booked calls decide which source, slot, or offer wins. These three numbers tell you whether the campaign is healthy enough for that read to mean anything.
+
+| Diagnostic | How to compute | Read it as |
+|------------|----------------|------------|
+| **Total reply rate, including out-of-office** | Every reply of any kind ÷ contacted | An inbox-placement check. Out-of-office and auto-replies only come back from mail that landed somewhere a server processed it. Under 0.5% warns of spam placement; about 2% or more suggests the primary inbox. Sales.co's 2026 data had 2.67% replying in any way. Rules of thumb, not hard thresholds |
+| **PCPL** (prospects contacted per positive reply) | Contacted ÷ positives | The cost of one positive. Aim for under 500 on cold segments. Sales.co's 2026 sends needed 425 recipients per interested reply. Report it with its counts ("1,200 contacted, 3 positives, PCPL 400") |
+| **Reply rate by recipient provider** | Split contacted and replies by the recipient's mail host (MX lookup) | Google Workspace recipients replied at 1.143% and Microsoft 365 at 0.262% in Sales.co's 2026 sample (about 39.7k recipients) |
+
+**What to do with the provider gap:**
+
+- **Split lists by provider** where the sending tool and list size allow, so a Microsoft-heavy campaign isn't judged against a Google-heavy one.
+- **Keep Outlook-bound copy ultra plain and short:** no links, no signature images, the shortest variant you have.
+- A campaign whose total reply rate is fine on Google recipients but near zero on Microsoft ones has a placement problem, not a copy problem.
+
+Total reply rate is a health check only. It never picks a winner: most replies are "no" or automated.
 
 ## Realistic Funnel Model
 
@@ -23,7 +45,7 @@ Almost every public cold email benchmark comes from a vendor that sells sending,
 
 1. **Hook type** — Timeline hooks outperform problem hooks by 3.4x in meetings
 2. **Personalization depth** — Up to 250% more replies
-3. **Brevity** — 25–75 words optimal, 83% more replies under 75 words
+3. **Brevity** — 25–75 words optimal, 83% more replies under 75 words. Smartlead's State of Cold Email 2026 (850M+ emails) found first emails under 50 words had the highest reply rate, 1.47%, or 68 contacts per reply, against 97 contacts per reply at 100 to 149 words. Target 35 to 50 words for Email 1, with a hard cap of 75
 4. **Targeting precision** — ≤50 contacts per campaign = 2.76x higher reply rates
 5. **Follow-up strategy** — First follow-up adds 49% more replies
 6. **Reading level** — 3rd–5th grade = 67% more replies

@@ -35,7 +35,7 @@ Shorten it for Tier 2 (email and LinkedIn over about 14 days). Tier 3 is the ema
 2. **An opt-out on one channel is an opt-out on all of them.** Key the suppression list on email, LinkedIn URL, and phone together. See the prospecting skill's sourcing and enrichment reference.
 3. **One sender per account at a time.** Two reps, or a rep and an agent, sequencing the same company looks disorganized and doubles the annoyance.
 4. **Each touch references the last** when it helps ("Following up on the voicemail I left Tuesday"), but must also make sense on its own.
-5. **Keep it to 4–7 emails and at most 3 LinkedIn messages.** More touches don't rescue the wrong offer.
+5. **Keep it to 2 to 3 emails (up to 4 in a Tier 1 cadence where calls and LinkedIn carry the other touches) and at most 3 LinkedIn messages.** More touches don't rescue the wrong offer.
 6. **Space touches across days.** Never two channels on the same day except a voicemail and its recap email.
 
 Most sequencing tools only coordinate their own channels. When email, LinkedIn, and calls run in different tools, connect them with a shared state (the CRM or a simple table keyed on the contact) and webhooks that pause every sequence when any reply arrives.
