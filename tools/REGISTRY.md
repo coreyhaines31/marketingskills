@@ -323,13 +323,13 @@ Paid advertising platforms and campaign management.
 
 | Tool | Fits | MCP Available |
 |------|----------|:-------------:|
+| **◆ [adplug](integrations/adplug.md)** | Reporting on and changing Google, Meta, LinkedIn, Microsoft, and Reddit Ads across unlimited ad accounts from one hosted MCP server, plus Google Merchant Center feeds, with a preview before each change | ✓ |
 | **google-ads** | Search intent, high-intent traffic | ✓ |
 | **meta-ads** | Demand gen, visual products, B2C | ✓ |
 | **linkedin-ads** | B2B, job title targeting | - |
 | **tiktok-ads** | Younger demographics, video | - |
 | **adeli** | Running Meta, TikTok, and LinkedIn Ads for several clients through one API | ✓ |
 | **adkit** | Managing and reporting on Meta, Google, TikTok, Reddit, and LinkedIn campaigns from one MCP server or CLI, with changes saved as drafts | ✓ |
-| **◆ [adplug](integrations/adplug.md)** | Reporting on and changing Google, Meta, LinkedIn, Microsoft, and Reddit Ads from one hosted MCP server, with a preview before each change | ✓ |
 
 **Choosing**: Google Ads for search intent. Meta for demand generation. LinkedIn for B2B.
 
@@ -929,7 +929,7 @@ Use Magister when one connection to several marketing accounts, with marketing j
 
 ### AdPlug Integration
 
-[◆ AdPlug](integrations/adplug.md) is a hosted MCP server, with OAuth sign-in, for reporting on and changing Google Ads, Meta Ads, LinkedIn Ads, Microsoft Ads, Reddit Ads and Google Merchant Center; each change runs only from a preview the user approves. ◆ marks it as this library's Paid ads management Category Partner: disclosure, not endorsement.
+[◆ AdPlug](integrations/adplug.md) is a hosted MCP server, with OAuth sign-in, for reporting on and changing Google Ads, Meta Ads, LinkedIn Ads, Microsoft Ads, Reddit Ads and Google Merchant Center, with a preview before each change. ◆ marks it as this library's Paid ads management Category Partner: disclosure, not endorsement.
 
 ### Glasser Integration
 
