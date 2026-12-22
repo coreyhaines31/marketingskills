@@ -145,12 +145,12 @@ SELECT
   metrics.clicks,
   metrics.conversions
 FROM campaign
-WHERE
-  campaign.status = 'ENABLED'
-  AND segments.date DURING LAST_30_DAYS
+WHERE segments.date DURING LAST_30_DAYS
 ORDER BY metrics.conversions DESC
 LIMIT 10
 ```
+
+Don't filter metrics queries on status. `campaign.status` is today's status, not the status during the date range, so `campaign.status = 'ENABLED'` drops anything paused or removed in the window and the totals come back lower than the account's. Filter on status only when the question is what's live now (like the inventory query below).
 
 ### Analysis recipes
 
@@ -236,6 +236,7 @@ LIMIT 200
 | `change_event` → `START_DATE_TOO_OLD` | 30-day limit, strictly enforced; pad the start by a day |
 | `change_event` errors with no limit | `LIMIT` is required |
 | Cost looks 1,000,000x too big | `cost_micros` ÷ 1,000,000 |
+| Period totals lower than the account's | A status filter dropped campaigns paused or removed during the range; remove it and drop zero-impression REMOVED rows after the query |
 | Keyword or change queries return huge payloads | Write to a file and parse; `keyword_view` returns negatives too (split on `ad_group_criterion.negative`) |
 
 ## When to Use
