@@ -2,7 +2,7 @@
 name: reverse-engineer-marketing
 description: "When the user wants to know how another company grew and what to copy, or asks what a competitor did and when: a dated log of their moves against their traffic from public data, archives, job posts, reviews, and their funnel, compared with the user's data, ending in plays routed to other skills. Also finds where competitors are weak. For a snapshot profile, see competitor-profiling. For comparison pages, see competitors."
 metadata:
-  version: 1.2.2
+  version: 1.3.0
 ---
 
 # Reverse Engineer Marketing
@@ -126,7 +126,7 @@ Walk the target's funnel one stage at a time. Each finding goes in the write-up,
 | Channel | What to collect |
 |---|---|
 | **Search** | Ranked keywords by URL, from the user's SEO tool (DataForSEO, Semrush, Ahrefs, or Similarweb; without one, only page families from `site` are available). Map them to the page families from `site`. Report brand vs non-brand share and which families carry non-brand traffic. Check which families existed before the inflection (Wayback) and which came after. When an SEO tool is connected, add a page-family table: family, how the pages are made (written one by one, or one template filled from a dataset), share of non-brand traffic or ranking keywords, top URL, and whether the family existed before the inflection. Open the top page of the three families that carry the most non-brand traffic and say how each is built. If the tool can be scoped to a path or subdomain, measure each family's share that way, so the table isn't only the first twenty rows. If no SEO tool is connected, list the families from `site` and mark shares unavailable. |
-| **AI answers** | The same prompt set for the target and the user in a connected prompt tracker (share of voice and citations over time), or by hand in ChatGPT, Perplexity, Gemini, and Google AI Overviews: the order brands are named and which pages are cited. Options in [references/data-sources.md](references/data-sources.md); method in **ai-seo**. |
+| **AI answers** | The same prompt set for the target and the user in a connected prompt tracker (share of voice and citations over time), or by hand in ChatGPT, Perplexity, Gemini, Claude, and Google AI Overviews: the order brands are named and which pages are cited. The set always includes three **unbranded buyer prompts** that never name the target: the category question a buyer would ask ("best [category] tool"), the same question for the target's main customer or use case, and the informational question behind the target's strongest AI-cited search, if that search is known. For each prompt and assistant, record the target's rank (its place among the recommended brands, "named, not picked", or "not named") and how many of its own-domain pages were cited. When citation text is available (a prompt tracker, an SEO tool, or the passages visible in the answers), add a **What gets quoted** table: passage shape (definition, steps, "best for" line, price, comparison), an example passage, how often it appears, and what on the page makes it easy to lift. If a tool reports citations by section or folder, add each section's share. With no passage or count data, write `unavailable` and still run the three prompts by hand. Never invent quotes, ranks, or shares. Options in [references/data-sources.md](references/data-sources.md); method in **ai-seo**. |
 | **Paid** | Per network, from `sc-ads` (ScrapeCreators) or the ad library links: active ads, the longest-running ad (45+ days suggests it's worth testing, though performance is unknown), the hook, the offer, and the landing page. No ads found → Observed "no ads found in [library, filter, date]", which is not proof they don't advertise. Read creative in depth with **ad-creative**. |
 | **Social and creators** | The founders' and brand's best posts, the most-viewed creator videos and threads about the company, and every contest, giveaway, launch-week, or invite drop. Label each item team, creator (paid if disclosed), user, or press. |
 | **PR and launches** | Funding announcements, launch days, press waves, and podcast runs, with dates. Founder-stated revenue is labeled "reported". |
@@ -267,7 +267,7 @@ To schedule it, run it as the growth-move watch loop in **marketing-loops**, kee
 
 In `teardowns/<target>/`:
 
-1. **`playbook.md`** (`content.md` in Content mode, `watch-<month>.md` in Watch mode, `teardowns/landscape/landscape.md` in Landscape mode): summary, scorecard, curve and inflection, timeline, funnel findings, inside-the-product storyboard, team claims, hidden signals, content patterns, gap table, where they're weak, plays with prompts, plays to skip, method notes
+1. **`playbook.md`** (`content.md` in Content mode, `watch-<month>.md` in Watch mode, `teardowns/landscape/landscape.md` in Landscape mode): summary, scorecard, curve and inflection, timeline, funnel findings, assistant answers and what gets quoted, inside-the-product storyboard, team claims, hidden signals, content patterns, gap table, where they're weak, plays with prompts, plays to skip, method notes
 2. **Data**: `traffic.csv`, `moves.csv`, `moves-vs-growth.csv`, `urls.csv`, `voices.csv`, `jobs.csv`, `reviews.csv`, `inside/emails.csv`, posts per channel
 3. **Screenshots**: `inside/screens/`, numbered in flow order
 4. **Contact sheets**: top vs bottom thumbnails per channel

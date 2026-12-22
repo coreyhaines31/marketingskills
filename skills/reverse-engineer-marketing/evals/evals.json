@@ -237,6 +237,19 @@
         "Runs the moves analysis against the chosen curve"
       ],
       "files": []
+    },
+    {
+      "id": 19,
+      "prompt": "How visible is Linear in AI assistants compared with us (we're a small issue tracker)? We don't have a prompt tracker or any SEO tool connected.",
+      "expected_output": "Should run the stage 2 AI answers check by hand with three buyer prompts that never name Linear: a category question (e.g. best issue tracker for software teams), the same for Linear's main customer or use case, and the informational question behind its strongest AI-cited search, or say that one isn't run because no such search is known without an SEO tool. Runs them in ChatGPT, Perplexity, Gemini, Claude, and Google AI Overviews and fills the Assistant Answers table with Linear's rank (place among recommended brands, \"named, not picked\", or \"not named\") and its own-domain citation count per prompt and assistant, then the prompts in full. The What Gets Quoted table uses only passages visible in the answers it actually read; the share-of-citations table is marked unavailable because no tool reports counts. No invented quotes, ranks, or shares.",
+      "assertions": [
+        "Uses three buyer prompts that never name Linear",
+        "Checks Claude as well as ChatGPT, Perplexity, Gemini, and Google AI Overviews",
+        "Records rank and own-domain citation count per prompt and assistant",
+        "Marks citation shares unavailable instead of estimating them",
+        "Quotes only passages actually seen in the answers"
+      ],
+      "files": []
     }
   ]
 }
