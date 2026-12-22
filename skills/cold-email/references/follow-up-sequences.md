@@ -1,49 +1,45 @@
 # Follow-Up Sequences
 
-The first email draws most replies (about 58% in Instantly's 2026 benchmark), but the remaining ~42% arrive on follow-ups. A sequence that stops after one send gives up nearly half its replies.
+Most replies come from the first two emails. In Sales.co's 2026 data (about 1.26M threads), Step 1 drew 74.1% of human replies and Step 2 another 20.0%, about 94% combined. Step 3 added 3.4%, and Steps 4 and 5 together about 2%, while every extra step adds sends, complaints, and deliverability risk. Stopping after one email gives up about a fifth of replies; going past three buys very little.
 
-## How Many: 3–5 Total Emails
+## How Many: 2 to 3 Total Emails
 
-- Highest single-email reply rate: **8.4%** (Belkins).
-- 4–7 email campaigns achieve **27% reply rates** vs 9% for 1–3 emails (Woodpecker, 20M emails).
-- By 4th follow-up, response rates drop **55%** and spam complaints **triple**.
-- Resolution: longer sequences catch different timing windows. Cap at 4 follow-ups (5 total emails). Each must add genuinely new value.
+- **Default to 2 to 3 emails.** Step 2 is worth sending every time. Step 3 is optional: send it when you have a genuinely different angle or want a clean breakup.
+- **Don't add Steps 4 and 5 by default.** They earn a sliver of replies and raise spam complaints and the sends each lead consumes. Spend that capacity on a fresh cohort instead (see [sending-ops.md](sending-ops.md) for capacity math).
+- Older datasets favored longer sequences (Woodpecker found 4 to 7 email campaigns out-replied 1 to 3 email ones; Belkins found response rates dropped 55% by the 4th follow-up while spam complaints tripled). Newer step-level data shows the extra steps mostly add risk.
+- Each email must add genuinely new value.
 
-## Optimal Cadence
+## Default Cadence
 
-Increase the gap between each touch:
+| Step | Day | What it carries |
+| ---- | --- | --------------- |
+| Step 1 | 1 | Signal (Line 1 quotes the signal verbatim), problem, one proof point, micro ask. 35 to 50 words, cap 75 |
+| Step 2 | about 4 | Same thread. A new angle or a new proof point, 25 to 45 words |
+| Step 3 (optional) | about 9 to 10 | A different angle, or a one-sentence breakup |
 
-| Touch         | Day   | Notes                                          |
-| ------------- | ----- | ---------------------------------------------- |
-| Initial email | 0     | Maximum personalization investment             |
-| Follow-up 1   | 3     | Waiting 3 days increases response by up to 31% |
-| Follow-up 2   | 7–8   | Different angle                                |
-| Follow-up 3   | 14    | New value piece                                |
-| Follow-up 4   | 21–28 | Breakup email                                  |
+Waiting about 3 days before the first follow-up increases response by up to 31%.
 
-**Best days:** Tuesday–Thursday (Thursday peaks at 6.87% reply rate).
-**Best times:** 9–11 AM or 1–3 PM in prospect's local time.
+**Best days:** Tuesday to Thursday (Thursday peaks at 6.87% reply rate).
+**Best times:** 9 to 11 AM or 1 to 3 PM in the prospect's local time.
 **Avoid:** Monday mornings (inbox overload), Friday afternoons (checked out).
 
 ## Angle Rotation
 
 Each follow-up must stand alone while building toward the goal. Never just "bump this up."
 
-| Email       | Angle                                                      | Purpose                    |
-| ----------- | ---------------------------------------------------------- | -------------------------- |
-| Initial     | Personalized hook + core value prop + soft CTA             | Introduce problem/solution |
-| Follow-up 1 | Different angle, new value piece (stat, insight, resource) | Show additional benefit    |
-| Follow-up 2 | Social proof / case study from similar company             | Build credibility          |
-| Follow-up 3 | New insight, industry trend, or relevant resource          | Demonstrate expertise      |
-| Follow-up 4 | Breakup — acknowledge silence, leave door open             | Trigger loss aversion      |
+| Email | Angle | Purpose |
+| ----- | ----- | ------- |
+| Step 1 | Verbatim signal + problem + one proof point + micro ask | Introduce the problem and a small yes |
+| Step 2 | A different angle or a new proof point from a similar company | Give a second reason to reply |
+| Step 3 (optional) | A new insight or resource, or a one-sentence breakup | Close the loop |
 
 Add only **one new value proposition per email** (SalesBread). This naturally forces different angles.
 
 ### When You Have More Steps Than Proof
 
-Don't repeat a proof point within a sequence. A reader who meets the same case study in emails 1 and 4 learns you have nothing else.
+Don't repeat a proof point within a sequence. A reader who meets the same case study in emails 1 and 3 learns you have nothing else.
 
-With three proof points and five steps, the other steps carry a different kind of value:
+With one proof point and three steps, the other steps carry a different kind of value:
 
 - How it works, in one sentence
 - A question about their current setup that they can answer in a line
@@ -51,6 +47,10 @@ With three proof points and five steps, the other steps carry a different kind o
 - The breakup
 
 This holds for every sequence you write, including each segment's sequence when you are writing several.
+
+### Tier 1 accounts
+
+A multichannel Tier 1 cadence can carry a fourth email because calls and LinkedIn spread the touches out (see [multichannel-cadence.md](multichannel-cadence.md)). For email-only sequences, stay at 2 to 3.
 
 ## The Breakup Email
 
@@ -66,6 +66,10 @@ Leverages loss aversion — removing pressure while creating scarcity through wi
 **Example:**
 
 > I haven't heard back, so I'll assume now isn't the right time. Before I close the loop: [1-sentence insight or resource]. If that changes things, feel free to reply. Otherwise, no hard feelings. Good luck with [their goal].
+
+**One-sentence breakup** (fits an optional Step 3):
+
+> Guessing invoice matching isn't a priority this quarter, so I'll close this out; reply "later" and I'll check back in the spring.
 
 **1-2-3 Format** (reduces friction to near zero):
 
