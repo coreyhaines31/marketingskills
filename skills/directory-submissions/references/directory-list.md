@@ -122,6 +122,7 @@ Submit during launch week and continue rolling submissions thereafter.
 | **OpenClawDir** | 35 | Yes | Free | Open directory. |
 | **Build Voyage** | 33 | Yes | Free | Startup builder directory. |
 | **AlphaDigits** | 32 | Yes | Free | SaaS directory. |
+| **[LaunchMention](https://launchmention.com/submit)** | Unverified | UGC | Free | Software directory. An agent can [prepare a draft](https://launchmention.com/agents) for the founder to submit and confirm by email. Allow up to six months for editorial review. |
 
 ---
 
