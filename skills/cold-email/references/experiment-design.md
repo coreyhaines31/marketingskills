@@ -2,7 +2,7 @@
 
 A pile of campaigns that each had a different list, angle, and offer tells you nothing, because you can't compare any two of them. This reference sets up campaigns so their results can be compared and pooled: one source per campaign, fixed copy slots, one naming scheme, and one ledger.
 
-Contents: [one source per campaign](#one-campaign-per-source-or-signal) · [the four step-1 slots](#the-four-step-1-slots) · [naming](#naming) · [the ledger](#the-ledger) · [metric definitions](#metric-definitions) · [what counts as success](#what-counts-as-success) · [adding a new project](#adding-a-new-project)
+Contents: [one source per campaign](#one-campaign-per-source-or-signal) · [the four step-1 slots](#the-four-step-1-slots) · [permutations](#permutations-source-x-icp-x-message-angle-x-offer-x-cta) · [naming](#naming) · [the ledger](#the-ledger) · [metric definitions](#metric-definitions) · [what counts as success](#what-counts-as-success) · [adding a new project](#adding-a-new-project)
 
 The structure here comes from running outbound across three projects at once. Writing copy for each segment is covered in the main skill; this file is about campaign structure and measurement. How to read the results is in [readout-and-sample-size.md](readout-and-sample-size.md).
 
@@ -37,6 +37,24 @@ Because the slots mean the same thing in every campaign, a slot's results pool a
 - **Split leads evenly** across the four slots at random. Don't hand-assign the best-looking leads to the slot you like.
 - **Every proof point in V3 must be true** and approved. If you don't have one for a segment, leave V3 out of that campaign rather than invent one.
 
+## Permutations: Source x ICP x Message Angle x Offer x CTA
+
+Every campaign you run is one combination of five dimensions:
+
+| Dimension | Example values | Where it's set |
+|-----------|----------------|----------------|
+| **Source** | Job posts, funding list, a directory, a product-usage trigger | The campaign (one per source or signal) |
+| **ICP** | Head of Finance at 50 to 200 person logistics firms | The campaign (one persona per campaign) |
+| **Message Angle** | The segment's problem, the signal, a proof point | The step-1 slot |
+| **Offer** | Default offer, done-for-you sample, call | The step-1 slot |
+| **CTA** | Interest question, "want me to send it?", two times, numbered menu | The step-1 slot |
+
+The four slots are a fixed, pre-chosen set of Angle x Offer x CTA combinations, so they already follow the rule below. Read this section as how to move beyond them, not as a replacement.
+
+- **Vary one dimension at a time where you can.** Source and ICP are held constant inside a campaign. When you add a test beyond the four slots, such as a subject-line A/B or a new no-brainer offer, change only that one thing against the slot it replaces (and name it with a letter, `V2b`).
+- **Log every combination** in the ledger: the Source, Persona, Angle, Offer, and CTA columns together describe it. A combination not logged can't be pooled or ruled out.
+- **Rotate untested combinations across sprints.** Before each sprint, list the combinations you haven't run for your best sources and pick the next one or two. A slot that won stays as the new control; a combination that read inconclusive twice is retired rather than tuned.
+
 ## Naming
 
 - **Campaigns:** `{PROJECT}-SRC-{nn} {signal}`, for example `ACME-SRC-07 hiring-revops`.
@@ -57,6 +75,8 @@ Keep one shared ledger for every project, one row per campaign per variant. A sp
 | Persona | Head of Sales, 50–200 employees |
 | Angle | New RevOps hire means the stack gets rebuilt |
 | Offer | 15-minute call |
+| CTA | Two proposed times |
+| Subject variant | name plus topic · topic only |
 | Leads | 20 |
 | Contacted | 20 |
 | Sent | 68 |
@@ -102,6 +122,7 @@ Before a new brand or product sends anything:
 - [ ] ICP and exclusions written down (customers, open deals, competitors, suppression list)
 - [ ] The four offers written: default, soft done-for-you, proof point plus call, numbered menu
 - [ ] Source matrix: which sources or signals become which campaigns (from the **prospecting** skill)
-- [ ] Validation route chosen for every list before upload
+- [ ] Suppression check run before validation, then the validation route chosen for every list before upload (see the **prospecting** skill's list sizing and refill reference)
+- [ ] Spam-word lint passed and a test send checked for spintax and merge fields (see [deliverability.md](deliverability.md#spam-word-lint))
 - [ ] Ledger created, with the metric definitions above
 - [ ] First wave sized to the healthy inboxes available (see the capacity math in [sending-ops.md](sending-ops.md)), at about 80 leads per campaign
