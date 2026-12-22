@@ -91,6 +91,7 @@ Every CLI reads credentials from environment variables:
 | `rewardful` | `REWARDFUL_API_KEY` |
 | `savvycal` | `SAVVYCAL_API_KEY` |
 | `searchapi` | `SEARCHAPI_API_KEY` |
+| `searlo` | `SEARLO_API_KEY` |
 | `segment` | `SEGMENT_WRITE_KEY` (tracking), `SEGMENT_ACCESS_TOKEN` (profile) |
 | `semrush` | `SEMRUSH_API_KEY` |
 | `sendgrid` | `SENDGRID_API_KEY` |
@@ -211,6 +212,7 @@ DOMAINS=$(rewardful affiliates list | jq -r '.data[].email')
 | `rewardful.js` | Referral | [Rewardful](https://www.getrewardful.com) |
 | `savvycal.js` | Scheduling | [SavvyCal](https://savvycal.com) |
 | `searchapi.js` | SEO | [SearchApi](https://www.searchapi.io) |
+| `searlo.js` | SEO | [Searlo](https://searlo.tech) |
 | `segment.js` | Analytics | [Segment](https://segment.com) |
 | `semrush.js` | SEO | [SEMrush](https://semrush.com) |
 | `sendgrid.js` | Email | [SendGrid](https://sendgrid.com) |
