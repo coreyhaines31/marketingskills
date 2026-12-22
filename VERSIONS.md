@@ -22,7 +22,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | copywriting | 2.4.1 | 2026-12-09 |
 | cro | 2.2.1 | 2026-12-11 |
 | customer-research | 2.0.9 | 2026-11-23 |
-| directory-submissions | 2.2.3 | 2026-12-14 |
+| directory-submissions | 2.2.4 | 2026-12-22 |
 | emails | 2.2.4 | 2026-12-11 |
 | events | 1.0.6 | 2026-12-14 |
 | free-tools | 2.0.6 | 2026-11-09 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.66 (2026-12-22)
+
+- **directory-submissions** (2.2.3 → 2.2.4) adds LaunchMention to the Tier 2 reference with its founder confirmation and editorial review requirements.
 
 ### 2.14.65 (2026-12-21)
 
