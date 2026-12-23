@@ -1,0 +1,46 @@
+name: Check Markdown Links
+
+# Fails when a relative markdown link or image in skills/, tools/, docs/, evals/,
+# .github/ or a root-level markdown file points at a file that does not exist.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+    paths:
+      - "**/*.md"
+      - "**/*.markdown"
+      - "**/*.mdx"
+      - "scripts/check-markdown-links.mjs"
+      - "tests/clis/check-markdown-links.test.cjs"
+      - ".github/workflows/check-markdown-links.yml"
+  push:
+    branches: [main]
+    paths:
+      - "**/*.md"
+      - "**/*.markdown"
+      - "**/*.mdx"
+      - "scripts/check-markdown-links.mjs"
+      - "tests/clis/check-markdown-links.test.cjs"
+      - ".github/workflows/check-markdown-links.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-markdown-links-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    if: github.event.pull_request.draft != true && github.actor != 'dependabot[bot]'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Check relative markdown links resolve
+        run: node scripts/check-markdown-links.mjs
