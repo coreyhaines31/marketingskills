@@ -8,7 +8,7 @@ AI commercial video and studio audio platform with a hosted MCP server. Generate
 |-------------|-----------|-------|
 | API | Yes | REST API for video, image, music, sound effects, and voice catalog |
 | MCP | Yes | Hosted Streamable HTTP MCP server (`https://mcp.wondercraft.ai/mcp`), no local install |
-| CLI | Optional | Offline, MIT-licensed soundtrack cue-sheet CLI and Agent Skill for Remotion ([wondercraft-soundtrack-skill](https://github.com/wondercraft-tycoon/wondercraft-soundtrack-skill), run from a clone, not on npm) |
+| CLI | - | - |
 | SDK | - | Standard HTTP REST API & OpenAPI spec |
 
 ## Authentication
@@ -61,30 +61,11 @@ Keep the single quotes and `-s user`: Gemini CLI then stores the variable name i
 | **Multilingual L&D & product explainers** | Combine consistent cloned brand voices with localized narration, captions, and subtle ducked underscores |
 | **Keyframe-first AI B-roll** | Generate locked-style hero stills (`generate_image`), then animate (`generate_video`) to avoid visual drift |
 
-## Recipe: Score a Remotion Launch Video
-
-The soundtrack CLI reads a Remotion composition statically (it never runs your code), makes no network calls, and needs no account. It writes a cue sheet, captions and a render plan that an agent can then send to the MCP tools above.
-
-```bash
-git clone https://github.com/wondercraft-tycoon/wondercraft-soundtrack-skill
-cd wondercraft-soundtrack-skill
-node ./bin/wondercraft-soundtrack.mjs analyze \
-  ./examples/remotion-product-launch/ProductLaunch.tsx \
-  --out ./out
-```
-
-1. The CLI reads each `<Sequence from={...} durationInFrames={...}>` and flags narration faster than 2.6 words per second, so voiceover does not run past a scene cut.
-2. `out/sound-cue-sheet.json` holds frame accurate voiceover and SFX cues and a music ducking envelope; `out/captions.srt` and `out/captions.vtt` hold the subtitles.
-3. `out/SoundtrackTrack.tsx` is an audio mount to drop into the composition.
-4. `out/mcp-render-plan.json` lists the `search_voices`, `generate_music` and `generate_sound_effect` calls for the agent to run (these are billable; the steps before this are free and offline).
-
-Alternatives for the same job: record or license music and SFX yourself and place them with Remotion's `<Audio>`, or use a separate TTS and music API per track.
-
 ## Pricing & Docs
 
 - **Docs**: [docs.wondercraft.ai/mcp-server](https://docs.wondercraft.ai/mcp-server)
 - **Live Model Catalog**: [wondercraft.ai/ai-models](https://www.wondercraft.ai/ai-models)
-- **Plans**: Check [wondercraft.ai/pricing](https://www.wondercraft.ai/pricing?ref=exp07_soundtrack_skill) for current credit tiers and API access.
+- **Plans**: Check [wondercraft.ai/pricing](https://www.wondercraft.ai/pricing) for current credit tiers and API access.
 
 ## Relevant Skills
 

@@ -359,7 +359,6 @@ The agent saves the script, compositions, generated clips, and a rebuild README 
 | **HeyGen** | AI avatars | ✓ | [heygen.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/heygen.md) |
 | **Hyperframes** | Programmatic video | - | [hyperframes.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/hyperframes.md) |
 | **Remotion** | Programmatic video | - | [remotion.dev](https://www.remotion.dev/docs) |
-| **Wondercraft** | Commercial video, music, SFX & studio voices | ✓ | [wondercraft.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/wondercraft.md) |
 | **Runway** | AI generation | - | [runwayml.com/docs](https://docs.dev.runwayml.com) |
 
 ---
