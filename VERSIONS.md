@@ -4,7 +4,7 @@ Current versions of all skills. Agents can compare against local versions to che
 
 | Skill | Version | Last Updated |
 |-------|---------|--------------|
-| ab-testing | 2.0.9 | 2026-12-11 |
+| ab-testing | 2.1.0 | 2026-12-23 |
 | ad-creative | 2.13.7 | 2026-12-11 |
 | ai-seo | 2.14.2 | 2026-12-14 |
 | analytics | 2.3.2 | 2026-12-11 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.66 (2026-12-23)
+
+- **ab-testing** (2.0.9 → 2.1.0): add `scripts/sample-size.mjs`, a zero-dependency calculator with three commands: `plan` for per-variant sample size, Bonferroni adjustment for A/B/n tests, and collection days from traffic, exposure or a table value; `detect` for the smallest relative lift a fixed traffic budget can detect; and `analyze` for a fixed-horizon two-proportion readout with absolute and relative lift, p-value and confidence intervals. Rates accept proportions (`0.05`) or percentages (`5%`), output is JSON, and `SKILL.md` and `references/sample-size-guide.md` point to the script.
 
 ### 2.14.65 (2026-12-21)
 

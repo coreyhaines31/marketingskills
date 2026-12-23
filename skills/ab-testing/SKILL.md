@@ -2,7 +2,7 @@
 name: ab-testing
 description: "When the user wants to plan, run, or read A/B tests, or asks a judgement call on one: is the result real, can we stop, which version won, is this worth testing at all: sample size, duration, significance, hypotheses, and experiment backlogs. For tracking setup, see analytics. For page-level conversion fixes, see cro."
 metadata:
-  version: 2.0.9
+  version: 2.1.0
 ---
 
 # A/B Test Setup
@@ -94,6 +94,8 @@ Per variant, for 95% confidence (two-sided) and 80% power. Lift is relative (3% 
 - [Optimizely's](https://www.optimizely.com/sample-size-calculator/)
 
 **For detailed sample size tables and duration calculations**: See [references/sample-size-guide.md](references/sample-size-guide.md)
+
+**Local calculator**: Run `node <skill-dir>/scripts/sample-size.mjs plan --baseline 0.05 --lift 0.2 --traffic 2000` for the exact per-variant sample, collection days (`--exposure`, `--variants`, `--min-days`) and Bonferroni adjustment for A/B/n tests. Use `detect --baseline 0.05 --traffic 2000 --days 21` for the smallest lift a traffic budget can detect, or `plan --sample-per-variant 8200 --traffic 2000` to turn a table value into days. Rates and lifts are proportions (`0.05`) or percentages (`5%`); output is JSON.
 
 ---
 
@@ -206,6 +208,8 @@ Looking at results before reaching sample size and stopping early leads to false
 - Use the planned analysis and stopping rule. Sequential tests and Bayesian analyses have their own interpretation; do not translate every platform's “confidence” score into a fixed-horizon p-value.
 
 These distinctions follow the [American Statistical Association's p-value statement](https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf). Statistical significance alone does not establish business value or justify shipping a variant.
+
+For a fixed-horizon readout, run `node <skill-dir>/scripts/sample-size.mjs analyze --control-visitors 1000 --control-conversions 100 --variant-visitors 1000 --variant-conversions 130 [--alpha 0.05]`. It reports both rates, absolute and relative lift, the two-sided two-proportion z-test p-value, confidence intervals, and whether the result is significant at alpha. The same limits apply: it assumes the planned sample and one analysis, not peeking or early stopping.
 
 ### Analysis Checklist
 
