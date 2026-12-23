@@ -173,6 +173,7 @@ Relevant only for AI-native products. Submit during weeks 1–3.
 | **WhatTheAI** | 35 | AI tools directory. |
 | **ToolAI** | 31 | AI tools directory. |
 | **LLM Relevance** | 30 | LLM-focused directory. |
+| **Stepthrough AI Tools Directory** (ynteractive.com/content/ai-tools) | ~15 | Free, no account or badge. Reviewed listings get a followed link. No-key submit API and MCP server documented in `/llms.txt`. |
 
 ---
 
