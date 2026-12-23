@@ -8,7 +8,7 @@ Free tool for monitoring website search performance and indexing.
 |-------------|-----------|-------|
 | API | ✓ | Search Analytics API, URL Inspection API |
 | MCP | - | Not available |
-| CLI | - | Use gcloud or API scripts |
+| CLI | ✓ | [Search Console CLI](../clis/google-search-console.js) |
 | SDK | ✓ | Google API client libraries |
 
 ## Authentication
@@ -16,6 +16,7 @@ Free tool for monitoring website search performance and indexing.
 - **Type**: OAuth 2.0 or Service Account
 - **Scopes**: `https://www.googleapis.com/auth/webmasters.readonly`
 - **Setup**: Create credentials in Google Cloud Console
+- **CLI**: Supply the access token through the `GSC_ACCESS_TOKEN` environment variable.
 
 ## Common Agent Operations
 

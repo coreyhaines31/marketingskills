@@ -32,7 +32,7 @@ Row 1 is indexed but its crawl predates the release. Row 2 is the only one crawl
 For a single page, compare **Last crawl** in Search Console with the deployment log. Use the CLI for a repeatable comparison across saved results.
 
 1. Find when the changed pages went live. Use the production timestamp with a time zone. Run separate checks for pages released at different times.
-2. Use inspections collected after that release. Save one raw response or a JSON array of responses in `checks.json`. The [Search Console CLI](../clis/google-search-console.js) emits this response shape for `inspect url`. Keep each URL once. Resolve API errors before combining responses.
+2. Use inspections collected after that release. Save one raw response or a JSON array of responses in `checks.json`. Keep each URL once, up to 200 pages. If you only have URLs, [collect the inspections first](#collect-inspections-for-two-pages).
 3. Replace the sample timestamp with the actual release time.
 
 ```sh
@@ -49,6 +49,40 @@ To test the cutoff, try this fictional `checks.json`.
 ```
 
 Both pages have an indexed result. Only the second counts toward `sinceRelease.indexed` because the cutoff is inclusive. A timestamp alone cannot establish which version Google saw.
+
+### Collect inspections for two pages
+
+Use the [Search Console CLI](../clis/google-search-console.js) with `GSC_ACCESS_TOKEN` in the environment. Save this as `collect.cjs` in a private folder outside version control. Replace the property and page URLs. Each page uses one Google inspection request.
+
+```js
+const { spawnSync } = require('node:child_process')
+const fs = require('node:fs')
+const site = 'https://example.com/'
+const pages = ['https://example.com/guide', 'https://example.com/pricing']
+if (!process.argv[2] || !process.env.GSC_ACCESS_TOKEN) throw Error('Provide the CLI path and set GSC_ACCESS_TOKEN')
+if (fs.existsSync('checks.json')) throw Error('Use a fresh directory for each batch')
+
+const checks = pages.map((inspectionUrl, i) => {
+  const result = spawnSync(process.execPath, [process.argv[2], 'inspect', 'url',
+    '--site-url', site, '--url', inspectionUrl], { encoding: 'utf8' })
+  const failure = Error('Check the inspection for row ' + (i + 1))
+  if (result.status !== 0) throw failure
+  let data
+  try { data = JSON.parse(result.stdout) } catch { throw failure }
+  const status = !data?.error && data?.inspectionResult?.indexStatusResult
+  if (!status || typeof status !== 'object' || Array.isArray(status) || !Object.keys(status).length) {
+    throw failure
+  }
+  return { inspectionUrl, inspectionResult: { indexStatusResult: status } }
+})
+fs.writeFileSync('checks.json', JSON.stringify(checks), { flag: 'wx', mode: 0o600 })
+```
+
+```sh
+node collect.cjs /path/to/marketingskills/tools/clis/google-search-console.js
+```
+
+The script saves both results in page order only after both requests succeed. Remove the token from the environment before running the local comparison above.
 
 ### Check a list without URLs
 
