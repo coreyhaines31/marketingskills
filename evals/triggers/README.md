@@ -27,6 +27,18 @@ Outcomes: `pass`, `wrong-skill` (another skill from this pack), `other-skill` (a
 
 **Noise:** identical crowded runs of one 106-prompt set scored 80.2%, 84.0%, and 87.7%. Use `--repeat 2` or more for crowded runs, and don't read a change of a few points from one run.
 
+## Comparing two runs
+
+`scripts/compare-evals.mjs` compares a before/after pair of report files. It recomputes both summaries with the same scoring as the eval, then reports overall and per-kind deltas, per-skill pass-rate changes, and the prompt ids that improved or regressed (grouped by id, so `--repeat` runs compare pass counts):
+
+```bash
+node scripts/compare-evals.mjs --before evals/triggers/results/heldout4-before.json --after evals/triggers/results/heldout4-after.json
+node scripts/compare-evals.mjs --before ... --after ... --markdown   # table for a PR description
+node scripts/compare-evals.mjs --before ... --after ... --json       # machine-readable
+```
+
+Add `--fail-on-regression` to exit 1 when the overall pass rate drops or any prompt's pass rate falls. Compare runs made with the same prompt set and model, and treat changes within run-to-run noise as ties.
+
 ## Why description length matters
 
 Claude Code caps the skill listing it sends the model at about 30,000 characters. Skills past the cap appear as a bare name with no description. Checked on 2026-11-09 with Claude Code 2.1.319 by reading the `skill_listing` the session recorded:
