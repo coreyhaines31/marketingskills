@@ -59,9 +59,43 @@ Warmup networks still help new mailboxes, but a mailbox whose only engagement is
 - **No link in the first email,** and at most one link in later ones. Never use link shorteners.
 - **Turn off open tracking.** Apple Mail Privacy Protection makes opens meaningless, and the tracking pixel itself is a spam signal. One large sender dataset found reply rates roughly doubled when open tracking was off. Measure replies instead.
 - **Turn off click tracking** unless you need it, and then only with a custom tracking domain.
-- **Under about 80 words** for the first email.
-- **Vary the copy.** Identical bodies across thousands of sends look like bulk mail. Segment-specific copy and real personalization fix this naturally. Keep spintax as a last resort.
+- **35 to 50 words** for the first email, hard cap 75. AI inbox summaries read the subject and first 20 words, so those must read like a note from a colleague.
+- **Vary the copy.** Identical bodies across thousands of sends look like bulk mail. Segment-specific copy and real personalization do most of the work; spintax on every email covers the rest (see below).
 - **Opt-out line.** A plain-text line ("If this isn't relevant, reply 'no' and I won't follow up") plus your postal address in the signature. CAN-SPAM requires both; in the EU, Germany and Italy additionally require the recipient's prior consent for the send itself. See the prospecting skill's compliance reference.
+
+## Spam-word lint
+
+Run a mechanical check on every step and variant before launch. Search the copy, subject lines included, for literal triggers and replace them:
+
+| Avoid | Plain swap |
+|-------|------------|
+| "free" | "on the house," "no charge," or describe the work: "happy to run 100 rows for you" |
+| "guaranteed," "100%" | State what actually happened: "cut it to 2 days for a team your size" |
+| "risk-free" | "if it's not useful, just ignore it" |
+| "act now," "limited time" | Drop it. Cold email has no deadline |
+| "click here" | No link in Email 1; later, name the thing: "the sample is here: [link]" |
+
+**Write numbers casually:** "100k," not "100,000"; "2x," not "200%." Formal figures and percent signs read like ad copy.
+
+The lint catches the obvious words; it doesn't make salesy copy safe. If a sentence needs a trigger word to work, rewrite the sentence.
+
+## Spintax hygiene
+
+Use spintax on every campaign email, not as a last resort. Rotate:
+
+- **Greeting:** `{Hi|Hey|Hello} {{firstName}},`
+- **Phrasing** of one or two sentences, with the meaning unchanged
+- **CTA wording,** keeping the same ask: `{Worth a look?|Worth a quick look?|Open to a look?}`
+- **Sign-off:** `{Thanks|Cheers|Best},`
+- **Subject line** on high-volume sends, keeping every variant inside the subject rules
+
+Every variant must still pass the spam-word lint and read naturally on its own. Spin wording, never the facts or the offer, or the variant slots stop meaning one thing.
+
+**Test before launch.** Send a test of every step and variant to yourself (Gmail and Outlook if you can) and check:
+
+- Every spintax bracket opens and closes; no `{` or `|` shows in the delivered email
+- Every `{{firstName}}` and `{{companyName}}` renders, or has a fallback that reads cleanly ("Hi there," not "Hi ,")
+- Line breaks, the opt-out line, and the postal address survive
 
 ## Verify before you send
 

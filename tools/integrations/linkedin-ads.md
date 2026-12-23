@@ -9,7 +9,7 @@ API facts below were checked against the [LinkedIn Marketing API docs](https://l
 | Integration | Available | Notes |
 |-------------|-----------|-------|
 | API | ✓ | Versioned Marketing API at `https://api.linkedin.com/rest` (accounts, campaigns, creatives, targeting, audiences, reporting) |
-| MCP | - | No official server; [Composio](composio.md) offers a LinkedIn toolkit |
+| MCP | - | No official server. [Composio](composio.md) offers a LinkedIn toolkit, and ◆ [AdPlug](adplug.md) is a hosted third-party MCP server (LinkedIn sign-in, no Marketing API app; a preview before each change) |
 | CLI | [✓](../clis/linkedin-ads.js) | Zero-dependency Node.js CLI (versioned REST API) |
 | SDK | - | API-only (community libraries available) |
 
