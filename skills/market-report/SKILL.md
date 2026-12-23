@@ -1,3 +1,8 @@
+---
+name: market-report
+description: When the user wants a Markdown marketing report from audit findings. For a PDF, see market-report-pdf.
+---
+
 # Marketing Report Generator (Markdown Format)
 
 ## Skill Purpose

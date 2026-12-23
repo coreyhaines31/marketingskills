@@ -1,3 +1,8 @@
+---
+name: market-brand
+description: When the user wants to analyze a website's brand voice and write guidelines. For customer and positioning context, see product-marketing.
+---
+
 # Brand Voice Analysis and Guidelines Generation
 
 ## Skill Purpose

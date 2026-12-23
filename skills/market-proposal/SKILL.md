@@ -1,3 +1,8 @@
+---
+name: market-proposal
+description: When the user wants a client proposal for marketing services.
+---
+
 # Client Proposal Generator for Marketing Services
 
 ## Skill Purpose

@@ -1,3 +1,8 @@
+---
+name: market-report-pdf
+description: When the user wants a PDF marketing report for a client.
+---
+
 # PDF Marketing Report Generator
 
 ## Skill Purpose
