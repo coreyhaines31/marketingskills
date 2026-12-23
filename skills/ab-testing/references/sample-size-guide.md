@@ -6,6 +6,7 @@ Reference for calculating sample sizes and test duration.
 - Sample Size Fundamentals (required inputs, what these mean)
 - Sample Size Quick Reference Tables
 - Duration Calculator (formula, examples, minimum duration rules, maximum duration guidelines)
+- Local Calculator (script for sample size, duration, detectable lift, and readout)
 - Online Calculators
 - Adjusting for Multiple Variants
 - Common Sample Size Mistakes
@@ -141,6 +142,28 @@ Avoid running tests longer than 4-8 weeks:
 - Novelty effects wear off
 - External factors intervene
 - Opportunity cost of other tests
+
+---
+
+## Local Calculator
+
+Run the skill's zero-dependency calculator for exact numbers instead of interpolating the tables. Output is JSON.
+
+```bash
+# Sample size per variant, plus collection days when --traffic is given
+node <skill-dir>/scripts/sample-size.mjs plan --baseline 0.05 --lift 0.2 --traffic 2000
+
+# Duration from a sample size in the tables above
+node <skill-dir>/scripts/sample-size.mjs plan --sample-per-variant 8200 --traffic 2000 --variants 2
+
+# Smallest relative lift a fixed traffic budget can detect
+node <skill-dir>/scripts/sample-size.mjs detect --baseline 0.05 --traffic 2000 --days 21
+
+# Fixed-horizon readout of an experiment
+node <skill-dir>/scripts/sample-size.mjs analyze --control-visitors 1000 --control-conversions 100 --variant-visitors 1000 --variant-conversions 130
+```
+
+Rates and lifts are proportions (`0.05`) or percentages (`5%`). `--variants` above 2 applies a Bonferroni correction across the comparisons against control. The calculator assumes equal allocation across variants; for unequal allocation, calculate each arm with the duration formula above.
 
 ---
 
