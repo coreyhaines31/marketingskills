@@ -92,6 +92,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | rewardful | Referral | ✓ | - | [✓](clis/rewardful.js) | - | [rewardful.md](integrations/rewardful.md) |
 | tolt | Referral | ✓ | ✓ | [✓](clis/tolt.js) | - | [tolt.md](integrations/tolt.md) |
 | linkjolt | Referral | ✓ | ✓ | - | - | [linkjolt.md](integrations/linkjolt.md) |
+| refgrow | Referral | ✓ | ✓ | ✓ | - | [refgrow.md](integrations/refgrow.md) |
 | dub-co | Links | ✓ | - | [✓](clis/dub.js) | ✓ | [dub-co.md](integrations/dub-co.md) |
 | mention-me | Referral | ✓ | - | [✓](clis/mention-me.js) | - | [mention-me.md](integrations/mention-me.md) |
 | partnerstack | Affiliate | ✓ | ✓ | [✓](clis/partnerstack.js) | - | [partnerstack.md](integrations/partnerstack.md) |
@@ -273,6 +274,7 @@ Tools for referral programs, affiliate tracking, and partner management.
 | **rewardful** | Stripe-native affiliate programs | ✓ |
 | **tolt** | SaaS affiliate programs | ✓ |
 | **linkjolt** | SaaS affiliate programs on Stripe, Paddle, Polar or Creem; hosted MCP | ✓ |
+| **refgrow** | Referral programs embedded in a software product; Stripe, Paddle, Lemon Squeezy, Polar, Dodo or Creem; hosted MCP | ✓ |
 | **mention-me** | Enterprise referral programs | ✓ |
 | **dub-co** | Link tracking, attribution | - |
 | **partnerstack** | Enterprise partner programs | ✓ |
@@ -813,6 +815,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **agentaos** - Merchant-of-record payments, subscriptions, tax, and payouts (OAuth or local)
 - **tolt** - Affiliate program data for SaaS
 - **linkjolt** - Affiliate and referral tracking (OAuth or API key)
+- **refgrow** - Affiliate and referral programs (OAuth or API key)
 - **partnerstack** - Partner and affiliate program data
 - **mailchimp** - Email campaign management
 - **customer-io** - Behavior-based email, push, SMS, and in-app messaging
