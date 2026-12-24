@@ -95,6 +95,7 @@ Submit during launch week and continue rolling submissions thereafter.
 | **Gust** | 75 | Yes | Free | Startup/investor platform. Profile with links. |
 | **Inc42** | 75 | Yes | Free | Indian startup media + directory. |
 | **Wefunder** | 76 | Yes | Free | Equity crowdfunding. Product profile with links. |
+| **Tool Index** | 71 | Paid: yes, free: varies | Free / $19.99+ | Directory of AI tools, SaaS and developer tools. Free needs a link back and waits about eight weeks. Submit API and MCP server: `toolindex.net/developers` |
 | **Startups.com** | 68 | Yes | Free | Startup community + resources. |
 | **IndieHustles** | 66 | Yes | Free | Indie SaaS directory. |
 | **SaaSWorthy** | 65 | Yes | Free | SaaS review/comparison site. |
