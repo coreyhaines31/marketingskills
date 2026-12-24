@@ -22,8 +22,14 @@ Facts below were checked against the [Google](https://www.searchapi.io/docs/goog
 
 ```bash
 export SEARCHAPI_API_KEY="..."
+```
+
+The raw response embeds thumbnails and favicons as `data:image/...;base64` strings on many engines, often half of the payload or more. The CLI leaves them out. When you call the API directly, select the fields you need before the answer reaches the agent:
+
+```bash
 curl -s "https://www.searchapi.io/api/v1/search?engine=google&q=email+marketing+software&gl=us&hl=en" \
-  -H "Authorization: Bearer $SEARCHAPI_API_KEY"
+  -H "Authorization: Bearer $SEARCHAPI_API_KEY" \
+  | jq '[.organic_results[]? | {position, title, link, domain, snippet, date}]'
 ```
 
 A bad key answers `401 {"error":"Invalid API key."}`; a bad parameter answers `400 {"error":"..."}`. `GET /me` is free and returns `account.remaining_searches`, `account.current_month_usage` and `api_usage.hourly_rate_limit`.

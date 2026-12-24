@@ -90,6 +90,29 @@ test('an API error or an empty Google answer exits 1 and keeps the payload', () 
   assert.deepEqual(output(run(['search', 'q', '--engine', 'nope'], { reply: bad, status: 400 }), 1), bad)
 })
 
+test('inline base64 images never reach the output, at any depth, and image links do', () => {
+  const inline = 'data:image/png;base64,iVBORw0KGgo='
+  const reply = {
+    organic_results: [
+      { position: 1, title: 'One', link: 'https://example.com/1', snippet: 'About data:image URIs', favicon: inline, thumbnail: 'data:image/jpeg;base64,/9j/4AAQ' },
+      { position: 2, title: 'Two', link: 'https://example.com/2', favicon: 'https://example.com/favicon.ico', date: null },
+    ],
+    knowledge_graph: { title: 'Topic', images: [inline, 'https://example.com/photo.jpg'], people: [{ name: 'Ann', image: inline }] },
+    local_map: { image: inline },
+  }
+  const expected = {
+    organic_results: [
+      { position: 1, title: 'One', link: 'https://example.com/1', snippet: 'About data:image URIs' },
+      { position: 2, title: 'Two', link: 'https://example.com/2', favicon: 'https://example.com/favicon.ico', date: null },
+    ],
+    knowledge_graph: { title: 'Topic', images: ['https://example.com/photo.jpg'], people: [{ name: 'Ann' }] },
+    local_map: {},
+  }
+  for (const args of [['search', 'q'], ['search', 'q', '--engine', 'google_local'], ['news', 'q'], ['shopping', 'q']]) {
+    assert.deepEqual(output(run(args, { reply })), expected, args.join(' '))
+  }
+})
+
 test('a missing key fails, but help and dry runs work without one and hide auth', () => {
   const missing = run(['account'], { key: null, network: false })
   assert.equal(missing.status, 1)
