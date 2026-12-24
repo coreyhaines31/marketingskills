@@ -13,7 +13,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | churn-prevention | 2.0.9 | 2026-12-14 |
 | co-marketing | 2.0.7 | 2026-11-19 |
 | cold-email | 2.4.0 | 2026-12-21 |
-| community-marketing | 2.0.5 | 2026-11-09 |
+| community-marketing | 2.1.0 | 2026-12-24 |
 | competitor-profiling | 2.1.9 | 2026-11-19 |
 | competitors | 2.3.4 | 2026-12-14 |
 | content-strategy | 2.1.9 | 2026-12-11 |
@@ -55,10 +55,15 @@ Current versions of all skills. Agents can compare against local versions to che
 | signup | 2.0.4 | 2026-12-11 |
 | site-architecture | 2.1.3 | 2026-11-09 |
 | sms | 1.1.5 | 2026-12-09 |
-| social | 2.7.1 | 2026-12-11 |
+| social | 2.7.2 | 2026-12-24 |
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.66 (2026-12-24)
+
+- **community-marketing** (2.0.5 → 2.1.0): a Reddit reference for subreddits you don't own (`references/reddit.md`, #934): mapping subreddits, choosing threads, a 90-day account ramp, disclosed plays, removal checks, measurement, Reddit's effect on AI answers, and when to use ads. The description now covers Reddit requests.
+- **social** (2.7.1 → 2.7.2): `listening.md` points to the Reddit reference before replying as a company.
 
 ### 2.14.65 (2026-12-21)
 

@@ -1,8 +1,8 @@
 ---
 name: community-marketing
-description: "When the user wants to build or grow an online community, or asks whether a community is worth it, where to host it, or why members stay quiet: Discord, Slack, forums, participation, community-led growth, advocates. For referral programs, see referrals. For creator partnerships, see influencer-marketing."
+description: "When the user wants to build or grow an online community, or asks whether a community is worth it, where to host it, or why members stay quiet: Discord, Slack, forums, participation, community-led growth, advocates. Also for taking part in subreddits they don't own: Reddit marketing, promoting on Reddit without getting banned, which threads to answer. For referral programs, see referrals. For creator partnerships, see influencer-marketing."
 metadata:
-  version: 2.0.5
+  version: 2.1.0
 ---
 
 # Community Marketing
@@ -17,7 +17,7 @@ If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or 
 Understand the situation (ask if not provided):
 
 1. **What is the product or brand?** — What problem does it solve, who uses it
-2. **What community platform(s) are in play?** — Discord, Slack, Circle, Reddit, Facebook Groups, forum, etc.
+2. **What community platform(s) are in play?** — Discord, Slack, Circle, Reddit, Facebook Groups, forum, etc. If they want to take part in subreddits other people run, go straight to `references/reddit.md`
 3. **What stage is the community at?** — Pre-launch, 0–100 members, 100–1k, scaling, or established
 4. **What is the primary community goal?** — Retention, activation, word-of-mouth, support deflection, product feedback, revenue
 5. **Who is the ideal community member?** — Role, motivation, what they hope to get from joining
@@ -117,9 +117,11 @@ Route here when the user asks *what kind* of community to build, which model fit
 | Discord | Developer, gaming, creator communities; real-time chat | High noise, hard to search, onboarding friction |
 | Slack | B2B / professional communities; familiar to SaaS buyers | Free tier limits history; feels like work |
 | Circle | Creator or course-based communities; clean UX | Less organic discovery; requires driving traffic |
-| Reddit | High-volume public communities; SEO benefit | You don't own it; moderation is hard |
+| Reddit (your own subreddit) | High-volume public communities; SEO benefit | You don't own the platform; moderation is hard |
 | Facebook Groups | Consumer brands; older demographics | Declining organic reach; algorithm dependent |
 | Forum (Discourse) | Long-form technical communities; SEO-rich | Slower velocity; higher effort to post |
+
+**Joining subreddits you don't own** is a different job from hosting one. Read **`references/reddit.md`** before you advise on or draft any Reddit post or comment. It covers mapping subreddits, choosing threads, the account ramp, disclosure, removals, Reddit's effect on AI answers, and when to use ads.
 
 ---
 
@@ -171,5 +173,7 @@ Always be specific. Generic advice ("be consistent," "provide value") is not use
 
 - **referrals**: For structured referral and ambassador incentive programs
 - **churn-prevention**: For retention strategies that complement community engagement
-- **social**: For content creation across social platforms
+- **social**: For content creation across social platforms, and Reddit monitoring recipes
+- **ai-seo**: For tracking which threads AI answers cite
+- **ads**: For Reddit ads
 - **customer-research**: For understanding your community members' needs and language
