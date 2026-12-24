@@ -4,11 +4,11 @@ const { spawnSync } = require('node:child_process')
 const path = require('node:path')
 
 const cli = path.resolve(__dirname, '../../tools/clis/semrush.js')
-function run(args, fetchSource) {
+function run(args, fetchSource, expectedStatus = 0) {
   const setup = fetchSource || "global.fetch = async () => { throw new Error('unexpected network request') }"
   const source = `${setup}; process.argv = ['node', ${JSON.stringify(cli)}, ...${JSON.stringify(args)}]; require(${JSON.stringify(cli)});`
   const result = spawnSync(process.execPath, ['-e', source], { encoding: 'utf8', env: { ...process.env, SEMRUSH_API_KEY: 'fixture-secret' } })
-  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.status, expectedStatus, result.stderr)
   return JSON.parse(result.stdout)
 }
 for (const command of ['overview', 'list']) {
@@ -34,7 +34,7 @@ for (const command of ['overview', 'list']) {
     assert.deepEqual(output, [{ source_title: 'Example; title', anchor: 'Visit' }])
   })
   test(`backlinks ${command} does not send an undefined target`, () => {
-    assert.deepEqual(run(['backlinks', command]), { error: '--target required' })
+    assert.deepEqual(run(['backlinks', command], undefined, 1), { error: '--target required' })
   })
 }
 test('domain and keyword reports retain their standard API endpoint', () => {
