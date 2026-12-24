@@ -17,7 +17,7 @@ None for the comparison. Use [Google Search Console](google-search-console.md) s
 
 ## Setup
 
-Review and save the [standalone script](https://github.com/ariel-hi/release-crawl-check/blob/69c55bc08b3df76a291b4e34c08c807ac5dcccfc/skills/release-crawl-check/scripts/check.cjs) as `check.cjs` in a private working directory. From there, run the fictional example.
+Review and save the [standalone script](https://github.com/ariel-hi/release-crawl-check/blob/63d4d5e97b4a91c2c904e634e18ea89ac5683044/skills/release-crawl-check/scripts/check.cjs) as `check.cjs` in a private working directory. From there, run the fictional example.
 
 ```sh
 node check.cjs --demo
