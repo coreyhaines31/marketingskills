@@ -60,6 +60,10 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ## Recent Changes
 
+### 2.14.66 (2026-12-24)
+
+- **Semrush CLI**: return a nonzero exit status for missing required options and unknown commands while preserving no-argument help and ERROR 50 no-results behavior.
+
 ### 2.14.65 (2026-12-21)
 
 Cold outbound upgrades from 2026 benchmark data (Smartlead State of Cold Email 2026; Sales.co Data Room, checked 2026-12-21).
