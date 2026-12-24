@@ -32,6 +32,7 @@ async function api(method, path, body) {
     },
     body: body ? JSON.stringify(body) : undefined,
   })
+  if (!res.ok) process.exitCode = 1
   const text = await res.text()
   if (method === 'PUT' && !text && res.ok) {
     return { success: true, message: 'Sitemap submitted successfully' }

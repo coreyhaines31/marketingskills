@@ -60,6 +60,10 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ## Recent Changes
 
+### 2.14.66 (2026-12-24)
+
+- Return a failure exit status for rejected Google Search Console CLI requests while preserving provider diagnostics.
+
 ### 2.14.65 (2026-12-21)
 
 Cold outbound upgrades from 2026 benchmark data (Smartlead State of Cold Email 2026; Sales.co Data Room, checked 2026-12-21).
