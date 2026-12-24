@@ -4,7 +4,7 @@ Checks whether Claude Code picks the right skill for a prompt when the whole pac
 
 ## Files
 
-- `prompts.json`: 3 prompts per skill (direct, indirect, near-miss) plus 12 non-marketing prompts. Written from each skill's scope.
+- `prompts.json`: at least 3 prompts per skill (direct, indirect, near-miss) plus 12 non-marketing prompts. Written from each skill's scope.
 - `heldout.json`: 2 prompts per skill plus 8 non-marketing prompts, written from the skill bodies only, without reading descriptions.
 - `heldout2.json`: 2 advice-style prompts per skill ("give me 5 ways", "is this enough"), written the same way.
 - `heldout3.json` and `heldout4.json`: 2 judgement-style prompts per skill each ("should we", "which of these", "is it okay to"), written the same way. Keep one set unread while tuning descriptions, and judge the change on it. heldout4 was the unread set for 2.14.9; write a new one before the next round.

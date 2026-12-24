@@ -118,6 +118,8 @@ brew install jq
 
 ### Reddit (free, scriptable)
 
+Before replying as a company, read the `community-marketing` skill's `references/reddit.md` for subreddit rules, disclosure, and account history.
+
 **New posts in a subreddit:**
 ```bash
 curl -s -A "listening/1.0" \
