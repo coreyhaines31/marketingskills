@@ -64,6 +64,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | app-store-connect-cli | App Store | - | - | ✓ | - | [app-store-connect-cli.md](integrations/app-store-connect-cli.md) |
 | asoscan | ASO | ✓ | ✓ | - | - | [asoscan.md](integrations/asoscan.md) |
 | dataxapi | Social Data | ✓ | ✓ | ✓ | ✓ | [dataxapi.md](integrations/dataxapi.md) |
+| feedmcp | Social Data | ✓ | ✓ | ✓ | ✓ | [feedmcp.md](integrations/feedmcp.md) |
 | goanyapi | SEO / Data APIs | ✓ | ✓ | [✓](clis/goanyapi.js) | - | [goanyapi.md](integrations/goanyapi.md) |
 | keywords-everywhere | SEO | ✓ | - | [✓](clis/keywords-everywhere.js) | - | [keywords-everywhere.md](integrations/keywords-everywhere.md) |
 | rankparse | SEO | ✓ | ✓ | [✓](clis/rankparse.js) | - | [rankparse.md](integrations/rankparse.md) |
@@ -413,6 +414,7 @@ Reading public posts, comments, profiles, and trending lists on accounts you don
 | **◆ aisa** | Social data for X, Instagram, Reddit, Pinterest, and YouTube, beside SEO and search APIs | One account, per-call pricing; quotes before running |
 | **apify** | Store Actors for individual sites, including scrapers for some social platforms | Per-Actor pricing; check each Actor's and the platform's terms |
 | **dataxapi** | Chinese platforms: Douyin, Xiaohongshu and WeChat keyword indexes, Douyin and Xiaohongshu creator marketplaces with rates, and public posts on Weibo, Bilibili and Zhihu | REST + hosted MCP + CLI; per call in dollars from a prepaid balance, failed calls not charged; read-only |
+| **feedmcp** | TikTok Shop products and buyer reviews by country (US, Mexico, Japan, Southeast Asia), and one keyword searched across several social platforms in a single call | REST + hosted MCP + CLI; per call in dollars from a prepaid balance, failed calls not charged; read-only |
 | **glasser** | Social scraping providers inside a pay-per-call broker of 20+ data vendors, with one provider for Chinese platforms | CLI + MCP; raw provider payloads |
 | **mentiondrop** | Monitored keywords (own brand, competitor, industry) matched against Reddit, Google News, search results, and selected public web pages, with AI summaries, sentiment, relevance scores, grouped digests, and reply drafts | REST + hosted MCP, account API key; monthly plan by keyword count; ongoing monitoring rather than one-off lookups; not general social platforms; Ahrefs Firehose source optional, off by default |
 | **socialtoai** | Posts, comments, profiles, and trending lists on 18 platforms, including Reddit, X, TikTok, Instagram, YouTube, LinkedIn, Xiaohongshu, Douyin, Weibo, Bilibili, and WeChat | Hosted MCP (OAuth or API key) + REST; per call from prepaid credits, failed calls free; read-only |
@@ -789,6 +791,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **seomator** - Local SEO audit engine over stdio (open source)
 - **asoscan** - App Store and Google Play keywords, rank tracking, competitors, and reviews (OAuth)
 - **dataxapi** - Public market data on 21 platforms: posts, comments, hot lists, keyword indexes, creator marketplaces (API key or OAuth)
+- **feedmcp** - TikTok Shop products and reviews by country, and cross-platform post search (OAuth or API key)
 - **goanyapi** - SEO, keyword, backlink, traffic, and Google Ads data on prepaid credits
 - **rankparse** - Backlinks, domain authority, tech stack, and on-page metadata
 - **the-seo-agent** - Site audits, Search Console opportunities, keyword research, drafts, and CMS publishing (OAuth)
