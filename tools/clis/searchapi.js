@@ -47,6 +47,16 @@ function requestSignal() {
   return AbortSignal.timeout(ms)
 }
 
+// Many engines embed thumbnails and favicons as data:image/...;base64 strings, often half of the payload or more.
+// The output is read by an agent, which can't use them as text, so they are left out. Image links stay.
+const isInlineImage = value => typeof value === 'string' && /^\s*data:image\//i.test(value)
+
+function dropInlineImages(value) {
+  if (Array.isArray(value)) return value.filter(item => !isInlineImage(item)).map(dropInlineImages)
+  if (value === null || typeof value !== 'object') return value
+  return Object.fromEntries(Object.entries(value).filter(([, item]) => !isInlineImage(item)).map(([key, item]) => [key, dropInlineImages(item)]))
+}
+
 async function api(path, params) {
   const url = new URL(`${BASE_URL}${path}`)
   for (const [key, value] of Object.entries(params || {})) url.searchParams.set(key, String(value))
@@ -66,7 +76,7 @@ async function api(path, params) {
   try {
     // Errors come back as { error: "..." }: 401 for a bad key, 400 for a bad parameter, and 200 with no
     // organic_results when Google returned nothing. The payload is kept and the exit code says it failed.
-    return JSON.parse(text)
+    return dropInlineImages(JSON.parse(text))
   } catch {
     return { status: res.status, body: text }
   }
