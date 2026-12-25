@@ -67,8 +67,8 @@ create_post
 ```
 
 - The result is one draft with one `post_id` for all networks. Separate `create_post` calls make separate posts that cannot be scheduled together.
-- Several entries in `contents` become a thread on X and Bluesky. Other networks take exactly one entry.
-- `validate_post_content` takes the same `platform`, `post_type`, and `contents`, saves nothing, and reports length, format, and media problems. For X, also send `account_id`, because the character limit depends on the account.
+- Several entries in `contents` become a thread on X, Threads, and Bluesky. Other networks take exactly one entry.
+- `validate_post_content` takes the same `platform`, `post_type`, and `contents`, saves nothing, and reports length and format problems, including the format of files uploaded to Postey. It does not flag an Instagram or TikTok post that has no media at all, so check that yourself. For X, also send `account_id`, because the character limit depends on the account.
 
 ### Publish or schedule it
 
