@@ -55,6 +55,41 @@ Reply specifically and courteously. For a complaint, acknowledge the concern and
 
 Track recurring feedback and service improvements alongside review volume and recency. A rating target must not become a staff quota for soliciting specified review content.
 
+## Check AI Assistants as Separate Surfaces
+
+People also ask ChatGPT, Gemini, Claude, Perplexity, and Google's AI features for a local business. These surfaces rarely agree, so never report one of them as "AI" and never infer it from the map pack.
+
+**They pick different businesses.** Yext compared 491,972 local questions put to Gemini, OpenAI, Perplexity, and Anthropic: all four put the same business first in 4% of cases and four different businesses first in 48%. The map pack is a different list again. Across 25 local categories, a median 10% of the businesses ChatGPT named were in Google Maps' top 3 for the category (Cited).
+
+**They read different pages.** Two studies sorted the pages each app cited. Their categories differ, so compare the pattern, not the percentages:
+
+| App | Yext (Feb-Aug 2026) | Cited (Nov-Dec 2026, 12 local industries) |
+|---|---|---|
+| ChatGPT / OpenAI | Directories 41%, businesses' own sites 27% | Directories and ranking or "best of" sites 74% |
+| Gemini | Own sites 42%, directories 29% | Directories and ranking sites 48%, own and other sites 46% |
+| Claude / Anthropic | Own sites 33%, directories 26%, review sites 21% | Directories and ranking sites 39%, Yelp 30% |
+| Perplexity | Directories 33%, own sites 32% | Not tested |
+| Google AI Mode | Not tested | Google Business listings 90% |
+| Google AI Overviews | Not tested | Own and other sites 54%, directories and ranking sites 25% |
+
+**What goes with being named:**
+
+- **Review volume and recent pace, more than star rating.** Businesses that all four engines put first had a median of 568 reviews and about 12 new ones a month, against 19 and about 2 for the typical business. The highest-rated business in a list came first only 40% of the time (Yext). That is a pattern across all categories, not a target; compare with the businesses named in the same city and category. Volume is no guarantee: 47% of businesses with more than 1,000 reviews were never named (Seeably). Stay within the review policy above.
+- **A website.** 17.5% of businesses with one were named, against 4.4% without (Seeably).
+- **Local pack presence.** Businesses in the pack were recommended 3.5 times as often as those outside it (Insites). It helps, but most businesses that AI names still aren't in the top 3.
+
+**What to put last.** Insites, which tested ChatGPT and Perplexity only, found no meaningful link between being named and page speed or Core Web Vitals, only a weak one for llms.txt, and none between FAQ schema and being recommended. Fix these for their own reasons, not as a way into AI answers.
+
+To check a location:
+
+1. Write 3 to 5 questions a customer would ask, such as "best [category] in [city]" and one for a specific service.
+2. Ask each app the same questions several times, each in a fresh signed-out or temporary chat with the location set where the app allows it. Answers change between runs and can be personalized, so record how often the business is named (such as 3 of 10), not one result.
+3. For each app, record the date, who is named, and every page cited.
+4. Sort the cited pages by type. Correct or claim the listings that appear, starting with the pages that recur. For third-party lists worth earning a place on, use public-relations. Where the app cites businesses' own pages, improve the matching location or service page as below.
+5. Report each app on its own row, beside the map pack result for the same area. Repeat with the same questions, about monthly, and log what changed in between.
+
+These studies show what goes together, not what causes it, and all four publishers sell in this market: Yext, Insites, and Seeably sell software, and Cited is an agency. Local answers change quickly, so check the business's own category and city before acting on a figure.
+
 ## Build Useful Location and Service Pages
 
 Read [location-pages-and-measurement.md](local-seo-pages-and-measurement.md) when building pages, preparing local schema, or measuring results.
@@ -84,3 +119,10 @@ For narrow requests, deliver the artifact directly and state only the relevant a
 ## Sources
 
 Check current platform rules when a recommendation depends on them. The references link directly to the relevant Google documentation, including retired Q&A functionality and the distinction between Schema.org validity and Google rich-result eligibility.
+
+Studies behind the AI assistant section, checked 2026-12-25:
+
+- [Yext: Four AIs, one question, four different answers](https://www.yext.com/research/articles/four-ais-four-different-answers/) (September 2026)
+- [Insites: What AI uses to choose local businesses](https://insites.com/blog/what-ai-uses-to-choose-local-businesses-and-what-it-ignores/) and [its llms.txt and schema breakdown](https://insites.com/blog/why-ai-optimisation-tricks-like-llms-txt-barely-move-the-needle/) (10,000 US businesses, ChatGPT and Perplexity, 2026)
+- [Seeably: AI never names 6 in 7 local businesses](https://seeably.ai/research/ai-local-visibility-2026) (6,682 businesses, 25 US markets, October 2026)
+- Cited: [the sites each AI app cites](https://cited.io/who-ai-cites/sources-by-app) (9,727 cited pages) and [AI picks against Google Maps' top 3](https://cited.io/who-ai-cites/ai-picks-vs-maps) (25 categories), CC BY 4.0, November-December 2026

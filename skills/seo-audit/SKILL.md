@@ -2,7 +2,7 @@
 name: seo-audit
 description: "When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflang, or redirects is right: technical SEO, indexing, Google updates, on-page and titles, Core Web Vitals, local SEO. Start here when someone just says their SEO is bad. For pages at scale, see programmatic-seo. For structured data, see schema. For AI search, see ai-seo."
 metadata:
-  version: 2.3.1
+  version: 2.4.0
 ---
 
 # SEO Audit
@@ -19,7 +19,7 @@ Load the matching reference before auditing that area or writing its findings. U
 | Titles, meta descriptions, headings, images, internal links, keyword targeting, cannibalization, thin content, E-E-A-T, freshness dates | [on-page-and-content.md](references/on-page-and-content.md) | On-page checks and common issues, content optimization, E-E-A-T signals, content depth, engagement signals |
 | Google rewrites titles, a title gets low CTR, or titles need a bulk audit | [title-tags.md](references/title-tags.md) | Title patterns by page type, Google's rewrite triggers, low-CTR fixes, and the bulk-audit table |
 | Multiple languages or regions: hreflang, multilingual canonicals, international sitemaps, locale URLs, translated content | [international-seo.md](references/international-seo.md) | The international audit checklist, plus evidence and sources for each check |
-| A local business: Google Business Profile, map pack, citations, reviews, location pages | [local-seo.md](references/local-seo.md) | Business Profiles, map pack diagnosis, citations, reviews, and location pages (with profile and page details in two companion files) |
+| A local business: Google Business Profile, map pack, citations, reviews, AI assistants' local picks, location pages | [local-seo.md](references/local-seo.md) | Business Profiles, map pack diagnosis, citations, reviews, and location pages (with profile and page details in two companion files) |
 | Pages stuck in positions 8–20, weak click-through, or shipping a new page | [rankings-push.md](references/rankings-push.md) | Moving positions 8–20 onto page one, fixing weak click-through, and the checklist for shipping a new page |
 | Writing or reviewing copy for recommended fixes; checking content for AI writing patterns | [ai-writing-detection.md](references/ai-writing-detection.md) | Common AI writing patterns to avoid (em dashes, overused phrases, filler words) |
 | AI search optimization (AEO, GEO, LLMO, AI Overviews) | The **ai-seo** skill | Getting cited and recommended in AI answers |
@@ -142,7 +142,7 @@ Assess E-E-A-T signals (experience, expertise, authoritativeness, trustworthines
 - Missing location pages
 - No local content
 
-For Google Business Profiles, the map pack, citations, reviews, and location pages, see [local-seo.md](references/local-seo.md).
+For Google Business Profiles, the map pack, citations, reviews, AI assistants' local picks, and location pages, see [local-seo.md](references/local-seo.md).
 
 ---
 
