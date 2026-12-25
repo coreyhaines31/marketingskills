@@ -51,7 +51,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | revops | 2.3.0 | 2026-12-11 |
 | sales-enablement | 2.4.5 | 2026-12-14 |
 | schema | 2.0.5 | 2026-11-09 |
-| seo-audit | 2.3.1 | 2026-12-11 |
+| seo-audit | 2.4.0 | 2026-12-25 |
 | signup | 2.0.4 | 2026-12-11 |
 | site-architecture | 2.1.3 | 2026-11-09 |
 | sms | 1.1.5 | 2026-12-09 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.66 (2026-12-25)
+
+- **seo-audit** (2.3.1 → 2.4.0): `local-seo.md` covers how AI assistants pick local businesses: test each app separately, the kinds of page each one cites (including Google AI Mode and AI Overviews), what goes with being named, and a check to run per location (#933).
 
 ### 2.14.65 (2026-12-21)
 
