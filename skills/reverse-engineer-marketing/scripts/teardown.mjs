@@ -664,6 +664,7 @@ async function sitemapUrls(domain, limit) {
   const queue = [...roots];
   const urls = new Set();
   const visited = new Set();
+  let failed;
   while (queue.length && visited.size < 50 && urls.size < limit) {
     const sm = queue.shift();
     if (visited.has(sm)) continue;
@@ -672,13 +673,16 @@ async function sitemapUrls(domain, limit) {
     try {
       const buf = await get(sm, { binary: true });
       xml = decodeSitemap(buf, sm);
-    } catch {
+    } catch (err) {
+      failed = err;
       continue;
     }
     const locs = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map(m => m[1].replace(/&amp;/g, '&'));
     if (/<sitemapindex/i.test(xml)) queue.push(...locs);
     else for (const l of locs) urls.add(l);
   }
+  // Without this, a blocked sitemap looks like a site with no pages.
+  if (failed && !urls.size) throw new Error(`no sitemap could be read for ${domain} (${failed.message})`);
   return [...urls].slice(0, limit);
 }
 
