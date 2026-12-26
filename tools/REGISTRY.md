@@ -63,6 +63,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | seomator | SEO | - | ✓ | ✓ | ✓ | [seomator.md](integrations/seomator.md) |
 | app-store-connect-cli | App Store | - | - | ✓ | - | [app-store-connect-cli.md](integrations/app-store-connect-cli.md) |
 | asoscan | ASO | ✓ | ✓ | - | - | [asoscan.md](integrations/asoscan.md) |
+| asogauge | ASO | ✓ | ✓ | - | - | [asogauge.md](integrations/asogauge.md) |
 | dataxapi | Social Data | ✓ | ✓ | ✓ | ✓ | [dataxapi.md](integrations/dataxapi.md) |
 | goanyapi | SEO / Data APIs | ✓ | ✓ | [✓](clis/goanyapi.js) | - | [goanyapi.md](integrations/goanyapi.md) |
 | keywords-everywhere | SEO | ✓ | - | [✓](clis/keywords-everywhere.js) | - | [keywords-everywhere.md](integrations/keywords-everywhere.md) |
