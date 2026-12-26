@@ -13,7 +13,7 @@ The closer the signal is to your product and your past customers, the better it 
 | 1 | **Your own product usage**: a signup from a company domain, a plan limit hit, a big upload, a team invite | They already chose you once | Your product analytics, billing |
 | 2 | **Past champions changing jobs** | Former users bring the tool with them; vendors report win rates roughly double when the buyer has used the product before | CRM contacts + job-change tracking (UserGems, Clay, manual LinkedIn checks) |
 | 3 | **High-intent website visits**: pricing, comparison, integration pages | Active evaluation | Visitor identification (RB2B, Warmly, Vector), your analytics |
-| 4 | **Engagement with you or a competitor**: comments on your posts or a competitor's, community questions | Public interest in the problem | Trigify, Common Room, social listening |
+| 4 | **Engagement with you or a competitor**: comments on your posts or a competitor's, community questions | Public interest in the problem | Common Room, Octolens, social listening APIs (Trigify shut down Oct 22, 2026) |
 | 5 | **Hiring in the function you serve**, or a new leader in it | New budget and a mandate to change things | Job boards (TheirStack, PredictLeads), LinkedIn |
 | 6 | **Funding, launches, expansion** | Budget, plus pressure to grow fast | Crunchbase, news, press releases |
 | 7 | **Tech stack changes**: adding or dropping a tool next to yours | A related decision is in motion | BuiltWith, Wappalyzer, job-post tech mentions, subprocessor lists |
@@ -202,7 +202,7 @@ Each tool is listed with what it is and when to reach for it. Name the ones that
 | [Clay](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/clay.md) | Enrichment workspace with job-change tracking, and an MCP server | The list is already enriched in Clay |
 | [RB2B](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/rb2b.md) | Website visitor identification at the person level, US only | You want to know which people viewed pricing or comparison pages |
 | [Warmly](https://www.warmly.ai), [Vector](https://www.vector.co) | Website visitor identification | The same need; compare coverage for your traffic |
-| [Trigify](https://www.trigify.io) | Tracking of who engages with chosen social posts and profiles | The play starts from engagement with you or a competitor |
+| ~~[Trigify](https://www.trigify.io)~~ (retired Oct 22, 2026) | Replaced after its team joined HubSpot; accounts did not migrate. Live alternatives include [Common Room](https://www.commonroom.io), [Octolens](https://octolens.com), and pay-as-you-go APIs such as [EveryInfra](https://everyinfra.com/en/linkedin-api) ($0.556/1K sync) | The play starts from engagement with you or a competitor |
 | [Common Room](https://www.commonroom.io) | Signal aggregation across community, social, and product data | Signals arrive from several places and need one account view |
 | [Crunchbase](https://www.crunchbase.com) | Company and funding database | Funding rounds and launches are the trigger |
 | [Exa](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/exa.md) | Search API that finds pages by meaning, with an MCP server | Finding news, announcements, and posts about target accounts |
