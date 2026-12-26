@@ -1,14 +1,14 @@
 # DataXAPI
 
-Hosted REST API and MCP server that reads public market data on 21 platforms over one interface: posts, comments, accounts, hot lists, keyword indexes, creator marketplaces and ad libraries. Platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, WeChat Channels, WeChat search, Weibo, Bilibili, Zhihu, Kuaishou, TikTok, YouTube, Instagram, X, Reddit, Facebook, Threads, LinkedIn, Pinterest, Telegram, and the Meta and Google ad libraries. Paid per call in US dollars from a prepaid balance; a failed call is not charged.
+Hosted REST API and MCP server that reads public market data over one interface: website traffic, search results, keywords and backlinks, competitor ads, AI assistants' answers with their sources, and posts, comments, creators and hot lists on social platforms, Chinese ones included (Douyin, Xiaohongshu, WeChat, Weibo, Bilibili, Zhihu). 522 endpoints on 91 platforms. Paid per call in US dollars from a prepaid balance; a failed call is not charged.
 
-Facts below were checked against [dataxapi.com/llms.txt](https://dataxapi.com/llms.txt), [agents.md](https://dataxapi.com/agents.md) and [prices.json](https://dataxapi.com/prices.json) (price book 19) on 2026-11-20. Prices change with the price book: read the current one before quoting a cost.
+Facts below were checked against [dataxapi.com/llms.txt](https://dataxapi.com/llms.txt), [agents.md](https://dataxapi.com/agents.md) and [prices.json](https://dataxapi.com/prices.json) (price book 179) on 2026-12-26. Prices change with the price book: read the current one before quoting a cost.
 
 ## Capabilities
 
 | Integration | Available | Notes |
 |-------------|-----------|-------|
-| API | ✓ | REST over HTTPS, 237 endpoints. An endpoint's ID is its path with dots: `douyin.videos.comments.list` is `GET /v1/douyin/videos/comments/list`. [OpenAPI](https://dataxapi.com/openapi.json) |
+| API | ✓ | REST over HTTPS, 522 endpoints. An endpoint's ID is its path with dots: `douyin.videos.comments.list` is `GET /v1/douyin/videos/comments/list`. [OpenAPI](https://dataxapi.com/openapi.json) |
 | MCP | ✓ | Hosted, Streamable HTTP: `https://api.dataxapi.com/mcp`. 5 tools: `find`, `describe`, `call`, `read_more`, `account`. API key in a header; ChatGPT and Claude can sign in with OAuth instead |
 | CLI | ✓ | `npx dataxapi` (Node 20+): `setup` writes the MCP entry for Claude Code, Cursor and Codex; `run <task> --plan` shows a task's calls and cost without running it |
 | SDK | ✓ | TypeScript `npm install @dataxapi/sdk`; Python `pip install dataxapi` |
@@ -75,6 +75,53 @@ Every endpoint shares one set of parameter names, one response envelope (`data.i
 
 ## Common Agent Operations
 
+### Website traffic for a list of domains
+
+```bash
+curl "https://api.dataxapi.com/v1/similarweb/sites/metrics?domain=typeform.com" \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" -H "Idempotency-Key: $(uuidgen)"
+```
+
+One domain a call, $0.002: `monthly_visits` with the month it is of (`snapshot`), `visits_history` for three months, `top_countries`, and a share for each channel (direct, organic search, paid search, referral, social, email, display ads), AI assistants among them (`gen_ai_share`). These are estimates for the whole site, including people who are signed in and pages its customers publish on it. A site with too few visits answers `not_found`. For a list, send several at once within the account's rate and keep the list's order.
+
+### Take one competitor apart
+
+| Question | Endpoint | Price |
+|----------|----------|-------|
+| How big is it, and which channels feed it | `similarweb.sites.metrics` | $0.002 |
+| Which pages bring its Google traffic, by country | `seo.domains.pages.list` | $0.045 |
+| Which words, with rank, volume, difficulty and traffic | `seo.domains.ranked_keywords.list` | $0.065 |
+| A cheaper first look: search totals and its top words | `semrush.domains.metrics` | $0.008 |
+| Google ads leading to its site, with first and last day shown | `google.domains.ads.list` | $0.002 |
+| Its Facebook and Instagram ads | `meta.ads.search` | $0.002 |
+| What people say about it | `reddit.posts.search`, `trustpilot.companies.reviews.list`, `x.posts.search`, `youtube.videos.search` | $0.001 to $0.002 |
+| Whether AI assistants name it | `chatgpt.answers.get`, `google_search.ai_overviews.get` | $0.00216, $0.00192 |
+
+Things that change the reading:
+
+- `google.domains.ads.list` returns every advertiser whose ads lead to the domain. For a form builder, a shop platform or a page host most are its customers: compare `advertiser.name` before calling an ad the company's own.
+- How long an ad has run is `first_shown_at` to `last_shown_at`. One last seen weeks ago has stopped.
+- Search traffic and whole-site visits are estimated by different methods: do not subtract one from the other.
+- Many "alternative to X" threads are written by someone selling one.
+
+### Search results, keyword figures, backlinks
+
+`google_search.results.search` ($0.0009) returns one page of Google results with the country and language you set. `seo.keywords.metrics.list` ($0.045) gives volume, difficulty and cost per click for a list of words; `seo.keywords.suggestions.list` ($0.045) finds more; `seo.domains.keyword_gap.list` ($0.035) lists the words a competitor ranks for and you do not; `ahrefs.domains.metrics` ($0.0075) gives a domain rating and referring domains. Check what each takes with `describe`.
+
+### What an AI assistant answers, and whom it cites
+
+An answer takes up to two minutes to write, so it is a job: quote, submit, read.
+
+```bash
+curl -X POST https://api.dataxapi.com/v1/jobs/quote \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" -H "Content-Type: application/json" \
+  -d '{"items":[{"capability":"chatgpt.answers.get","params":{"prompt":"best form builder for customer surveys","country":"US"}}]}'
+# POST data.submit.path with {"quote_ref": data.quote_ref}, an Idempotency-Key and X-Max-Price: data.total_max_charge
+# GET /v1/jobs/{job_id} until its status is final, then GET /v1/calls/{request_id}/result
+```
+
+The result holds the answer's text and its `sources`; `usage` is `cited` for a page used in the answer and `found` for one only looked at. Answers and sources change from one asking to the next: ask a set of questions before drawing a conclusion.
+
 ### Keyword demand on Douyin, day by day
 
 ```http
@@ -126,7 +173,7 @@ One call returns one page (text, commenter, likes, reply count, time); pass `pag
 npx dataxapi run competitors --plan   # the calls it would make and their cost; free
 ```
 
-Ten ready-made tasks (`comments`, `competitors`, `mentions`, `trends`, `account-audit`, `viral`, `creators`, `transcripts`, `ads`, `products`) are a few calls under a cap set with `--max-spend`. The full list is at `https://api.dataxapi.com/v1/catalog/tasks`.
+Eleven ready-made tasks (`comments`, `competitors`, `mentions`, `trends`, `account-audit`, `viral`, `creators`, `transcripts`, `ads`, `products`, `creator-transcripts`) are a few calls under a cap set with `--max-spend`. The full list is at `https://api.dataxapi.com/v1/catalog/tasks`.
 
 ### Call safely
 
@@ -138,6 +185,10 @@ Ten ready-made tasks (`comments`, `competitors`, `mentions`, `trends`, `account-
 
 ## When to Use
 
+- Sizing up websites: traffic, trend, countries and channels for one domain or a list of leads, partners or publishers
+- Seeing how one competitor gets customers: its search words and pages, ads, reviews and AI mentions, from one key
+- Search results, keyword figures and backlinks when an agent needs a few and not a seat in a suite
+- Checking which sites AI assistants cite for a set of buyer questions
 - Reading what is said about a brand, a product or a topic on Chinese platforms, where there is no official public API for outsiders
 - Following a list of competitor accounts across platforms in one response format
 - Keyword demand over time from the platforms' own index products (Douyin, Xiaohongshu, WeChat)
@@ -150,7 +201,8 @@ Ten ready-made tasks (`comments`, `competitors`, `mentions`, `trends`, `account-
 
 - Prepaid balance in US dollars, no subscription and no minimum spend. Top-ups start at $10; the balance does not expire. Card, Apple Pay or Alipay.
 - Each endpoint's unit (per call, or per item with a floor) and price are in [prices.json](https://dataxapi.com/prices.json) and in `describe`; prices start at $0.0003 a call. A failed call is not charged.
-- Free trial: up to 333 calls, no card.
+- Free trial: $0.10 of credit, no card. At the prices above that is the traffic of 50 websites.
+- Rates are per account: 1 request a second and 2 calls at once on the trial, 5 and 10 after the first top-up.
 - The current rate limit is in the response headers `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`; a 429 carries `Retry-After`.
 
 ## Links
@@ -165,5 +217,8 @@ Ten ready-made tasks (`comments`, `competitors`, `mentions`, `trends`, `account-
 - social (listening, brand mentions, Chinese platforms)
 - customer-research (complaints and wishes in comments)
 - influencer-marketing (creator search and rates)
-- competitor-profiling (what competitor accounts publish)
+- competitor-profiling (traffic, search words, ads and reviews of a competitor; what its accounts publish)
+- seo-audit (ranked words, pages and backlinks of a domain)
+- ai-seo (which sites AI answers cite)
+- ads (what competitors run in the Google and Meta ad libraries)
 - content-strategy (what is taking off, keyword demand)
