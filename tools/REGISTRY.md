@@ -158,6 +158,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | sparktoro | Audience Research | - | - | - | - | [sparktoro.md](integrations/sparktoro.md) |
 | adlicio | Audience Research | ✓ | ✓ | ✓ | - | [adlicio.md](integrations/adlicio.md) |
 | hicreator | Audience Research | ✓ | ✓ | - | - | [hicreator.md](integrations/hicreator.md) |
+| cheerful | Audience Research | - | ✓ | ✓ | - | [cheerful.md](integrations/cheerful.md) |
 | rb2b | Visitor Identification | ✓ | - | - | - | [rb2b.md](integrations/rb2b.md) |
 | theirstack | Hiring & Tech Signals | ✓ | ✓ | - | - | [theirstack.md](integrations/theirstack.md) |
 | gong | Revenue Intelligence | ✓ | - | - | - | [gong.md](integrations/gong.md) |
@@ -615,6 +616,7 @@ Audience intelligence and behavioral research tools.
 | **sparktoro** | Audience affinities, behavioral data | Clickstream + social data |
 | **adlicio** | Customer language from public comments and reviews | Reddit, Amazon, YouTube, TikTok, review sites; MCP + CLI |
 | **hicreator** | Finding and vetting creators on Instagram, TikTok, YouTube and X: search from a brief, lookalikes, public business emails, audience and fake-follower reports | API + MCP; credit-based; emails only when publicly listed |
+| **cheerful** | Influencer outreach and gifting on Instagram, TikTok and YouTube: creator search, saved lists, outreach campaigns from the user's own mailbox, replies and tracked posts | Hosted MCP + CLI; browser sign-in, no API key; search and sending use credits |
 
 **Choosing**: SparkToro fits discovering where your ICP spends time: what they read, watch, listen to, follow, and search for. That feeds customer research, content strategy, and media buying.
 
@@ -862,6 +864,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **calven** - Approved positioning, messaging, personas, battlecards and win/loss
 - **adlicio** - Customer-language research from public comments and reviews
 - **hicreator** - Creator search, vetting, and audience reports for Instagram, TikTok, YouTube, and X
+- **cheerful** - Creator search, outreach campaigns, replies and tracked posts for influencer marketing (OAuth)
 - **theirstack** - Hiring and technographic signals
 - **admakeai** - Ad images, UGC video ads and Meta Ad Library lookups
 - **hermoso** - Image and video ads, ad library lookups, and posting to connected social accounts
