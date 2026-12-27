@@ -176,6 +176,15 @@ Best for: Relatable content, humor, niche communities
 ### When to Use Trending Sounds
 - Entertainment/lifestyle content where the sound fits your message
 - When the trend is still rising (check platform trending pages)
+
+Options for checking whether a sound or hashtag is still rising:
+
+| Option | What it is | Reach for it when |
+|--------|------------|-------------------|
+| Platform trending pages | TikTok Creative Center and the in-app trending and audio pages, checked by hand | A quick manual check |
+| [Apify](../../../tools/integrations/apify.md) | Store of ready-made scrapers (Actors), each with its own input and price | A repeatable or scheduled read of trend lists. Examples: `khadinakbar/tiktok-sound-scraper` for TikTok Top 50 and Viral 50 sound charts with rank history, `khadinakbar/tiktok-trending-hashtags-scraper` for ranked TikTok hashtags by country and industry with a rising, peaking or fading stage, and `khadinakbar/instagram-audio-scraper` for Instagram sounds by keyword and the public Reels that use a sound |
+
+A trend list shows what is rising on the platform, not what fits the brand. Check each source's price and the platform's terms before a paid run.
 - Don't use when it distracts from your message or is already declining
 
 ### When to Use Original Audio

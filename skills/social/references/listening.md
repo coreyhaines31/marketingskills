@@ -238,7 +238,16 @@ A post is an outlier against its own account, not against the internet. A 40,000
 *Method adapted from ScrapeCreators' outlier-post-finder skill (MIT).*
 
 **Still closed (no good path):**
-- Instagram & TikTok — closed APIs, browser automation is detectable and risky. Use native saved searches / hashtag follows.
+- Instagram & TikTok: closed APIs, and browser automation is detectable and risky, so don't drive a logged-in session. Public posts can still be read without the user's login. Native saved searches and hashtag follows are the free path.
+
+| Option | What it is | Reach for it when |
+|--------|------------|-------------------|
+| Native saved searches and hashtag follows | Instagram and TikTok's own saved searches and followed hashtags, checked by hand | No budget, and a manual check is enough |
+| [ScrapeCreators](../../../tools/integrations/scrapecreators.md) | API for public Instagram and TikTok posts, comments and transcripts | The user already has that key, or wants one response style across platforms |
+| [SocialToAI](../../../tools/integrations/socialtoai.md) | Hosted MCP server and API for public posts, comments, profiles and trending lists, including Instagram and TikTok | The same job across several platforms from one connection |
+| [Apify](../../../tools/integrations/apify.md) | Store of ready-made scrapers (Actors), each with its own input and price | A bulk or scheduled pull of public posts. Examples: `khadinakbar/instagram-reels-scraper` for public Reels from a profile, hashtag or Reel URL, and `khadinakbar/tiktok-video-search-scraper` for TikTok videos by keyword or hashtag |
+
+For outlier scoring, pull at least 20 recent posts from the same account, split by format, and score each post against that account's own median as above. Check each source's price and the platform's terms before a paid run.
 
 ---
 

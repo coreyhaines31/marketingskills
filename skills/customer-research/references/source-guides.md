@@ -235,6 +235,15 @@ Same priority order as app stores: 3-star reviews first.
 
 **G2 analog for consumer SaaS**: Trustpilot, Sitejabber, and product-specific review aggregators.
 
+Options for pulling reviews from the sources above, and from the G2 and review site section, when reading each page is not enough:
+
+| Option | What it is | Reach for it when |
+|--------|------------|-------------------|
+| The review pages themselves | G2, Capterra, TrustRadius, Trustpilot, the App Store, Google Play and Amazon, read in a browser | A handful of reviews is enough |
+| [Apify](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/apify.md) | Store of ready-made scrapers (Actors), each with its own input and price | A larger or repeated pull of public reviews. Examples: `khadinakbar/software-reviews-all-in-one-scraper` for G2, Capterra, TrustRadius and Software Advice, `khadinakbar/trustpilot-reviews-scraper` for Trustpilot, `khadinakbar/appstore-reviews-scraper` for Apple App Store reviews, `khadinakbar/google-play-all-in-one-scraper` for Google Play reviews, and `khadinakbar/amazon-reviews-scraper` for Amazon reviews |
+
+Check each source's price and the site's terms before a paid run. Use the review text in aggregate, and do not build a list of who wrote it.
+
 ### Reddit Consumer Communities
 
 B2C Reddit is highly vertical — go to the hobby/lifestyle subreddit, not the general ones.

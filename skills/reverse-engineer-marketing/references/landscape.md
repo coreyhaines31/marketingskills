@@ -66,7 +66,7 @@ The CSV is the full matrix: one row per signal, one column per domain.
 | Active ads per network | `sc-ads` or the ad library links from `ads` |
 | AI answer share of voice | The prompt tracker from stage 2, same prompt set for all |
 | Pricing: entry price, free plan, trial | Each pricing page, on the same date |
-| Review count and rating | `reviews` for app stores; G2, Capterra, or Trustpilot by hand |
+| Review count and rating | `reviews` for app stores; G2, Capterra, or Trustpilot by hand, or [Apify](../../../tools/integrations/apify.md) Actors such as `khadinakbar/software-reviews-all-in-one-scraper` for G2, Capterra and TrustRadius, and `khadinakbar/trustpilot-reviews-scraper` for Trustpilot |
 | Positioning | The `headline` from each profile, side by side |
 
 ## Pick Who to Tear Down

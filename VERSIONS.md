@@ -21,7 +21,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | copy-editing | 2.2.5 | 2026-12-14 |
 | copywriting | 2.4.1 | 2026-12-09 |
 | cro | 2.2.1 | 2026-12-11 |
-| customer-research | 2.0.9 | 2026-11-23 |
+| customer-research | 2.0.10 | 2026-12-28 |
 | directory-submissions | 2.2.3 | 2026-12-14 |
 | emails | 2.2.4 | 2026-12-11 |
 | events | 1.0.6 | 2026-12-14 |
@@ -44,10 +44,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | pricing | 2.1.8 | 2026-12-06 |
 | product-marketing | 2.4.0 | 2026-12-11 |
 | programmatic-seo | 2.1.3 | 2026-11-09 |
-| prospecting | 1.10.0 | 2026-12-21 |
+| prospecting | 1.10.2 | 2026-12-28 |
 | public-relations | 1.3.2 | 2026-12-09 |
 | referrals | 2.2.8 | 2026-12-11 |
-| reverse-engineer-marketing | 1.2.2 | 2026-12-11 |
+| reverse-engineer-marketing | 1.3.1 | 2026-12-28 |
 | revops | 2.3.0 | 2026-12-11 |
 | sales-enablement | 2.4.5 | 2026-12-14 |
 | schema | 2.0.5 | 2026-11-09 |
@@ -55,10 +55,17 @@ Current versions of all skills. Agents can compare against local versions to che
 | signup | 2.0.4 | 2026-12-11 |
 | site-architecture | 2.1.3 | 2026-11-09 |
 | sms | 1.1.5 | 2026-12-09 |
-| social | 2.7.1 | 2026-12-11 |
+| social | 2.7.3 | 2026-12-28 |
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.68 (2026-12-28)
+
+- **social** (2.7.1 → 2.7.3): `listening.md` adds public-data options for Instagram and TikTok posts, and `short-form-video.md` adds options for checking whether a trending sound or hashtag is still rising.
+- **customer-research** (2.0.9 → 2.0.10): `source-guides.md` adds options for pulling G2, Capterra, TrustRadius, Trustpilot, App Store, Google Play and Amazon reviews.
+- **reverse-engineer-marketing** (1.2.2 → 1.3.1): the landscape review count and rating row adds Apify Actors beside the hand read of G2, Capterra, or Trustpilot.
+- **prospecting** (1.10.0 → 1.10.2): the signal tools table adds Apify Actors for the public Meta Ad Library and Google Ads Transparency Center. The LinkedIn Ad Library stays a manual read.
 
 ### 2.14.65 (2026-12-21)
 
