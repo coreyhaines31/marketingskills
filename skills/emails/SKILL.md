@@ -2,7 +2,7 @@
 name: emails
 description: "When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an email or flow is working: welcome, onboarding, nurture, and win-back flows. No AI tells like 'it's not X, it's Y', 'no X, no Y, no Z' lists, or fake 'Re:' subject lines. For cold outreach, see cold-email. For in-app onboarding, see onboarding. For texts, see sms."
 metadata:
-  version: 2.2.4
+  version: 2.3.0
 ---
 
 # Email Sequence Design
@@ -26,6 +26,8 @@ Load the matching reference before drafting or auditing the relevant part of a s
 If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
 
 Check its **Learnings** section before drafting: angles, offers, and formats already tested there shouldn't be re-proposed as new ideas, and active lessons apply unless the user says otherwise.
+
+**Draft checks.** When the user rewrites your draft, use the product-marketing skill's Maintaining Draft Checks workflow to propose one to three yes/no checks from the edit. Before sharing a later draft, silently apply checks tagged for this skill or `all`. Revise the draft for any failed check, then check it again.
 
 Before creating a sequence, understand:
 

@@ -2,7 +2,7 @@
 name: product-marketing
 description: "When the user wants to create or update the product marketing context doc (.agents/product-marketing.md), or asks what belongs in it or whether positioning or ICP is clear enough: product, ICP, positioning, competitors, customer language, brand voice. Use it before other marketing skills on a new project, when the audience or positioning changes, and to log learnings."
 metadata:
-  version: 2.4.0
+  version: 2.5.0
 ---
 
 # Product Marketing Context
@@ -156,6 +156,9 @@ The **ads** skill reads this so the user doesn't re-explain the account every se
 ### 15. Learnings
 Start this empty. It fills up as work ships (see "Maintaining Learnings" below).
 
+### 16. Draft Checks
+Start this empty. Add checks when a user edit reveals a reusable preference (see "Maintaining Draft Checks" below).
+
 ---
 
 ## Step 3: Create the Document
@@ -295,6 +298,15 @@ Each value: a short sayable phrase, one sentence of meaning, and what it costs u
 |------|----------|----------|------------|--------|
 | | | | | |
 
+## Draft Checks
+*Checks derived from actual edits. Use a drafting skill name or `all` for scope.*
+| Applies to | Yes/no check | Case |
+|------------|--------------|------|
+| | | |
+
+### Draft Check Cases
+*For each case, record a short name and the relevant before and after excerpts.*
+
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
 - v1 ([date]) — Initial context.
@@ -339,6 +351,17 @@ The Changelog records how the document changed. **Learnings** records what the t
 **When to retire an entry:** a later test contradicts it, the product or market changed underneath it (new pricing, new ICP), or it hasn't been relevant for two quarters. Change the status to `retired` and add a line saying why, rather than deleting it, so nobody re-tests a settled question. Move retired rows to the bottom, and archive them once the table passes about 20 active rows.
 
 **Who writes it:** any skill that finishes a test, campaign, or postmortem may propose a row. Show the proposed row to the user and add it on approval, with a version bump and a Changelog line like any other substantive change. Loops that run on a schedule do this through their session-end step (see **marketing-loops**).
+
+---
+
+## Maintaining Draft Checks
+
+A Draft Check captures a preference shown by an actual user edit. Keep measured results and decisions in Learnings.
+
+1. **Record the case.** Compare the original draft and the user’s revision. Keep just enough of the before and after to show the preference. Leave out personal or confidential details and skip edits that only update facts.
+2. **Write one to three checks.** Each asks about one thing, has a yes answer when the work passes, and can be answered from the draft alone. Tag it for the drafting skill or `all` and reference its case. For example, if a user replaces “Get started” with “See the checklist,” ask “Does the CTA name what the reader gets?”
+3. **Save with the context.** Show the proposed case and checks before saving and follow Step 4 for approval and versioning. When the list passes about 30 checks, merge equivalents and keep distinct preferences separate.
+4. **Apply on later runs.** Before handing over a new draft, silently answer the checks for that skill and `all`. Revise any draft that gets a no, then check it again. The current brief takes precedence if it supersedes a saved preference.
 
 ---
 

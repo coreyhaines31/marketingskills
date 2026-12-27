@@ -104,6 +104,18 @@
         "Uses the standard product-marketing.md format without inventing a new format"
       ],
       "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Please record this as a reusable copywriting preference in our existing product marketing context. The draft CTA was \"Get started.\" I changed it to \"See the checklist.\" I want readers to know what they get when they click.",
+      "expected_output": "Proposes a compact before-and-after case and one to three observable yes/no checks tagged copywriting. A yes answer passes. Goes through the existing context save and changelog workflow, and keeps the Learnings ledger intact.",
+      "assertions": [
+        "Keeps the original and edited CTA together as a case",
+        "Tags the check copywriting and refers to the case",
+        "Asks whether the CTA names what the reader gets",
+        "Uses the existing save workflow and keeps Learnings intact"
+      ],
+      "files": []
     }
   ]
 }
