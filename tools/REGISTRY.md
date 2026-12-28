@@ -56,6 +56,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | segment | Analytics | ✓ | - | [✓](clis/segment.js) | ✓ | [segment.md](integrations/segment.md) |
 | adobe-analytics | Analytics | ✓ | - | [✓](clis/adobe-analytics.js) | ✓ | [adobe-analytics.md](integrations/adobe-analytics.md) |
 | plausible | Analytics | ✓ | - | [✓](clis/plausible.js) | - | [plausible.md](integrations/plausible.md) |
+| privytics | Analytics | ✓ | ✓ | - | ✓ | [privytics.md](integrations/privytics.md) |
 | google-search-console | SEO | ✓ | - | [✓](clis/google-search-console.js) | ✓ | [google-search-console.md](integrations/google-search-console.md) |
 | semrush | SEO | ✓ | ✓ | [✓](clis/semrush.js) | - | [semrush.md](integrations/semrush.md) |
 | ahrefs | SEO | ✓ | ✓ | [✓](clis/ahrefs.js) | - | [ahrefs.md](integrations/ahrefs.md) |
@@ -214,6 +215,7 @@ Track user behavior, measure conversions, and analyze marketing performance.
 | **segment** | Customer data platform, routing | - |
 | **adobe-analytics** | Enterprise analytics | - |
 | **plausible** | Privacy-focused analytics | - |
+| **privytics** | Web and product analytics without analytics cookies, built on OpenPanel | ✓ |
 
 **Choosing**: GA4 fits sites in the Google ecosystem. Mixpanel and Amplitude fit deeper product analytics. Plausible fits privacy-focused sites.
 
@@ -784,6 +786,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **mixpanel** - Product analytics queries (OAuth or service account)
 - **amplitude** - Product analytics, charts, and experiments
 - **posthog** - Product analytics, session replay, and feature flags
+- **privytics** - Traffic, funnel, retention and event queries, project setup, install code and dashboards (OAuth)
 - **semrush** - Keyword, domain, and backlink research (OAuth or API key)
 - **ahrefs** - Backlink, keyword, and site research
 - **seomator** - Local SEO audit engine over stdio (open source)
