@@ -56,9 +56,16 @@ Current versions of all skills. Agents can compare against local versions to che
 | site-architecture | 2.1.3 | 2026-11-09 |
 | sms | 1.1.5 | 2026-12-09 |
 | social | 2.7.1 | 2026-12-11 |
+| tracking-loss-audit | 1.0.0 | 2026-12-28 |
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.15.0 (2026-12-28)
+
+New skill for auditing what ad blockers refuse on a site.
+
+- **tracking-loss-audit** (new, 1.0.0): reports which of a site's measurement requests an ad blocker refuses, the exact filter rule behind each one, and the measurement each refusal costs. Reads each public GTM container to enumerate the tags it fires, and follows same-origin proxy loaders to the collection paths they post to, so a proxied setup is not reported as clean. Matches against EasyList, EasyPrivacy, uBlock filters and Peter Lowe's list with a restricted matcher (`scripts/matcher.mjs`) that implements the forms it can match exactly and skips and counts the rest, reporting the share with every run; verified against `@ghostery/adblocker` across 27 URLs at 27/27 agreement with zero false positives (`scripts/verify-matcher.mjs`, a development-time oracle, not a dependency). Also reports script-written versus server-set cookie lifetime and CNAME-cloaked tracking subdomains. States no percentage of traffic lost, by design: a page cannot tell you what share of its visitors run a blocker, and the sourced reasoning for every check is in `references/why-blocking-happens.md`. No dependencies; Node 18+ builtins only.
 
 ### 2.14.65 (2026-12-21)
 
