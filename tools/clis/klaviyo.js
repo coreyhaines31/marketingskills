@@ -3,7 +3,10 @@
 const rawArgs = process.argv.slice(2)
 const API_KEY = process.env.KLAVIYO_API_KEY
 const BASE_URL = 'https://a.klaviyo.com/api'
-const REVISION = '2024-10-15'
+// Klaviyo retires an API revision two years after its release, then answers with the next oldest one.
+// Set KLAVIYO_REVISION (YYYY-MM-DD) to use another revision without a code change.
+// Docs: https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy
+const REVISION = process.env.KLAVIYO_REVISION || '2026-07-15'
 
 if ((!API_KEY) && rawArgs.length > 0) {
   console.error(JSON.stringify({ error: 'KLAVIYO_API_KEY environment variable required' }))
@@ -368,6 +371,7 @@ async function main() {
           metrics: 'metrics [list | get --id <id>]',
           segments: 'segments [list | get --id <id>]',
           templates: 'templates [list | get --id <id>]',
+          env: 'KLAVIYO_API_KEY (required), KLAVIYO_REVISION (YYYY-MM-DD, default 2026-07-15)',
           options: '--filter <filter> --page-size <n> --page-cursor <cursor>',
         }
       }

@@ -15,7 +15,9 @@ E-commerce email and SMS marketing platform with profiles, flows, campaigns, seg
 
 - **Type**: Private API Key
 - **Header**: `Authorization: Klaviyo-API-Key {private_api_key}`
-- **Revision Header**: `revision: 2024-10-15` (required on all requests)
+- **Revision Header**: `revision: 2026-07-15` (required on all requests)
+- **Env vars**: `KLAVIYO_API_KEY`; optional `KLAVIYO_REVISION` (YYYY-MM-DD, CLI default `2026-07-15`)
+- **Revision lifetime**: Klaviyo [retires a revision](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) two years after its release, then answers with the next oldest one, so responses can change without warning. It advises moving to a newer revision every 12 to 18 months. `2026-10-15` replaces the shape of campaign requests and responses: read the [changelog](https://developers.klaviyo.com/en/docs/changelog_) before using it with campaigns.
 - **Get key**: Account Settings > API Keys at https://www.klaviyo.com/settings/account/api-keys
 - **Note**: Private keys are prefixed with `pk_`; public keys (6-char site ID) are for client-side only
 
@@ -100,7 +102,7 @@ POST https://a.klaviyo.com/api/lists/{listId}/relationships/profiles/
 
 ### Track event
 
-The monetary event `value` belongs in `data.attributes`, alongside `properties`. Custom event properties do not set the metric's monetary value. See the [Create Event API](https://developers.klaviyo.com/en/v2024-10-15/reference/create_event).
+The monetary event `value` belongs in `data.attributes`, alongside `properties`. Custom event properties do not set the metric's monetary value. See the [Create Event API](https://developers.klaviyo.com/en/reference/create_event).
 
 ```bash
 POST https://a.klaviyo.com/api/events/
@@ -199,7 +201,7 @@ Klaviyo uses the JSON:API specification. All request/response bodies use `{ "dat
 ## Parameters
 
 ### Common Query Parameters
-- `page[size]` - Results per page (default 20, max 100)
+- `page[size]` - Results per page. Maximum: 1,000 for events, 100 for profiles and campaigns, 50 for flows, 10 for lists, segments and templates. Metrics don't accept it
 - `page[cursor]` - Cursor for pagination
 - `filter` - Filter expressions (e.g., `equals(email,"user@example.com")`)
 - `sort` - Sort field (prefix `-` for descending)
@@ -217,10 +219,18 @@ Klaviyo uses the JSON:API specification. All request/response bodies use `{ "dat
 
 ## Rate Limits
 
-- Steady-state: 75 requests/second for most endpoints
-- Burst: up to 700 requests in 1 minute
+- Each endpoint has a burst limit (per second) and a steady limit (per minute), counted per account:
+
+| Endpoints | Burst | Steady |
+|-----------|-------|--------|
+| List or create events | 350/s | 3,500/min |
+| Read profiles, lists, segments, templates | 75/s | 750/min |
+| Read campaigns, metrics, a single event | 10/s | 150/min |
+| Read flows | 3/s | 60/min |
+
 - Rate limit headers: `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`
-- Lower limits on some write endpoints (profiles, events)
+- A `429` response has a `Retry-After` header instead, in seconds
+- Some write endpoints have lower limits, and creating lists or segments also has a daily limit
 
 ## Relevant Skills
 
@@ -240,7 +250,7 @@ node tools/clis/klaviyo.js events create --metric "Placed Order" --email buyer@e
 ```
 
 `--properties` preserves JSON types and nested values; it cannot be combined
-with `--property`. The CLI retains the existing API revision. API acceptance
-and eligibility for segmentation are separate: Klaviyo excludes some values
-(such as zero, null and empty strings) from segmentation. See the official
+with `--property`. API acceptance and eligibility for segmentation are
+separate: Klaviyo excludes some values (such as zero, null and empty strings)
+from segmentation. See the official
 [Create Event API](https://developers.klaviyo.com/en/reference/create_event).
