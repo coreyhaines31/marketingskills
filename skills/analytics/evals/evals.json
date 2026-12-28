@@ -68,6 +68,7 @@
         "Addresses GDPR requirements specifically",
         "Recommends consent management platform",
         "Covers GA4 consent mode configuration",
+        "Sets all four Consent Mode signals, including ad_user_data and ad_personalization",
         "Addresses conditional loading for each tool",
         "Provides consent hierarchy",
         "Mentions data retention settings"

@@ -7,7 +7,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | ab-testing | 2.0.9 | 2026-12-11 |
 | ad-creative | 2.13.7 | 2026-12-11 |
 | ai-seo | 2.14.2 | 2026-12-14 |
-| analytics | 2.3.2 | 2026-12-11 |
+| analytics | 2.3.3 | 2026-12-28 |
 | aso | 2.1.2 | 2026-12-11 |
 | attribution | 1.2.1 | 2026-12-11 |
 | churn-prevention | 2.0.9 | 2026-12-14 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.66 (2026-12-28)
+
+- **analytics** (2.3.2 → 2.3.3): the GTM consent example sets all four Consent Mode signals (it left out `ad_user_data` and `ad_personalization`), runs above the container, and says what to do for partial consent and later pages. Correct "Tags respect consent state automatically": only tags with built-in checks do, so custom pixels need "Require additional consent". IP anonymization no longer reads as a GA4 step.
 
 ### 2.14.65 (2026-12-21)
 
