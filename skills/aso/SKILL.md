@@ -2,7 +2,7 @@
 name: aso
 description: "When the user wants to audit or optimize an App Store or Google Play listing, or asks which title, keywords, or screenshots to pick or why downloads are low: subtitle, description, ratings, and comparing listings with competitors. For app ad creative, see ad-creative. For web pages that drive installs, see cro."
 metadata:
-  version: 2.1.2
+  version: 2.2.0
 ---
 
 # ASO Audit
@@ -196,7 +196,8 @@ If the user provides competitor URLs or asks for comparison:
 1. Fetch 2-3 top competitors in the same category
 2. Run the same scoring on each
 3. Build a comparison table highlighting where the user's app is weaker/stronger
-4. Identify keyword gaps — terms competitors rank for that the user's app doesn't target
+4. When relative rank matters, check the same exact query and storefront for the apps being compared. Use [Observed keyword ranks](references/observed-keyword-ranks.md) to choose a source and record the result.
+5. Distinguish gaps supported by observed positions from opportunities inferred from listing text.
 
 If no competitors are specified, suggest the user provide 2-3 or offer to search
 for top apps in their category.
@@ -221,8 +222,9 @@ The report must include:
 - Every recommendation must be **specific and actionable** ("Change subtitle from X to Y" not "Improve subtitle")
 - Include character counts for all text recommendations
 - Flag platform-specific differences (Apple vs Google) when relevant
-- Note what CANNOT be assessed without paid tools (search volume, exact rankings)
+- Label unmeasured search volume and ranks. Keep a current search observation distinct from historical positions.
 - When suggesting keyword changes, explain WHY each keyword matters
+- Finish with a short **Sources and assumptions** note. Include checked listings, search observations and their dates, and any unverified gaps.
 
 ---
 

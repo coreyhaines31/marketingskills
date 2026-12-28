@@ -63,6 +63,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | seomator | SEO | - | ✓ | ✓ | ✓ | [seomator.md](integrations/seomator.md) |
 | app-store-connect-cli | App Store | - | - | ✓ | - | [app-store-connect-cli.md](integrations/app-store-connect-cli.md) |
 | asoscan | ASO | ✓ | ✓ | - | - | [asoscan.md](integrations/asoscan.md) |
+| asodock | ASO | ✓ | ✓ | - | - | [asodock.md](integrations/asodock.md) |
 | dataxapi | Social Data | ✓ | ✓ | ✓ | ✓ | [dataxapi.md](integrations/dataxapi.md) |
 | goanyapi | SEO / Data APIs | ✓ | ✓ | [✓](clis/goanyapi.js) | - | [goanyapi.md](integrations/goanyapi.md) |
 | keywords-everywhere | SEO | ✓ | - | [✓](clis/keywords-everywhere.js) | - | [keywords-everywhere.md](integrations/keywords-everywhere.md) |
@@ -507,8 +508,9 @@ Reading and managing an app's own App Store presence.
 |------|------|-------|
 | **[app-store-connect-cli](integrations/app-store-connect-cli.md)** | The user's own iOS or macOS app: reviews by rating and country, ratings, review summaries, weekly numbers, listing metadata | Open source CLI over Apple's API; `--read-only` mode; Apple only, no competitor data |
 | **asoscan** | Keyword volume and difficulty, daily keyword ranks, and competitors' keywords and listing changes on the App Store and Google Play | API + MCP; paid plans with a trial; covers apps the user adds, including competitors |
+| **asodock** | One observed storefront search with ordered app positions, source and depth | Public API + read-only MCP; no account required for the public lookup |
 
-**Choosing**: For the user's own Apple app, read App Store Connect through the CLI or the web console. For public reviews of any app, including competitors and Google Play, see signalshelf under Competitive Intelligence. Google Play's own data comes from Google Play Console. For keyword volume, daily ranks, and competitors' keywords on both stores, asoscan is an option.
+**Choosing**: For the user's own Apple app, read App Store Connect through the CLI or the web console. For public reviews of any app, including competitors and Google Play, see signalshelf under Competitive Intelligence. Google Play's own data comes from Google Play Console. For keyword volume, daily ranks, and competitors' keywords on both stores, asoscan is an option. For one exact query without an account, compare the apps in a localized store search manually or use asodock to read the same snapshot programmatically.
 
 ### Reviews
 
@@ -788,6 +790,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **ahrefs** - Backlink, keyword, and site research
 - **seomator** - Local SEO audit engine over stdio (open source)
 - **asoscan** - App Store and Google Play keywords, rank tracking, competitors, and reviews (OAuth)
+- **asodock** - App Store and Google Play storefront observations (public read-only)
 - **dataxapi** - Public market data on 21 platforms: posts, comments, hot lists, keyword indexes, creator marketplaces (API key or OAuth)
 - **goanyapi** - SEO, keyword, backlink, traffic, and Google Ads data on prepaid credits
 - **rankparse** - Backlinks, domain authority, tech stack, and on-page metadata

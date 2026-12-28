@@ -8,7 +8,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | ad-creative | 2.13.7 | 2026-12-11 |
 | ai-seo | 2.14.2 | 2026-12-14 |
 | analytics | 2.3.2 | 2026-12-11 |
-| aso | 2.1.2 | 2026-12-11 |
+| aso | 2.2.0 | 2026-12-29 |
 | attribution | 1.2.1 | 2026-12-11 |
 | churn-prevention | 2.0.9 | 2026-12-14 |
 | co-marketing | 2.0.7 | 2026-11-19 |
@@ -59,6 +59,11 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.66 (2026-12-29)
+
+- ASO audits can attach scoped storefront rank evidence to competitor comparisons.
+- Add an ASODock public storefront integration guide to the tools registry.
 
 ### 2.14.65 (2026-12-21)
 
