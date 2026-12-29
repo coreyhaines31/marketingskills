@@ -95,6 +95,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | dub-co | Links | ✓ | - | [✓](clis/dub.js) | ✓ | [dub-co.md](integrations/dub-co.md) |
 | mention-me | Referral | ✓ | - | [✓](clis/mention-me.js) | - | [mention-me.md](integrations/mention-me.md) |
 | partnerstack | Affiliate | ✓ | ✓ | [✓](clis/partnerstack.js) | - | [partnerstack.md](integrations/partnerstack.md) |
+| bestaffiliateprograms | Affiliate | ✓ | ✓ | - | - | [bestaffiliateprograms.md](integrations/bestaffiliateprograms.md) |
 | mailchimp | Email | ✓ | ✓ | [✓](clis/mailchimp.js) | ✓ | [mailchimp.md](integrations/mailchimp.md) |
 | customer-io | Email | ✓ | ✓ | [✓](clis/customer-io.js) | ✓ | [customer-io.md](integrations/customer-io.md) |
 | sendgrid | Email | ✓ | - | [✓](clis/sendgrid.js) | ✓ | [sendgrid.md](integrations/sendgrid.md) |
@@ -276,6 +277,7 @@ Tools for referral programs, affiliate tracking, and partner management.
 | **mention-me** | Enterprise referral programs | ✓ |
 | **dub-co** | Link tracking, attribution | - |
 | **partnerstack** | Enterprise partner programs | ✓ |
+| **bestaffiliateprograms** | Commission benchmarks, publisher search and a directory listing for a program's owner; no tracking or payouts | - |
 
 **Choosing**: Rewardful or Tolt for Stripe-based SaaS. PartnerStack for enterprise partner programs. Dub.co for link attribution.
 
@@ -814,6 +816,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **tolt** - Affiliate program data for SaaS
 - **linkjolt** - Affiliate and referral tracking (OAuth or API key)
 - **partnerstack** - Partner and affiliate program data
+- **bestaffiliateprograms** - Affiliate program terms and commission benchmarks (no key)
 - **mailchimp** - Email campaign management
 - **customer-io** - Behavior-based email, push, SMS, and in-app messaging
 - **resend** - Transactional sends, broadcasts, contacts, and automations
