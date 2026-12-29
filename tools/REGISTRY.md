@@ -73,6 +73,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | searchapi | SEO | ✓ | ✓ | [✓](clis/searchapi.js) | - | [searchapi.md](integrations/searchapi.md) |
 | omnia | AEO | ✓ | ✓ | - | - | [omnia.md](integrations/omnia.md) |
 | cloro | AEO | ✓ | ✓ | [✓](clis/cloro.js) | - | [cloro.md](integrations/cloro.md) |
+| shipfound | AEO / Growth | - | ✓ | - | - | [shipfound.md](integrations/shipfound.md) |
 | clearbit | Data Enrichment (legacy) | ✓ | - | [✓](clis/clearbit.js) | ✓ | [clearbit.md](integrations/clearbit.md) |
 | apollo | Data Enrichment | ✓ | ✓ | [✓](clis/apollo.js) | - | [apollo.md](integrations/apollo.md) |
 | zoominfo | Data Enrichment | ✓ | ✓ | [✓](clis/zoominfo.js) | - | [zoominfo.md](integrations/zoominfo.md) |
@@ -659,6 +660,7 @@ Answer engine optimization tools for AI visibility monitoring, competitor benchm
 | **◆ [manifold-mcp](integrations/manifold-mcp.md)** | AI answer tracking: what ChatGPT, Claude, Gemini, Perplexity, and Google AI Overviews say and cite about your brand or category | Hosted OAuth MCP + REST API; free tier with 250 credits/month |
 | **[magister](integrations/magister.md)** (house tool, built by this repository's maintainer) | AI visibility checks and an AEO audit as an API or MCP call | REST API (async jobs) + OAuth MCP; credit-based |
 | **[cloro](integrations/cloro.md)** | Raw answers and cited sources from ChatGPT, Google AI Mode, Bing AI Mode, Gemini, and Meta AI, and Google and Bing results with the AI Overview, per country | API (sync and async batch), hosted MCP, CLI; credit-based; no dashboard |
+| **[shipfound](integrations/shipfound.md)** | A coding agent working on its user's own site: AI answer checks, page research and draft checks, funnels, and A/B tests from one MCP server | Hosted OAuth MCP; no REST API; pay per job; A/B tests free, analytics free to 100k events a month |
 
 **Agent note**: Omnia and cloro have integration guides here. Omnia is a monitoring platform with history and reports; cloro returns the raw answers and sources, and the agent does the counting. Manifold MCP includes AEO tools alongside SEO and social data in one MCP server. The ai-seo skill's monitoring tools table lists the alternatives (Otterly AI, Peec AI, ZipTie, LLMrefs, Profound, Ahrefs Brand Radar, Semrush) and a DIY method; choose on coverage and fit. With Omnia, use MCP for interactive analysis or the API for recurring reports; the built-in Omnia Agent handles content updates, publishing, and outreach with user approval.
 
@@ -797,6 +799,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **searchapi** - Google, Bing, YouTube and Amazon result pages as structured JSON (OAuth or token)
 - **omnia** - AI visibility, competitor mentions, and citation data (OAuth)
 - **cloro** - AI answers with cited sources, and Google and Bing results with the AI Overview
+- **shipfound** - AI answer checks, page research and draft checks, funnels, and A/B tests for the user's own site (OAuth or API key)
 - **apollo** - B2B prospecting, enrichment, and sequences
 - **zoominfo** - B2B contacts and intent data
 - **clay** - Data enrichment and outbound automation
