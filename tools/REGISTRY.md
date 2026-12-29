@@ -196,6 +196,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | magister (house tool) | Integration Layer / Marketing Platform | ✓ | ✓ | - | - | [magister.md](integrations/magister.md) |
 | cogny | Integration Layer | - | ✓ | - | - | [cogny.md](integrations/cogny.md) |
 | glasser | Integration Layer | ✓ | ✓ | ✓ | - | [glasser.md](integrations/glasser.md) |
+| tenured | Marketing / SEO / AEO Reference | ✓ | ✓ | - | - | [tenured.md](integrations/tenured.md) |
 
 ---
 
@@ -229,6 +230,7 @@ Search engine optimization tools for keyword research, rank tracking, and site a
 | **ahrefs** | Backlink analysis, content research | MCP available |
 | **dataforseo** | SERP tracking, backlinks, on-page audits | Comprehensive API |
 | **goanyapi** | SERP + keyword + backlink + Google Ads transparency from one key | Credit-based, MCP available |
+| **[tenured](integrations/tenured.md)** | Dated, quote-verified SEO/AEO and growth playbooks from working practitioners | Free hosted OAuth MCP + API |
 | **keywords-everywhere** | Quick keyword research, traffic estimates | Credit-based |
 | **rankparse** | Cheap, agent-friendly backlinks + domain data | Credit-based, MCP available |
 | **searchapi** | The live Google SERP (web, News, Shopping, Trends and more) as JSON, by country, language, city and device | API + hosted MCP + CLI; per-search billing; also Bing, YouTube, Amazon and 100+ engines |
@@ -886,6 +888,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **magister** - Connected marketing accounts, AI visibility checks, site audits, keyword research (house tool)
 - **cogny** - Several marketing channels behind one MCP URL with managed OAuth
 - **glasser** - Pay-per-call access to 20+ data providers on one key
+- **tenured** - Dated, quote-verified practitioner playbooks across marketing, SEO/AEO, copywriting, sales, product, design, and engineering (OAuth or API key)
 
 To use MCP tools, ensure the appropriate MCP server is configured in your environment. Most hosted servers sign in with per-user OAuth, which suits interactive sessions; for scheduled or unattended agent runs, use the tool's API key (with the CLI or API, or an MCP that accepts a key header). MCP status checked 2026-10-07.
 
