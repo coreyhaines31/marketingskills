@@ -192,6 +192,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | sanity | Headless CMS | ✓ | - | ✓ | ✓ | [sanity.md](integrations/sanity.md) |
 | contentful | Headless CMS | ✓ | - | ✓ | ✓ | [contentful.md](integrations/contentful.md) |
 | strapi | Headless CMS | ✓ | - | ✓ | ✓ | [strapi.md](integrations/strapi.md) |
+| orkosi | Website / Marketing Platform | ✓ | ✓ | ✓ | ✓ | [orkosi.md](integrations/orkosi.md) |
 | composio | Integration Layer | ✓ | ✓ | ✓ | ✓ | [composio.md](integrations/composio.md) |
 | magister (house tool) | Integration Layer / Marketing Platform | ✓ | ✓ | - | - | [magister.md](integrations/magister.md) |
 | cogny | Integration Layer | - | ✓ | - | - | [cogny.md](integrations/cogny.md) |
