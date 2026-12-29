@@ -89,6 +89,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | stripe | Payments | ✓ | ✓ | ✓ | ✓ | [stripe.md](integrations/stripe.md) |
 | paddle | Payments | ✓ | - | [✓](clis/paddle.js) | ✓ | [paddle.md](integrations/paddle.md) |
 | agentaos | Payments | ✓ | ✓ | ✓ | ✓ | [agentaos.md](integrations/agentaos.md) |
+| creem | Payments | ✓ | ✓ | ✓ | ✓ | [creem.md](integrations/creem.md) |
 | rewardful | Referral | ✓ | - | [✓](clis/rewardful.js) | - | [rewardful.md](integrations/rewardful.md) |
 | tolt | Referral | ✓ | ✓ | [✓](clis/tolt.js) | - | [tolt.md](integrations/tolt.md) |
 | linkjolt | Referral | ✓ | ✓ | - | - | [linkjolt.md](integrations/linkjolt.md) |
@@ -261,6 +262,7 @@ Payment processing and subscription management.
 | **stripe** | SaaS subscriptions, developer-friendly | ✓ |
 | **paddle** | SaaS billing with tax handling | - |
 | **agentaos** | Merchant of record for individuals and companies, local payouts in 85 countries | ✓ |
+| **creem** | Merchant of record for SaaS and digital products; an agent can open a test store before the human has an account | ✓ |
 
 **Choosing**: Stripe for developer-first SaaS billing. Paddle for built-in tax compliance (merchant of record).
 
@@ -811,6 +813,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **attio** - CRM read and write (writes need confirmation)
 - **stripe** - Payment and subscription management
 - **agentaos** - Merchant-of-record payments, subscriptions, tax, and payouts (OAuth or local)
+- **creem** - Merchant-of-record payments, subscriptions and tax (OAuth)
 - **tolt** - Affiliate program data for SaaS
 - **linkjolt** - Affiliate and referral tracking (OAuth or API key)
 - **partnerstack** - Partner and affiliate program data
