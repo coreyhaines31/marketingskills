@@ -30,6 +30,7 @@ Submit only during launch week. These are time-sensitive with limited re-submiss
 | **GetByte** | ~20 | Yes | Free | Lightweight listing + promotional support. |
 | **Tiny Launch** | ~20 | Yes | Free | Lightweight, fast approval. |
 | **PitchWall** | ~25 | Yes | Free | Indie-hacker friendly. |
+| **RankInPublic** | 55 | Free nofollow; free permanent dofollow via badge or social mention | Free (paid $39 optional) | Curated SaaS directory & weekly tournaments with a public keyless Agent API (`POST https://rankinpublic.xyz/api/agent/submit`, docs at `https://rankinpublic.xyz/llms.txt` — no account or API key required). |
 
 ### Tier 1B — Indie launch sites (the badge economy)
 
