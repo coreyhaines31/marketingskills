@@ -175,6 +175,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | adeli | Social | ✓ | ✓ | - | ✓ | [adeli.md](integrations/adeli.md) |
 | tublish | Social | ✓ | ✓ | - | - | [tublish.md](integrations/tublish.md) |
 | socialtoai | Social Data | ✓ | ✓ | - | - | [socialtoai.md](integrations/socialtoai.md) |
+| datafortok | Social Data | ✓ | ✓ | - | ✓ | [datafortok.md](integrations/datafortok.md) |
 | mentiondrop | Social Data / Listening | ✓ | ✓ | - | - | [mentiondrop.md](integrations/mentiondrop.md) |
 | wistia | Video | ✓ | - | [✓](clis/wistia.js) | - | [wistia.md](integrations/wistia.md) |
 | heygen | Video | ✓ | ✓ | - | ✓ | [heygen.md](integrations/heygen.md) |
@@ -412,6 +413,7 @@ Reading public posts, comments, profiles, and trending lists on accounts you don
 |------|--------------|-------|
 | **◆ aisa** | Social data for X, Instagram, Reddit, Pinterest, and YouTube, beside SEO and search APIs | One account, per-call pricing; quotes before running |
 | **apify** | Store Actors for individual sites, including scrapers for some social platforms | Per-Actor pricing; check each Actor's and the platform's terms |
+| **datafortok** | Public TikTok data for a known handle or video URL: profile counters, one video's stats, a profile's recent videos | REST + hosted MCP (OAuth or API key); prepaid credits per result, failed and empty answers not charged; TikTok only, no search, comments or transcripts; read-only |
 | **dataxapi** | Chinese platforms: Douyin, Xiaohongshu and WeChat keyword indexes, Douyin and Xiaohongshu creator marketplaces with rates, and public posts on Weibo, Bilibili and Zhihu | REST + hosted MCP + CLI; per call in dollars from a prepaid balance, failed calls not charged; read-only |
 | **glasser** | Social scraping providers inside a pay-per-call broker of 20+ data vendors, with one provider for Chinese platforms | CLI + MCP; raw provider payloads |
 | **mentiondrop** | Monitored keywords (own brand, competitor, industry) matched against Reddit, Google News, search results, and selected public web pages, with AI summaries, sentiment, relevance scores, grouped digests, and reply drafts | REST + hosted MCP, account API key; monthly plan by keyword count; ongoing monitoring rather than one-off lookups; not general social platforms; Ahrefs Firehose source optional, off by default |
