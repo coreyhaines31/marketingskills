@@ -62,7 +62,7 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ### 2.14.66 (2026-12-24)
 
-- Return a failure exit status for rejected Google Search Console CLI requests while preserving provider diagnostics.
+- **Semrush CLI**: return a nonzero exit status for missing required options and unknown commands while preserving no-argument help and ERROR 50 no-results behavior.
 
 ### 2.14.65 (2026-12-21)
 
