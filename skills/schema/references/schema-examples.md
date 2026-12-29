@@ -114,7 +114,41 @@ For product pages (e-commerce or SaaS).
     "priceCurrency": "USD",
     "price": "99.99",
     "availability": "https://schema.org/InStock",
-    "priceValidUntil": "2024-12-31"
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+        "@type": "MonetaryAmount",
+        "value": 0,
+        "currency": "USD"
+      },
+      "shippingDestination": {
+        "@type": "DefinedRegion",
+        "addressCountry": "US"
+      },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 0,
+          "maxValue": 1,
+          "unitCode": "DAY"
+        },
+        "transitTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 2,
+          "maxValue": 5,
+          "unitCode": "DAY"
+        }
+      }
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "US",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 30,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/FreeReturn"
+    }
   },
   "aggregateRating": {
     "@type": "AggregateRating",
@@ -123,6 +157,10 @@ For product pages (e-commerce or SaaS).
   }
 }
 ```
+
+**Before you use it:**
+- Replace the shipping and return values with the store's real terms, and make sure they match the visible page. Leave out `shippingDetails` and `hasMerchantReturnPolicy` for products that aren't shipped, such as SaaS.
+- Add `priceValidUntil` (ISO 8601) only when the price has a real end date, and keep it current. Google says a listing [may not display](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing) if the date is in the past.
 
 ---
 

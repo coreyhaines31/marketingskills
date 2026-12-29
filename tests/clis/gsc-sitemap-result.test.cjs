@@ -39,7 +39,7 @@ for (const status of [200, 204]) {
 }
 for (const status of [400, 403, 500]) {
   test(`empty HTTP ${status} is not rewritten as success`, () => {
-    const result = value(run(argv, env, `return new Response(null,{status:${status}});`))
+    const result = value(run(argv, env, `return new Response(null,{status:${status}});`), 1)
     assert.equal(result.success, undefined)
     assert.equal(result.status, status)
   })
@@ -51,4 +51,45 @@ test('provider JSON errors remain intact', () => {
 })
 test('a nonempty provider response is preserved', () => {
   assert.deepEqual(value(run(argv, env, "return new Response('fixture response');")), { status: 200, body: 'fixture response' })
+})
+
+
+test('sitemap listing preserves rejected plain-text diagnostics and fails', () => {
+  const args = ['sitemaps', 'list', '--site-url', 'sc-domain:example.com']
+  const result = value(run(args, env, "assert.equal(opts.method, 'GET'); assert.equal(url, 'https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.com/sitemaps'); return new Response('retry later', { status: 429 });"), 1)
+  assert.deepEqual(result, { status: 429, body: 'retry later' })
+})
+
+test('search preserves rejected JSON without an error property and fails', () => {
+  const args = ['search', 'query', '--site-url', 'sc-domain:example.com', '--start-date', '2026-09-01', '--end-date', '2026-09-30']
+  const result = value(run(args, env, "assert.equal(opts.method, 'POST'); assert.equal(url, 'https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.com/searchAnalytics/query'); assert.deepEqual(JSON.parse(opts.body), { startDate: '2026-09-01', endDate: '2026-09-30', rowLimit: 100, dimensions: ['query'] }); return new Response(JSON.stringify({ message: 'provider unavailable', request_id: 'fixture-request' }), { status: 503 });"), 1)
+  assert.deepEqual(result, { message: 'provider unavailable', request_id: 'fixture-request' })
+})
+
+test('inspection preserves an empty HTTP rejection and fails', () => {
+  const args = ['inspect', 'url', '--site-url', 'sc-domain:example.com', '--url', 'https://example.com/page']
+  const result = value(run(args, env, "assert.equal(opts.method, 'POST'); assert.equal(url, 'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect'); assert.deepEqual(JSON.parse(opts.body), { inspectionUrl: 'https://example.com/page', siteUrl: 'sc-domain:example.com' }); return new Response(null, { status: 500 });"), 1)
+  assert.deepEqual(result, { status: 500, body: '' })
+})
+
+test('successful sitemap listing preserves JSON and successful status', () => {
+  const result = value(run(['sitemaps', 'list', '--site-url', 'sc-domain:example.com'], env, "assert.equal(opts.method, 'GET'); return new Response(JSON.stringify({ sitemap: [{ path: 'https://example.com/sitemap.xml' }] }), { status: 200 });"))
+  assert.deepEqual(result, { sitemap: [{ path: 'https://example.com/sitemap.xml' }] })
+})
+
+test('empty successful non-PUT response retains its existing diagnostic shape', () => {
+  const result = value(run(['sitemaps', 'list', '--site-url', 'sc-domain:example.com'], env, "assert.equal(opts.method, 'GET'); return new Response(null, { status: 204 });"))
+  assert.deepEqual(result, { status: 204, body: '' })
+})
+
+test('a provider error in a successful HTTP response still fails', () => {
+  const error = { error: { code: 400, message: 'Provider rejected request' } }
+  const result = value(run(['sitemaps', 'list', '--site-url', 'sc-domain:example.com'], env, "return new Response(JSON.stringify({ error: { code: 400, message: 'Provider rejected request' } }), { status: 200 });"), 1)
+  assert.deepEqual(result, error)
+})
+
+test('credential-free no-argument usage remains successful and offline', () => {
+  const result = value(run([], { GSC_ACCESS_TOKEN: undefined }))
+  assert.equal(result.error, 'Unknown command')
+  assert.equal(typeof result.usage['sitemaps list'], 'string')
 })

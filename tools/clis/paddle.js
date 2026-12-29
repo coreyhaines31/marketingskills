@@ -157,7 +157,10 @@ async function main() {
           if (!id) { result = { error: '--id required' }; break }
           const body = {}
           if (args.description) body.description = args.description
-          if (args.amount && args.currency) {
+          if (args.amount !== undefined || args.currency !== undefined) {
+            if (typeof args.amount !== 'string' || typeof args.currency !== 'string') {
+              result = { error: '--amount and --currency must be supplied together with values' }; break
+            }
             body.unit_price = { amount: args.amount, currency_code: args.currency }
           }
           if (args.status) body.status = args.status
@@ -395,7 +398,7 @@ async function main() {
         error: 'Unknown command',
         usage: {
           products: 'products [list | get --id <id> | create --name <n> --tax-category <cat> | update --id <id>]',
-          prices: 'prices [list | get --id <id> | create --product-id <id> --amount <amt> [--currency USD] [--interval month --frequency 1] | update --id <id>]',
+          prices: 'prices [list | get --id <id> | create --product-id <id> --amount <amt> [--currency USD] [--interval month --frequency 1] | update --id <id> [--amount <amt> --currency <code>]]',
           customers: 'customers [list | get --id <id> | create --email <email> [--name <name>] | update --id <id>]',
           subscriptions: 'subscriptions [list | get --id <id> | update --id <id> [--items <json> | --next-billed-at <ISO>] [--proration-billing-mode <mode>] | cancel --id <id> [--effective-from next_billing_period] | pause --id <id> | resume --id <id>]',
           transactions: 'transactions [list | get --id <id> | create --items <json>]',

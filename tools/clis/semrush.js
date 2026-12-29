@@ -4,6 +4,7 @@ const rawArgs = process.argv.slice(2)
 const API_KEY = process.env.SEMRUSH_API_KEY
 const BASE_URL = 'https://api.semrush.com/'
 const BACKLINKS_URL = 'https://api.semrush.com/analytics/v1/'
+const EMPTY_REPORT_ERROR = /^ERROR\s+50\s*::/
 
 if ((!API_KEY) && rawArgs.length > 0) {
   console.error(JSON.stringify({ error: 'SEMRUSH_API_KEY environment variable required' }))
@@ -71,7 +72,7 @@ async function api(params, baseUrl = BASE_URL) {
   }
   if (text.startsWith('ERROR')) {
     // ERROR 50 describes an empty result, rather than a rejected request.
-    if (!/^ERROR\s+50\s*::/.test(text)) process.exitCode = 1
+    if (!EMPTY_REPORT_ERROR.test(text)) process.exitCode = 1
     return { error: text.trim() }
   }
   return parseCSV(text)
@@ -233,6 +234,7 @@ async function main() {
       }
   }
 
+  if (result?.error && rawArgs.length > 0 && !EMPTY_REPORT_ERROR.test(result.error)) process.exitCode = 1
   console.log(JSON.stringify(result, null, 2))
 }
 
