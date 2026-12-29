@@ -18,7 +18,7 @@ Facts below were checked against the [agent API reference](https://help.blotato.
 - **Type**: API key header: `blotato-api-key: {api_key}`
 - **Env var** (convention): `BLOTATO_API_KEY`
 - **Get key**: Settings > API in the Blotato web app (`https://my.blotato.com/settings/api`). MCP clients can sign in with OAuth instead of a key.
-- **Access**: the API and MCP server need a Blotato account; see https://www.blotato.com/pricing for plans.
+- **Access**: the API and MCP server need a Blotato account; the 7-day free trial and every paid plan include them (see https://www.blotato.com/pricing).
 - **Rate limits**: per route. Creating a post, posting a comment, sending a message and changing an automation are 30 a minute; reading posts, analytics, comments, messages and automations is 60 a minute per route. A refused call answers 429.
 
 ## Common Agent Operations
