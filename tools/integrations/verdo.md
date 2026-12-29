@@ -76,7 +76,7 @@ MCP tool: `check_decision`.
 | `status` | Action |
 |----------|--------|
 | `active` | Wait. A lead in the votes is not an outcome |
-| `decided` | Do what `outcome` says, and only that |
+| `decided` | Do what `outcome_option_label` says, and only that |
 | `rejected`, `stalled`, `cancelled` | Do not launch, spend or send |
 
 ### Get a webhook instead of polling
