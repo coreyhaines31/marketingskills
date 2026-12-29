@@ -128,6 +128,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | linkedin-ads | Ads | ✓ | - | [✓](clis/linkedin-ads.js) | - | [linkedin-ads.md](integrations/linkedin-ads.md) |
 | tiktok-ads | Ads | ✓ | - | [✓](clis/tiktok-ads.js) | ✓ | [tiktok-ads.md](integrations/tiktok-ads.md) |
 | adkit | Ads | - | ✓ | ✓ | - | [adkit.md](integrations/adkit.md) |
+| adsteward | Ads | - | ✓ | - | - | [adsteward.md](integrations/adsteward.md) |
 | zapier | Automation | ✓ | ✓ | [✓](clis/zapier.js) | ✓ | [zapier.md](integrations/zapier.md) |
 | hotjar | CRO | ✓ | - | [✓](clis/hotjar.js) | - | [hotjar.md](integrations/hotjar.md) |
 | optimizely | A/B Testing | ✓ | ✓ | [✓](clis/optimizely.js) | ✓ | [optimizely.md](integrations/optimizely.md) |
@@ -330,6 +331,7 @@ Paid advertising platforms and campaign management.
 | **tiktok-ads** | Younger demographics, video | - |
 | **adeli** | Running Meta, TikTok, and LinkedIn Ads for several clients through one API | ✓ |
 | **adkit** | Managing and reporting on Meta, Google, TikTok, Reddit, and LinkedIn campaigns from one MCP server or CLI, with changes saved as drafts | ✓ |
+| **adsteward** | Checking proposed Google Ads negatives against converting searches by ad group, campaign or shared list | ✓ |
 
 **Choosing**: Google Ads for search intent. Meta for demand generation. LinkedIn for B2B.
 
@@ -837,6 +839,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **google-ads** - Ad campaign management
 - **meta-ads** - Facebook and Instagram ad campaigns, read and write (open beta)
 - **adkit** - Ad campaign management and reporting across ad platforms, changes saved as drafts, and ad library search
+- **adsteward** - Google Ads search term history and negative keyword conflict checks
 - **zapier** - Workflow automation + SDK for 8,000+ app integrations
 - **optimizely** - Experiments, campaigns, and results
 - **calendly** - Availability and booking links
