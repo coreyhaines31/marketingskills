@@ -9,7 +9,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | ai-seo | 2.14.2 | 2026-12-14 |
 | analytics | 2.3.3 | 2026-12-29 |
 | aso | 2.1.2 | 2026-12-11 |
-| attribution | 1.2.2 | 2026-12-29 |
+| attribution | 1.2.3 | 2026-12-29 |
 | churn-prevention | 2.1.0 | 2026-12-29 |
 | co-marketing | 2.0.7 | 2026-11-19 |
 | cold-email | 2.4.1 | 2026-12-29 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.67 (2026-12-29)
+
+- **attribution** (1.2.2 → 1.2.3): `pause-test.md` reads the drop in leads with a margin taken from the trailing 6–8 weeks and compares it with the break-even drop (weekly spend ÷ target CPL). A flat result is inconclusive when break-even falls inside that margin, not proof that the channel is non-incremental.
 
 ### 2.14.66 (2026-12-29)
 
