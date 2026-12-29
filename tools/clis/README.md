@@ -77,6 +77,7 @@ Every CLI reads credentials from environment variables:
 | `mention-me` | `MENTIONME_API_KEY` |
 | `meta-ads` | `META_ACCESS_TOKEN`, `META_AD_ACCOUNT_ID` |
 | `mixpanel` | `MIXPANEL_TOKEN` (ingestion), `MIXPANEL_API_KEY` + `MIXPANEL_SECRET` (query) |
+| `novoads` | `NOVOADS_API_KEY` |
 | `onesignal` | `ONESIGNAL_REST_API_KEY`, `ONESIGNAL_APP_ID` |
 | `optimizely` | `OPTIMIZELY_API_KEY` |
 | `outreach` | `OUTREACH_ACCESS_TOKEN` |
@@ -197,6 +198,7 @@ DOMAINS=$(rewardful affiliates list | jq -r '.data[].email')
 | `mention-me.js` | Referral | [Mention Me](https://www.mention-me.com) |
 | `meta-ads.js` | Ads | [Meta Ads](https://www.facebook.com/business/ads) |
 | `mixpanel.js` | Analytics | [Mixpanel](https://mixpanel.com) |
+| `novoads.js` | AI Content | [Novoads](../integrations/novoads.md) |
 | `onesignal.js` | Push | [OneSignal](https://onesignal.com) |
 | `optimizely.js` | A/B Testing | [Optimizely](https://optimizely.com) |
 | `outreach.js` | Sales Engagement | [Outreach](https://outreach.io) |

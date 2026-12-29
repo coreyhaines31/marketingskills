@@ -163,6 +163,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | gong | Revenue Intelligence | ✓ | - | - | - | [gong.md](integrations/gong.md) |
 | airops | AI Content | ✓ | - | [✓](clis/airops.js) | - | [airops.md](integrations/airops.md) |
 | admakeai | AI Content | ✓ | ✓ | - | - | [admakeai.md](integrations/admakeai.md) |
+| novoads | AI Content | ✓ | ✓ | [✓](clis/novoads.js) | - | [novoads.md](integrations/novoads.md) |
 | hermoso | AI Content | ✓ | ✓ | ✓ | - | [hermoso.md](integrations/hermoso.md) |
 | marcora | AI Content | ✓ | ✓ | - | - | [marcora.md](integrations/marcora.md) |
 | cardcrafter | AI Content | ✓ | ✓ | - | - | [cardcrafter.md](integrations/cardcrafter.md) |
@@ -427,6 +428,7 @@ Video hosting, creation, and AI generation.
 |------|----------|-------|
 | **wistia** | Video hosting, marketing analytics | Best for marketing video hosting |
 | **heygen** | AI avatars, talking-head videos | MCP server available |
+| **novoads** | Video ads from a product photo: an AI actor holds the product and speaks a script | API + MCP + CLI; credit-based; videos are async jobs |
 | **hyperframes** | Programmatic video from HTML/CSS | Open source, agent-native |
 
 **Choosing**: HeyGen for AI avatar videos (MCP-enabled). Hyperframes for templated, data-driven video from code. Wistia for hosting and analytics.
@@ -670,6 +672,7 @@ AI-powered content generation and optimization platforms.
 |------|----------|-------|
 | **airops** | AI content workflows, SEO content | Flow-based automation |
 | **admakeai** | Meta and TikTok ad images, UGC-style video ads, Meta Ad Library lookups | API + MCP; credit-based; publishes to Meta as paused drafts |
+| **novoads** | Video ads where an AI actor holds the product and speaks a script, captions, ad images, voice-overs, music, Meta Ad Library lookups | API + MCP + CLI; credit-based; needs a paid plan; videos are async jobs |
 | **hermoso** | Image and video ads from a brand's saved product photos, Meta, Google and LinkedIn ad library lookups, posting to connected accounts | API + MCP + CLI; credit-based; renders are async jobs |
 | **marcora** | Shared positioning, brand voice, product facts | Read-only REST API + hosted MCP |
 | **cardcrafter** | Multi-page Xiaohongshu (RedNote) posts, WeChat article covers, knowledge cards — Chinese social image formats | API + hosted MCP; energy-based; Chinese-market product, docs in Chinese |
@@ -864,6 +867,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **hicreator** - Creator search, vetting, and audience reports for Instagram, TikTok, YouTube, and X
 - **theirstack** - Hiring and technographic signals
 - **admakeai** - Ad images, UGC video ads and Meta Ad Library lookups
+- **novoads** - Video ads with AI actors, ad images, voice-overs, music and Meta Ad Library lookups (OAuth)
 - **hermoso** - Image and video ads, ad library lookups, and posting to connected social accounts
 - **marcora** - Positioning, brand voice, and product facts for GTM teams (OAuth or API key)
 - **cardcrafter** - Chinese social image generation (Xiaohongshu posts, WeChat covers, knowledge cards)
