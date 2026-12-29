@@ -174,6 +174,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | publora | Social | ✓ | ✓ | - | - | [publora.md](integrations/publora.md) |
 | adeli | Social | ✓ | ✓ | - | ✓ | [adeli.md](integrations/adeli.md) |
 | tublish | Social | ✓ | ✓ | - | - | [tublish.md](integrations/tublish.md) |
+| postey | Social | ✓ | ✓ | - | - | [postey.md](integrations/postey.md) |
 | socialtoai | Social Data | ✓ | ✓ | - | - | [socialtoai.md](integrations/socialtoai.md) |
 | mentiondrop | Social Data / Listening | ✓ | ✓ | - | - | [mentiondrop.md](integrations/mentiondrop.md) |
 | wistia | Video | ✓ | - | [✓](clis/wistia.js) | - | [wistia.md](integrations/wistia.md) |
@@ -401,6 +402,7 @@ Social media scheduling, management, and analytics for accounts you own.
 | **tublish** | Posting and scheduling one post, carousel, Story or video to a brand's connected accounts on 11 platforms | API + MCP; the same account holds a link-in-bio page, website, newsletter and calendar |
 | **postonce** | Posting one video or post to many platforms, automatic crossposting from one account to others, per-post analytics | Workflows repost each new post from a source account |
 | **publora** | Drafting, scheduling, and publishing posts to 10 networks, including Bluesky, Mastodon, and Telegram, with first comments and agency client workspaces | API + MCP; long X and Threads text becomes a thread |
+| **postey** | Drafting, scheduling, and publishing one post to 9 networks with separate content for each, and sending a link by DM to people who comment on an Instagram or X post | API + MCP; post text is written over MCP; the same account answers comments and holds a Store page for digital products |
 
 **Choosing**: Use the scheduler the user already has. Each one schedules across platforms through an API or an MCP server.
 
@@ -875,6 +877,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **publora** - Draft, schedule, and publish social posts across 10 platforms (OAuth or API key)
 - **adeli** - Social publishing, comments, DMs, and ads across client accounts
 - **tublish** - Posting and scheduling to connected social accounts (OAuth)
+- **postey** - Draft, schedule, and publish social posts across 9 platforms, answer comments, and run comment-to-DM automations (OAuth or key)
 - **socialtoai** - Public posts, comments, profiles, and trending lists on 18 social platforms (OAuth or API key)
 - **mentiondrop** - Keyword monitoring across Reddit, Google News, and selected web results, with digests and reply drafts (API key)
 - **heygen** - AI avatar video generation
