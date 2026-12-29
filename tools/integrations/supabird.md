@@ -87,7 +87,7 @@ Slow calls answer `202` with a `job_id`; poll `GET /v1/jobs/{job_id}` until `com
 ## Notes for Agents
 
 - Publishing is outward-facing. Save a draft by default. Schedule or publish only after the user approves the text, networks and time.
-- There is no idempotency key. After a timed-out create, check `posts/scheduled` before retrying.
+- There is no idempotency key. After a timed-out create, check `posts/scheduled` and `posts/published` before retrying.
 - Limits: 60 requests a minute per key, 20 of them writes. On `429`, wait for `Retry-After`.
 - Idea generation and search calls use account credits; ask before making them.
 - Errors come back as `{ "error": "...", "message": "..." }`.
