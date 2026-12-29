@@ -129,6 +129,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | tiktok-ads | Ads | ✓ | - | [✓](clis/tiktok-ads.js) | ✓ | [tiktok-ads.md](integrations/tiktok-ads.md) |
 | adkit | Ads | - | ✓ | ✓ | - | [adkit.md](integrations/adkit.md) |
 | zapier | Automation | ✓ | ✓ | [✓](clis/zapier.js) | ✓ | [zapier.md](integrations/zapier.md) |
+| verdo | Approvals | ✓ | ✓ | - | - | [verdo.md](integrations/verdo.md) |
 | hotjar | CRO | ✓ | - | [✓](clis/hotjar.js) | - | [hotjar.md](integrations/hotjar.md) |
 | optimizely | A/B Testing | ✓ | ✓ | [✓](clis/optimizely.js) | ✓ | [optimizely.md](integrations/optimizely.md) |
 | calendly | Scheduling | ✓ | ✓ | [✓](clis/calendly.js) | - | [calendly.md](integrations/calendly.md) |
@@ -342,6 +343,16 @@ Workflow automation and integration platforms.
 | **zapier** | No-code integrations + SDK for 8,000+ apps | ✓ |
 
 **Choosing**: Zapier SDK for agents that need to interact with any app directly. Zaps for always-on automations.
+
+### Approvals
+
+Getting a person's answer before an agent launches, spends or sends.
+
+| Tool | Fits | Notes |
+|------|----------|-------|
+| **verdo** | Several people choosing between options by a deadline, with an outcome the agent reads back | Paid; REST API and hosted MCP |
+
+**Choosing**: For one approver, a Slack or email reply is enough. If your ad or social tool saves changes as drafts, use that. Use a dedicated tool when several people decide or a scheduled agent needs a recorded result.
 
 ### CRO & A/B Testing
 
@@ -838,6 +849,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **meta-ads** - Facebook and Instagram ad campaigns, read and write (open beta)
 - **adkit** - Ad campaign management and reporting across ad platforms, changes saved as drafts, and ad library search
 - **zapier** - Workflow automation + SDK for 8,000+ app integrations
+- **verdo** - Propose team decisions and read the recorded outcome (OAuth or API key)
 - **optimizely** - Experiments, campaigns, and results
 - **calendly** - Availability and booking links
 - **savvycal** - Scheduling links, time slots, and events (OAuth)
