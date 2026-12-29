@@ -2,7 +2,7 @@
 name: marketing-psychology
 description: "When the user wants to apply psychology to marketing, or asks why buyers behave or value things as they do, or whether a persuasion tactic is honest: biases, mental models, anchoring, social proof, scarcity, loss aversion, framing. For a page, see cro. For pricing tactics, see pricing. For copy, see copywriting."
 metadata:
-  version: 2.0.3
+  version: 2.0.4
 ---
 
 # Marketing Psychology & Mental Models
@@ -20,6 +20,7 @@ Mental models are thinking tools that help you make better decisions, understand
 2. Explain the psychology behind the model
 3. Provide specific marketing applications
 4. Suggest how to implement ethically
+5. Treat each effect as a hypothesis to test, not a promised lift. When an entry gives a limit, pass it on with the advice
 
 ---
 
@@ -169,9 +170,9 @@ People tend to accept pre-selected options. Defaults are powerful.
 **Marketing application**: Pre-select the plan you want customers to choose. Opt-out beats opt-in for subscriptions (ethically applied).
 
 ### Paradox of Choice
-Too many options overwhelm and paralyze. Fewer choices often lead to more decisions.
+Too many options can stall a decision, but not reliably. Across 50 experiments, the average effect was [close to zero](https://doi.org/10.1086/651235), with wide variation. Overload grows when options are complex, the decision is hard, buyers are unsure what they want, or they want to spend little effort ([2015 meta-analysis](https://www.kellogg.northwestern.edu/academics-research/research/detail/2015/when-product-assortment-leads-to-choice-overload-a-conceptual/)).
 
-**Marketing application**: Limit options. Three pricing tiers beat seven. Recommend a single "best for most" option.
+**Marketing application**: Check for those four conditions before cutting options. Make plans easy to compare and recommend a single "best for most" option, then test whether fewer tiers convert better.
 
 ### Goal-Gradient Effect
 People accelerate effort as they approach a goal. Progress visualization motivates action.
@@ -184,9 +185,9 @@ People judge experiences by the peak (best or worst moment) and the end, not the
 **Marketing application**: Design memorable peaks (surprise upgrades, delightful moments) and strong endings (thank you pages, follow-up emails).
 
 ### Zeigarnik Effect
-Unfinished tasks occupy the mind more than completed ones. Open loops create tension.
+People tend to go back to a task they started (strictly, the Ovsiankina effect). The better-known claim, that unfinished tasks are remembered better, found no support in a [2025 meta-analysis](https://doi.org/10.1057/s41599-025-05000-w).
 
-**Marketing application**: "You're 80% done" creates pull to finish. Incomplete profiles, abandoned carts, and cliffhangers leverage this.
+**Marketing application**: "You're 80% done," incomplete profiles, and saved carts give people something to resume. Make resuming one step. Don't count on a cliffhanger to keep your brand in mind.
 
 ### Pratfall Effect
 Competent people become more likable when they show a small flaw. Perfection is less relatable.
@@ -255,14 +256,14 @@ Start with a small request, then escalate. Compliance with small requests leads 
 **Marketing application**: Free trial → paid plan → annual plan → enterprise. Each step builds on the last.
 
 ### Door-in-the-Face Technique
-Start with an unreasonably large request, then retreat to what you actually want. The contrast makes the second request seem reasonable.
+Start with a large request, and after a no, retreat to what you actually want. In the original experiments (Cialdini et al., 1975), it worked only when the same person made both requests and stepped down after a refusal. Just hearing the large request first did not raise compliance.
 
-**Marketing application**: Show enterprise pricing first, then reveal the affordable starter plan. The contrast makes it feel like a deal.
+**Marketing application**: Use it in conversations: propose the annual contract, then offer a pilot after a no. Showing enterprise pricing first on a page is anchoring, not this technique.
 
 ### Loss Aversion / Prospect Theory
-Losses feel roughly twice as painful as equivalent gains feel good. People will work harder to avoid losing than to gain.
+Losses weigh roughly twice as much as equal gains in people's choices (average of [607 estimates](https://www.aeaweb.org/doi/10.1257/jel.20221698)). That doesn't carry over to copy: loss-framed messages are [no more persuasive on average](https://pmc.ncbi.nlm.nih.gov/articles/PMC8275937/) than gain-framed ones.
 
-**Marketing application**: Frame in terms of what they'll lose by not acting. "Don't miss out" beats "You could gain."
+**Marketing application**: Use a loss frame when customers would really lose something they have, such as saved work or a locked-in price. Test it against the gain version instead of assuming "Don't miss out" wins.
 
 ### Anchoring Effect
 The first number people see heavily influences subsequent judgments.
@@ -270,9 +271,9 @@ The first number people see heavily influences subsequent judgments.
 **Marketing application**: Show the higher price first (original price, competitor price, enterprise tier) to anchor expectations.
 
 ### Decoy Effect
-Adding a third, inferior option makes one of the original two look better.
+Adding a third, inferior option can make the one it resembles look better. It shows up mainly when options are described only in numbers, and [often disappears](https://business.columbia.edu/faculty/research/limits-attraction) when people can see or try what they're choosing.
 
-**Marketing application**: A "decoy" pricing tier that's clearly worse value makes your preferred tier look like the obvious choice.
+**Marketing application**: A "decoy" pricing tier is a test idea for a numeric plan table, not a safe default.
 
 ### Framing Effect
 How something is presented changes how it's perceived. Same facts, different frames.
@@ -332,14 +333,14 @@ Attention → Interest → Desire → Action. The classic customer journey model
 **Marketing application**: Structure pages and campaigns to move through each stage. Capture attention before building desire.
 
 ### Rule of 7
-Prospects need roughly 7 touchpoints before converting. One ad rarely converts; sustained presence does.
+A rule of thumb that prospects need about 7 touchpoints before converting. Repeated contact helps; the number 7 is convention. In a [meta-analysis of lab studies](https://doi.org/10.1080/00913367.2015.1018460), brand attitude peaked at about ten ad exposures, and purchases weren't measured.
 
-**Marketing application**: Build multi-touch campaigns across channels. Retargeting, email sequences, and consistent presence compound.
+**Marketing application**: Build multi-touch campaigns across channels, and set the number from your own data by segment and deal size. Touches counted before a sale describe buyers; they don't prove the touches caused it.
 
 ### Nudge Theory / Choice Architecture
-Small changes in how choices are presented significantly influence decisions.
+Small changes in how choices are presented can shift decisions, usually by a little. In [126 trials by two US government nudge units](https://www.econometricsociety.org/publications/econometrica/2022/01/01/RCTs-Scale-Comprehensive-Evidence-Two-Nudge-Units), the average nudge raised take-up by 1.4 percentage points, against 8.7 in academic papers.
 
-**Marketing application**: Default selections, strategic ordering, and friction reduction guide behavior without restricting choice.
+**Marketing application**: Default selections, strategic ordering, and friction reduction guide behavior without restricting choice. Plan for small lifts, and size the test to detect them (see ab-testing).
 
 ### BJ Fogg Behavior Model
 Behavior = Motivation × Ability × Prompt. All three must be present for action.
