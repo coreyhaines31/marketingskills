@@ -120,6 +120,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | github | Developer Intent | ✓ | - | [✓](clis/github-prospects.js) | ✓ | [github.md](integrations/github.md) |
 | firecrawl | Site Scraping & AI Search | ✓ | ✓ | [✓](clis/firecrawl.js) | ✓ | [firecrawl.md](integrations/firecrawl.md) |
 | browserbase | Site Scraping | ✓ | ✓ | - | ✓ | [browserbase.md](integrations/browserbase.md) |
+| adscrawl | Site Scraping | ✓ | ✓ | - | ✓ | [adscrawl.md](integrations/adscrawl.md) |
 | apify | Site Scraping | ✓ | ✓ | ✓ | ✓ | [apify.md](integrations/apify.md) |
 | lemlist | Email Outreach | ✓ | ✓ | [✓](clis/lemlist.js) | - | [lemlist.md](integrations/lemlist.md) |
 | instantly | Email Outreach | ✓ | ✓ | [✓](clis/instantly.js) | - | [instantly.md](integrations/instantly.md) |
@@ -495,6 +496,7 @@ Programmatic page extraction for **individual public business sites** — not fo
 |------|----------|-------|
 | **firecrawl** | Page → clean markdown / structured extraction | API + MCP; lower overhead for "just give me the content" |
 | **browserbase** | Real Chromium when rendering, interaction, or session state is required | API + MCP (Stagehand); use when Firecrawl can't handle the page |
+| **adscrawl** | Compare the headline and primary action on a rendered campaign page against approved copy | API + MCP. Check missing fields before flagging edits. |
 | **apify** | Ready-made scrapers for public directories, marketplaces, job boards, and site crawls | API + hosted MCP; per-Actor pricing; never LinkedIn or Google Maps scrapers |
 
 **Choosing**: Firecrawl fits static-ish pages and structured extraction. Browserbase fits sites that require JS rendering, form interaction, cookie consent, or auth, and jobs where session recordings help with debugging. **For both: discovery happens on platforms (manual browser); extraction happens on the prospect's own website URL.** Don't point either tool at LinkedIn, Google Maps, Yelp, or similar.
