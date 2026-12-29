@@ -190,7 +190,7 @@ async function main() {
         error: 'Unknown command',
         usage: {
           accounts: 'accounts [list]',
-          campaigns: 'campaigns [list|insights|create|update] [--account-id <id>] [--id <id>] [--date-preset last_30d] [--name <name>] [--objective <obj>] [--status <status>] [--adset-budget-sharing]',
+          campaigns: 'campaigns [list|insights|create|update] [--account-id <id>] [--id <id>] [--date-preset last_30d] [--name <name>] [--objective <obj>] [--status <status>] [--adset-budget-sharing (create only)]',
           adsets: 'adsets [list] [--account-id <id>]',
           ads: 'ads [list] --adset-id <id>',
           audiences: 'audiences [list|create-lookalike] [--account-id <id>] [--source-id <id>] [--country US]',
