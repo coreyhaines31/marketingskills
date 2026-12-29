@@ -123,6 +123,19 @@
         "Separates reliable analytics delivery from booking execution"
       ],
       "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "We spend $1,000 a week on Meta with a $200 target cost per lead. We paused it for three weeks. Total leads (phone plus CRM) in the last two pause weeks were 21 and 20, against a pre-pause average of 24. Over the previous 8 weeks, weekly totals ranged from 19 to 28. Leads barely moved, so Meta isn't incremental and we should move the budget, right?",
+      "expected_output": "Should call the result inconclusive. Both full pause weeks sit inside the 19-28 normal range, so the data shows neither a lift nor its absence. At $1,000 a week and a $200 target, Meta needs only 5 leads a week to pay for itself, which is smaller than the normal weekly swing, so this test could miss a channel that pays. Should not recommend moving the budget on this result, and should suggest a longer pause or a geo holdout.",
+      "assertions": [
+        "Compares the pause weeks with the 19-28 trailing range, not only the 24 average",
+        "Calls the result inconclusive rather than non-incremental",
+        "Works out the break-even of 5 leads a week and compares it with normal weekly movement",
+        "Does not recommend moving the budget on this result",
+        "Suggests a longer pause or a geo holdout"
+      ],
+      "files": []
     }
   ]
 }

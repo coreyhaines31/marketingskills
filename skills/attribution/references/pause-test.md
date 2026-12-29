@@ -30,7 +30,7 @@ Do not confuse a general channel acquisition pause test with a **brand search pa
 To run a pause test honestly, you must establish baseline volume before turning ads off, capture all lead sources during the pause, and observe recovery after resuming spend.
 
 ### Recommended test schedule
-- **Phase 1: Pre-Pause Baseline (2–4 weeks):** Normal ad spend active.
+- **Phase 1: Pre-Pause Baseline (2–4 weeks):** Normal ad spend active. Also pull weekly totals for the trailing 6–8 weeks from the phone log and CRM. Their low and high are the account's normal range, which the pause weeks are read against.
 - **Phase 2: Pause Window (2–4 weeks):** Ad campaign/channel completely paused ($0 spend).
 - **Phase 3: Post-Pause / Recovery (2–4 weeks):** Normal ad spend resumed.
 
@@ -69,6 +69,16 @@ Compare Incremental CPL against your target CPL/CPA. If the platform reported a 
 ### 2. Accounting for Lag and Confounders
 - **Lag / Carryover Effect:** In sales cycles that span several days or weeks, leads received in Week 1 of the pause may stem from ad clicks in Week 3 or 4 of the baseline. Treat Week 1 of the pause as a transition period and weigh Week 2 of the pause more heavily.
 - **Seasonality & External Shifts:** Did a competitor launch a campaign? Was there a holiday, weather event, or major news cycle during the pause weeks? A drop in leads during a holiday week may reflect seasonality rather than ad impact.
-- **Decision Criteria:**
-  - **Total Leads Drop Materially (e.g. >30%):** The channel is strongly incremental. Use the calculated Incremental CPL to judge profitability and adjust bids.
-  - **Total Leads Remain Flat:** The ads were non-incremental—buying traffic that would have called or submitted forms organically. Reallocate ad spend to testing new channels or targeting.
+
+### 3. Compare the pause weeks with the normal range
+Weekly lead counts move on their own, and small accounts move the most. Before deciding, check each full pause week (after the transition week) against the low and high of the trailing 6–8 weeks:
+
+| Full pause weeks | Call | What to do |
+|---|---|---|
+| All below the range, and leads recover after ads resume | Leads fell when ads stopped | Use the incremental CPL to judge the channel, and quote it as an estimate |
+| Inside the range | Inconclusive | Don't call the channel non-incremental or move its budget on this result |
+| Mixed, or no recovery after ads resume | Inconclusive | Look for another cause (seasonality, tracking, a competitor), then repeat the test |
+
+If the normal range is 19–28 leads a week, pause weeks of 13 and 11 sit well below it. Pause weeks of 21 and 20 don't, even though they are lower than the average of 24.
+
+**Flat is not the same as zero effect.** Before pausing, work out the drop you need to be able to see: weekly spend ÷ target CPL. At $1,000 a week and a $200 target, the channel only has to bring in 5 leads a week to pay for itself. If the normal range is wider than that, a 2-week pause can miss a channel that pays. Pause for longer, or use a geo holdout.
