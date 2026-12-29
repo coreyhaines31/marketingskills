@@ -1,0 +1,42 @@
+name: Check CLI Conventions
+
+# Fails when tools/clis/*.js or tools/clis/README.md drift from the CLI rules in
+# AGENTS.md, tools/PARTNERS.md and tools/clis/README.md.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+    paths:
+      - "tools/clis/**"
+      - "scripts/check-cli-conventions.mjs"
+      - "tests/clis/check-cli-conventions.test.cjs"
+      - ".github/workflows/check-cli-conventions.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/clis/**"
+      - "scripts/check-cli-conventions.mjs"
+      - "tests/clis/check-cli-conventions.test.cjs"
+      - ".github/workflows/check-cli-conventions.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-cli-conventions-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    if: github.event.pull_request.draft != true && github.actor != 'dependabot[bot]'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Check CLI conventions and README tables
+        run: node scripts/check-cli-conventions.mjs
