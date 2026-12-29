@@ -173,6 +173,7 @@ Relevant only for AI-native products. Submit during weeks 1–3.
 | **WhatTheAI** | 35 | AI tools directory. |
 | **ToolAI** | 31 | AI tools directory. |
 | **LLM Relevance** | 30 | LLM-focused directory. |
+| **Stepthrough AI Tools Directory** (ynteractive.com/content/ai-tools) | 44 | Free, no account or badge. Reviewed listings get a followed link. No-key submit API and MCP server documented in `/llms.txt`. |
 
 ---
 
@@ -245,6 +246,7 @@ Listings that agents and AI assistants read directly. Part of GEO more than SEO.
 | **Claude plugin directory** | claude.ai/directory/manage (listings at claude.com/marketplace/plugins) | Anthropic's official directory for plugins and connectors across Claude apps and Claude Code. Submit through the developer portal (paid Claude plan required); every listing is security-scanned and reviewed. Not a backlink play |
 | **ClawHub** | clawhub.ai | Official registry for OpenClaw skills and plugins. Publish via CLI or web with GitHub login. **Security caveat:** 341 malicious skills were found on it in Feb 2026; screening was added since, but say so if you recommend it and keep your listing's source public |
 | **llms.txt directories** | llmstxt.site, directory.llmstxt.cloud, llmstxthub.com | List your `/llms.txt` once it exists. llmstxthub's PR route is slow (400+ open PRs), so use its site form |
+| **Stepthrough AI tools directory** | ynteractive.com/content/ai-tools | Free, hand-reviewed AI tool listings; no account or badge. Agents can submit without a form: no-key REST API (OpenAPI at `ynteractive.com/openapi.json`) or remote MCP server (discovery at `ynteractive.com/.well-known/mcp.json`; tools `submit_tool`, `check_status`, `list_categories`). Supports `dry_run` |
 
 ---
 
