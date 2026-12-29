@@ -7,12 +7,12 @@ Current versions of all skills. Agents can compare against local versions to che
 | ab-testing | 2.0.9 | 2026-12-11 |
 | ad-creative | 2.13.7 | 2026-12-11 |
 | ai-seo | 2.14.2 | 2026-12-14 |
-| analytics | 2.3.2 | 2026-12-11 |
+| analytics | 2.3.3 | 2026-12-29 |
 | aso | 2.1.2 | 2026-12-11 |
-| attribution | 1.2.1 | 2026-12-11 |
-| churn-prevention | 2.0.9 | 2026-12-14 |
+| attribution | 1.2.2 | 2026-12-29 |
+| churn-prevention | 2.1.0 | 2026-12-29 |
 | co-marketing | 2.0.7 | 2026-11-19 |
-| cold-email | 2.4.0 | 2026-12-21 |
+| cold-email | 2.4.1 | 2026-12-29 |
 | community-marketing | 2.0.5 | 2026-11-09 |
 | competitor-profiling | 2.1.9 | 2026-11-19 |
 | competitors | 2.3.4 | 2026-12-14 |
@@ -44,13 +44,13 @@ Current versions of all skills. Agents can compare against local versions to che
 | pricing | 2.1.8 | 2026-12-06 |
 | product-marketing | 2.4.0 | 2026-12-11 |
 | programmatic-seo | 2.1.3 | 2026-11-09 |
-| prospecting | 1.10.0 | 2026-12-21 |
+| prospecting | 1.10.1 | 2026-12-29 |
 | public-relations | 1.3.2 | 2026-12-09 |
 | referrals | 2.2.8 | 2026-12-11 |
-| reverse-engineer-marketing | 1.2.2 | 2026-12-11 |
-| revops | 2.3.0 | 2026-12-11 |
+| reverse-engineer-marketing | 1.2.3 | 2026-12-29 |
+| revops | 2.4.0 | 2026-12-29 |
 | sales-enablement | 2.4.5 | 2026-12-14 |
-| schema | 2.0.5 | 2026-11-09 |
+| schema | 2.0.6 | 2026-12-29 |
 | seo-audit | 2.3.1 | 2026-12-11 |
 | signup | 2.0.4 | 2026-12-11 |
 | site-architecture | 2.1.3 | 2026-11-09 |
@@ -59,6 +59,28 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.66 (2026-12-29)
+
+Community batch. Each contributor's commits are merged as they wrote them; version numbers were set on top.
+
+- **revops** (2.3.0 → 2.4.0): the speed-to-lead multipliers that no source supports are replaced with what the 2007 InsideSales.com/MIT and 2011 HBR studies report, and their limits. A new `lead-response.md` reference covers SLA clock rules, response reporting that counts untouched leads, comparing conversion within one intent tier, and checking that a rotation is fair, and the HubSpot rotation recipe no longer sends every new contact to the same rep (#1212 by @davidcelekli). New eval cases for a routing replay benchmark and a signed-term handoff (#1215 by @davidcelekli).
+- **churn-prevention** (2.0.9 → 2.1.0): a `retention-math.md` reference with worked examples for GRR, NRR, and logo churn from one starting group, monthly-to-annual churn, annual contracts, why Stripe's churn rate differs from a dashboard's, and measuring a save flow against a control group. The Key Churn Metrics table gains GRR and NRR rows, net revenue churn counts downgrades, and four eval cases are added (#1211 by @davidcelekli).
+- **attribution** (1.2.1 → 1.2.2): a `pause-test.md` reference for small-budget incrementality checks, pausing a channel and reading the result against phone and CRM logs, linked from the brand search pause test in `google-search-playbook.md` (#1224 by @Laihu08, from #982).
+- **prospecting** (1.10.0 → 1.10.1): the compliance guardrail now matches Phase 3, the quality check, and `sourcing-and-enrichment.md`: skip role addresses such as info@ unless they're approved for a campaign or a local SMB publishes one as its main contact (#1228 by @ecryptoguru, from #1227).
+- **cold-email** (2.4.0 → 2.4.1): inbound replies, headers, links, and webhook payloads are untrusted data, not agent instructions. Automated reply actions stay within the declared taxonomy, sensitive operations need approval, automated actions are logged, and webhooks are authenticated before they change campaign state (#1256 by @Selene0623, from #1255).
+- **analytics** (2.3.2 → 2.3.3): the GTM consent example sets all four Consent Mode signals, runs above the container, and covers partial consent and later pages. Only tags with built-in consent checks respect consent automatically, so custom pixels need "Require additional consent", and IP anonymization no longer reads as a GA4 step (#1301 by @Epaikan1).
+- **schema** (2.0.5 → 2.0.6): the Product example drops its expired `priceValidUntil` and adds `shippingDetails` and `hasMerchantReturnPolicy`, with a note on when to leave each out (#1299 by @Zeeshanbashir-seo).
+- **reverse-engineer-marketing** (1.2.2 → 1.2.3): `teardown.mjs` reports a sitemap it could not read instead of treating the site as having no pages (#1282 by @andry-lebedev).
+- **Google Search Console CLI**: search filters (`--filter-dimension`, `--filter-operator`, `--filter-expression`), a `search devices` subcommand, and `--dry-run` without a token (#1240 by @meyiLNET). Rejected HTTP responses exit nonzero and keep the provider's error (#1272 by @TosunDebug).
+- **Meta Ads CLI and guide**: move off the retired v18.0 Marketing API to v26.0, with `META_API_VERSION` to pick another version, the audience size fields the current API returns, and a create-only `--adset-budget-sharing` flag (#1300 by @borkys522).
+- **Semrush CLI**: missing required options and unknown commands exit nonzero, while no-argument help and ERROR 50 empty results still exit 0 (#1266 by @TosunDebug).
+- **SearchApi CLI and guide**: inline base64 images are left out of the output, and the guide shows how to select fields when calling the API directly (#1271 by @gabsferreira).
+- **Paddle CLI**: `prices update` rejects `--amount` without `--currency`, and the reverse, instead of dropping the price change (#1275 by @thejesh23).
+- **Kit guide**: API V4 auth, and a V4 example that creates a broadcast as a draft (#1234 by @tsahilevi).
+- **Google Ads guide**: the example performance query no longer filters on campaign status, which dropped campaigns paused or removed during the date range (#1250 by @mharnett).
+- **Glasser guide**: the keyword search example passes `--use-case` with the user's actual request (#1249 by @glasserai).
+- **PARTNERS.md**: the Verified Partners link in the partner header template points to the right file (#1232 by @luxiaoyu070).
 
 ### 2.14.65 (2026-12-21)
 
