@@ -69,6 +69,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | rankparse | SEO | ✓ | ✓ | [✓](clis/rankparse.js) | - | [rankparse.md](integrations/rankparse.md) |
 | the-seo-agent | SEO | ✓ | ✓ | ✓ | - | [the-seo-agent.md](integrations/the-seo-agent.md) |
 | saascity | SEO | ✓ | ✓ | ✓ | ✓ | [saascity.md](integrations/saascity.md) |
+| hypedesk | SEO | ✓ | ✓ | - | - | [hypedesk.md](integrations/hypedesk.md) |
 | wecookflow | SEO | - | ✓ | - | - | [wecookflow.md](integrations/wecookflow.md) |
 | searchapi | SEO | ✓ | ✓ | [✓](clis/searchapi.js) | - | [searchapi.md](integrations/searchapi.md) |
 | omnia | AEO | ✓ | ✓ | - | - | [omnia.md](integrations/omnia.md) |
@@ -235,6 +236,7 @@ Search engine optimization tools for keyword research, rank tracking, and site a
 | **[seomator](integrations/seomator.md)** | A local, repeatable technical audit an agent or CI job can run | Open source, free, CLI + local MCP; no search-traffic data |
 | **the-seo-agent** | Audits, Search Console opportunities, and keyword data in one workflow that ends in a CMS post or GitHub pull request | MCP (OAuth 2.1), REST API, GitHub Action; publishing needs user confirmation |
 | **saascity** | Filtering startup and AI directories by Ahrefs DR, link type, and price, and checking a live directory backlink | Keyless MCP + CLI + dataset; also lists projects on SaaSCity's own directory |
+| **hypedesk** | Finding launchpads, directories, newsletters, subreddits and awesome lists by niche, price and link type, with each place's form limits, and tracking submissions | Hosted MCP (OAuth, paid plan) + keyless directory check API |
 | **wecookflow** | Guest post prices for the same sites across link marketplaces, site search by DR, traffic and price | Hosted MCP, free tier, OAuth optional |
 
 **Choosing**: Google Search Console is free and is the only source of Google's own data for your site. Manifold MCP fits when you need SEO, AEO, social, and local data through one hosted MCP server without individual platform accounts. Semrush and Ahrefs fit competitive research. DataForSEO fits programmatic SERP data. Keywords Everywhere fits quick keyword lookups. RankParse fits agent workflows where per-call cost matters (backlinks, domain authority, tech stack).
@@ -793,6 +795,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **rankparse** - Backlinks, domain authority, tech stack, and on-page metadata
 - **the-seo-agent** - Site audits, Search Console opportunities, keyword research, drafts, and CMS publishing (OAuth)
 - **saascity** - Launch-readiness audits, startup directory filtering, and directory backlink checks (no key)
+- **hypedesk** - Launch platform, newsletter, subreddit and awesome list search, submission form fields, and submission tracking (OAuth, paid plan)
 - **wecookflow** - Guest post prices across link marketplaces and guest post site search (OAuth optional)
 - **searchapi** - Google, Bing, YouTube and Amazon result pages as structured JSON (OAuth or token)
 - **omnia** - AI visibility, competitor mentions, and citation data (OAuth)
