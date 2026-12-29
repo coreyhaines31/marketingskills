@@ -47,7 +47,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | prospecting | 1.10.1 | 2026-12-29 |
 | public-relations | 1.3.2 | 2026-12-09 |
 | referrals | 2.2.8 | 2026-12-11 |
-| reverse-engineer-marketing | 1.2.3 | 2026-12-29 |
+| reverse-engineer-marketing | 1.3.0 | 2026-12-29 |
 | revops | 2.4.0 | 2026-12-29 |
 | sales-enablement | 2.4.5 | 2026-12-14 |
 | schema | 2.0.6 | 2026-12-29 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.67 (2026-12-29)
+
+- **reverse-engineer-marketing** (1.2.2 → 1.3.0): stage 2's AI answers check always runs three unbranded buyer prompts (category, main customer or use case, and the informational question behind the target's strongest AI-cited search) across ChatGPT, Perplexity, Gemini, Claude, and Google AI Overviews, recording the target's rank and own-domain citations per prompt and assistant. The playbook adds an Assistant Answers table and a What Gets Quoted table of passage shapes, with a share-of-citations table when a tool reports it, and `unavailable` when no passage or count data exists (#988). New eval for the unbranded prompts and the `unavailable` rule.
 
 ### 2.14.66 (2026-12-29)
 
@@ -81,6 +85,7 @@ Community batch. Each contributor's commits are merged as they wrote them; versi
 - **Google Ads guide**: the example performance query no longer filters on campaign status, which dropped campaigns paused or removed during the date range (#1250 by @mharnett).
 - **Glasser guide**: the keyword search example passes `--use-case` with the user's actual request (#1249 by @glasserai).
 - **PARTNERS.md**: the Verified Partners link in the partner header template points to the right file (#1232 by @luxiaoyu070).
+>>>>>>> upstream/main
 
 ### 2.14.65 (2026-12-21)
 

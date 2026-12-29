@@ -87,7 +87,7 @@ Use the prompt tracker the user has connected. It gives share of voice and citat
 |---|---|
 | Prompt trackers | Peec AI, Otterly, ZipTie, LLMrefs, Profound, Omnia, Ahrefs Brand Radar, Semrush. See the monitoring tools table in **ai-seo** |
 | [Magister](https://magistermarketing.com?ref=marketingskills) | Runs AI visibility checks and citation reports across assistants from its connected workspace |
-| Manual checks | The free fallback: ask three to five buyer questions in ChatGPT, Perplexity, Gemini, and Google AI Overviews; record the order brands are named and the pages cited |
+| Manual checks | The free fallback: ask three to five buyer questions, including the three unbranded prompts from stage 2, in ChatGPT, Perplexity, Gemini, Claude, and Google AI Overviews; record the order brands are named and the pages cited |
 
 *Disclosure: Magister is built by Corey Haines, who maintains this repository.*
 

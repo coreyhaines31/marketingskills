@@ -64,6 +64,33 @@ Open the top page of the three families that carry the most non-brand traffic an
 
 List only non-homepage types that keep attracting strong links. If no backlink source is connected, mark this section unavailable and do not invent counts.
 
+## Assistant Answers
+
+| Prompt | ChatGPT | Perplexity | Gemini | Claude | Google AI Overviews |
+|---|---|---|---|---|---|
+| 1. Category | [rank · own-domain citations, e.g. "#2 · 1 page"] | | | | |
+| 2. Customer or use case | ["named, not picked · 0 pages"] | | | | |
+| 3. Informational | ["not named · 0 pages"] | | | | |
+
+Rank is the target's place among the brands the answer recommends, "named, not picked", or "not named". None of the three prompts names the target. Prompts in full, with the date and how they were run (tracker or by hand):
+
+1. [category question a buyer would ask]
+2. [the same for the target's main customer or use case]
+3. [the informational question behind the target's strongest AI-cited search, or "not run: no AI-cited search known"]
+
+## What Gets Quoted
+
+| Passage shape | Example passage (quoted, linked) | How often | What makes it easy to lift |
+|---|---|---|---|
+| [definition, steps, "best for" line, price, comparison] | | [count across the answers checked] | [e.g. a one-sentence answer right under a question heading] |
+
+If a tool reports citations by section or folder, add a share-of-citations table:
+
+| Section or folder | Share of citations | Source and date |
+|---|---|---|
+
+Fill these from a prompt tracker, an SEO tool, or the passages visible in the answers. If none provides passages or counts, write `unavailable` under each table. Don't invent quotes, ranks, or shares.
+
 ## Inside the Product
 
 | Step | What we saw | Screenshot |
