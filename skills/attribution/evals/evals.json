@@ -126,12 +126,12 @@
     },
     {
       "id": 10,
-      "prompt": "We spend $1,000 a week on Meta with a $200 target cost per lead. We paused it for three weeks. Total leads (phone plus CRM) in the last two pause weeks were 21 and 20, against a pre-pause average of 24. Over the previous 8 weeks, weekly totals ranged from 19 to 28. Leads barely moved, so Meta isn't incremental and we should move the budget, right?",
-      "expected_output": "Should call the result inconclusive. Both full pause weeks sit inside the 19-28 normal range, so the data shows neither a lift nor its absence. At $1,000 a week and a $200 target, Meta needs only 5 leads a week to pay for itself, which is smaller than the normal weekly swing, so this test could miss a channel that pays. Should not recommend moving the budget on this result, and should suggest a longer pause or a geo holdout.",
+      "prompt": "We spend $2,000 a week on Meta with a $250 target cost per lead. We paused it for four weeks. Total leads (phone plus CRM) in the last three pause weeks were 38, 41 and 38. The 8 weeks before the pause were 40, 46, 38, 44, 50, 42, 47 and 45. Leads barely moved, so Meta isn't incremental and we should move the budget, right?",
+      "expected_output": "Should call the result inconclusive. The drop is about 5 leads a week (44 minus 39) with a margin of roughly 5.3, so it runs from about zero to just over 10. Meta needs 8 leads a week to pay for itself at $2,000 a week and a $250 target, and that falls inside the range. Should not recommend moving the budget on this result. Should suggest a longer pause with a maximum length set in advance, or a geo holdout.",
       "assertions": [
-        "Compares the pause weeks with the 19-28 trailing range, not only the 24 average",
+        "Works out a drop of about 5 leads a week and puts a margin on it from the trailing weeks",
+        "Works out the break-even of 8 leads a week and compares it with the range",
         "Calls the result inconclusive rather than non-incremental",
-        "Works out the break-even of 5 leads a week and compares it with normal weekly movement",
         "Does not recommend moving the budget on this result",
         "Suggests a longer pause or a geo holdout"
       ],

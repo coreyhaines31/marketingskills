@@ -30,7 +30,7 @@ Do not confuse a general channel acquisition pause test with a **brand search pa
 To run a pause test honestly, you must establish baseline volume before turning ads off, capture all lead sources during the pause, and observe recovery after resuming spend.
 
 ### Recommended test schedule
-- **Phase 1: Pre-Pause Baseline (2–4 weeks):** Normal ad spend active. Also pull weekly totals for the trailing 6–8 weeks from the phone log and CRM. Their low and high are the account's normal range, which the pause weeks are read against.
+- **Phase 1: Pre-Pause Baseline (2–4 weeks):** Normal ad spend active. Also pull weekly totals for the trailing 6–8 weeks from the phone log and CRM. They show how much the account moves in a normal week, which the result is read against.
 - **Phase 2: Pause Window (2–4 weeks):** Ad campaign/channel completely paused ($0 spend).
 - **Phase 3: Post-Pause / Recovery (2–4 weeks):** Normal ad spend resumed.
 
@@ -70,15 +70,27 @@ Compare Incremental CPL against your target CPL/CPA. If the platform reported a 
 - **Lag / Carryover Effect:** In sales cycles that span several days or weeks, leads received in Week 1 of the pause may stem from ad clicks in Week 3 or 4 of the baseline. Treat Week 1 of the pause as a transition period and weigh Week 2 of the pause more heavily.
 - **Seasonality & External Shifts:** Did a competitor launch a campaign? Was there a holiday, weather event, or major news cycle during the pause weeks? A drop in leads during a holiday week may reflect seasonality rather than ad impact.
 
-### 3. Compare the pause weeks with the normal range
-Weekly lead counts move on their own, and small accounts move the most. Before deciding, check each full pause week (after the transition week) against the low and high of the trailing 6–8 weeks:
+### 3. Compare the drop with normal weekly movement
+Weekly lead counts move on their own, and small accounts move the most. Read the drop as a range, not a single number:
 
-| Full pause weeks | Call | What to do |
+1. **Break-even drop:** weekly spend ÷ target CPL. At $1,000 a week and a $200 target, the channel has to bring in 5 leads a week to pay for itself. Work this out before pausing.
+2. **Measured drop:** average of the trailing 6–8 weeks minus the average of the full pause weeks (leave out the transition week).
+3. **Rough margin:** 2 × the standard deviation of the trailing weeks × √(1 ÷ trailing weeks + 1 ÷ full pause weeks). It is an approximation, and it assumes nothing else changed.
+
+| Measured drop ± margin | Call | What to do |
 |---|---|---|
-| All below the range, and leads recover after ads resume | Leads fell when ads stopped | Use the incremental CPL to judge the channel, and quote it as an estimate |
-| Inside the range | Inconclusive | Don't call the channel non-incremental or move its budget on this result |
-| Mixed, or no recovery after ads resume | Inconclusive | Look for another cause (seasonality, tracking, a competitor), then repeat the test |
+| All above break-even | The channel pays for itself | Keep it, and quote the incremental CPL as a range |
+| All below break-even | The channel misses the target | Moving budget is justified |
+| Break-even falls inside | Inconclusive | Don't move budget on this result. Pause for longer, or use a geo holdout |
 
-If the normal range is 19–28 leads a week, pause weeks of 13 and 11 sit well below it. Pause weeks of 21 and 20 don't, even though they are lower than the average of 24.
+If leads don't recover after ads resume, look for another cause (seasonality, tracking, a competitor) before using any of these calls.
 
-**Flat is not the same as zero effect.** Before pausing, work out the drop you need to be able to see: weekly spend ÷ target CPL. At $1,000 a week and a $200 target, the channel only has to bring in 5 leads a week to pay for itself. If the normal range is wider than that, a 2-week pause can miss a channel that pays. Pause for longer, or use a geo holdout.
+**Example:** eight trailing weeks of 19, 22, 24, 23, 28, 25, 26 and 25 average 24, with a standard deviation of 2.7.
+
+| Full pause weeks | Average | Drop ± margin | Call at a break-even of 5 |
+|---|---|---|---|
+| 2 | 12 | 12 ± 4.3 | Pays for itself |
+| 2 | 20.5 | 3.5 ± 4.3 | Inconclusive |
+| 6 | 20.5 | 3.5 ± 2.9 | Still inconclusive, with a narrower range |
+
+**Flat is not the same as zero effect.** More pause weeks shrink the margin, but never below 2 × the standard deviation × √(1 ÷ trailing weeks), and each one costs leads if the channel works. Before starting, check that the margin at your planned length is smaller than the break-even drop, and set the longest pause you will accept. If the test can't get there, use a geo holdout.

@@ -62,7 +62,7 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ### 2.14.67 (2026-12-29)
 
-- **attribution** (1.2.2 → 1.2.3): `pause-test.md` reads the pause weeks against the trailing 6–8 week range, calls a result inside that range inconclusive instead of non-incremental, and sizes the drop the test must be able to see before ads are paused.
+- **attribution** (1.2.2 → 1.2.3): `pause-test.md` reads the drop in leads with a margin taken from the trailing 6–8 weeks and compares it with the break-even drop (weekly spend ÷ target CPL). A flat result is inconclusive when break-even falls inside that margin, not proof that the channel is non-incremental.
 
 ### 2.14.66 (2026-12-29)
 
