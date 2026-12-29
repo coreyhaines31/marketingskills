@@ -59,6 +59,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | google-search-console | SEO | ✓ | - | [✓](clis/google-search-console.js) | ✓ | [google-search-console.md](integrations/google-search-console.md) |
 | semrush | SEO | ✓ | ✓ | [✓](clis/semrush.js) | - | [semrush.md](integrations/semrush.md) |
 | ahrefs | SEO | ✓ | ✓ | [✓](clis/ahrefs.js) | - | [ahrefs.md](integrations/ahrefs.md) |
+| crawlgraph | SEO | ✓ | ✓ | - | - | [crawlgraph.md](integrations/crawlgraph.md) |
 | dataforseo | SEO | ✓ | - | [✓](clis/dataforseo.js) | ✓ | [dataforseo.md](integrations/dataforseo.md) |
 | seomator | SEO | - | ✓ | ✓ | ✓ | [seomator.md](integrations/seomator.md) |
 | app-store-connect-cli | App Store | - | - | ✓ | - | [app-store-connect-cli.md](integrations/app-store-connect-cli.md) |
@@ -227,6 +228,7 @@ Search engine optimization tools for keyword research, rank tracking, and site a
 | **◆ manifold-mcp** | All-in-one SEO + AEO + social data via one MCP server | Hosted OAuth, free tier with 250 credits/month |
 | **semrush** | Competitive analysis, keyword research | MCP available |
 | **ahrefs** | Backlink analysis, content research | MCP available |
+| **crawlgraph** | Compare referring domains across dated Common Crawl graphs | API and MCP share a monthly quota |
 | **dataforseo** | SERP tracking, backlinks, on-page audits | Comprehensive API |
 | **goanyapi** | SERP + keyword + backlink + Google Ads transparency from one key | Credit-based, MCP available |
 | **keywords-everywhere** | Quick keyword research, traffic estimates | Credit-based |
