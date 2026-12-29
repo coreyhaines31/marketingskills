@@ -126,6 +126,58 @@
         "Does not imply a change to access or make a data retention promise"
       ],
       "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Finance says our NRR is 125%. A year ago we had 200 customers paying $80,000 MRR. Since then 18 of them cancelled ($7,200 MRR), some others downgraded (-$3,200), a different group upgraded (+$6,400), and we signed 60 new customers worth $24,000. MRR is now $100,000. Is 125% right?",
+      "expected_output": "Should say 125% is total MRR growth, not NRR, because it includes the 60 new customers. Should calculate from the starting 200 customers only: NRR = (80,000 - 7,200 - 3,200 + 6,400) / 80,000 = 95%, GRR = (80,000 - 7,200 - 3,200) / 80,000 = 87%, logo churn = 18 / 200 = 9%. Should show that the MRR movements reconcile to $100,000 and say that the existing base shrank while new sales drove the growth.",
+      "assertions": [
+        "Says 125% is not NRR because it includes new customers",
+        "Gives NRR of 95%",
+        "Gives GRR of 87%",
+        "Gives logo churn of 9%",
+        "Reconciles the movements to the $100,000 ending MRR",
+        "Says the existing base shrank by 5% and growth came from new customers"
+      ],
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "We lose 3% of customers a month, so I told the board that's 36% a year. They want annual churn down to 20%. What monthly number do we need to hit?",
+      "expected_output": "Should correct the 36%: churn compounds, so 3% a month is 1 - 0.97^12 = about 30.6% a year. Should convert the 20% target with 1 - 0.80^(1/12) = about 1.84% a month, not 20 / 12 = 1.67%. Should say the conversion assumes steady monthly churn and that observed 12-month cohorts are better once available.",
+      "assertions": [
+        "Corrects 36% to about 30.6% annual churn",
+        "Gives a monthly target of about 1.8% (1.84%)",
+        "Does not give 1.67% as the monthly target",
+        "States the constant-churn assumption or recommends observed cohorts"
+      ],
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "Our cancel flow has a 30% save rate! We randomly showed 20% off for 3 months to half of 800 people who clicked cancel on our $50/month plan, and 120 accepted. At day 120, 72 people in the offer half were still paying, against 40 in the half that went straight to confirmation. Gross margin is 80%. How many customers did we save and is the discount worth it?",
+      "expected_output": "Should compare the randomized halves, not count acceptances: 72/400 = 18% against 40/400 = 10%, an 8-point lift, or about 32 customers kept because of the offer, not 120. Should cost the discount over everyone who accepted: 120 x $50 x 20% x 3 = $3,600. Should compare it with the extra contribution of 32 x $50 x 80% = $1,280 a month, so break-even is about 2.8 months of extra paid time per customer kept. Should not claim the day-120 counts alone prove payback, because they don't show the months each group paid. Should mention uncertainty or sample size, and continued tracking.",
+      "assertions": [
+        "Says about 32 customers were saved because of the offer, not 120",
+        "Compares 18% with 10% still paying (8 points)",
+        "Charges the discount to all 120 people who accepted ($3,600 at most)",
+        "Gives break-even of about 2.8 months of extra paid time, or $1,280 monthly contribution against $3,600",
+        "Mentions uncertainty, sample size, or the need to keep tracking both groups"
+      ],
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "Stripe shows 6.0% subscriber churn for the last 30 days but our own dashboard says 7.5%. We started with 600 subscribers, added 150, and 45 churned, 5 of whom had joined in those same 30 days. Which one is broken?",
+      "expected_output": "Should say neither is broken; the definitions differ. Stripe divides all churned subscribers by starting plus new subscribers: 45 / (600 + 150) = 6.0%. The dashboard divides by starting subscribers only: 45 / 600 = 7.5%, but its count of churned customers includes 5 who weren't in the starting group. On the starting group alone it is 40 / 600 = 6.7%. Should recommend picking one definition, writing it down, and not comparing across definitions.",
+      "assertions": [
+        "Says the gap comes from different definitions, not a broken tool",
+        "Shows Stripe's 45 / 750 = 6.0%",
+        "Shows the dashboard's 45 / 600 = 7.5%",
+        "Gives 40 / 600 = 6.7% for the starting group alone",
+        "Recommends one documented definition"
+      ],
+      "files": []
     }
   ]
 }
