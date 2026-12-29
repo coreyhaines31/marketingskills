@@ -2,7 +2,7 @@
 name: attribution
 description: "When the user wants to work out which marketing drives revenue, or asks whether a channel is really working, which numbers to trust, or how to credit podcasts and dark social: attribution models, platforms that over-claim, MMM, incrementality and holdout tests, self-reported attribution. For tracking and UTMs, see analytics. For pixels and CAPI, see conversion-tracking. For CRM revenue, see revops. For AI search blind spots, see ai-seo."
 metadata:
-  version: 1.2.1
+  version: 1.2.2
 ---
 
 # Attribution
@@ -76,7 +76,7 @@ Models split credit *within* your tracked data. Paradigms are how you get at *ca
 
 **How to choose:** small budget / short cycle → good UTM + last-non-direct + a self-reported survey beats a fancy model. Mid budget, several channels → MTA for day-to-day + periodic incrementality tests on your biggest line items. Large budget, offline + brand spend → MMM for the portfolio + incrementality to validate MMM's coefficients. Incrementality is the tiebreaker whenever two channels both claim the same conversions.
 
-Decision table by budget × sales cycle × channel count, and how to *read* a geo-holdout / PSA test (not a stats tutorial), in `references/measurement-paradigms.md`.
+Decision table by budget × sales cycle × channel count, and how to *read* a geo-holdout / PSA test (not a stats tutorial), in `references/measurement-paradigms.md`. For small-budget accounts where geo holdouts are out of reach, see the on/off worksheet in [`pause-test.md`](references/pause-test.md).
 
 ### 4. Self-reported attribution
 

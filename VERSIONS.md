@@ -9,8 +9,8 @@ Current versions of all skills. Agents can compare against local versions to che
 | ai-seo | 2.14.2 | 2026-12-14 |
 | analytics | 2.3.2 | 2026-12-11 |
 | aso | 2.1.2 | 2026-12-11 |
-| attribution | 1.2.1 | 2026-12-11 |
-| churn-prevention | 2.1.0 | 2026-12-15 |
+| attribution | 1.2.2 | 2026-12-18 |
+| churn-prevention | 2.0.9 | 2026-12-14 |
 | co-marketing | 2.0.7 | 2026-11-19 |
 | cold-email | 2.4.0 | 2026-12-21 |
 | community-marketing | 2.0.5 | 2026-11-09 |
@@ -60,9 +60,9 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ## Recent Changes
 
-### 2.14.66 (2026-12-21)
+### 2.14.66 (2026-12-22)
 
-- **churn-prevention** (2.0.9 → 2.1.0): new `retention-math.md` reference with worked examples: GRR, NRR, and logo churn from one starting group, turning monthly churn into annual, annual contracts, why Stripe's churn rate differs from a dashboard's, and measuring a save flow against a control group. The Key Churn Metrics table gains GRR and NRR rows, and net revenue churn now counts downgrades. Four eval cases.
+- **attribution** (1.2.1 → 1.2.2): add `skills/attribution/references/pause-test.md` reference for small-budget incrementality checks via channel pause tests logged against phone and CRM logs, cross-linking brand search pause tests in `google-search-playbook.md` and linking from `attribution/SKILL.md` (#982).
 
 ### 2.14.65 (2026-12-21)
 
