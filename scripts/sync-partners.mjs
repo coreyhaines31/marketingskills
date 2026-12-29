@@ -16,7 +16,6 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..");
-const REPO = "https://github.com/coreyhaines31/marketingskills/blob/main";
 const REF = "?ref=marketingskills";
 
 const START = "<!-- PARTNERS:START -->";

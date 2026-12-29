@@ -20,9 +20,8 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
-        with:
-          python-version: "3.12"
+      # ubuntu-slim ships Python 3.12 and the packager is stdlib-only, so
+      # setup-python only added a 12-36s toolchain download.
       - name: Test actual ZIP structure and integrity
         run: python3 -m unittest discover -s tests -p test_skill_packaging.py -v
       - name: Build the checked-out library without uploading

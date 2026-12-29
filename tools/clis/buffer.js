@@ -45,28 +45,6 @@ async function api(method, path, body) {
   }
 }
 
-async function apiJson(method, path, body) {
-  if (args['dry-run']) {
-    return { _dry_run: true, method, url: `${BASE_URL}${path}`, headers: { 'Authorization': '***', 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: body || undefined }
-  }
-  const res = await fetch(`${BASE_URL}${path}`, { signal: requestSignal(),
-    method,
-    headers: {
-      'Authorization': `Bearer ${API_KEY}`,
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
-    },
-    body: body ? JSON.stringify(body) : undefined,
-  })
-  if (res.status >= 400) process.exitCode = 1
-  const text = await res.text()
-  try {
-    return JSON.parse(text)
-  } catch {
-    return { status: res.status, body: text }
-  }
-}
-
 function parseArgs(args) {
   const result = { _: [] }
   for (let i = 0; i < args.length; i++) {

@@ -56,4 +56,6 @@ jobs:
         run: for f in tools/clis/*.js; do node --check "$f"; done
 
       - name: Run CLI and asset contract tests
-        run: node --test tests/clis/*.test.cjs tests/assets/*.test.cjs
+        # Each test spawns the CLI in a child process, so file workers mostly
+        # wait on children; the default (cores - 1) leaves one core idle.
+        run: node --test --test-concurrency="$(nproc)" tests/clis/*.test.cjs tests/assets/*.test.cjs
