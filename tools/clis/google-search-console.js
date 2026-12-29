@@ -3,11 +3,8 @@
 const rawArgs = process.argv.slice(2)
 const ACCESS_TOKEN = process.env.GSC_ACCESS_TOKEN
 const BASE_URL = 'https://searchconsole.googleapis.com'
-
-if ((!ACCESS_TOKEN) && rawArgs.length > 0) {
-  console.error(JSON.stringify({ error: 'GSC_ACCESS_TOKEN environment variable required' }))
-  process.exit(1)
-}
+const FILTER_DIMENSIONS = new Set(['query', 'page', 'country', 'device', 'searchAppearance'])
+const FILTER_OPERATORS = new Set(['contains', 'equals', 'notContains', 'notEquals', 'includingRegex', 'excludingRegex'])
 
 
 function requestSignal() {
@@ -66,6 +63,11 @@ function parseArgs(args) {
 const args = parseArgs(rawArgs)
 const [cmd, sub, ...rest] = args._
 
+if (!ACCESS_TOKEN && rawArgs.length > 0 && !args['dry-run'] && !args.help && !rawArgs.includes('-h')) {
+  console.error(JSON.stringify({ error: 'GSC_ACCESS_TOKEN environment variable required' }))
+  process.exit(1)
+}
+
 function getDefaultDates() {
   const end = new Date()
   end.setDate(end.getDate() - 3)
@@ -84,6 +86,32 @@ function pageInteger(name, minimum, maximum = Number.MAX_SAFE_INTEGER) {
     throw new Error(`--${name} must be an integer between ${minimum} and ${maximum}`)
   }
   return number
+}
+
+function buildDimensionFilterGroups() {
+  const dimension = args['filter-dimension']
+  const operator = args['filter-operator']
+  const expression = args['filter-expression']
+  if (dimension === undefined && operator === undefined && expression === undefined) {
+    return undefined
+  }
+  if (typeof dimension !== 'string' || !FILTER_DIMENSIONS.has(dimension)) {
+    throw new Error(`--filter-dimension must be one of: ${[...FILTER_DIMENSIONS].join(', ')}`)
+  }
+  if (typeof expression !== 'string' || expression.length === 0) {
+    throw new Error('--filter-expression is required when using search filters')
+  }
+  const resolvedOperator = operator === undefined ? 'contains' : operator
+  if (typeof resolvedOperator !== 'string' || !FILTER_OPERATORS.has(resolvedOperator)) {
+    throw new Error(`--filter-operator must be one of: ${[...FILTER_OPERATORS].join(', ')}`)
+  }
+  return [{
+    filters: [{
+      dimension,
+      operator: resolvedOperator,
+      expression,
+    }],
+  }]
 }
 
 async function main() {
@@ -105,6 +133,8 @@ async function main() {
       }
 
       if (args['start-row'] !== undefined) body.startRow = pageInteger('start-row', 0)
+      const filterGroups = buildDimensionFilterGroups()
+      if (filterGroups !== undefined) body.dimensionFilterGroups = filterGroups
 
       switch (sub) {
         case 'query':
@@ -119,8 +149,12 @@ async function main() {
           body.dimensions = ['country']
           result = await api('POST', `/webmasters/v3/sites/${encodedSiteUrl}/searchAnalytics/query`, body)
           break
+        case 'devices':
+          body.dimensions = ['device']
+          result = await api('POST', `/webmasters/v3/sites/${encodedSiteUrl}/searchAnalytics/query`, body)
+          break
         default:
-          result = { error: 'Unknown search subcommand. Use: query, pages, countries' }
+          result = { error: 'Unknown search subcommand. Use: query, pages, countries, devices' }
       }
       break
     }
@@ -170,9 +204,10 @@ async function main() {
       result = {
         error: 'Unknown command',
         usage: {
-          'search query': 'search query --site-url <url> [--start-date <date>] [--end-date <date>] [--limit <1-25000>] [--start-row <n>]',
-          'search pages': 'search pages --site-url <url> [--start-date <date>] [--end-date <date>] [--limit <1-25000>] [--start-row <n>]',
-          'search countries': 'search countries --site-url <url> [--start-date <date>] [--end-date <date>] [--limit <1-25000>] [--start-row <n>]',
+          'search query': 'search query --site-url <url> [--start-date <date>] [--end-date <date>] [--limit <1-25000>] [--start-row <n>] [--filter-dimension <dim> --filter-expression <expr> [--filter-operator <op>]]',
+          'search pages': 'search pages --site-url <url> [--start-date <date>] [--end-date <date>] [--limit <1-25000>] [--start-row <n>] [--filter-dimension <dim> --filter-expression <expr> [--filter-operator <op>]]',
+          'search countries': 'search countries --site-url <url> [--start-date <date>] [--end-date <date>] [--limit <1-25000>] [--start-row <n>] [--filter-dimension <dim> --filter-expression <expr> [--filter-operator <op>]]',
+          'search devices': 'search devices --site-url <url> [--start-date <date>] [--end-date <date>] [--limit <1-25000>] [--start-row <n>] [--filter-dimension <dim> --filter-expression <expr> [--filter-operator <op>]]',
           'inspect url': 'inspect url --site-url <url> --url <page-url>',
           'sitemaps list': 'sitemaps list --site-url <url>',
           'sitemaps submit': 'sitemaps submit --site-url <url> --sitemap-url <sitemap-url>',
