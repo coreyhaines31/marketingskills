@@ -412,7 +412,7 @@ Reading public posts, comments, profiles, and trending lists on accounts you don
 |------|--------------|-------|
 | **◆ aisa** | Social data for X, Instagram, Reddit, Pinterest, and YouTube, beside SEO and search APIs | One account, per-call pricing; quotes before running |
 | **apify** | Store Actors for individual sites, including scrapers for some social platforms | Per-Actor pricing; check each Actor's and the platform's terms |
-| **dataxapi** | Chinese platforms: Douyin, Xiaohongshu and WeChat keyword indexes, Douyin and Xiaohongshu creator marketplaces with rates, and public posts on Weibo, Bilibili and Zhihu | REST + hosted MCP + CLI; per call in dollars from a prepaid balance, failed calls not charged; read-only |
+| **dataxapi** | Website traffic, search words and pages, competitor ads, AI answers with their sources, and public posts, keyword indexes and creator rates on Chinese platforms (Douyin, Xiaohongshu, WeChat, Weibo, Bilibili, Zhihu) | REST + hosted MCP + CLI; per call in dollars from a prepaid balance, failed calls not charged; read-only |
 | **glasser** | Social scraping providers inside a pay-per-call broker of 20+ data vendors, with one provider for Chinese platforms | CLI + MCP; raw provider payloads |
 | **mentiondrop** | Monitored keywords (own brand, competitor, industry) matched against Reddit, Google News, search results, and selected public web pages, with AI summaries, sentiment, relevance scores, grouped digests, and reply drafts | REST + hosted MCP, account API key; monthly plan by keyword count; ongoing monitoring rather than one-off lookups; not general social platforms; Ahrefs Firehose source optional, off by default |
 | **socialtoai** | Posts, comments, profiles, and trending lists on 18 platforms, including Reddit, X, TikTok, Instagram, YouTube, LinkedIn, Xiaohongshu, Douyin, Weibo, Bilibili, and WeChat | Hosted MCP (OAuth or API key) + REST; per call from prepaid credits, failed calls free; read-only |
@@ -788,7 +788,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **ahrefs** - Backlink, keyword, and site research
 - **seomator** - Local SEO audit engine over stdio (open source)
 - **asoscan** - App Store and Google Play keywords, rank tracking, competitors, and reviews (OAuth)
-- **dataxapi** - Public market data on 21 platforms: posts, comments, hot lists, keyword indexes, creator marketplaces (API key or OAuth)
+- **dataxapi** - Public market data on 91 platforms: website traffic, search and keyword data, ad libraries, AI answers and citations, social posts and creators (API key or OAuth)
 - **goanyapi** - SEO, keyword, backlink, traffic, and Google Ads data on prepaid credits
 - **rankparse** - Backlinks, domain authority, tech stack, and on-page metadata
 - **the-seo-agent** - Site audits, Search Console opportunities, keyword research, drafts, and CMS publishing (OAuth)
