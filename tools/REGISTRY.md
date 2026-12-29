@@ -56,6 +56,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | segment | Analytics | ✓ | - | [✓](clis/segment.js) | ✓ | [segment.md](integrations/segment.md) |
 | adobe-analytics | Analytics | ✓ | - | [✓](clis/adobe-analytics.js) | ✓ | [adobe-analytics.md](integrations/adobe-analytics.md) |
 | plausible | Analytics | ✓ | - | [✓](clis/plausible.js) | - | [plausible.md](integrations/plausible.md) |
+| logbrew | Analytics | ✓ | ✓ | ✓ | ✓ | [logbrew.md](integrations/logbrew.md) |
 | google-search-console | SEO | ✓ | - | [✓](clis/google-search-console.js) | ✓ | [google-search-console.md](integrations/google-search-console.md) |
 | semrush | SEO | ✓ | ✓ | [✓](clis/semrush.js) | - | [semrush.md](integrations/semrush.md) |
 | ahrefs | SEO | ✓ | ✓ | [✓](clis/ahrefs.js) | - | [ahrefs.md](integrations/ahrefs.md) |
@@ -214,6 +215,7 @@ Track user behavior, measure conversions, and analyze marketing performance.
 | **segment** | Customer data platform, routing | - |
 | **adobe-analytics** | Enterprise analytics | - |
 | **plausible** | Privacy-focused analytics | - |
+| **logbrew** | Product analytics next to errors, logs, and traces | ✓ |
 
 **Choosing**: GA4 fits sites in the Google ecosystem. Mixpanel and Amplitude fit deeper product analytics. Plausible fits privacy-focused sites.
 
