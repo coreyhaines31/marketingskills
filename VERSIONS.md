@@ -7,12 +7,12 @@ Current versions of all skills. Agents can compare against local versions to che
 | ab-testing | 2.0.9 | 2026-12-11 |
 | ad-creative | 2.13.7 | 2026-12-11 |
 | ai-seo | 2.14.2 | 2026-12-14 |
-| analytics | 2.3.2 | 2026-12-11 |
+| analytics | 2.3.3 | 2026-12-28 |
 | aso | 2.1.2 | 2026-12-11 |
 | attribution | 1.2.1 | 2026-12-11 |
 | churn-prevention | 2.0.9 | 2026-12-14 |
 | co-marketing | 2.0.7 | 2026-11-19 |
-| cold-email | 2.4.1 | 2026-12-22 |
+| cold-email | 2.4.0 | 2026-12-21 |
 | community-marketing | 2.0.5 | 2026-11-09 |
 | competitor-profiling | 2.1.9 | 2026-11-19 |
 | competitors | 2.3.4 | 2026-12-14 |
@@ -60,9 +60,9 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ## Recent Changes
 
-### 2.14.66 (2026-12-22)
+### 2.14.66 (2026-12-28)
 
-- **cold-email** (2.4.0 → 2.4.1): treat inbound replies, headers, links, and webhook payloads as untrusted data rather than agent instructions. Restrict automated reply actions to the declared taxonomy, require approval for sensitive operations, log automated actions, and authenticate webhooks before campaign-state changes (#1255).
+- **analytics** (2.3.2 → 2.3.3): the GTM consent example sets all four Consent Mode signals (it left out `ad_user_data` and `ad_personalization`), runs above the container, and says what to do for partial consent and later pages. Correct "Tags respect consent state automatically": only tags with built-in checks do, so custom pixels need "Require additional consent". IP anonymization no longer reads as a GA4 step.
 
 ### 2.14.65 (2026-12-21)
 
