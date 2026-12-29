@@ -57,6 +57,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | adobe-analytics | Analytics | ✓ | - | [✓](clis/adobe-analytics.js) | ✓ | [adobe-analytics.md](integrations/adobe-analytics.md) |
 | plausible | Analytics | ✓ | - | [✓](clis/plausible.js) | - | [plausible.md](integrations/plausible.md) |
 | google-search-console | SEO | ✓ | - | [✓](clis/google-search-console.js) | ✓ | [google-search-console.md](integrations/google-search-console.md) |
+| crawlmark | SEO | - | - | ✓ | - | [crawlmark.md](integrations/crawlmark.md) |
 | semrush | SEO | ✓ | ✓ | [✓](clis/semrush.js) | - | [semrush.md](integrations/semrush.md) |
 | ahrefs | SEO | ✓ | ✓ | [✓](clis/ahrefs.js) | - | [ahrefs.md](integrations/ahrefs.md) |
 | dataforseo | SEO | ✓ | - | [✓](clis/dataforseo.js) | ✓ | [dataforseo.md](integrations/dataforseo.md) |
@@ -224,6 +225,7 @@ Search engine optimization tools for keyword research, rank tracking, and site a
 | Tool | Fits | Notes |
 |------|----------|-------|
 | **google-search-console** | Free, authoritative search data | Direct from Google |
+| **crawlmark** | Compare saved URL inspections with a production release | Local CLI, requires the release time and saved results |
 | **◆ manifold-mcp** | All-in-one SEO + AEO + social data via one MCP server | Hosted OAuth, free tier with 250 credits/month |
 | **semrush** | Competitive analysis, keyword research | MCP available |
 | **ahrefs** | Backlink analysis, content research | MCP available |
