@@ -33,52 +33,57 @@ Use the Marketing API below when you need endpoints the connector doesn't expose
 
 ## Common Agent Operations
 
+The examples use `v26.0`, the CLI default. Set `META_API_VERSION` (for example `v25.0`) to use another version. Meta retires Marketing API versions regularly, so check the [version table](https://developers.facebook.com/docs/graph-api/changelog/versions) before pinning one.
+
 ### Get ad accounts
 
 ```bash
-GET https://graph.facebook.com/v18.0/me/adaccounts?access_token={access_token}&fields=id,name,account_status
+GET https://graph.facebook.com/v26.0/me/adaccounts?access_token={access_token}&fields=id,name,account_status
 ```
 
 ### Get campaigns
 
 ```bash
-GET https://graph.facebook.com/v18.0/act_{ad_account_id}/campaigns?access_token={access_token}&fields=id,name,status,objective,daily_budget
+GET https://graph.facebook.com/v26.0/act_{ad_account_id}/campaigns?access_token={access_token}&fields=id,name,status,objective,daily_budget
 ```
 
 ### Get campaign insights
 
 ```bash
-GET https://graph.facebook.com/v18.0/{campaign_id}/insights?access_token={access_token}&fields=impressions,clicks,spend,actions,cost_per_action_type&date_preset=last_30d
+GET https://graph.facebook.com/v26.0/{campaign_id}/insights?access_token={access_token}&fields=impressions,clicks,spend,actions,cost_per_action_type&date_preset=last_30d
 ```
 
 ### Get ad sets
 
 ```bash
-GET https://graph.facebook.com/v18.0/act_{ad_account_id}/adsets?access_token={access_token}&fields=id,name,status,targeting,daily_budget,bid_amount
+GET https://graph.facebook.com/v26.0/act_{ad_account_id}/adsets?access_token={access_token}&fields=id,name,status,targeting,daily_budget,bid_amount
 ```
 
 ### Get ads
 
 ```bash
-GET https://graph.facebook.com/v18.0/{ad_set_id}/ads?access_token={access_token}&fields=id,name,status,creative
+GET https://graph.facebook.com/v26.0/{ad_set_id}/ads?access_token={access_token}&fields=id,name,status,creative
 ```
 
 ### Create campaign
 
 ```bash
-POST https://graph.facebook.com/v18.0/act_{ad_account_id}/campaigns
+POST https://graph.facebook.com/v26.0/act_{ad_account_id}/campaigns
 
 access_token={access_token}
 &name=Campaign Name
-&objective=CONVERSIONS
+&objective=OUTCOME_SALES
 &status=PAUSED
 &special_ad_categories=[]
+&is_adset_budget_sharing_enabled=false
 ```
+
+`is_adset_budget_sharing_enabled` is required since v24.0 when budgets are set on the ad sets instead of the campaign. The CLI sends `false`; pass `--adset-budget-sharing` to turn it on.
 
 ### Update campaign status
 
 ```bash
-POST https://graph.facebook.com/v18.0/{campaign_id}
+POST https://graph.facebook.com/v26.0/{campaign_id}
 
 access_token={access_token}
 &status=ACTIVE
@@ -87,13 +92,13 @@ access_token={access_token}
 ### Get custom audiences
 
 ```bash
-GET https://graph.facebook.com/v18.0/act_{ad_account_id}/customaudiences?access_token={access_token}&fields=id,name,approximate_count
+GET https://graph.facebook.com/v26.0/act_{ad_account_id}/customaudiences?access_token={access_token}&fields=id,name,approximate_count_lower_bound,approximate_count_upper_bound
 ```
 
 ### Create lookalike audience
 
 ```bash
-POST https://graph.facebook.com/v18.0/act_{ad_account_id}/customaudiences
+POST https://graph.facebook.com/v26.0/act_{ad_account_id}/customaudiences
 
 access_token={access_token}
 &name=Lookalike - Top Customers
@@ -118,12 +123,12 @@ access_token={access_token}
 
 ## Campaign Objectives
 
-- `AWARENESS` - Brand awareness
-- `TRAFFIC` - Website traffic
-- `ENGAGEMENT` - Post engagement
-- `LEADS` - Lead generation
-- `APP_PROMOTION` - App installs
-- `SALES` - Conversions/catalog sales
+- `OUTCOME_AWARENESS` - Brand awareness
+- `OUTCOME_TRAFFIC` - Website traffic
+- `OUTCOME_ENGAGEMENT` - Post engagement
+- `OUTCOME_LEADS` - Lead generation
+- `OUTCOME_APP_PROMOTION` - App installs
+- `OUTCOME_SALES` - Conversions/catalog sales
 
 ## Targeting Options
 
