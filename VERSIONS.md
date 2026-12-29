@@ -35,7 +35,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | marketing-ideas | 2.0.5 | 2026-11-09 |
 | marketing-loops | 1.9.1 | 2026-11-23 |
 | marketing-plan | 1.2.8 | 2026-12-11 |
-| marketing-psychology | 2.0.3 | 2026-11-09 |
+| marketing-psychology | 2.0.4 | 2026-12-29 |
 | offers | 1.0.6 | 2026-11-09 |
 | onboarding | 2.0.8 | 2026-12-11 |
 | ads | 2.8.3 | 2026-12-17 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.67 (2026-12-29)
+
+- **marketing-psychology** (2.0.3 → 2.0.4): seven entries now say what the research supports and where it stops. Paradox of Choice, Loss Aversion, Decoy Effect, and Nudge Theory link the studies and their limits. Zeigarnik describes the pull to resume a task instead of a memory advantage that a 2025 meta-analysis did not find. Door-in-the-Face needs a refused request, so showing enterprise pricing first is anchoring. The Rule of 7 is labeled a rule of thumb. One new eval case.
 
 ### 2.14.66 (2026-12-29)
 
