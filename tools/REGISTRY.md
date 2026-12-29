@@ -172,6 +172,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | post-bridge | Social | ✓ | ✓ | ✓ | - | [post-bridge.md](integrations/post-bridge.md) |
 | postonce | Social | ✓ | ✓ | - | - | [postonce.md](integrations/postonce.md) |
 | publora | Social | ✓ | ✓ | - | - | [publora.md](integrations/publora.md) |
+| seedtopic | Social | ✓ | ✓ | ✓ | - | [seedtopic.md](integrations/seedtopic.md) |
 | adeli | Social | ✓ | ✓ | - | ✓ | [adeli.md](integrations/adeli.md) |
 | tublish | Social | ✓ | ✓ | - | - | [tublish.md](integrations/tublish.md) |
 | socialtoai | Social Data | ✓ | ✓ | - | - | [socialtoai.md](integrations/socialtoai.md) |
@@ -401,6 +402,7 @@ Social media scheduling, management, and analytics for accounts you own.
 | **tublish** | Posting and scheduling one post, carousel, Story or video to a brand's connected accounts on 11 platforms | API + MCP; the same account holds a link-in-bio page, website, newsletter and calendar |
 | **postonce** | Posting one video or post to many platforms, automatic crossposting from one account to others, per-post analytics | Workflows repost each new post from a source account |
 | **publora** | Drafting, scheduling, and publishing posts to 10 networks, including Bluesky, Mastodon, and Telegram, with first comments and agency client workspaces | API + MCP; long X and Threads text becomes a thread |
+| **seedtopic** | Reddit publishing, comments, OP replies, and 0-credit subreddit rule & deletion-risk pre-checks with logged-out visibility verification | API + MCP (`--demo` offline mode) + CLI; pay-as-you-go credits, no client Reddit OAuth |
 
 **Choosing**: Use the scheduler the user already has. Each one schedules across platforms through an API or an MCP server.
 
@@ -873,6 +875,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **post-bridge** - Social scheduling and publishing across platforms, with per-post analytics (OAuth)
 - **postonce** - Social publishing, scheduling, and crossposting workflows (OAuth)
 - **publora** - Draft, schedule, and publish social posts across 10 platforms (OAuth or API key)
+- **seedtopic** - Reddit publishing, comments, subreddit rule pre-checks, and logged-out survival verification (API key or offline `--demo` MCP)
 - **adeli** - Social publishing, comments, DMs, and ads across client accounts
 - **tublish** - Posting and scheduling to connected social accounts (OAuth)
 - **socialtoai** - Public posts, comments, profiles, and trending lists on 18 social platforms (OAuth or API key)
