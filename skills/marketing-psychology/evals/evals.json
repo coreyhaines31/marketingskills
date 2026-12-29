@@ -83,6 +83,20 @@
         "Does not attempt full test design using psychology patterns"
       ],
       "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "We have 7 pricing plans. My CEO read about the paradox of choice and wants to cut to 3 because fewer options convert better. Is that right?",
+      "expected_output": "Should not confirm that fewer options reliably convert better. Should say the average effect of assortment size across studies is close to zero and that overload depends on conditions: complex options, a hard decision, buyers unsure what they want, or buyers wanting to spend little effort. Should check whether those conditions apply to this pricing page before recommending cuts, suggest making the plans easier to compare and recommending one plan, and propose testing fewer tiers against the current page (deferring to ab-testing for the design). Should not promise a conversion lift.",
+      "assertions": [
+        "Does not claim that fewer options always convert better",
+        "States that the average choice-overload effect is close to zero, or that it depends on conditions",
+        "Names at least two conditions that make overload more likely",
+        "Suggests easier comparison or a recommended plan before or alongside cutting tiers",
+        "Recommends testing the change, referencing ab-testing",
+        "Does not promise a specific conversion lift"
+      ],
+      "files": []
     }
   ]
 }
