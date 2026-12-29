@@ -122,6 +122,7 @@ Submit during launch week and continue rolling submissions thereafter.
 | **OpenClawDir** | 35 | Yes | Free | Open directory. |
 | **Build Voyage** | 33 | Yes | Free | Startup builder directory. |
 | **AlphaDigits** | 32 | Yes | Free | SaaS directory. |
+| **StartupPerks** | ~3 | No | Free | Lists the offer a product makes to startups (credits, a discount, an extended free plan), not the product by itself, once your own site states the terms. No account or badge. Good for discovery only: there's no followed link. Agents can send a listing as JSON, with a dry run first (`startupperks.co/api/list-your-program`). |
 
 ---
 
