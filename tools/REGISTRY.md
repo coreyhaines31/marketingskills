@@ -67,6 +67,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | goanyapi | SEO / Data APIs | ✓ | ✓ | [✓](clis/goanyapi.js) | - | [goanyapi.md](integrations/goanyapi.md) |
 | keywords-everywhere | SEO | ✓ | - | [✓](clis/keywords-everywhere.js) | - | [keywords-everywhere.md](integrations/keywords-everywhere.md) |
 | rankparse | SEO | ✓ | ✓ | [✓](clis/rankparse.js) | - | [rankparse.md](integrations/rankparse.md) |
+| backlinkgpt | SEO | ✓ | ✓ | - | - | [backlinkgpt.md](integrations/backlinkgpt.md) |
 | the-seo-agent | SEO | ✓ | ✓ | ✓ | - | [the-seo-agent.md](integrations/the-seo-agent.md) |
 | saascity | SEO | ✓ | ✓ | ✓ | ✓ | [saascity.md](integrations/saascity.md) |
 | wecookflow | SEO | - | ✓ | - | - | [wecookflow.md](integrations/wecookflow.md) |
@@ -231,6 +232,7 @@ Search engine optimization tools for keyword research, rank tracking, and site a
 | **goanyapi** | SERP + keyword + backlink + Google Ads transparency from one key | Credit-based, MCP available |
 | **keywords-everywhere** | Quick keyword research, traffic estimates | Credit-based |
 | **rankparse** | Cheap, agent-friendly backlinks + domain data | Credit-based, MCP available |
+| **backlinkgpt** | Comparing won backlinks with target-page search performance | Requires synced Search Console data for traffic comparisons |
 | **searchapi** | The live Google SERP (web, News, Shopping, Trends and more) as JSON, by country, language, city and device | API + hosted MCP + CLI; per-search billing; also Bing, YouTube, Amazon and 100+ engines |
 | **[seomator](integrations/seomator.md)** | A local, repeatable technical audit an agent or CI job can run | Open source, free, CLI + local MCP; no search-traffic data |
 | **the-seo-agent** | Audits, Search Console opportunities, and keyword data in one workflow that ends in a CMS post or GitHub pull request | MCP (OAuth 2.1), REST API, GitHub Action; publishing needs user confirmation |
@@ -791,6 +793,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **dataxapi** - Public market data on 21 platforms: posts, comments, hot lists, keyword indexes, creator marketplaces (API key or OAuth)
 - **goanyapi** - SEO, keyword, backlink, traffic, and Google Ads data on prepaid credits
 - **rankparse** - Backlinks, domain authority, tech stack, and on-page metadata
+- **backlinkgpt** - Won and lost backlinks and target-page Search Console comparisons (OAuth)
 - **the-seo-agent** - Site audits, Search Console opportunities, keyword research, drafts, and CMS publishing (OAuth)
 - **saascity** - Launch-readiness audits, startup directory filtering, and directory backlink checks (no key)
 - **wecookflow** - Guest post prices across link marketplaces and guest post site search (OAuth optional)
