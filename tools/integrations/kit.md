@@ -16,6 +16,7 @@ Email marketing platform for creators and newsletter businesses.
 - **Type**: API Key or API Secret
 - **Parameter**: `api_key={key}` or `api_secret={secret}` in query/body
 - **Get key**: Settings > Advanced in Kit dashboard
+- **API V4**: Kit marks V3 as deprecated and recommends V4 for new projects ([overview](https://developers.kit.com/api-reference/overview)). V4 calls go to `https://api.kit.com/v4/` with the key in an `X-Kit-Api-Key` header. V4 API keys are not compatible with V3 ([upgrading](https://developers.kit.com/api-reference/upgrading-to-v4)), so an account that only has a V4 key gets "API Key not valid" from the V3 examples below.
 
 ## Common Agent Operations
 
@@ -119,6 +120,23 @@ GET https://api.convertkit.com/v3/tags?api_key={api_key}
 ```
 
 ### Create broadcast
+
+With a V4 key, create the broadcast as a draft by setting `send_at` to `null` ([docs](https://developers.kit.com/api-reference/broadcasts/create-a-broadcast)). A draft does not send; a `send_at` timestamp schedules it. Check the result with `GET https://api.kit.com/v4/broadcasts/{id}` before anyone schedules it.
+
+```bash
+curl -s -X POST https://api.kit.com/v4/broadcasts \
+  -H "X-Kit-Api-Key: $KIT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "subject": "Newsletter Subject",
+    "preview_text": "One line for the inbox preview",
+    "content": "<p>Email content here</p>",
+    "public": false,
+    "send_at": null
+  }'
+```
+
+V3, with an API secret:
 
 ```bash
 POST https://api.convertkit.com/v3/broadcasts
