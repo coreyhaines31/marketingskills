@@ -50,7 +50,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | reverse-engineer-marketing | 1.2.2 | 2026-12-11 |
 | revops | 2.3.0 | 2026-12-11 |
 | sales-enablement | 2.4.5 | 2026-12-14 |
-| schema | 2.0.6 | 2026-12-28 |
+| schema | 2.0.5 | 2026-11-09 |
 | seo-audit | 2.3.1 | 2026-12-11 |
 | signup | 2.0.4 | 2026-12-11 |
 | site-architecture | 2.1.3 | 2026-11-09 |
@@ -60,9 +60,9 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ## Recent Changes
 
-### 2.14.66 (2026-12-28)
+### 2.14.66 (2026-12-24)
 
-- **schema** (2.0.5 → 2.0.6): the Product example no longer ships an expired `priceValidUntil` (2024-12-31), and adds `shippingDetails` and `hasMerchantReturnPolicy`. A short note says when to leave each one out.
+- Return a failure exit status for rejected Google Search Console CLI requests while preserving provider diagnostics.
 
 ### 2.14.65 (2026-12-21)
 
