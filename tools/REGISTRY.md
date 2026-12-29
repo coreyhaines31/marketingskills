@@ -80,6 +80,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | fullenrich | Data Enrichment | ✓ | ✓ | - | - | [fullenrich.md](integrations/fullenrich.md) |
 | leadmagic | Data Enrichment | ✓ | ✓ | ✓ | - | [leadmagic.md](integrations/leadmagic.md) |
 | rowbound | Data Enrichment | - | ✓ | ✓ | - | [rowbound.md](integrations/rowbound.md) |
+| signalbeam | Data Enrichment | ✓ | ✓ | ✓ | - | [signalbeam.md](integrations/signalbeam.md) |
 | supermetrics | Data Aggregation | ✓ | ✓ | [✓](clis/supermetrics.js) | - | [supermetrics.md](integrations/supermetrics.md) |
 | coupler | Data Aggregation | ✓ | ✓ | [✓](clis/coupler.js) | - | [coupler.md](integrations/coupler.md) |
 | hubspot | CRM | ✓ | ✓ | ✓ | ✓ | [hubspot.md](integrations/hubspot.md) |
@@ -444,6 +445,7 @@ Company and person data enrichment for sales and marketing.
 | **fullenrich** | Waterfall email + mobile finding | Many providers per lookup; charges only on a hit; verify its catch-all results |
 | **leadmagic** | Email finding, job changes, technographics, lookalikes | Credit-based API; charges only on a hit |
 | **rowbound** | Open-source Sheets enrichment, waterfalls | MIT · CLI + MCP · self-hosted/BYOK Clay alternative |
+| **signalbeam** | Add careers links to employer domains | Limited directory, local matching for private lists, no hiring counts |
 
 **Choosing**: Apollo for prospecting and outbound. Clearbit only if you already hold a legacy API key (otherwise Breeze Intelligence inside HubSpot). ZoomInfo for enterprise B2B data with intent signals. Clay for waterfall enrichment across multiple providers. Rowbound is the open-source, self-hosted alternative to Clay: native waterfalls from a Google Sheet, driven by CLI or MCP with your own provider keys.
 
@@ -803,6 +805,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **fullenrich** - Waterfall email and mobile enrichment
 - **leadmagic** - Enrichment, job changes, technographics
 - **rowbound** - Open-source Sheets enrichment with waterfalls (stdio MCP)
+- **signalbeam** - Careers page links by employer domain
 - **supermetrics** - Cross-platform marketing data
 - **coupler** - Marketing data pipelines
 - **hubspot** - CRM read and write
