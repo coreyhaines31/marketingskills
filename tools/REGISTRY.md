@@ -153,6 +153,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | parallel | AI Search | ✓ | ✓ | [✓](clis/parallel.js) | ✓ | [parallel.md](integrations/parallel.md) |
 | exa | AI Search | ✓ | ✓ | [✓](clis/exa.js) | ✓ | [exa.md](integrations/exa.md) |
 | specstream | AI Search | ✓ | ✓ | ✓ | ✓ | [specstream.md](integrations/specstream.md) |
+| contextdev | AI Search | ✓ | ✓ | ✓ | ✓ | [contextdev.md](integrations/contextdev.md) |
 | firehose | Competitive Intelligence | ✓ | - | - | - | [firehose.md](integrations/firehose.md) |
 | calven | Competitive Intelligence | - | ✓ | - | - | [calven.md](integrations/calven.md) |
 | sparktoro | Audience Research | - | - | - | - | [sparktoro.md](integrations/sparktoro.md) |
@@ -687,6 +688,7 @@ AI-powered web search APIs built for LLMs and agents. Return structured results 
 | **parallel** | Web search with source passages and URL extraction | Anonymous Unified MCP access; optional account key; native CLI |
 | **exa** | Neural/semantic web search, content research, competitor discovery | Search + findSimilar + Contents; MCP and SDKs available |
 | **specstream** | Lists of companies, people or places with a source URL on every value; live web search; page text extraction | Search + Extract + Deep Search; MCP, CLI and SDKs available |
+| **contextdev** | Dated competitor announcements by domain and page language | Web search with publication filters; API, MCP, CLI and SDKs |
 
 **Choosing**: Exa for neural search over the open web — content research, competitor/similar-page discovery, link prospecting, news monitoring, and audience research. Pairs well with seo-audit, content-strategy, and competitor-profiling skills.
 
@@ -859,6 +861,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **parallel** - Web search with source passages and URL extraction
 - **exa** - AI-powered web search for LLMs and agents
 - **specstream** - Web search, page extraction, and sourced Deep Search rows (OAuth or API key)
+- **contextdev** - Web search by publisher, language and publication window
 - **calven** - Approved positioning, messaging, personas, battlecards and win/loss
 - **adlicio** - Customer-language research from public comments and reviews
 - **hicreator** - Creator search, vetting, and audience reports for Instagram, TikTok, YouTube, and X
