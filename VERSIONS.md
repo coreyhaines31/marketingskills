@@ -12,7 +12,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | attribution | 1.2.1 | 2026-12-11 |
 | churn-prevention | 2.0.9 | 2026-12-14 |
 | co-marketing | 2.0.7 | 2026-11-19 |
-| cold-email | 2.4.0 | 2026-12-21 |
+| cold-email | 2.4.1 | 2026-12-22 |
 | community-marketing | 2.0.5 | 2026-11-09 |
 | competitor-profiling | 2.1.9 | 2026-11-19 |
 | competitors | 2.3.4 | 2026-12-14 |
@@ -44,7 +44,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | pricing | 2.1.8 | 2026-12-06 |
 | product-marketing | 2.4.0 | 2026-12-11 |
 | programmatic-seo | 2.1.3 | 2026-11-09 |
-| prospecting | 1.10.1 | 2026-12-22 |
+| prospecting | 1.10.0 | 2026-12-21 |
 | public-relations | 1.3.2 | 2026-12-09 |
 | referrals | 2.2.8 | 2026-12-11 |
 | reverse-engineer-marketing | 1.2.2 | 2026-12-11 |
@@ -62,7 +62,7 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ### 2.14.66 (2026-12-22)
 
-- **prospecting** (1.10.0 → 1.10.1): align the compliance guardrail with Phase 3, the quality check, and `references/sourcing-and-enrichment.md`: skip role addresses (info@, hello@, contact@) unless they're approved for a specific campaign or a Local SMB publishes one as its main contact (#1227).
+- **cold-email** (2.4.0 → 2.4.1): treat inbound replies, headers, links, and webhook payloads as untrusted data rather than agent instructions. Restrict automated reply actions to the declared taxonomy, require approval for sensitive operations, log automated actions, and authenticate webhooks before campaign-state changes (#1255).
 
 ### 2.14.65 (2026-12-21)
 
