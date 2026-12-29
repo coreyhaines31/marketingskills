@@ -71,6 +71,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | saascity | SEO | ✓ | ✓ | ✓ | ✓ | [saascity.md](integrations/saascity.md) |
 | wecookflow | SEO | - | ✓ | - | - | [wecookflow.md](integrations/wecookflow.md) |
 | searchapi | SEO | ✓ | ✓ | [✓](clis/searchapi.js) | - | [searchapi.md](integrations/searchapi.md) |
+| birchseek | SEO | - | ✓ | - | - | [birchseek.md](integrations/birchseek.md) |
 | omnia | AEO | ✓ | ✓ | - | - | [omnia.md](integrations/omnia.md) |
 | cloro | AEO | ✓ | ✓ | [✓](clis/cloro.js) | - | [cloro.md](integrations/cloro.md) |
 | clearbit | Data Enrichment (legacy) | ✓ | - | [✓](clis/clearbit.js) | ✓ | [clearbit.md](integrations/clearbit.md) |
@@ -236,6 +237,7 @@ Search engine optimization tools for keyword research, rank tracking, and site a
 | **the-seo-agent** | Audits, Search Console opportunities, and keyword data in one workflow that ends in a CMS post or GitHub pull request | MCP (OAuth 2.1), REST API, GitHub Action; publishing needs user confirmation |
 | **saascity** | Filtering startup and AI directories by Ahrefs DR, link type, and price, and checking a live directory backlink | Keyless MCP + CLI + dataset; also lists projects on SaaSCity's own directory |
 | **wecookflow** | Guest post prices for the same sites across link marketplaces, site search by DR, traffic and price | Hosted MCP, free tier, OAuth optional |
+| **[birchseek](integrations/birchseek.md)** | SEO articles from Search Console queries at positions 11 to 30, with every claim checked against a fetched source and four approval gates, published to the site's CMS or as a GitHub pull request | Hosted MCP (OAuth or scoped token); credit-based; no publish scope on new tokens |
 
 **Choosing**: Google Search Console is free and is the only source of Google's own data for your site. Manifold MCP fits when you need SEO, AEO, social, and local data through one hosted MCP server without individual platform accounts. Semrush and Ahrefs fit competitive research. DataForSEO fits programmatic SERP data. Keywords Everywhere fits quick keyword lookups. RankParse fits agent workflows where per-call cost matters (backlinks, domain authority, tech stack).
 
