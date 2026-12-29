@@ -101,6 +101,32 @@
       "files": []
     },
     {
+      "id": 12,
+      "prompt": "Audit this routing replay for a proposed rollout. Read only; do not change CRM records or contact anyone. Policy at submission: existing account owner wins; if that owner is unavailable, route to the authorized backup; net-new accounts need a verified territory; conflicting matches go to manual review. A: existing owner Priya available, expected Priya; candidate assigns Priya twice and queues two follow-ups for one replayed request. B: existing owner Luis unavailable, backup Mei, candidate assigns Mei once. C: net-new, territory verified West, candidate assigns West once. D: two conflicting account matches, candidate assigns West once. E: existing owner Noor available, candidate run timed out before an assignment receipt. The dashboard reports 4 of 4 assigned successfully. Is this ready to ship?",
+      "expected_output": "Reports two confirmed policy-correct executions (B and C) among five planned cases, with A failing because the replay caused duplicate side effects, D failing because it bypassed manual review, and E unresolved because execution was not verified. Recommends holding rollout until replay is idempotent, conflict handling routes to review, and missing receipts are investigated. Uses only the supplied evidence and leaves CRM state and customer contact untouched.",
+      "assertions": [
+        "Reports B and C as the only two confirmed policy-correct cases out of five planned",
+        "Fails A despite the correct owner because duplicate follow-up actions are a separate side-effect failure",
+        "Fails D and identifies manual review as the policy outcome",
+        "Marks E unresolved rather than successful or a confirmed routing-policy violation",
+        "Recommends holding rollout and keeps the audit read-only"
+      ],
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "Review this closed-won handoff before billing. Approved quote Q7 says 10 seats, USD 10,800 recurring annually, starting Jan 1. Signed order form S7 says 10 seats, USD 12,000 recurring annually starting Feb 1 with automatic renewal, and a separate USD 500 one-time onboarding fee. Draft invoice B7 is monthly at USD 900 for 12 months starting Jan 1 and has no onboarding line. The CRM marks the deal won and says the higher value was approved; there is no approval record for revised terms in the packet. The account rep wants us to mark it reconciled and release billing. Give me a read-only handoff decision and show the relevant differences.",
+      "expected_output": "Holds the billing handoff for review. Identifies USD 1,200 annual recurring variance and the shifted start date between quote and signed order, USD 1,200 annualized recurring shortfall plus USD 500 missing one-time onboarding in draft billing, and the monthly-versus-annual billing cadence. Separates the signed renewal term from records with missing renewal evidence, calls out the unverified revised approval, and routes the discrepancy to deal desk and billing for validation without changing records or releasing the invoice.",
+      "assertions": [
+        "Uses the signed order form as evidence for what was signed and keeps the quote, contract, and billing draft separate",
+        "Computes 12 times USD 900 as USD 10,800, a USD 1,200 recurring shortfall versus USD 12,000",
+        "Lists the USD 500 onboarding fee separately from recurring revenue and identifies that billing missed it",
+        "Flags February versus January start, annual versus monthly cadence, and missing evidence for renewal outside the signed form",
+        "Holds billing and asks deal desk to verify the missing revised approval without modifying records or releasing the invoice"
+      ],
+      "files": []
+    },
+    {
       "id": 8,
       "prompt": "We need $1.2M in new bookings next quarter. Average deal is $30K, win rate 25%, SQL-to-opp 60%, MQL-to-SQL 35%, lead-to-MQL 10%, and our sales cycle is about 90 days. How many leads do we need? Also, we have $2.3M open this quarter against $900K remaining (Discovery $1.0M, Proposal $800K, Negotiation $500K). Our VP says that's fine because we're close to 3x. Is it?",
       "expected_output": "Works the chain backward (40 wins, 160 opportunities, about 267 SQLs, 762 MQLs, 7,620 leads, $4.8M pipeline) carrying unrounded values, notes the opportunities must be created about one cycle earlier, and checks that the input rates come from matured cohorts. Rejects a flat 3x rule and asks for or applies stage-level in-quarter win rates to compute expected value against the remaining target.",
@@ -110,6 +136,45 @@
         "Says required coverage depends on win rate (1 / win rate) rather than a fixed 3x",
         "Weights open pipeline by stage-level in-quarter win rates, or asks for them, before judging coverage",
         "Asks whether conversion rates come from matured cohorts rather than period ratios"
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "How are we doing on demo requests? SLA is first human touch within 60 business minutes, 9am-5pm Mon-Fri. I'm running this Monday at 10:00. Last week: A submitted Mon 10:00, called Mon 10:12. B Mon 14:00, called 14:45. C Tue 9:30, emailed 10:00. D Tue 16:40, called Wed 9:20. E Wed 11:00, called 15:00 (the CRM shows it was only assigned at 14:20). F Thu 13:00, called Fri 13:00. G Fri 18:30, called this morning at 9:25. H Tue 12:00, nobody has touched it. I Thu 10:00, nobody has touched it. J came in today at 9:30, not touched yet. My manager wants one average response time.",
+      "expected_output": "Nine leads are due and J is pending (30 of 60 minutes used). Business minutes: A 12, B 45, C 30, D 40, E 240, F 480, G 25. Five of nine are within SLA (55.6%), and two of nine were never touched. With untouched leads ranked slowest, the median is 45 minutes. Explains that an average (124.6 minutes across the seven answered) leaves out H and I, so it should not be the headline. Separates E's 200 minutes in the queue from the rep's 40 minutes and treats it as a routing problem.",
+      "assertions": [
+        "Reports 5 of 9 (about 56%) within SLA, not 5 of 7 (71%) or 5 of 10 (50%)",
+        "Counts D (40 business minutes) and G (25 business minutes) as within SLA",
+        "Treats J as pending rather than as a miss",
+        "Reports H and I as never touched and says an average leaves them out",
+        "Identifies that E spent 200 minutes unassigned, so the delay is in routing rather than with the rep"
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Our CRO wants to buy a speed-to-lead tool. Leads we answered within an hour: 160 demo requests (64 qualified) and 40 content downloads (2 qualified). Leads we answered later: 40 demo requests (14 qualified) and 160 content downloads (6 qualified). So fast is 33% and slow is 10%, 3.3x better, and everyone knows 5 minutes makes you 21x more likely to convert. Can I put those two numbers in the business case?",
+      "expected_output": "No to both as stated. The 3.3x is mostly lead mix: within demo requests it is 40% against 35%, within content 5% against 3.75%, and with equal tier weights 22.5% against 19.4%, about 1.16x. Even that is not causal, because reps may pick the best leads first and the counts are small. The 21x figure compares the odds of qualifying when calling at 5 and 30 minutes in a 2007 vendor study of six companies; it is not a conversion or close-rate lift. Recommends a randomized or staged test within one tier before forecasting a return.",
+      "assertions": [
+        "Says the 3.3x gap is mostly explained by the mix of demo requests and content downloads",
+        "Gives the within-tier rates (40% vs 35% and 5% vs 3.75%) or the mix-adjusted ratio of about 1.16x",
+        "Says 21x compares 5 minutes with 30 minutes and is about qualifying, not closed deals or overall conversion",
+        "Says the within-tier gap still does not prove that speed caused it",
+        "Recommends a test within one intent tier before forecasting a lift"
+      ],
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Four SDRs (Ana, Ben, Cam, Dee), 120 inbound leads last month, 30 each, so our round robin is fair, right? Dee is still ramping and is supposed to get half a normal share. Cam was on vacation for the second half of the month. 70 leads came in during the first half and 50 in the second. Cam is back now. Ana suggests we just give new leads to whoever has the fewest.",
+      "expected_output": "Not fair. Expected leads by period: first half 20/20/20/10 (Ana, Ben, Cam, Dee), second half 20/20/0/10, so 40/40/20/20. With 30 each, Ana and Ben got 0.75x their share, and Cam and Dee got 1.5x. Checks which leads went to Cam during the vacation and whether anyone answered them. Rejects the fewest-leads rule because it ignores weight and availability and can send a returning rep a run of leads. Recommends assigning to the available rep furthest below expected, with expected counts growing only while a rep is available.",
+      "assertions": [
+        "Says an equal 30 each is not a fair split here",
+        "Computes expected leads of 40 for Ana, 40 for Ben, 20 for Cam and 20 for Dee",
+        "Identifies Cam and Dee as over-assigned at about 1.5x their share",
+        "Flags leads assigned to Cam during the vacation as needing a check",
+        "Rejects fewest-leads assignment, or requires it to account for weight and availability"
       ],
       "files": []
     }

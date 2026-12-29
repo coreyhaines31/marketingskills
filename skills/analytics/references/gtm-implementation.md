@@ -324,27 +324,44 @@ v15: Added purchase conversion tracking
 
 ### Consent Mode Integration
 
+With GTM, use your consent platform's template from the Community Template Gallery on the **Consent Initialization - All Pages** trigger. Without a template, put this code on the page above the GTM container snippet. If it runs after the container, the defaults don't apply.
+
 ```javascript
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+
 // Default state (before consent)
 gtag('consent', 'default', {
-  'analytics_storage': 'denied',
-  'ad_storage': 'denied'
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
 });
 
-// Update on consent
+// Update when the visitor accepts everything
 function grantConsent() {
   gtag('consent', 'update', {
-    'analytics_storage': 'granted',
-    'ad_storage': 'granted'
+    'ad_storage': 'granted',
+    'ad_user_data': 'granted',
+    'ad_personalization': 'granted',
+    'analytics_storage': 'granted'
   });
 }
 ```
 
+- **Set all four signals.** Google requires `ad_user_data` for conversion measurement (tag-based and enhanced conversions), and personalized ads such as remarketing need both `ad_user_data` and `ad_personalization` granted.
+- **Match the choice.** If the visitor accepts only some categories, grant only those signals.
+- **Send it again on later pages.** Consent Mode doesn't store the choice, so save it and repeat the update.
+- **Limit the denied default to regions where you show a banner** (`region` parameter), so you don't lose measurement elsewhere.
+
 ### GTM Consent Overview
 
 1. Enable Consent Overview in Admin
-2. Configure consent for each tag
-3. Tags respect consent state automatically
+2. Open each tag's **Advanced Settings > Consent Settings** and read **Built-In Consent Checks**. Google tags (GA4, Google Ads, Floodlight, Conversion Linker) have them and adjust to the consent state.
+3. A tag with no built-in checks, such as a custom HTML pixel, fires even when consent is denied, because Additional Consent Checks defaults to "Not set". Choose "Require additional consent for tag to fire" and add `ad_storage` for ad pixels or `analytics_storage` for analytics tools.
+4. In Preview, deny consent and confirm those tags don't fire
+
+Sources, checked December 2026: [consent mode reference](https://support.google.com/google-ads/answer/13802165), [consent mode setup](https://developers.google.com/tag-platform/security/guides/consent), [Tag Manager consent settings](https://support.google.com/tagmanager/answer/10718549), [consent mode for EEA traffic](https://support.google.com/tagmanager/answer/13695607).
 
 ---
 
