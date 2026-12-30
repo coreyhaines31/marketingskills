@@ -6,6 +6,7 @@ Current versions of all skills. Agents can compare against local versions to che
 |-------|---------|--------------|
 | ab-testing | 2.0.9 | 2026-12-11 |
 | ad-creative | 2.13.7 | 2026-12-11 |
+| ai-citation-pages | 1.0.0 | 2026-12-30 |
 | ai-seo | 2.14.2 | 2026-12-14 |
 | analytics | 2.3.3 | 2026-12-29 |
 | aso | 2.1.2 | 2026-12-11 |
@@ -23,6 +24,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | cro | 2.2.1 | 2026-12-11 |
 | customer-research | 2.0.9 | 2026-11-23 |
 | directory-submissions | 2.2.3 | 2026-12-14 |
+| docs-as-marketing | 1.0.0 | 2026-12-30 |
 | emails | 2.2.4 | 2026-12-11 |
 | events | 1.0.6 | 2026-12-14 |
 | free-tools | 2.0.6 | 2026-11-09 |
@@ -39,6 +41,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | offers | 1.0.6 | 2026-11-09 |
 | onboarding | 2.0.8 | 2026-12-11 |
 | ads | 2.8.3 | 2026-12-17 |
+| outbound-from-your-own-crm | 1.0.0 | 2026-12-30 |
 | paywalls | 2.1.5 | 2026-11-19 |
 | popups | 2.0.4 | 2026-11-09 |
 | pricing | 2.1.8 | 2026-12-06 |
@@ -59,6 +62,14 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.15.0 (2026-12-30)
+
+Three new skills, contributed as one set. Each covers a different surface where buyers and AI answers meet: the pages an engine cites, the docs it quotes, and the customer history a company already owns.
+
+- **ai-citation-pages** (new, 1.0.0): which pages to build, and in what order, to earn citations in AI answers, from the Growth Memo and AirOps dataset of 38,502 answers to 1,505 buyer prompts. Per-product pricing pages first, then one comparison page per rival, a three-way guide, an alternatives post, and templated sets only where each generated page answers its own question. References cover the evidence and its limits, the page types section by section, and sequencing with measurement.
+- **docs-as-marketing** (new, 1.0.0): docs as a demand channel. Guides over API reference, product overview guides before task guides, a guide backlog drawn from support tickets and lost deals, guide anatomy, where docs sit against the marketing site, who writes them, and what to measure.
+- **outbound-from-your-own-crm** (new, 1.0.0): outbound to people already in the CRM rather than a bought list. Six extracts from closed-lost, churn, ghosted pipeline and never-worked inbound, loss-reason normalization, a competitor map derived from your own wins and losses, six plays ordered by yield, list verification, the relationship register, win-back sequences, and the consent limits that apply to former customers.
 
 ### 2.14.66 (2026-12-29)
 
