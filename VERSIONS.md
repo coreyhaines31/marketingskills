@@ -47,7 +47,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | prospecting | 1.10.1 | 2026-12-29 |
 | public-relations | 1.3.2 | 2026-12-09 |
 | referrals | 2.2.8 | 2026-12-11 |
-| reverse-engineer-marketing | 1.2.3 | 2026-12-29 |
+| reverse-engineer-marketing | 1.2.4 | 2026-12-30 |
 | revops | 2.4.0 | 2026-12-29 |
 | sales-enablement | 2.4.5 | 2026-12-14 |
 | schema | 2.0.6 | 2026-12-29 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.67 (2026-12-30)
+
+- **reverse-engineer-marketing** (1.2.3 → 1.2.4): write budget amounts as 0 USD and 5 USD so Claude Code no longer replaces them with user arguments when the skill is invoked with arguments (#1316).
 
 ### 2.14.66 (2026-12-29)
 

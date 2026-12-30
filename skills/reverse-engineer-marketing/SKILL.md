@@ -2,7 +2,7 @@
 name: reverse-engineer-marketing
 description: "When the user wants to know how another company grew and what to copy, or asks what a competitor did and when: a dated log of their moves against their traffic from public data, archives, job posts, reviews, and their funnel, compared with the user's data, ending in plays routed to other skills. Also finds where competitors are weak. For a snapshot profile, see competitor-profiling. For comparison pages, see competitors."
 metadata:
-  version: 1.2.3
+  version: 1.2.4
 ---
 
 # Reverse Engineer Marketing
@@ -23,9 +23,9 @@ Gather this context (ask for anything missing before the first paid call):
 3. **Window.** Default: the last 24 months, or since launch if the company is younger.
 4. **The user's company.** Domain, category, stage (pre-launch, early revenue, scaling), and the channels they have capacity to run. Plays are filtered by fit.
 5. **The user's data.** Which of their own sources are connected: Search Console, GA4 or another analytics tool, ad accounts, social accounts. These power the gap step.
-6. **Data tools and budget.** Which paid sources they have (see [references/data-sources.md](references/data-sources.md)) and a cap for paid calls (default $5).
+6. **Data tools and budget.** Which paid sources they have (see [references/data-sources.md](references/data-sources.md)) and a cap for paid calls (default 5 USD).
 
-   **What a run costs.** Quick mode can stay at $0 if it uses only the bundled script and manual checks. A full teardown's paid calls (traffic history, keywords by URL, backlinks, ad and social pulls) should be quoted as a range before the first paid call, then tracked against the cap (default $5). Tell the user the expected paid-call count and a dollar range for this target before Stage 2. If the range would exceed the cap, switch to Quick or ask to raise it. The typical range is left blank until it is filled in from a measured run on a named site, one Quick with free collectors only and one Teardown with a connected SEO tool, with the actual vendor cost recorded. Do not guess a figure.
+   **What a run costs.** Quick mode can cost 0 USD if it uses only the bundled script and manual checks. A full teardown's paid calls (traffic history, keywords by URL, backlinks, ad and social pulls) should be quoted as a range before the first paid call, then tracked against the cap (default 5 USD). Tell the user the expected paid-call count and a dollar range for this target before Stage 2. If the range would exceed the cap, switch to Quick or ask to raise it. The typical range is left blank until it is filled in from a measured run on a named site, one Quick with free collectors only and one Teardown with a connected SEO tool, with the actual vendor cost recorded. Do not guess a figure.
 7. **Country.** For traffic and keyword estimates. Default: US.
 
 ### Modes
