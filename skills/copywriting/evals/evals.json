@@ -149,6 +149,18 @@
         "Invents no statistics or customers"
       ],
       "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Polish this homepage hero for a free packing checklist. The current CTA says \"Get started.\" Our product marketing context has these Draft Checks: copywriting asks whether the CTA names what readers get, all asks whether the draft avoids unverified statistics, and emails asks whether the subject starts with \"Welcome.\" Keep the hero brief.",
+      "expected_output": "Applies the copywriting and all checks to the final hero. Replaces the generic CTA with one that names the checklist, adds no unverified statistics, and leaves the email-only check out of the hero. Returns the revised copy without the internal check answers.",
+      "assertions": [
+        "Names the packing checklist in the CTA",
+        "Adds no unverified statistics",
+        "Does not add an email subject to the homepage hero",
+        "Does not print the internal check answers"
+      ],
+      "files": []
     }
   ]
 }

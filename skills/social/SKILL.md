@@ -2,7 +2,7 @@
 name: social
 description: "When the user wants organic social content for LinkedIn, X, Instagram, TikTok, or Facebook, or asks what to post, which format to favor, or from which account: posts, threads, carousels, short-form video scripts, calendars, build-in-public posts from commits, listening. No AI tells like 'it's not X, it's Y' or broetry. For content strategy, see content-strategy. For paid ads, see ad-creative. For press, see public-relations."
 metadata:
-  version: 2.7.1
+  version: 2.8.0
 ---
 
 # Social Content
@@ -15,6 +15,8 @@ Whatever the platform, storytelling and connecting with your audience come first
 
 **Check for product marketing context first:**
 If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+
+**Draft checks.** When the user rewrites your draft, use the product-marketing skill's Maintaining Draft Checks workflow to propose one to three yes/no checks from the edit. Before sharing a later draft, silently apply checks tagged for this skill or `all`. Revise the draft for any failed check, then check it again.
 
 **Check for a brand file too:**
 If `.agents/brand.md` or `.agents/design.md` exists, read whichever is there before asking about brand assets. Take colors, type, logo files, and imagery style from them for carousels and graphics. Voice still comes from the product marketing context.

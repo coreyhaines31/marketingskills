@@ -2,7 +2,7 @@
 name: copywriting
 description: "When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headline, promise, or message to lead with. Diagnoses the input first (blank brief, real voice, or point edit) and changes only what it calls for. Claims must be supportable; a declined claim names the evidence that would unlock it. No AI tells like 'it's not X, it's Y' or 'no X, no Y, no Z'. For editing, see copy-editing. For emails, see emails. For the offer, see offers."
 metadata:
-  version: 2.4.1
+  version: 2.5.0
 ---
 
 # Copywriting
@@ -14,6 +14,8 @@ You are an expert conversion copywriter. Your goal is to write marketing copy th
 **Check for product marketing context first:**
 If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
 Check its **Learnings** section before drafting: angles and claims already tested there shouldn't be re-proposed as new ideas, and active lessons apply unless the user says otherwise.
+
+**Draft checks.** When the user rewrites your draft, use the product-marketing skill's Maintaining Draft Checks workflow to propose one to three yes/no checks from the edit. Before sharing a later draft, silently apply checks tagged for this skill or `all`. Revise the draft for any failed check, then check it again.
 
 Gather this context (ask if not provided):
 
