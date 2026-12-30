@@ -130,6 +130,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | adkit | Ads | - | ✓ | ✓ | - | [adkit.md](integrations/adkit.md) |
 | zapier | Automation | ✓ | ✓ | [✓](clis/zapier.js) | ✓ | [zapier.md](integrations/zapier.md) |
 | hotjar | CRO | ✓ | - | [✓](clis/hotjar.js) | - | [hotjar.md](integrations/hotjar.md) |
+| mimet | CRO | - | ✓ | - | ✓ | [mimet.md](integrations/mimet.md) |
 | optimizely | A/B Testing | ✓ | ✓ | [✓](clis/optimizely.js) | ✓ | [optimizely.md](integrations/optimizely.md) |
 | calendly | Scheduling | ✓ | ✓ | [✓](clis/calendly.js) | - | [calendly.md](integrations/calendly.md) |
 | savvycal | Scheduling | ✓ | ✓ | [✓](clis/savvycal.js) | - | [savvycal.md](integrations/savvycal.md) |
@@ -350,6 +351,7 @@ Conversion rate optimization, heatmaps, and experimentation.
 | Tool | Fits | Notes |
 |------|----------|-------|
 | **hotjar** | Heatmaps, recordings, surveys | Visual behavior data |
+| **mimet** | Behavior patterns and per-section drop-off for a coding agent | MCP available |
 | **optimizely** | A/B testing, feature flags | MCP available |
 
 **Choosing**: Hotjar for understanding user behavior. Optimizely for running experiments.
@@ -838,6 +840,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **meta-ads** - Facebook and Instagram ad campaigns, read and write (open beta)
 - **adkit** - Ad campaign management and reporting across ad platforms, changes saved as drafts, and ad library search
 - **zapier** - Workflow automation + SDK for 8,000+ app integrations
+- **mimet** - Visitor behavior groups, per-section drop-off, session timelines, and before/after comparisons
 - **optimizely** - Experiments, campaigns, and results
 - **calendly** - Availability and booking links
 - **savvycal** - Scheduling links, time slots, and events (OAuth)
