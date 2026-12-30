@@ -6,7 +6,7 @@ Current versions of all skills. Agents can compare against local versions to che
 |-------|---------|--------------|
 | ab-testing | 2.0.9 | 2026-12-11 |
 | ad-creative | 2.13.7 | 2026-12-11 |
-| ai-seo | 2.14.2 | 2026-12-14 |
+| ai-seo | 2.15.0 | 2026-12-30 |
 | analytics | 2.3.3 | 2026-12-29 |
 | aso | 2.1.2 | 2026-12-11 |
 | attribution | 1.2.2 | 2026-12-29 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.67 (2026-12-30)
+
+- **ai-seo** (2.14.2 → 2.15.0): `answer-accuracy.md` adds a claim-fidelity check that reads the sentence next to each citation and records whether the cited page supports it, separately from whether the claim is true, with fidelity verdicts, a routing table, and a worked example. `content-patterns.md` notes that question-form queries trigger AI Overviews more often and adds a use-case page template, cross-linked to programmatic-seo. `fact-consistency.md` adds a "pull the cited URLs first" step for choosing the brand pages to check (#937).
 
 ### 2.14.66 (2026-12-29)
 

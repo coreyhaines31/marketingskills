@@ -5,6 +5,7 @@
 It is also how you build the first claims ledger, the list the claim-drift loop in **marketing-loops** checks each product change against.
 
 ## Contents
+- [Pull the cited URLs first](#pull-the-cited-urls-first)
 - [When to run it](#when-to-run-it)
 - [1. Pick the facts](#1-pick-the-facts)
 - [2. List every surface that states them](#2-list-every-surface-that-states-them)
@@ -15,6 +16,23 @@ It is also how you build the first claims ledger, the list the claim-drift loop 
 - [7. Fix in order](#7-fix-in-order)
 - [Report](#report)
 - [Example](#example)
+
+## Pull the cited URLs first
+
+Before you decide which pages to check, list the pages AI answers actually cite for your brand. On branded searches, that list is often wider than the homepage and different from the pages that rank.
+
+SE Ranking checked 1,000 US brand keywords three times each (published October 2026) and found:
+
+- Homepages were 71.1% of the brand-site URLs in the organic top 10, but 36.8% of brand-site citations in AI Overviews. Product, service, and category pages were 22.9% of brand-site citations, and About and company info pages 11.7%.
+- 62.2% of the brand-site URLs cited in those AI Overviews were not in the organic top 10 for the same search. At the domain level the overlap was 98.3%, so Google usually cited a site that already ranked, but a different page on it.
+- The brand's own website accounted for 33.8% of all AI Overview citations on those branded searches, against 17% of organic top-10 results.
+
+SE Ranking sells AI visibility tracking, so treat these as vendor figures. They describe US desktop branded searches, and the same study found AI Overviews on 40.4% of German brand searches against 82.5% in the US. They measure which pages get cited, not whether the answer is accurate.
+
+1. **Collect the cited URLs.** Run your brand name and branded questions ("[brand] pricing", "is [brand] legit", "[brand] vs [competitor]") several times, and record every cited URL, yours and third parties', with the engine and date.
+2. **Compare with rankings.** Put the cited URLs next to the pages that rank in the top 10 for the same searches. Pages that are cited but don't rank still belong in the check.
+3. **Build the brand page set from that list.** Start with the homepage, About, product and service pages, pricing, support and docs, and comparison pages, then add any other page that keeps getting cited, plus profiles the answers cite (app store listings, business profiles, review sites).
+4. **Run the consistency check on that set** with the steps below, and use the claim-fidelity check in [answer-accuracy.md](answer-accuracy.md) to see whether each cited page supports the sentence next to it.
 
 ## When to run it
 
