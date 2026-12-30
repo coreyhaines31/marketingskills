@@ -17,6 +17,12 @@ Use the words buyers actually type. In order of preference:
 
 Don't mechanically turn a keyword list into questions. "crm small business" and "What CRM should a 5-person agency use if we live in Gmail?" retrieve different sources.
 
+## Choose the buyers you need to reach
+
+Use the **product-marketing** context to pair a priority buyer with a problem, a use case and the alternatives they'd consider. Set a goal for each segment you plan to grow. For example, "Do national nonprofits shortlist our CRM over a competitor when each chapter needs its own donor list?"
+
+Tag each prompt before you run it. Record the topic, segment or company size, buyer role, industry, product line and competitor where relevant. Mark the constraint that shapes the choice (use case, integration, compliance, segment or location). Keep a generic version for comparison. A detailed prompt from a real buying decision belongs in the stable core even when no tool reports its volume.
+
 ## Cover the intent families
 
 | Family | Example shape |
@@ -72,6 +78,22 @@ For the topics you're losing:
 5. **Rerun the identical portfolio** once changes are crawled, with the same prompts and engines, and compare per topic.
 
 *Topic-gap method adapted from Jam's AI search audit (October 2026).*
+
+### Check who gets the recommendation
+
+Within a topic, split results by the buyer tags you assigned. Record who the answer recommends each product **for**. Keep the requested and recommended audiences in separate columns. Use all completed answers in that group as the denominator, even those that omit you. Count each product at most once per answer for each metric.
+
+Suppose you sell CRM A. You run "Which CRM lets 30 chapters keep donor lists separate while headquarters sees one report?" five times on one engine. Here's a sample tally.
+
+| Runs | Answer excerpt | Recommended for the 30 chapters |
+|---|---|---|
+| 3 | "Use A for a single chapter. For all 30, choose B." | B |
+| 1 | "A and B import contacts. I couldn't verify chapter permissions." | Neither |
+| 1 | "I'd choose B for its reporting across chapters." | B |
+
+A appears in 4/5 answers and gets 0/5 recommendations for the buyer. B gets 4/5. Three answers recommend A to a different audience. Check whether A supports the requirement. If it does, compare the evidence on its [segment and industry pages](positioning-and-consensus.md#segment-and-industry-pages) with the sources cited for B.
+
+Report the engine, dates and sample size alongside each rate. Keep API runs separate from web sessions and record personalization settings when known.
 
 ## Multi-turn buying journeys
 

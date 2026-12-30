@@ -161,15 +161,18 @@
     },
     {
       "id": 13,
-      "prompt": "We ran 40 buying prompts through ChatGPT, Claude, Gemini and Google AI Mode, three runs each. We show up sometimes but competitors show up way more. My plan is to write a new blog post for every prompt where we're missing. Good plan?",
-      "expected_output": "Should load references/prompt-portfolio.md and push back on writing one post per missing prompt. Should group the prompts into buying topics and count appearances per topic for the user and each competitor across runs, then start with the biggest consistent gaps (e.g. a competitor in 18 of 25 runs vs the user in 4) rather than one-off misses. For losing topics: open the sources cited when competitors won and record page, domain, page type and competitor; check whether an existing page should already win and fix it first; rule out indexing, crawler access and internal links; then choose the fix (new page, better existing page, updated facts, or third-party sources). Should track mentions, recommendations and citations separately and rerun the identical portfolio after changes are crawled.",
+      "prompt": "We ran 40 buying prompts through ChatGPT, Claude, Gemini and Google AI Mode, three runs each. We show up sometimes but competitors show up way more. We sell to large teams. A detailed buying question from our sales calls has no volume data. On one engine, two of three answers mention us but recommend us only to freelancers, and the third leaves us out. Should we drop the question? My plan is to write a new blog post for every prompt where we're missing. Good plan?",
+      "expected_output": "Should load references/prompt-portfolio.md and push back on writing one post per missing prompt. Should group the prompts into buying topics and count appearances per topic for the user and each competitor across runs, then start with the biggest consistent gaps (e.g. a competitor in 18 of 25 runs vs the user in 4) rather than one-off misses. For losing topics: open the sources cited when competitors won and record page, domain, page type and competitor; check whether an existing page should already win and fix it first; rule out indexing, crawler access and internal links; then choose the fix (new page, better existing page, updated facts, or third-party sources). Should track mentions, recommendations and citations separately and rerun the identical portfolio after changes are crawled. Keep the detailed question in the stable core. Report 2/3 mentions, 0/3 recommendations for large teams and 2/3 recommendations for a different audience on that engine. Check product fit before changing the segment page.",
       "assertions": [
         "Recommends grouping prompts into buying topics instead of fixing prompt by prompt",
         "Prioritizes topics by the size of the gap with competitors across runs",
         "Says to inspect the sources cited when competitors won",
         "Says to check and fix an existing page before creating a new one",
         "Includes a technical check (indexing, crawler access, internal links) before rewriting",
-        "Says to rerun the identical prompt set after changes are crawled"
+        "Says to rerun the identical prompt set after changes are crawled",
+        "Keeps the sales question in the stable core despite missing volume data",
+        "Separates the requested audience from the audience in the answer and reports 2/3 mentions and 0/3 large-team recommendations for that engine",
+        "Checks whether the product fits the large-team use case before proposing a page change"
       ],
       "files": []
     },
