@@ -174,6 +174,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | publora | Social | ✓ | ✓ | - | - | [publora.md](integrations/publora.md) |
 | adeli | Social | ✓ | ✓ | - | ✓ | [adeli.md](integrations/adeli.md) |
 | tublish | Social | ✓ | ✓ | - | - | [tublish.md](integrations/tublish.md) |
+| shager | Social | ✓ | ✓ | ✓ | - | [shager.md](integrations/shager.md) |
 | socialtoai | Social Data | ✓ | ✓ | - | - | [socialtoai.md](integrations/socialtoai.md) |
 | mentiondrop | Social Data / Listening | ✓ | ✓ | - | - | [mentiondrop.md](integrations/mentiondrop.md) |
 | wistia | Video | ✓ | - | [✓](clis/wistia.js) | - | [wistia.md](integrations/wistia.md) |
@@ -401,6 +402,7 @@ Social media scheduling, management, and analytics for accounts you own.
 | **tublish** | Posting and scheduling one post, carousel, Story or video to a brand's connected accounts on 11 platforms | API + MCP; the same account holds a link-in-bio page, website, newsletter and calendar |
 | **postonce** | Posting one video or post to many platforms, automatic crossposting from one account to others, per-post analytics | Workflows repost each new post from a source account |
 | **publora** | Drafting, scheduling, and publishing posts to 10 networks, including Bluesky, Mastodon, and Telegram, with first comments and agency client workspaces | API + MCP; long X and Threads text becomes a thread |
+| **shager** | Drafting, client approval and scheduling across networks | Hosted only; publishing permission is off by default; Meta networks are in early access |
 
 **Choosing**: Use the scheduler the user already has. Each one schedules across platforms through an API or an MCP server.
 
