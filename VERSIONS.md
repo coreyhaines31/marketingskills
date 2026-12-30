@@ -7,6 +7,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | ab-testing | 2.0.9 | 2026-12-11 |
 | ad-creative | 2.13.7 | 2026-12-11 |
 | ai-seo | 2.14.2 | 2026-12-14 |
+| ai-visibility-measurement | 1.0.0 | 2026-12-30 |
 | analytics | 2.3.3 | 2026-12-29 |
 | aso | 2.1.2 | 2026-12-11 |
 | attribution | 1.2.2 | 2026-12-29 |
@@ -59,6 +60,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.15.0 (2026-12-30)
+
+- **ai-visibility-measurement** (new, 1.0.0): a skill for measuring AI visibility rather than improving it. A frozen, versioned buyer-prompt panel, a run count stated before the first run, named, cited and recommended recorded as separate codes, Wilson intervals on every rate, a minimum-sample rule that reports counts below 10 completed runs, and a two-proportion test before any month-over-month claim. `scripts/wilson.mjs` prints the interval for one sample and the difference interval plus the test for two. Worked arithmetic covers 3 of 5 runs, 0 of 5, a month-over-month move that is noise, a gap between engines that is not, and the before-and-after from one run each. A single run is never reported as a number.
 
 ### 2.14.66 (2026-12-29)
 
