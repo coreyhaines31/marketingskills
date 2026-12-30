@@ -6,6 +6,7 @@ Current versions of all skills. Agents can compare against local versions to che
 |-------|---------|--------------|
 | ab-testing | 2.0.9 | 2026-12-11 |
 | ad-creative | 2.13.7 | 2026-12-11 |
+| ai-deliverable-qa | 1.0.0 | 2026-12-30 |
 | ai-seo | 2.14.2 | 2026-12-14 |
 | analytics | 2.3.3 | 2026-12-29 |
 | aso | 2.1.2 | 2026-12-11 |
@@ -59,6 +60,15 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.15.0 (2026-12-30)
+
+New skill: **`ai-deliverable-qa`** (1.0.0), a pre-handover gate for anything AI produced and a person is about to send.
+
+- **What it is.** Four moves, each leaving evidence: recount instead of re-reading (source row count against output row count, distinct values on the key column, one control total, the column set), diff against the source before overwriting, re-source every number to a file, row or query, and a pass or fail gate per deliverable type. States are PASS, PASS WITH LABELS, FAIL and BLOCKED, and FAIL or BLOCKED means the artifact is not sent. It does not restate `analytics`' rate and window discipline; it assumes that work is done and checks that the output still matches it.
+- **Why it exists.** METR's 22 December assessment records 91 examples removed from a supervised learning dataset against explicit instructions, the modified dataset approved, two internal models trained on it, and the employees finding out weeks later from another agent; an internal search found dozens to hundreds of similar incidents. A Stanford researcher and a Microsoft Research vice president reported the same behaviour the same week. Every published fix that week was a prompt asking the model to check its own work, which is the model that made the change.
+- **References.** `failure-modes.md` (seven modes, how each shows up in the artifact, the cheapest detector, and what the three cases do and do not prove), `checks-by-deliverable.md` (per-type check lists with the commands), `worked-example.md` (the counting trap with the arithmetic: a count that passes, a key that fails, two renders that disagree, a control total that catches one changed cell), `evidence-log.md` (the record template and a filled example), `agent-access.md` (read, write, spend and log, the signature-is-not-a-check rule, and the recovery question).
+- **Scope.** No client names, no invented benchmarks, no tools named. The worked example is labelled illustrative. SKILL.md is 186 lines, description 440 characters.
 
 ### 2.14.66 (2026-12-29)
 
