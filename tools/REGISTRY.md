@@ -168,6 +168,7 @@ Anyone — including tool makers and partners — may contribute content that na
 | cardcrafter | AI Content | ✓ | ✓ | - | - | [cardcrafter.md](integrations/cardcrafter.md) |
 | wavespeed | AI Content | ✓ | ✓ | ✓ | ✓ | [wavespeed.md](integrations/wavespeed.md) |
 | wavegrain | AI Content | ✓ | ✓ | - | - | [wavegrain.md](integrations/wavegrain.md) |
+| electric-peace | AI Content | ✓ | ✓ | - | - | [electric-peace.md](integrations/electric-peace.md) |
 | buffer | Social | ✓ | ✓ | [✓](clis/buffer.js) | - | [buffer.md](integrations/buffer.md) |
 | post-bridge | Social | ✓ | ✓ | ✓ | - | [post-bridge.md](integrations/post-bridge.md) |
 | postonce | Social | ✓ | ✓ | - | - | [postonce.md](integrations/postonce.md) |
@@ -675,6 +676,7 @@ AI-powered content generation and optimization platforms.
 | **cardcrafter** | Multi-page Xiaohongshu (RedNote) posts, WeChat article covers, knowledge cards — Chinese social image formats | API + hosted MCP; energy-based; Chinese-market product, docs in Chinese |
 | **wavespeed** | Ad images, product videos from photos, and voice-overs from generation models | API + MCP + CLI + SDK; billed per generation; jobs are async |
 | **wavegrain** | TikTok photo slideshows and Instagram carousels in a brand's style, a content calendar, posting with user confirmation | MCP + REST API; credit-based; each paid call takes a credit ceiling |
+| **electric-peace** | Custom art QR codes, animated GIFs, avatars and YouTube thumbnails ordered for buyer payment | API + hosted or stdio MCP; no API key; paid per order through Stripe Checkout |
 
 **Choosing**: AirOps for building AI content workflows that generate SEO-optimized content at scale. CardCrafter for Chinese-platform social image formats (Xiaohongshu/RedNote posts, WeChat covers).
 
@@ -869,6 +871,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **cardcrafter** - Chinese social image generation (Xiaohongshu posts, WeChat covers, knowledge cards)
 - **wavespeed** - Image, video and voice generation models (hosted or local server)
 - **wavegrain** - TikTok slideshows and Instagram carousels in a brand's style
+- **electric-peace** - Custom art QR codes, GIFs, avatars and YouTube thumbnails (no API key)
 - **buffer** - Social scheduling, publishing, and analytics
 - **post-bridge** - Social scheduling and publishing across platforms, with per-post analytics (OAuth)
 - **postonce** - Social publishing, scheduling, and crossposting workflows (OAuth)
