@@ -199,6 +199,32 @@
         "Sends price, contract, or compliance wording to its owner before publishing"
       ],
       "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "Our AI visibility report says Google AI Overviews cite our pricing page a lot, so the team counts that as a win. Can you check whether those answers actually describe our pricing correctly?",
+      "expected_output": "Should load references/answer-accuracy.md and run the claim-fidelity check: capture each answer with the citation attached to each sentence, not just the source list, and check every sentence that cites the brand's page plus sentences about the brand that cite others. Should open the cited page, find the supporting passage, and give each sentence-citation pair a fidelity verdict (supported, partly supported, not in cited page, contradicted, can't check), quoting the passage, while keeping the accuracy verdict (accurate, stale, false, and so on) in a separate column. Should explain that a true claim can be unsupported by its citation and a supported claim can be stale, and route fixes by the combination: fix the cited page when it carries the old fact, and log and retest when the answer misstates a page that is already right. Should report fidelity as a rate with its denominator, keep 'can't check' out of the unsupported count, and if it cites the WashU audit, give the range of about 5.3-11% of claims inconsistent with cited pages rather than a single number.",
+      "assertions": [
+        "Checks the sentence next to the citation, not only whether the brand is cited",
+        "Records fidelity and accuracy as separate verdicts",
+        "Quotes the passage found on the cited page or records that none was found",
+        "Does not count pages that couldn't be read as unsupported",
+        "Reports fidelity as a rate with a denominator"
+      ],
+      "files": []
+    },
+    {
+      "id": 17,
+      "prompt": "We want a page for 'how to send invoice reminders automatically' that AI answers will cite. How should we lay it out?",
+      "expected_output": "Should load references/content-patterns.md and use the use-case page template: title names the task in the buyer's words, the first paragraph explains how the task gets done before any product pitch, a screenshot or output shows the finished result, one full worked example runs from the starting input to the finished result, blocking questions are answered beside the step where they come up, a section says when the reader doesn't need the product, and the page ends with a template, checklist, or setup link. If it suggests building many such pages from one template, it should point to the programmatic-seo skill and say each page needs its own example rather than a swapped task name.",
+      "assertions": [
+        "Titles the page with the task",
+        "Puts the answer before the product pitch",
+        "Includes a finished-result screenshot and one full worked example",
+        "Answers blocking questions beside the steps",
+        "Includes when the reader doesn't need the product and ends with a template or setup link"
+      ],
+      "files": []
     }
   ]
 }

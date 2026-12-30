@@ -54,6 +54,69 @@ Check first-party facts against your own current product material, and claims ab
 
 Weight severity by exposure too: a medium error that appears in every run of your top commercial prompt outranks a high error in one obscure prompt.
 
+## Claim fidelity: does the cited page support the sentence?
+
+The claim ledger checks whether a claim is true. Fidelity checks something narrower: whether the page cited next to a sentence actually supports that sentence. The two come apart in both directions. A true claim can sit next to a citation that never mentions it, and a cited page can support a sentence that is now out of date.
+
+An independent audit of Google AI Overviews by Xu, Iqbal, and Montgomery (Washington University in St. Louis, [ACM Internet Measurement Conference 2026](https://arxiv.org/abs/2605.14021)) checked 98,020 atomic claims, drawn from 7,491 verifiable AI Overviews, against the pages cited for them:
+
+- 11.0% of claims were inconsistent with the cited pages. Most of those (7.0% of all claims) were omissions: no cited page mentioned the claim. 2.7% were contradicted by a cited page, and 1.4% had cited pages that disagreed with each other.
+- The authors treat 11.0% as an upper bound. Their pipeline couldn't collect pages on Reddit, YouTube, and other social and video platforms, and some inconsistent claims appeared in answers that cited one of those platforms. If every such claim were in fact supported by the page they couldn't collect, the inconsistent share would fall to about 5.3%. Report the range, about 5.3–11%, not one number.
+- Only 41.9% of the verified overviews had every claim supported by the cited pages.
+- Source quality and claim fidelity were largely independent: the cited domains scored as more credible than the first-page results on average, and that didn't guarantee the summary matched them.
+
+The audit covered Google AI Overviews for trending queries collected from March 13 to April 21, 2026, not ChatGPT, Perplexity, or branded prompts. Use it as a reason to check fidelity, not as a rate to expect for your own brand.
+
+### When to run it
+
+- A visibility report says you're cited, and nobody has read what the answer says next to your link
+- An answer cites your page for a claim your page doesn't make, or makes with a different scope
+- Before you report "cited" as a win for a pricing, security, or comparison prompt
+
+### Steps
+
+1. **Capture the answer with its citation markers.** Save the full answer text, and for each sentence record which sources are attached to it. A source list at the bottom of an answer doesn't tell you which sentence each source supports. Record the engine, prompt, locale, run number, and capture date, as for the claim ledger.
+2. **Pick the sentences to check.** Check every sentence that cites one of your pages, plus every sentence about your brand even when it cites someone else. Include unprompted comparisons and caveats.
+3. **Open the cited page and find the passage.** Look for the passage that supports the sentence. If the page changed after the capture, check an archived copy from around the capture date before calling it unsupported, and note which copy you read.
+4. **Give each sentence-citation pair a fidelity verdict** (below), and quote the passage you relied on, or record "no supporting passage found."
+5. **Give the same sentence its accuracy verdict** from the seven verdicts above, checked against the current source of truth. Keep the two verdicts in separate columns.
+6. **Route the fix by the combination** (below).
+
+### Fidelity verdicts
+
+| Verdict | What it means |
+|---|---|
+| **Supported** | The cited page states the sentence, with the same scope and conditions |
+| **Partly supported** | The page supports a broader or narrower version: the sentence drops a plan, a date, or a condition, or adds one the page doesn't state |
+| **Not in cited page** | Nothing on the cited page addresses the sentence. The answer may have drawn it from another source, or from the model's own knowledge |
+| **Contradicted** | The cited page says something incompatible with the sentence |
+| **Can't check** | The cited page couldn't be read: login wall, removed page, video or forum content you can't retrieve. Don't count these as unsupported |
+
+### Reading fidelity against accuracy
+
+| Accuracy | Fidelity | What it usually means | What to do |
+|---|---|---|---|
+| Accurate | Supported | Working as intended | Nothing; keep it in the retest set |
+| Accurate | Partly supported or not in cited page | The claim is right, but the citation doesn't back it, or the scope drifted in the retelling | If it's your page, state the fact and its conditions in one plain sentence so the next answer can quote it |
+| Stale or false | Supported | The cited page itself carries the old or wrong fact | Fix that page. This is the "fix the source first" path below |
+| Stale or false | Contradicted or not in cited page | The answer misstates its own source | Record the quoted passage and the answer sentence together. Correcting your page may not help if the page was already right; retest and watch whether it persists |
+| Any | Can't check | No evidence either way | List it under unknowns |
+
+Report fidelity as a rate with its denominator, for example "supported 9/14 checked pairs, 3 partly supported, 2 not in cited page, plus 1 that couldn't be checked," and keep "can't check" out of the unsupported count.
+
+### Worked example
+
+Fictional example. Someone searches Google for "Does Northwind Forms have a free plan?", where Northwind Forms is a fictional form builder. The captured answer reads:
+
+> Northwind Forms has a free plan with unlimited forms [1]. Paid plans start at 12 USD per month [2].
+
+| Sentence | Cited page | Passage found | Fidelity | Accuracy | Reading |
+|---|---|---|---|---|---|
+| "has a free plan with unlimited forms" | [1] northwind.example/pricing | "Free: up to 3 forms" | Contradicted | False: the free plan allows 3 forms | The answer misstates its own source. The pricing page is right, so log both quotes and retest before changing anything |
+| "Paid plans start at 12 USD per month" | [2] a 2024 review on a third-party site | "Paid plans start at 12 USD per month" | Supported | Stale: the pricing page now says 15 USD | The cited review carries the old price. Ask the publisher for a factual correction, with the current pricing page as the source |
+
+Being cited twice here hides one wrong claim and one outdated one. A citation count alone would have scored both as wins.
+
 ## Fix the source first
 
 The answer is downstream of what the model retrieved or learned. Rewriting your homepage copy rarely fixes a claim that comes from a stale third-party review.
@@ -71,7 +134,7 @@ Never promise that a source fix will change the answer. Models retrain and re-re
 ## Report
 
 1. Accuracy rate across the cohort, the riskiest narrative, and the main source problem
-2. The claim ledger
+2. The claim ledger, with a fidelity verdict beside the accuracy verdict for each cited sentence
 3. Owned-source fixes, each with the exact fact and the page that should state it
 4. Third-party correction requests, factual and sourced
 5. The retest plan and date

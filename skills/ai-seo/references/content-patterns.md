@@ -8,6 +8,7 @@ Reusable content block patterns optimized for answer engines and AI citation.
 - Answer Engine Optimization (AEO) Patterns (Definition Block, Step-by-Step Block, Comparison Table Block, Pros and Cons Block, FAQ Block, Listicle Block)
 - Generative Engine Optimization (GEO) Patterns (Statistic Citation Block, Expert Quote Block, Authoritative Claim Block, Self-Contained Answer Block, Evidence Sandwich Block)
 - Fact-Family Fan-Out Matrix
+- Use-Case Page Template
 - Domain-Specific GEO Tactics (Technology Content, Health/Medical Content, Financial Content, Legal Content, Business/Marketing Content)
 - Voice Search Optimization (Question Formats for Voice, Voice-Optimized Answer Structure)
 
@@ -132,6 +133,8 @@ Use for topic pages with multiple common questions.
 - Include question words: what, how, why, when, where, who, which
 - Match "People Also Ask" queries from search results
 - Keep answers between 50-100 words
+
+Question-form searches are also where AI Overviews show up most. In a Washington University in St. Louis audit of 55,393 trending Google queries (March 13 to April 21, 2026), queries that began with a question word such as how, why, or what triggered an AI Overview 64.7% of the time, against 9.5% for other queries ([Xu, Iqbal, and Montgomery, IMC 2026](https://arxiv.org/abs/2605.14021)). Write the question heading the way a person would ask it, and make the first sentence under it a complete answer that still holds up when it is quoted next to your link (see the claim-fidelity check in [answer-accuracy.md](answer-accuracy.md)).
 
 ### Listicle Block
 
@@ -288,6 +291,48 @@ Different content domains benefit from different authority signals.
 - Reference industry research and reports
 - Add percentage changes and timeframes
 - Quote recognized thought leaders
+
+---
+
+## Use-Case Page Template
+
+A use-case page targets one task a buyer wants to finish ("send invoice reminders automatically"), rather than a product category or an industry. It earns its place when the page actually shows the task being done. If you plan a set of these pages from one template, follow the **programmatic-seo** skill so each page carries its own example instead of a swapped task name.
+
+Build it in this order:
+
+1. **Title = the task.** Name the job in the buyer's words, not the feature name.
+2. **Answer before pitch.** The first paragraph says how the task gets done, including the steps that don't involve your product.
+3. **Show the finished result.** A screenshot or output of the completed task, with alt text that describes what it shows.
+4. **One full worked example.** Start from the real input and go through to the finished result, with the actual settings and the actual output.
+5. **Answer blocking questions beside the steps.** Put the question that stops someone at a step (permissions, file format, limits, cost) next to that step, not in an FAQ at the bottom.
+6. **Say when you don't need the product.** Name the cases where a spreadsheet, a built-in feature, or doing it by hand is enough.
+7. **End with a template or setup link.** Give the reader the template, checklist, or setup guide that starts the task.
+
+```markdown
+# How to [Task the Buyer Wants Done]
+
+[How the task gets done, in 2-3 sentences, before any product pitch.]
+
+![Finished result: [what the screenshot shows]]([image])
+
+## Worked example: [the specific case]
+
+[Starting input] → [steps taken, with actual settings] → [finished result].
+
+## Steps
+
+1. **[Step]**: [Action]. [The blocking question for this step, answered here.]
+2. **[Step]**: [Action]. [The blocking question for this step, answered here.]
+3. **[Step]**: [Action].
+
+## When you don't need [Product]
+
+[Cases where another tool or doing it by hand is enough.]
+
+## Start from a template
+
+[Link to the template, checklist, or setup guide.]
+```
 
 ---
 
