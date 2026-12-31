@@ -50,12 +50,13 @@ Detailed targeting strategies for each major ad platform.
 **Customer match:**
 - Upload email lists
 - Retarget existing customers
-- Create lookalikes from best customers
+- Create Lookalike segments for Demand Gen from best customers
 
-**Similar/lookalike audiences:**
+**Lookalike segments (Demand Gen):**
 - Based on your customer match lists
-- Expand reach while maintaining relevance
+- A suggestion by default, not a limit: Google can go beyond the reach level you pick unless the ad group is [opted out](https://support.google.com/google-ads/answer/13541369?hl=en)
 - Best when source list is high-quality customers
+- Similar audiences [ended in 2023](https://web.archive.org/web/20230112141539/https://support.google.com/google-ads/answer/12463119?hl=en); don't plan Search or Display campaigns around them
 
 ---
 

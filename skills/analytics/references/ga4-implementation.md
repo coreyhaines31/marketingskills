@@ -301,4 +301,3 @@ Admin > Data streams > [Stream] > Configure tag settings
 Audiences created in GA4 can be used in Google Ads for:
 - Remarketing campaigns
 - Customer match
-- Similar audiences

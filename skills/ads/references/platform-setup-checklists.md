@@ -43,7 +43,7 @@ Complete setup checklists for major ad platforms.
   - Key page visitors (pricing, demo, features)
   - Converters (for exclusion)
 - [ ] Customer match lists uploaded
-- [ ] Similar audiences enabled
+- [ ] Optimized targeting checked in Display, Demand Gen, and Video ad groups: it is on by default and can be turned off per ad group (it replaced similar audiences, which [ended in 2023](https://web.archive.org/web/20230112141539/https://support.google.com/google-ads/answer/12463119?hl=en))
 
 ### Campaign Readiness
 
@@ -52,7 +52,8 @@ Complete setup checklists for major ad platforms.
   - Competitor negatives (if needed)
   - Irrelevant industry terms
 - [ ] Location targeting set (include/exclude)
-- [ ] Language targeting set
+- [ ] Ads and landing pages written in the language you want to reach (Google has been [removing the language setting](https://ads-developers.googleblog.com/2026/08/google-ads-language-targeting-changes.html) from Search campaigns since late September 2026)
+- [ ] Language targeting set for Display, Video, Demand Gen, and Performance Max (in Performance Max it does not apply to Google Search)
 - [ ] Ad schedule configured (if B2B, business hours)
 - [ ] Device bid adjustments considered
 
