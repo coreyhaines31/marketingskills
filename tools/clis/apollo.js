@@ -90,7 +90,7 @@ async function main() {
           if (args.seniorities) body.person_seniorities = args.seniorities.split(',')
           if (args['employee-ranges']) body.organization_num_employees_ranges = employeeRanges(args['employee-ranges'])
           if (args.keywords) body.q_keywords = args.keywords
-          result = await api('POST', '/mixed_people/search', body)
+          result = await api('POST', '/mixed_people/api_search', body)
           break
         }
         case 'enrich': {
