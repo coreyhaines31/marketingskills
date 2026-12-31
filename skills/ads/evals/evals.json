@@ -252,6 +252,19 @@
         "Does not recommend a bid or budget cut from one week's change"
       ],
       "files": []
+    },
+    {
+      "id": 20,
+      "prompt": "I run a plumbing company. Last month we spent $6,000 on Google Ads and it shows 40 conversions at $150 each. Only 24 of them were calls, forms or bookings. Is $150 good?",
+      "expected_output": "Should load google-ads-lead-prices.md. Should recount the cost of a real lead: $6,000 / 24 = $250. Should compare the $150 on screen with the 'Google Ads shows' column for plumbers ($150) and the recounted $250 with the 'Usual' column ($240), and conclude that the account is typical on both. Should not set $150 against $240 and call it cheap. Should quote the prices with source and date, call them directional, and ask what a customer is worth and in which city the company works.",
+      "assertions": [
+        "Recounts the cost per real lead as $250",
+        "Compares $150 with the 'Google Ads shows' price, not with 'Usual'",
+        "Concludes that the account is close to typical, not cheap",
+        "Quotes the price with its source and date",
+        "Treats the benchmark as directional and asks about customer value"
+      ],
+      "files": []
     }
   ]
 }

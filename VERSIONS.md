@@ -38,7 +38,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | marketing-psychology | 2.0.3 | 2026-11-09 |
 | offers | 1.0.6 | 2026-11-09 |
 | onboarding | 2.0.8 | 2026-12-11 |
-| ads | 2.8.3 | 2026-12-17 |
+| ads | 2.9.0 | 2026-12-31 |
 | paywalls | 2.1.5 | 2026-11-19 |
 | popups | 2.0.4 | 2026-11-09 |
 | pricing | 2.1.8 | 2026-12-06 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.67 (2026-12-31)
+
+- **ads** (2.8.3 → 2.9.0): a `google-ads-lead-prices.md` reference for "is this CPC or cost per lead good?" It has US click and lead prices for 54 trades, the sources with their limits, and a recount of calls, forms, and bookings before any comparison. One eval case is added.
 
 ### 2.14.66 (2026-12-29)
 
