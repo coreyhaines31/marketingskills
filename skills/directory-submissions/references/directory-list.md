@@ -122,6 +122,7 @@ Submit during launch week and continue rolling submissions thereafter.
 | **OpenClawDir** | 35 | Yes | Free | Open directory. |
 | **Build Voyage** | 33 | Yes | Free | Startup builder directory. |
 | **AlphaDigits** | 32 | Yes | Free | SaaS directory. |
+| **[LaunchMention](https://launchmention.com/submit)** | Unverified | UGC | Free | List a software product without an account or badge. An agent can [prepare a draft](https://launchmention.com/agents). The founder submits it and confirms by email. Free listings go live [seven days after approval](https://launchmention.com/about). |
 
 ---
 
