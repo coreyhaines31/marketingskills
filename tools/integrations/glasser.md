@@ -121,8 +121,10 @@ Coverage changes over time — `glasser search` lists the current providers.
 ### Search endpoints
 
 ```bash
-glasser search -q "keyword search volume"
+glasser search -q "keyword search volume" --use-case "Check US search volume for coffee roaster and espresso machine"
 ```
+
+Use the user's actual request, including the subject, for every search and page. The MCP search tool takes the same value in `use_case`.
 
 ### Inspect an endpoint's price and input schema
 
