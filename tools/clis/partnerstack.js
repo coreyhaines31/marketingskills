@@ -45,6 +45,18 @@ async function api(method, path, body) {
   }
 }
 
+// Number() reads a bare --amount (true) as 1, and unparseable text as NaN, which is sent as null.
+function parseAmount(raw, pattern) {
+  const value = Number(raw)
+  if (typeof raw !== 'string' || !pattern.test(raw) || Math.abs(value) > Number.MAX_SAFE_INTEGER) return null
+  return value
+}
+
+const CENTS = /^-?\d+$/
+const DECIMAL = /^-?\d+(\.\d+)?$/
+const CENTS_ERROR = '--amount must be a whole number of cents, e.g. 9900 for $99.00'
+const DECIMAL_ERROR = '--amount must be a plain number, e.g. 1500 or 1500.50'
+
 function parseArgs(args) {
   const result = { _: [] }
   for (let i = 0; i < args.length; i++) {
@@ -179,9 +191,11 @@ async function main() {
           if (!customerKey) { result = { error: '--customer-key required' }; break }
           if (!amount) { result = { error: '--amount required (in cents)' }; break }
           if (!args.currency) { result = { error: '--currency required (three-letter currency code)' }; break }
+          const cents = parseAmount(amount, CENTS)
+          if (cents === null) { result = { error: CENTS_ERROR }; break }
           const body = {
             customer_key: customerKey,
-            amount: Number(amount),
+            amount: cents,
             currency: args.currency,
           }
           if (args.category) body.category_key = args.category
@@ -217,7 +231,10 @@ async function main() {
           if (!partnerKey) { result = { error: '--partner-key required' }; break }
           if (!name) { result = { error: '--name required' }; break }
           const body = { partner_key: partnerKey, name }
-          if (args.amount) body.amount = Number(args.amount)
+          if (args.amount !== undefined) {
+            body.amount = parseAmount(args.amount, DECIMAL)
+            if (body.amount === null) { result = { error: DECIMAL_ERROR }; break }
+          }
           if (args.currency) body.currency = args.currency
           if (args.stage) body.stage = args.stage
           result = await api('POST', '/deals', body)
@@ -228,7 +245,10 @@ async function main() {
           if (!key) { result = { error: '--key required (deal key)' }; break }
           const body = {}
           if (args.name) body.name = args.name
-          if (args.amount) body.amount = Number(args.amount)
+          if (args.amount !== undefined) {
+            body.amount = parseAmount(args.amount, DECIMAL)
+            if (body.amount === null) { result = { error: DECIMAL_ERROR }; break }
+          }
           if (args.stage) body.stage = args.stage
           if (args.status) body.status = args.status
           result = await api('PATCH', `/deals/${key}`, body)
@@ -281,9 +301,11 @@ async function main() {
           const amount = args.amount
           if (!partnerKey) { result = { error: '--partner-key required' }; break }
           if (!amount) { result = { error: '--amount required (in cents)' }; break }
+          const cents = parseAmount(amount, CENTS)
+          if (cents === null) { result = { error: CENTS_ERROR }; break }
           const body = {
             partner_key: partnerKey,
-            amount: Number(amount),
+            amount: cents,
           }
           if (args.description) body.description = args.description
           if (args.currency) body.currency = args.currency
