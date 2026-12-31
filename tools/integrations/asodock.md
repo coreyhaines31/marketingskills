@@ -40,6 +40,10 @@ If the user has no phrase in mind and approves checking a suggestion, call `comp
 
 The market defaults to the URL's storefront or the US. The first listing-derived phrase is checked. Treat any other suggestion as unmeasured. If the response says `needs-keyword`, ask for a phrase. For a specific edit, supply the approved exact `keyword` instead.
 
+## Fill a missing position in an existing report
+
+Use one exact public listing link, storefront country and query. The [Brazil Google Play audit example](https://asodock.com/guides/aso-audit-keyword-rank-evidence) shows why to match the target on package ID. The report preserves its original score and adds a dated source, observation depth and position.
+
 ## Compare specified app IDs within one search
 
 POST https://asodock.com/api/v1/public/keyword with the store (ios or android), two-letter country, and exact phrase. Include resultLimit=30 to return up to 30 observed rows. Match the app IDs locally against the result.
