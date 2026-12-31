@@ -7,7 +7,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | ab-testing | 2.0.9 | 2026-12-11 |
 | ad-creative | 2.13.7 | 2026-12-11 |
 | ai-seo | 2.14.2 | 2026-12-14 |
-| analytics | 2.3.3 | 2026-12-29 |
+| analytics | 2.3.4 | 2026-12-31 |
 | aso | 2.1.2 | 2026-12-11 |
 | attribution | 1.2.2 | 2026-12-29 |
 | churn-prevention | 2.1.0 | 2026-12-29 |
@@ -38,7 +38,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | marketing-psychology | 2.0.3 | 2026-11-09 |
 | offers | 1.0.6 | 2026-11-09 |
 | onboarding | 2.0.8 | 2026-12-11 |
-| ads | 2.8.3 | 2026-12-17 |
+| ads | 2.8.4 | 2026-12-31 |
 | paywalls | 2.1.5 | 2026-11-19 |
 | popups | 2.0.4 | 2026-11-09 |
 | pricing | 2.1.8 | 2026-12-06 |
@@ -59,6 +59,11 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.67 (2026-12-31)
+
+- **ads** (2.8.3 → 2.8.4): two settings Google has retired. Google has been removing the language setting from Search campaigns since late September 2026, so the checklist and the Search playbook ask for ads and landing pages in the right language and keep the setting for the campaign types that still use it. Similar audiences ended in 2023: the checklist now checks optimized targeting, and the audience reference describes Demand Gen Lookalike segments. Sources linked in the references.
+- **analytics** (2.3.3 → 2.3.4): similar audiences removed from the list of uses for GA4 audiences in Google Ads.
 
 ### 2.14.66 (2026-12-29)
 
