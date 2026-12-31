@@ -172,7 +172,10 @@ relevance. Validate with AppTweak, Sensor Tower, or MobileAction for volume data
 | Description keywords | ... | ... | ... |
 | Last updated | ... | ... | ... |
 | Overall ASO score | ... | ... | ... |
+| Observed rank for {exact query}, {country} | {position or status} | {position or status} | {position or status} |
 ```
+
+For each observed-rank row, include the store, source, UTC observation time and result depth directly below the table. Use one row per exact query. Follow [Observed keyword ranks](observed-keyword-ranks.md) for incomplete observations. Omit rank rows when the comparison does not depend on a search position.
 
 ---
 
@@ -200,14 +203,13 @@ Ordered by impact (high to low), grouped by effort:
 
 Always include this section:
 
-> **What this audit cannot measure without paid ASO tools:**
+> **What this audit did not verify:**
 >
-> - Exact keyword search volume and difficulty scores
-> - Historical keyword ranking positions
+> - Exact keyword search volume and difficulty scores unless the report cites a source for those metrics
+> - Historical keyword positions unless a compatible tracking history is available
 > - Download and revenue estimates
 > - Apple keyword field contents (hidden from public view)
 > - Install conversion rate data (only available to app owner in console)
 > - A/B test results from previous experiments
 >
-> For these data points, consider using AppTweak ($69/mo), Sensor Tower, or
-> MobileAction ($69/mo).
+> Consult an existing provider when the task requires a metric this audit could not observe.
