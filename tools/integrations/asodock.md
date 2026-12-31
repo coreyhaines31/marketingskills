@@ -4,17 +4,41 @@ Public App Store and Google Play keyword search observations, with result order,
 
 ## Capabilities
 
-| Surface | Support |
-| --- | --- |
-| REST API | Anonymous public keyword search, app rank checks and optional same-use comparison |
-| MCP | Public read-only search and same-use rank comparison |
+| Integration | Available | Notes |
+| --- | --- | --- |
+| API | ✓ | Public keyword search and app rank checks over HTTPS |
+| MCP | ✓ | Read-only public endpoint for app links and exact queries |
+| CLI | ✓ | [Node.js CLI](https://github.com/ichbinhyeok/asodock-cli) for saving and comparing observations |
+| SDK | - | Use HTTP or an MCP client |
 
-## Auth and setup
+## Authentication
 
-Public routes work without API keys or accounts. The unauthenticated Streamable HTTP MCP endpoint is https://asodock.com/mcp/public. Use the public scope for storefront audits.
+No account or API key is required for these public reads. Send only approved public listing URLs, market codes and search phrases. Keep draft copy, hidden keyword fields and account data local.
 
 - [OpenAPI](https://asodock.com/openapi.json)
 - [Public rank API guide](https://asodock.com/developers/aso-rank-check-api)
+
+## MCP setup
+
+Use the [public Streamable HTTP endpoint](https://asodock.com/aso-mcp). For example, in a client that reads `mcpServers`:
+
+```json
+{
+  "mcpServers": {
+    "asodock": { "url": "https://asodock.com/mcp/public" }
+  }
+}
+```
+
+## Start with a public listing
+
+If the user has no phrase in mind and approves checking a suggestion, call `compare_public_keyword_ranks` with a public `appUrl`. For example:
+
+```json
+{"appUrl":"https://play.google.com/store/apps/details?id=org.isoron.uhabits","country":"US"}
+```
+
+The market defaults to the URL's storefront or the US. The first listing-derived phrase is checked. Treat any other suggestion as unmeasured. If the response says `needs-keyword`, ask for a phrase. For a specific edit, supply the approved exact `keyword` instead.
 
 ## Compare specified app IDs within one search
 
@@ -26,12 +50,18 @@ curl --fail-with-body -sS https://asodock.com/api/v1/public/keyword \
   --data '{"store":"android","country":"US","keyword":"expense tracker","resultLimit":30}'
 ```
 
-The public MCP tool search_public_keyword_ranks supports the same search with an uppercase country code and returns the first five rows. Use the REST call with resultLimit when the comparison needs rows beyond that preview.
+The same JSON works as arguments to `search_public_keyword_ranks` over MCP. Set `resultLimit` explicitly when matching IDs beyond the default five rows. Both interfaces can return up to 30 rows. A larger limit does not increase the storefront depth.
 
 Verify store, country and keyword. Match the package names from the Play URLs, or the numeric IDs from Apple URLs, to the IDs in leaders. For example, use com.realbyteapps.moneymanagerfree and com.raha.app.mymoney.free for the two expense tracker listings.
 
-Read leader.rank for each matched ID. Include source, checkedAt, observedDepth and searchUrl. An unmatched app in a response with gaps or truncation is absent from the returned rows. Use the outside-depth status when the returned rows cover the checked organic results. A retry hint or upstream failure leaves rank unavailable.
+Read each matched entry's `rank`. Report `source`, `checkedAt`, `observedDepth` and `searchUrl` when available. If rows are truncated or have gaps, a missing ID is absent only from those rows. Report an app outside the observed depth only when all checked organic rows are present.
 
 ## Check an app with an unnamed competitor
 
-Use the public MCP compare_public_keyword_ranks tool or send a single-item keywords array and includeProductFit=true to POST https://asodock.com/api/v1/public/ranks. Read productComparison.status and use a competitor only when status is matched. Use the keyword search endpoint above when the user specifies the exact competitor apps.
+For a known phrase, use `compare_public_keyword_ranks` or POST the app URL, country, a single-item `keywords` array and `includeProductFit: true` to `https://asodock.com/api/v1/public/ranks`. Read `observations[0].productComparison`. Treat a rival as serving the same need only when the status is `matched` and the excerpts from both listings support that use case.
+
+## Interpret incomplete observations
+
+- Report cached and retained results at the original observation time. A retained web result cannot confirm the current position.
+- Check the response body even on HTTP 200. For `deferred`, leave the current rank unknown. If the user wants a retry, keep the same scope and wait until `resume.notBefore` when provided.
+- Keep iTunes Search separate from App Store web. A single search cannot establish search volume or a change in rank.
