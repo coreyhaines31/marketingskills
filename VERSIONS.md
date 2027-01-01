@@ -6,7 +6,7 @@ Current versions of all skills. Agents can compare against local versions to che
 |-------|---------|--------------|
 | ab-testing | 2.0.9 | 2026-12-11 |
 | ad-creative | 2.13.7 | 2026-12-11 |
-| ai-seo | 2.14.2 | 2026-12-14 |
+| ai-seo | 2.14.3 | 2026-12-31 |
 | analytics | 2.3.3 | 2026-12-29 |
 | aso | 2.1.2 | 2026-12-11 |
 | attribution | 1.2.2 | 2026-12-29 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.67 (2026-12-31)
+
+- **ai-seo** (2.14.2 → 2.14.3): write example pricing amounts in USD words so Claude Code argument substitution cannot replace them when the skill is invoked with arguments (#1316).
 
 ### 2.14.66 (2026-12-29)
 
