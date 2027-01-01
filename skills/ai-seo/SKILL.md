@@ -2,7 +2,7 @@
 name: ai-seo
 description: "When the user wants to get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks why AI cites a competitor, which content gets cited, or whether llms.txt or a page format is worth it: AEO, GEO, AI visibility, agent-readable sites. For technical and on-page SEO, see seo-audit. For structured data, see schema."
 metadata:
-  version: 2.14.2
+  version: 2.14.3
 ---
 
 # AI SEO
@@ -254,12 +254,12 @@ Add these machine-readable files to your site root:
 # Pricing — [Your Product Name]
 
 ## Free
-- Price: $0/month
+- Price: 0 USD/month
 - Limits: 100 emails/month, 1 user
 - Features: Basic templates, API access
 
 ## Pro
-- Price: $29/month (billed annually) | $35/month (billed monthly)
+- Price: 29 USD/month (billed annually) | 35 USD/month (billed monthly)
 - Limits: 10,000 emails/month, 5 users
 - Features: Custom domains, analytics, priority support
 
