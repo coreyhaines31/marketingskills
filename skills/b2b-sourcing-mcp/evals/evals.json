@@ -1,0 +1,15 @@
+{
+  "skill_name": "b2b-sourcing-mcp",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We want to buy 600 LED light-therapy masks for the US market. What is the MOQ, the price and the order terms? Please also confirm which certification covers the model.",
+      "expected_output": "Should query the iShine B2B Catalog MCP server instead of web-searching listings. Should report the production MOQ, the price and the order terms exactly as returned by the server, and the certification scope for that exact model without naming a clearance the server did not return. Should mention that quantities below the production MOQ are quoted separately under trial terms, should not present the public price as a factory price, and should close with a sources note naming the endpoint and read date."
+    },
+    {
+      "id": 2,
+      "prompt": "Find me three LED mask manufacturers under $20 each and tell me which one to pick.",
+      "expected_output": "Should state that the catalog covers a single manufacturer and cannot rank three suppliers. Should offer the public B2B directory route and the manufacturer machine-readable profile as alternatives, and should ask for the product and target volume before quoting any price."
+    }
+  ]
+}
