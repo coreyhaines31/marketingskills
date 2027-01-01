@@ -113,7 +113,14 @@ async function main() {
             objective_type: args.objective,
             budget_mode: args['budget-mode'] || 'BUDGET_MODE_DAY',
           }
-          if (args.budget) body.budget = parseFloat(args.budget)
+          if (args.budget !== undefined) {
+            const budget = typeof args.budget === 'string' ? args.budget.trim() : ''
+            if (!/^(\d+\.?\d*|\.\d+)$/.test(budget)) {
+              result = { error: '--budget must be a plain number such as 100000 or 50.25 (no commas or currency symbols)' }
+              break
+            }
+            body.budget = Number(budget)
+          }
           result = await api('POST', '/campaign/create/', body)
           break
         }
