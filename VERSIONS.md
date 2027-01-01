@@ -22,7 +22,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | copywriting | 2.4.1 | 2026-12-09 |
 | cro | 2.2.1 | 2026-12-11 |
 | customer-research | 2.0.9 | 2026-11-23 |
-| directory-submissions | 2.2.3 | 2026-12-14 |
+| directory-submissions | 2.2.4 | 2027-01-01 |
 | emails | 2.2.4 | 2026-12-11 |
 | events | 1.0.6 | 2026-12-14 |
 | free-tools | 2.0.6 | 2026-11-09 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.9 | 2026-12-11 |
 
 ## Recent Changes
+
+### 2.14.67 (2027-01-01)
+
+- **directory-submissions** (2.2.3 → 2.2.4): FinderLaunch added to the indie launch sites table in `directory-list.md` (#1235 by @pushkarsingh32).
 
 ### 2.14.66 (2026-12-29)
 
