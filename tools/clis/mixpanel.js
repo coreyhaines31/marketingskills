@@ -85,6 +85,7 @@ async function queryApi(method, baseUrl, path, params) {
     method,
     headers,
   })
+  if (res.status >= 400) process.exitCode = 1
   const text = await res.text()
   try {
     return JSON.parse(text)
@@ -107,6 +108,7 @@ async function queryApiPost(path, body) {
     headers,
     body: JSON.stringify(body),
   })
+  if (res.status >= 400) process.exitCode = 1
   const text = await res.text()
   try {
     return JSON.parse(text)

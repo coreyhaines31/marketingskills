@@ -29,6 +29,7 @@ async function api(method, baseUrl, path, body) {
     },
     body: body ? JSON.stringify(body) : undefined,
   })
+  if (res.status >= 400) process.exitCode = 1
   const text = await res.text()
   try {
     return JSON.parse(text)
@@ -47,6 +48,7 @@ async function mpApi(measurementId, apiSecret, body) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   })
+  if (res.status >= 400) process.exitCode = 1
   const text = await res.text()
   if (!text) return { status: res.status, success: res.ok }
   try {

@@ -33,6 +33,7 @@ async function ingestApi(method, path, body) {
     headers: { 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
   })
+  if (res.status >= 400) process.exitCode = 1
   const text = await res.text()
   try {
     return JSON.parse(text)
@@ -57,6 +58,7 @@ async function queryApi(method, path, params) {
       'Content-Type': 'application/json',
     },
   })
+  if (res.status >= 400) process.exitCode = 1
   // Export responses are ZIP archives, not text. Keep JSON stdout while
   // preserving their bytes: Buffer.from(result.body, 'base64') restores the ZIP.
   if (path === '/export' && res.ok) {

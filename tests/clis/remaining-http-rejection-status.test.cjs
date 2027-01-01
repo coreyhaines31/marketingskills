@@ -42,7 +42,15 @@ const commands = [
   {"name": "buffer", "label": "buffer:create", "args": ["updates", "create", "--profile-ids", "fixture", "--text", "Owned test"]},
   {"name": "buffer", "label": "buffer:reorder", "args": ["updates", "reorder", "--id", "fixture", "--order", "first,second"]},
   {"name": "customer-io", "label": "customer-io:track", "args": ["customers", "identify", "--id", "fixture"]},
-  {"name": "trustpilot", "label": "trustpilot:private", "args": ["reviews", "private", "--business-unit", "fixture"]}
+  {"name": "trustpilot", "label": "trustpilot:private", "args": ["reviews", "private", "--business-unit", "fixture"]},
+  {"name": "amplitude", "label": "amplitude:track", "args": ["track", "event", "--user-id", "fixture", "--event-type", "Owned test"]},
+  {"name": "amplitude", "label": "amplitude:query", "args": ["retention", "get", "--start", "20260101", "--end", "20260131"]},
+  {"name": "ga4", "label": "ga4:report", "args": ["reports", "run", "--property", "123"]},
+  {"name": "ga4", "label": "ga4:collect", "args": ["events", "send", "--measurement-id", "G-TEST", "--api-secret", "fixture-secret", "--client-id", "fixture", "--event-name", "owned_test"], "empty": {"status": 204, "success": true}},
+  {"name": "mixpanel", "label": "mixpanel:export", "args": ["export", "events", "--from-date", "2026-01-01", "--to-date", "2026-01-31"]},
+  {"name": "mixpanel", "label": "mixpanel:query", "args": ["query", "events", "--project-id", "123"]},
+  {"name": "zapier", "label": "zapier", "args": ["zaps", "list"]},
+  {"name": "zoominfo", "label": "zoominfo", "args": ["contacts", "search", "--job-title", "CMO"]}
 ]
 const fixtureEnv = {
   "CUSTOMERIO_APP_KEY": "fixture-secret-us1",
@@ -86,7 +94,13 @@ const fixtureEnv = {
   "ONESIGNAL_APP_ID": "fixture-id",
   "AIROPS_API_KEY": "fixture-secret-us1",
   "SENDGRID_API_KEY": "fixture-secret-us1",
-  "BUFFER_API_KEY": "fixture-secret-us1"
+  "BUFFER_API_KEY": "fixture-secret-us1",
+  "AMPLITUDE_API_KEY": "fixture-secret-us1",
+  "AMPLITUDE_SECRET_KEY": "fixture-secret-us1",
+  "GA4_ACCESS_TOKEN": "fixture-secret-us1",
+  "MIXPANEL_PROJECT_SECRET": "fixture-secret-us1",
+  "ZAPIER_API_KEY": "fixture-secret-us1",
+  "ZOOMINFO_ACCESS_TOKEN": "fixture-secret-us1"
 }
 function run(command, status, body, preview = false, oauthStatus = 200) {
   const cli = path.resolve(__dirname, `../../tools/clis/${command.name}.js`)
@@ -117,7 +131,7 @@ for (const command of commands) {
     for (const [status, body, expected] of [
       [200, JSON.stringify({data: []}), {data: []}],
       [200, 'not-json', {status: 200, body: 'not-json'}],
-      [204, null, command.name === 'linkedin-ads' ? {status: 204} : {status: 204, body: ''}],
+      [204, null, command.empty ?? (command.name === 'linkedin-ads' ? {status: 204} : {status: 204, body: ''})],
     ]) {
       const result = run(command, status, body)
       assert.deepEqual(output(result), expected)
@@ -139,6 +153,11 @@ for (const command of commands) {
     assert.doesNotMatch(result.stdout, /fixture-(?:secret|key|token)/)
   })
 }
+test('ga4:collect: an empty rejected response fails', () => {
+  const result = run(commands.find(command => command.label === 'ga4:collect'), 500, '')
+  assert.deepEqual(output(result), {status: 500, success: false})
+  assert.equal(result.status, 1)
+})
 for (const label of ['snov', 'hotjar', 'trustpilot:private']) {
   test(`${label}: an HTTP-rejected OAuth response cannot authorize a resource request`, () => {
     const command = commands.find(command => command.label === label)
