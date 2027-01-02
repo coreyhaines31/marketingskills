@@ -127,6 +127,29 @@ POST https://api.firecrawl.dev/v2/scrape
 
 Uses: what is being said about a topic, a competitor, or the user's brand; finding shows and guests for podcast outreach; and people who describe a problem in their own words (see the prospecting skill's signal plays).
 
+### Compare search interest (Firecrawl Alexandria)
+
+For a one-off comparison, enter both topics in Google Trends and export the CSV. For a recurring report, the Trends tool in [Firecrawl Alexandria’s marketing data catalog](https://alexandria.firecrawl.dev/categories/marketing) returns a time series for both topics in one request.
+
+```bash
+POST https://api.firecrawl.dev/v2/scrape
+Authorization: Bearer $FIRECRAWL_API_KEY
+Content-Type: application/json
+
+{
+  "origin": "marketingskills",
+  "alexandria": {
+    "provider": "firecrawl-trends",
+    "capability": "trends/interest_over_time",
+    "options": { "keywords": ["seo audit", "keyword research"], "geo": "US", "time": "today 3-m" }
+  }
+}
+```
+
+- The key's team needs Firecrawl Alexandria enabled. The example costs 5 credits per call.
+- To find other tools, send `{"query":"search interest","sources":["alexandria"],"origin":"marketingskills"}` to `POST /v2/search` with the same headers.
+- Check `data.alexandria[0].error` before reading `data.alexandria[0].data.points`. Each point’s `values` follow the keyword order. They show relative interest on a 0–100 scale. Skip `values[i]` when `has_data[i]` is false. A missing value tells you nothing about search volume.
+
 ## MCP Tools (when used via MCP server)
 
 | Tool | Purpose |
