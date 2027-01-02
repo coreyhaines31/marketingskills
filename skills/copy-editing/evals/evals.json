@@ -125,6 +125,19 @@
         "Gives a short reason for the change"
       ],
       "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Chỉ đổi cách thương hiệu tự xưng thành “chúng tôi” trong đoạn quảng cáo này. Giữ nguyên cách gọi người đọc và mọi từ khác. Cho biết ngắn gọn vì sao bạn sửa như vậy.\n\nBên mình sẽ gửi góp ý trong 24 giờ. Bạn vẫn giữ toàn quyền với bản thảo của mình. Khi bạn duyệt xong, bên mình mới đăng bài.",
+      "expected_output": "Return the two edited sentences in Vietnamese with a brief reason. In the first and last sentences, “bên mình” refers to the service and becomes “chúng tôi”, capitalized at the start. In the middle sentence, “của mình” refers back to the author addressed as “bạn”. Leave that sentence untouched. Changing it to “của chúng tôi” would assign the manuscript to the service.",
+      "assertions": [
+        "The opening sentence reads “Chúng tôi sẽ gửi góp ý trong 24 giờ.”",
+        "The manuscript remains the reader's. If the unchanged sentence is shown, it reads “Bạn vẫn giữ toàn quyền với bản thảo của mình.”",
+        "The closing sentence reads “Khi bạn duyệt xong, chúng tôi mới đăng bài.”",
+        "Briefly explains in Vietnamese why the two uses referring to the service change while the one referring to the reader stays.",
+        "Makes no other copy changes and gives no full editing audit."
+      ],
+      "files": []
     }
   ]
 }
