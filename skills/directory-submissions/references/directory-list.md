@@ -517,6 +517,16 @@ Industry-specific directories. Only submit if your product genuinely fits the ve
 |---|---|---|
 | **Placester** | 60 | Real estate marketing directory. |
 
+### Web Apps & PWAs
+
+Only for apps with a web app manifest that can be installed.
+
+| Directory | DR | Notes |
+|---|---|---|
+| **pwa.directory** | not checked | PWA directory. Free queue of about 30 days, or $19.99 fast-track. |
+| **PWAStore (pwastore.io)** | not checked | PWA directory. Checks that the app can be installed. |
+| **pwa.live** | not checked | PWA directory. Free, reviewed by a person within 4 days. Steps for agents: pwa.live/list-your-app.md |
+
 ### B2B & International
 
 | Directory | DR | Notes |
