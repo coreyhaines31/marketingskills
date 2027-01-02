@@ -90,8 +90,11 @@ async function main() {
     case 'keywords':
       switch (sub) {
         case 'data': {
-          const kw = args.kw?.split(',')
-          if (!kw) { result = { error: '--kw required (comma-separated keywords, max 100)' }; break }
+          const kw = typeof args.kw === 'string' ? args.kw.split(',').map(term => term.trim()) : []
+          if (!kw.length || kw.length > 100 || kw.includes('')) {
+            result = { error: '--kw required (1 to 100 non-empty, comma-separated keywords)' }
+            break
+          }
           result = await api('POST', '/get_keyword_data', { country, currency, dataSource, kw })
           break
         }
